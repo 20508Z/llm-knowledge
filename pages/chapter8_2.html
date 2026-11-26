@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8.2 自动评估方法 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter8_1.html">第8章</a><a class="sep"></a><a href="../#" class="active">8.2</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter8_1.html"><span>8.1 评估基础</span><span class="cnt">25</span></a></li><li><a href="chapter8_2.html" class="active"><span>8.2 自动评估方法</span><span class="cnt">30</span></a></li><li><a href="chapter8_3.html"><span>8.3 人工评估</span><span class="cnt">20</span></a></li><li><a href="chapter8_4.html"><span>8.4 LLM-as-Judge</span><span class="cnt">35</span></a></li><li><a href="chapter8_5.html"><span>8.5 特定能力评估</span><span class="cnt">30</span></a></li><li><a href="chapter8_6.html"><span>8.6 对齐与安全评估</span><span class="cnt">23</span></a></li><li><a href="chapter8_7.html"><span>8.7 综合与前沿</span><span class="cnt">25</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 8 章 · 评估与Benchmark</div>
+      <h1>8.2&nbsp; 自动评估方法</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">30 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 通用能力评测常用基准有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>MMLU、C-Eval、CMMLU、AGIEval、BIG-Bench、HellaSwag、ARC、WinoGrande、TruthfulQA、SuperGLUE、Open LLM Leaderboard 系列等。</p>
+<p><img alt="主流大语言模型基准测试集 (Benchmark) 能力分类图谱" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_benchmark_classification.png" /></p>
+</details>
+<p><strong>2. MMLU、C-Eval、GSM8K、MATH、HellaSwag 分别测什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li>MMLU:覆盖57个学科的多选题,测多领域知识与理解能力。</li>
+<li>C-Eval:中文版综合知识与推理评测,覆盖52个学科。</li>
+<li>GSM8K:小学数学应用题,测多步算术推理能力。</li>
+<li>MATH:竞赛级数学题,测复杂数学推理与符号运算能力。</li>
+<li>HellaSwag:句子续写选择题,测常识推理与语言连贯性判断。</li>
+</ul>
+</details>
+<p><strong>3. 请介绍几个目前行业内广泛使用的 LLM 综合性基准测试，并说明它们各自的侧重点。（例如：MMLU, Big-Bench, HumanEval）</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>为了更全面地评估LLM的能力，学术界和工业界开发了许多综合性基准测试。其中，MMLU、Big-Bench和HumanEval是最具代表性的几个，它们各自有不同的侧重点：</p>
+<ol>
+<li>
+<p>MMLU (Massive Multitask Language Understanding)</p>
+</li>
+<li>
+<p>侧重点： 知识的广度与学科问题解决能力。</p>
+</li>
+<li>简介： MMLU是一个大规模的多任务测试集，旨在衡量模型在各种学科领域的知识水平。它包含57个不同的科目，涵盖了从初等数学、美国历史、计算机科学到专业级别的法律、市场营销和医学等。</li>
+<li>形式： 所有问题都是四选一的单项选择题。</li>
+<li>
+<p>评估目的： 检验模型是否具备渊博的、跨学科的知识储备和应用这些知识解决问题的能力。一个在MMLU上得分高的模型，通常被认为是一个“知识渊博”的模型。</p>
+</li>
+<li>
+<p>Big-Bench (Beyond the Imitation Game Benchmark)</p>
+</li>
+<li>
+<p>侧重点： 探索LLM的能力边界和未来潜力。</p>
+</li>
+<li>简介： Big-Bench是一个由社区协作创建的、极其多样化的基准，包含了超过200个任务。这些任务被设计得非常有挑战性，旨在测试当前LLM难以解决的能力，如常识推理、逻辑、物理直觉、创造性任务等。</li>
+<li>形式： 任务形式非常多样，包括选择题、生成题、比较题等。</li>
+<li>
+<p>评估目的： Big-Bench的目标是“预测未来”。它试图找到那些一旦模型规模或技术发展到某个临界点就可能“涌现”出的新能力。它衡量的是模型的通用智能水平和前沿能力。</p>
+</li>
+<li>
+<p>HumanEval (Human-Labeled Evaluation)</p>
+</li>
+<li>
+<p>侧重点： 代码生成与编程能力。</p>
+</li>
+<li>简介： HumanEval是一个由OpenAI创建的、专门用于评估代码生成能力的基准。它包含164个手写的编程问题，每个问题都提供了函数签名、文档字符串（docstring）、以及几个单元测试（unit tests）。</li>
+<li>形式： 模型需要根据函数签名和文档字符串，生成完整的Python函数体。</li>
+<li>评估方法： 采用 pass@k 指标。即模型生成k个代码样本，只要其中至少有一个能够通过所有的单元测试，就算通过。这衡量了模型编写正确、可用代码的能力。</li>
+</ol>
+<p>其他重要基准：</p>
+<ul>
+<li>GSM8K: 专注于评估小学水平的数学应用题的推理能力，需要模型进行多步的思维链推理。</li>
+<li>ARC (AI2 Reasoning Challenge): 专注于评估需要科学常识和推理的、有挑战性的选择题。</li>
+<li>HellaSwag: 专注于评估常识推理，任务是选择一个最合理的句子来续写一个给定的情景。</li>
+</ul>
+</details>
+<p><strong>4. 什么是 MMLU？它主要评估模型的什么能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>MMLU（Massive Multitask Language Understanding）是一个涵盖数十个学科领域（如数学、历史、法律、医学等）的多选题 Benchmark，主要用于评估模型的广泛学科知识掌握程度，是衡量模型"百科知识"水平的代表性测试集之一。</p>
+</details>
+<p><strong>5. MMLU 在评估中存在哪些已知的局限性或问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>包括：部分题目本身存在标注错误或答案存在争议；多选题形式可能受到选项顺序、表述方式等格式因素影响；随着模型能力提升，许多模型在 MMLU 上的得分已接近饱和，区分度下降；以及该数据集的部分内容可能已经存在于较新模型的预训练语料中（数据污染风险）。</p>
+</details>
+<p><strong>6. 什么是 MMLU-Pro？它相比原始 MMLU 做了哪些改进？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>MMLU-Pro 在原始 MMLU 基础上做了若干改进：增加了选项数量（从4个增加到10个，降低猜测正确的概率）、对题目难度进行了筛选（移除过于简单或存在歧义的题目，并增加了更需要推理的题目比例）、以及对部分题目进行了更严格的人工审核，目的是缓解原始 MMLU 的饱和问题并提供更具区分度的评估。</p>
+</details>
+<p><strong>7. 什么是 GSM8K？它主要评估什么能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>GSM8K 是一个由小学水平数学应用题组成的数据集，主要用于评估模型的多步算术推理能力，模型需要通过逐步推理（通常配合 CoT）得出正确的数值答案。</p>
+</details>
+<p><strong>8. 为什么 GSM8K 这类数学 Benchmark 通常会同时报告 Zero-shot CoT 和 Few-shot 的结果？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>不同的 Prompt 设置（是否提供示例、是否引导模型输出推理过程）会显著影响模型在数学推理任务上的表现；同时报告多种设置的结果，可以更全面地反映模型在不同使用条件下的真实能力，也有助于判断模型多大程度上依赖示例引导才能正确完成任务（即对 Prompt 设置的敏感程度）。</p>
+</details>
+<p><strong>9. 什么是 MATH 数据集？它与 GSM8K 相比难度和侧重点有什么不同？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>MATH 数据集包含来自数学竞赛的题目，涵盖代数、几何、数论等多个领域，相比 GSM8K（小学应用题水平的算术推理），MATH 的题目难度更高、需要更复杂的数学概念和多步推导，更适合评估模型在高阶数学推理上的能力。</p>
+</details>
+<p><strong>10. 什么是 HumanEval？它主要用于评估什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>HumanEval 是一个代码生成 Benchmark，包含一系列带有函数签名和文档字符串的编程问题，模型需要生成完整的函数实现，通过运行预定义的单元测试来判定是否通过，主要评估模型的代码生成正确性。</p>
+</details>
+<p><strong>11. 什么是 HumanEval 中"Pass@1"和"Pass@k"的区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Pass@1 指模型只生成一次代码，该代码通过测试的概率（或比例）；Pass@k 指模型生成 k 个候选代码（通常使用一定的采样温度引入多样性），只要其中至少一个通过测试就算成功的概率。Pass@k 通常用于评估模型在"允许多次尝试"场景下的表现，k 值越大通过率通常越高。</p>
+</details>
+<p><strong>12. HumanEval 存在哪些局限性？为什么后续出现了 MBPP、HumanEval+ 等改进/补充版本？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>HumanEval 的局限包括：题目规模相对较小、单元测试覆盖度有限（可能存在错误代码恰好通过了不充分的测试用例的情况，即"假阳性"通过）、以及题目本身相对简单且可能已被广泛纳入训练数据。HumanEval+ 通过增加更全面的测试用例来减少假阳性通过的情况；MBPP（Mostly Basic Python Problems）提供了规模更大、难度梯度更丰富的 Python 编程问题集作为补充。</p>
+</details>
+<p><strong>13. 什么是 HellaSwag？它评估的是什么类型的能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>HellaSwag 是一个常识推理 Benchmark，给定一段情境描述，要求模型从多个候选续写中选出最符合常理的一个，主要评估模型对日常常识和情境的理解能力。</p>
+</details>
+<p><strong>14. 什么是 TruthfulQA？它的设计目的是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>TruthfulQA 是专门设计用于测试模型是否会模仿训练数据中常见的"误解"或"流行说法"而给出不准确回答的 Benchmark，其问题往往针对人们普遍持有但实际错误的观念，旨在评估模型的真实性（区别于"听起来合理但错误"的回答）。</p>
+</details>
+<p><strong>15. 什么是 ARC（AI2 Reasoning Challenge）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>ARC 是一个由小学科学考试题目组成的问答 Benchmark，包含"简单集"和"挑战集"两个难度级别，主要用于评估模型的科学知识和基础推理能力。</p>
+</details>
+<p><strong>16. 什么是 BBH（BIG-Bench Hard）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>BBH 是从更大规模的 BIG-Bench Benchmark 中筛选出的一组对当时模型来说特别困难（即标准 Prompt 下表现接近随机水平甚至低于人类）的任务子集，涵盖逻辑推理、算法、语言理解等多种类型的高难度任务。</p>
+</details>
+<p><strong>17. 什么是 GPQA？它的设计有什么特点，为什么被认为是一个"高质量"的知识类 Benchmark？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>GPQA（Graduate-Level Google-Proof Q&amp;A）是由相关领域博士水平的专家编写的研究生级别难题，并经过专门设计使得即使允许搜索互联网，非该领域专家也很难快速找到正确答案（即"Google-Proof"）。其特点是题目质量高、专业性强，旨在评估模型在专家级别知识和推理上的能力，且由于题目设计的特殊性，相对不容易通过简单的检索或记忆"投机取巧"。</p>
+</details>
+<p><strong>18. 什么是 ARC-AGI（Abstraction and Reasoning Corpus）？它的设计理念与传统知识类 Benchmark 有何不同？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>ARC-AGI 包含一系列基于网格图案变换的抽象推理谜题，每个任务给出少量"输入-输出"示例对，要求模型从中归纳出隐含的变换规则并应用于新的输入。其设计理念是刻意避免依赖任何特定领域知识（如数学公式、语言知识），专注于评估模型的"少样本归纳/抽象推理"能力——这类任务对人类而言相对容易，但对模型而言（尤其是无法通过记忆训练数据中类似题目来"作弊"）历史上一直具有较高挑战性，被部分研究者视为衡量"通用智能"的一个参考维度。</p>
+</details>
+<p><strong>19. 什么是 IFEval？它评估的是什么能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>IFEval（Instruction-Following Evaluation）专注于评估模型对"可验证指令"（如"回答必须包含某个特定关键词""字数不超过XX""使用全部大写字母回答"等格式/约束类指令）的遵循能力，通过基于规则的自动化检测（而非依赖人工或 LLM 判断）来客观衡量模型是否严格遵守了 Prompt 中的具体格式要求。</p>
+</details>
+<p><strong>20. 什么是 MGSM（多语言版 GSM8K）？它揭示了模型的什么问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>MGSM 是将 GSM8K 题目翻译为多种语言后构成的多语言数学推理 Benchmark，用于评估模型在不同语言下完成同等数学推理任务的能力。它常常揭示出模型在低资源语言上的推理能力相比高资源语言（尤其是英语）存在明显差距，反映了模型能力在跨语言场景下的不均衡性。</p>
+</details>
+<p><strong>21. 什么是 MT-Bench？它与传统 Benchmark 有什么不同？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>MT-Bench 是一个专门用于评估对话模型多轮对话能力的 Benchmark，包含一系列开放式的多轮问题，使用 LLM-as-Judge 方式对模型回答进行打分，与传统的多选题/精确匹配类 Benchmark 不同，它更侧重评估模型在开放式、多轮交互场景下的综合表现。</p>
+</details>
+<p><strong>22. 什么是 Chatbot Arena（如 LMSYS Chatbot Arena）？它采用什么评估方式？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Chatbot Arena 是一个让真实用户与两个匿名模型同时对话并对比其回答质量、投票选出更优者的评测平台，基于大量用户投票结果使用类似 Elo 等级分系统计算各模型的相对排名，反映的是真实用户在自然交互场景下对模型的偏好排名。</p>
+</details>
+<p><strong>23. 什么是"基于人群的评估"（Crowdsourced Evaluation，如 Chatbot Arena）相比传统专家标注 Benchmark 的优势和局限？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>优势在于：评估场景更贴近真实、多样化的用户使用分布（覆盖各种话题、风格的真实提问），评估规模可以随用户参与度自然扩大，成本相对较低；局限在于：普通用户的判断可能更容易受到"回答风格"（如更长、格式更花哨）的影响而非"内容的实际正确性/有用性"（尤其在涉及专业知识的问题上，普通用户可能无法准确判断回答的事实正确性），且用户提出的问题分布本身可能存在偏向性（如更偏向通用聊天场景，而非特定专业/任务场景）。</p>
+</details>
+<p><strong>24. 什么是 SWE-bench？它评估的是什么场景的能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>SWE-bench 基于真实开源代码仓库中的实际 Issue 和对应的人工修复 PR 构建，要求模型在给定的代码仓库环境中根据 Issue 描述生成代码修改，并通过运行该 PR 对应的测试用例来判定是否成功解决问题，主要评估模型在真实软件工程场景下的代码理解和修复能力。</p>
+</details>
+<p><strong>25. 什么是"长上下文 Benchmark"中的"多文档问答"（Multi-Document QA）任务？它评估的核心能力是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>该类任务给定多个文档作为上下文，问题的答案需要综合来自不同文档中的信息才能正确回答（而非只依赖单个文档的局部信息）。它评估的核心能力是模型在长上下文中跨多个信息源进行检索、整合和推理的能力，比单纯的"在长文本中找到某个孤立信息点"（Needle-in-a-Haystack）的任务更接近真实的长文档理解场景。</p>
+</details>
+<p><strong>26. 什么是评估中"上下文窗口利用率"类 Benchmark（如 RULER）？它们关注哪些维度？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>此类 Benchmark 在 Needle-in-a-Haystack 的基础上设计了更多样化的长上下文任务变体（如多个"针"、需要聚合统计的任务、变量追踪任务等），关注模型在不同长度下，针对不同类型的长上下文利用需求（检索单点信息 vs 聚合多点信息 vs 追踪状态变化）的表现是否会随上下文长度增加而出现显著衰减，从而更全面地评估模型"声称支持"的上下文长度在实际中的有效利用程度。</p>
+</details>
+<p><strong>27. 为什么很多前沿模型发布时会强调在"AIME"（美国数学邀请赛）等竞赛题上的表现？这类 Benchmark 反映了什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>AIME 这类数学竞赛题难度远高于 GSM8K/MATH 等传统数学 Benchmark，且题目通常需要较长链条的创造性推理而非套用固定公式，对模型而言极具挑战性。强调在此类 Benchmark 上的表现，通常用于展示模型在"深度推理"能力上相比前代模型的显著提升，尤其是配合长思维链/推理时计算（Test-Time Compute）等新技术路线的模型，往往会重点展示这类高难度推理 Benchmark 上的突破性进展。</p>
+</details>
+<p><strong>28. 为什么"竞赛题型 Benchmark"（如 AIME、Codeforces）随着新模型发布会很快出现"分数飙升"的现象？这是否意味着模型推理能力发生了质的飞跃？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>一方面，确实可能反映了模型在推理能力（尤其是结合长思维链/Test-Time Compute 等新训练范式）上的真实提升；但另一方面，也需要警惕：（1）该类竞赛题目（尤其是历史题目）本身存在被纳入训练数据的较高风险（竞赛题目和详细解答在互联网上广泛流传）；（2）"分数飙升"的具体原因可能是多方面因素叠加的结果，需要结合该模型在其他未公开/新发布题目上的表现（如 LiveCodeBench 这类持续更新的 Benchmark）交叉验证，以及关注该模型在面对"变体/扰动"题目上的稳健性，才能更准确判断分数提升在多大程度上反映了"真实推理能力"的提升而非"对特定题型/题目模式的记忆或拟合"。</p>
+</details>
+<p><strong>29. 什么是评估中"指令微调模型"和"基础（Base）模型"在 Benchmark 上表现的差异？为什么需要分别评估？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>基础模型是仅经过预训练、未经过指令微调的模型，通常需要特定格式的 Few-shot Prompt 才能较好地完成任务；指令微调模型经过 SFT/RLHF 等对齐训练，更擅长理解和遵循自然语言指令，通常在 Zero-shot 设置下表现更好。分别评估的意义在于：基础模型的 Benchmark 表现更能反映模型预训练阶段习得的"原始能力"，是后续微调的基础；而指令微调模型的表现更接近终端用户的实际使用体验，两者反映了模型能力链条中不同环节的水平。</p>
+</details>
+<p><strong>30. 什么是"Benchmark 的人类基线"（Human Baseline）？它的作用是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>人类基线指让人类（通常是该领域的普通人或专家）完成同样的 Benchmark 任务所得到的表现水平，作为衡量模型表现的参照系。其作用包括：帮助判断模型表现是"已超越人类水平"还是"仍有较大差距"，以及帮助判断某个 Benchmark 是否"过于简单"（如果普通人类也能轻松达到接近满分，该 Benchmark 对评估模型的"高级能力"可能区分度不足）。</p>
+</details>
+<p><strong>31. 什么是"对抗性 Benchmark"（Adversarial Benchmark，如 ANLI 的构建方式）？它们是如何构建的？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>对抗性 Benchmark 通常采用"模型在环"（Model-in-the-Loop）的迭代构建方式：标注者尝试构造能够"欺骗"当前最强模型（使其给出错误答案）的样本，这些成功"欺骗"模型的样本被纳入新的评测/训练集；模型在新数据上重新训练后，标注者再针对新模型寻找新的"攻破"样本，如此循环迭代。这种构建方式使得 Benchmark 中的样本天然地针对当前模型的弱点而设计，相比静态采集的数据集通常具有更高的难度和更强的区分度，但也可能导致 Benchmark 的难度分布与"自然"的真实世界数据分布存在偏差。</p>
+</details>
+<p><strong>32. 什么是"过程奖励"（Process Reward）和"结果奖励"（Outcome Reward）在评估推理类 Benchmark 时的区别？为什么"过程评估"更难但可能更有价值？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>结果奖励/评估只关注最终答案是否正确；过程评估则关注推理过程中每一步是否正确、逻辑是否严谨（即使最终答案恰好正确，中间步骤也可能存在错误，反之亦然）。过程评估更难的原因在于：需要对推理链条中的每一步进行细粒度的正确性判断，这本身需要相当的专业知识和判断标准（通常依赖人工标注或专门训练的过程奖励模型）；其价值在于能够更准确地反映模型是否"真正掌握"了解题方法（而非"蒙对了答案"或通过错误推理"歪打正着"），对于诊断模型推理能力的真实水平和指导改进方向更有意义。</p>
+</details>
+<p><strong>33. 什么是"成本归一化"（Cost-Normalized）的 Benchmark 评估方式？为什么这种方式逐渐受到关注？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>成本归一化评估指在报告 Benchmark 得分的同时，结合模型完成该任务所消耗的计算资源（如 Token 数量、API 调用费用、墙钟时间），以"在同等成本预算下，模型能达到的最高得分"或"达到某一目标得分所需的成本"作为比较维度，而非仅比较"不计成本情况下的最高得分"。这种方式逐渐受到关注的原因是：随着 Test-Time Compute（如让模型生成更长的思维链、进行多次采样投票）成为提升 Benchmark 得分的常见手段，单纯的"最高得分"对比可能演变为"谁愿意/能够投入更多推理成本"的比较，而在实际应用中，成本始终是不可忽视的约束，因此在相同成本约束下比较模型表现更具实际参考价值。</p>
+</details>
+<p><strong>34. 什么是评估中"多次采样+多数投票"（Self-Consistency）对 Benchmark 得分的影响？这种评测设置在报告结果时需要注意什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Self-Consistency 指对同一问题让模型生成多个（如采样温度大于0的）独立回答，再通过多数投票等方式选出最终答案，这通常能够提升某些推理类任务的得分（因为单次采样可能因随机性出错，但多次采样的"多数意见"更可能正确）。在报告结果时需要明确说明：评测结果是基于"单次采样（Pass@1，Temperature=0或低温）"还是"多次采样+投票"得到的——两种设置下的分数不可直接比较，且后者实际对应的是数倍于单次推理的计算成本，应在报告中清晰标注采样次数等配置以避免误导性的横向对比。</p>
+</details>
+<p><strong>35. 什么是评估中"模型在 Benchmark 排行榜上的得分"与"实际部署成本"之间的关系，为什么排行榜上常需要同时关注这两者？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>不同模型在某个 Benchmark 上可能取得相近的得分，但其参数规模、推理速度、API 调用成本可能存在数量级的差异；许多排行榜（如 Chatbot Arena、部分 Benchmark 网站）会同时展示模型的能力得分和成本/速度信息（甚至绘制"性价比"散点图），帮助使用者在"能力"和"成本"之间做综合权衡，而不是仅根据单一的得分排名做选型决策。</p>
+</details>
+<p><strong>36. 为什么说"单一综合排行榜分数"对模型选型的参考价值是有限的？应该如何更合理地使用 Benchmark 排行榜信息？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>单一综合分数通常是多个不同任务/能力维度得分的某种加权平均，而不同应用场景对各能力维度的重视程度差异很大（如代码助手更关注编程类得分，知识问答产品更关注知识类得分），综合分数可能掩盖了模型在特定关键维度上的明显短板或优势。更合理的使用方式是：关注与自身业务场景最相关的分项 Benchmark 表现，结合多个不同来源/类型的 Benchmark（避免单一榜单的偏差）交叉参考，并最终以贴合自身业务的内部评测作为决策的主要依据，公开排行榜更适合用于初步筛选候选模型范围。</p>
+</details>
+<p><strong>37. 什么是 Benchmark 中"评分标准/答案抽取逻辑（Parser）的实现差异"对模型排名的影响？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>对于需要从模型的自由格式输出中抽取最终答案（如从一长串推理文本中提取数字答案、从代码块中提取代码）的 Benchmark，不同评测框架实现的"答案抽取"逻辑（正则表达式、解析规则）的鲁棒性可能存在差异——例如某个框架的抽取逻辑无法正确处理某个模型特有的输出格式（如使用了不同的标记符号），导致该模型的得分被错误地拉低，即使其实际给出的答案是正确的。这意味着同一个模型在不同评测框架/复现中报告的同一 Benchmark 分数可能存在差异，分数的细微差距未必反映模型能力的真实差异，更可能源于评测实现细节的不同。</p>
+</details>
+<p><strong>38. 什么是"评估中的'过拟合排行榜'风险"，社区通常如何应对？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>指模型开发团队可能会持续监控某些公开排行榜的分数，并据此调整训练策略/数据配比以专门提升排行榜分数（即针对排行榜本身而非真实能力进行优化），这一现象类似于机器学习中"对验证集过拟合"的概念，只是验证集变成了一个公开的、所有团队都能反复"刷"的排行榜。社区的常见应对方式包括：定期更换/更新评测题目（如前述的"动态 Benchmark"）、引入需要付费/有提交次数限制的"隐藏测试集"机制（开发者无法直接看到具体题目内容，只能提交模型获取分数）、以及强调多个独立、来源不同的评测结果交叉验证，而非依赖单一排行榜的排名。</p>
+</details>
+<p><strong>39. 什么是评估中的"难度饱和"（Saturation）问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>指随着模型能力的提升，越来越多的模型在某个 Benchmark 上的得分都接近满分，导致该 Benchmark 失去对不同模型能力差异的区分能力，需要设计更具挑战性的新 Benchmark 来继续衡量模型能力的提升。</p>
+</details>
+<p><strong>40. 为什么有研究者认为"现有的静态 Benchmark 体系最终都会被'攻克'（饱和）"？这对 Benchmark 的设计范式有什么启示？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>随着模型训练数据规模和质量的持续提升，加之模型能力本身的进步，任何固定不变的题目集合最终都可能被模型"攻克"（要么因为真正具备了相应能力，要么因为题目内容/相似模式已渗透进训练数据）。这启示 Benchmark 设计应该向"动态化""持续更新"的范式演进——不依赖固定的题目集本身作为长期标准，而是建立一套"持续生成新题目、定期评测、跟踪相对进步速度"的体系，将关注点从"模型在某个固定基准上的绝对分数"转向"模型能力随时间提升的相对趋势，以及在最新、未公开题目上的表现"。</p>
+</details>
+<p><strong>41. 什么是滑动窗口式（或动态更新）评估集，为什么需要它？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>指评测集会定期更新替换为新的、未公开的题目，而非长期使用固定不变的题目集。这是为了应对数据污染问题——固定题目集随着时间推移越来越可能被纳入新模型的训练数据中，导致评分逐渐失去区分度，需要持续引入新题目维持评测的有效性。</p>
+</details>
+<p><strong>42. 什么是 LiveBench/LiveCodeBench 这类"实时更新"型 Benchmark 的设计动机？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>其设计动机是缓解传统静态 Benchmark 随时间推移逐渐被纳入新模型训练数据（数据污染）以及出现"难度饱和"的问题——通过持续收集发布日期晚于已知模型训练截止时间的新题目（如新发布的编程竞赛题），并定期更新评测集，使评测结果对新模型而言更可能反映其"真实能力"而非"对已有题目的记忆"。</p>
+</details>
+<p><strong>43. 什么是"Benchmark Hacking"（针对评测进行的优化/作弊）现象？它有哪些典型表现形式？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Benchmark Hacking 指模型开发者（有意或无意地）针对某个知名 Benchmark 进行"专门优化"，使模型在该 Benchmark 上的得分提升，但这种提升未必能泛化到该 Benchmark 之外的真实能力。典型表现形式包括：在训练数据中混入与 Benchmark 题目高度相似（甚至改写后的）样本（数据污染的一种主动形式）、针对该 Benchmark 特定的输出格式/答案抽取逻辑做格式层面的"适配"训练，以及过度针对某几个广受关注的 Benchmark 调整训练数据配比，导致模型在这些 Benchmark 上"显著领先"，但在其他未被特别关注的能力维度或新发布的同类 Benchmark 上表现平平。</p>
+</details>
+<p><strong>44. 什么是"Benchmark 的元数据/构建过程透明度"问题？为什么对评测结果的可信度很重要？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>指 Benchmark 的构建者是否公开了：题目的来源和构建方法、是否经过数据污染检测、标注的质量控制流程、以及评测时使用的具体 Prompt 模板和评分逻辑等信息。透明度低的 Benchmark（如题目来源不明、构建过程缺乏说明）使得使用者难以判断该 Benchmark 是否存在数据污染风险、评分是否公平一致，也难以复现或验证报告的结果，因此构建过程的透明度是评判一个 Benchmark 整体可信度的重要因素。</p>
+</details>
+<p><strong>45. 什么是 Benchmark 设计中"任务难度梯度"（Difficulty Gradient）的重要性？设计良好的 Benchmark 应如何覆盖难度梯度？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>如果 Benchmark 的题目难度过于集中（要么大多数模型都能轻松通过、要么大多数模型都完全做不到），则该 Benchmark 对区分不同水平模型的能力（区分度）会很低。设计良好的 Benchmark 应该覆盖从"当前模型已能较好完成"到"当前最强模型也难以完成"的连续难度梯度，使得不同能力水平的模型在该 Benchmark 上的得分能够有意义地分散开来，并且随着模型能力的整体提升，该 Benchmark 仍能在较长时间内保持区分度（而非迅速饱和）。</p>
+</details>
+<p><strong>46. 什么是评估中"任务定义的模糊性"对 Benchmark 公平性的影响？举例说明。</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>如果 Benchmark 中某些任务的"正确答案"或"成功标准"本身存在主观性或多种合理解读（例如开放式的创意写作任务、或某些可以有多种正确解法的编程问题，而评测只接受一种特定的实现方式作为"正确"），不同模型可能因为采用了同样合理但与"标准答案"不完全一致的方式而被判定为"错误"，这会导致 Benchmark 得分不能准确反映模型的真实能力，尤其对那些倾向于给出"非标准但同样有效"解法的模型不公平。这要求 Benchmark 设计时尽量明确任务定义、评判标准应能容纳多种合理的正确解法（如对代码任务采用"执行并通过测试"而非"与参考代码逐字匹配"的判定方式）。</p>
+</details>
+<p><strong>47. 为什么说"Benchmark 高分"不能完全代表"模型在真实业务场景中表现好"？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Benchmark 通常聚焦于特定、相对狭窄且格式规范的任务分布，而真实业务场景的输入往往更多样、更"脏"、涉及更复杂的多轮交互和领域特定知识；此外模型可能针对公开 Benchmark 的题型分布做了一定程度的针对性优化（无论是有意还是因为训练数据中包含了相似分布的内容），导致 Benchmark 表现与真实场景的相关性出现衰减，这也是为什么很多团队会构建内部的"业务定制评测集"。</p>
+</details>
+<p><strong>48. 展望未来，"通用能力 Benchmark"和"垂直领域专用 Benchmark"的发展趋势可能会如何分化？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>随着通用大模型在主流的通用能力 Benchmark 上逐渐趋同（多个顶尖模型分数接近），通用 Benchmark 的"区分度"和对模型选型的边际参考价值可能逐渐下降；与此同时，随着大模型在更多垂直领域（医疗、法律、金融、科学研究等）的应用深化，针对这些领域的专业、深度的垂直 Benchmark（通常需要领域专家参与设计和标注）的重要性会相应提升——评估的重心可能从"模型整体有多聪明"逐渐转向"模型在特定专业领域是否达到了可实际信赖和部署的水平"，垂直领域 Benchmark 的构建和维护本身也可能成为相关行业生态中的重要组成部分。</p>
+</details>
+<p><strong>49. 综合来看，在使用任何 Benchmark 结果做决策时，应该秉持怎样的批判性思维框架？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>建议从以下几个角度审视：（1）该 Benchmark 衡量的具体能力是否与自己的实际应用场景相关；（2）该 Benchmark 是否存在已知的数据污染、饱和或捷径学习等问题，分数是否仍具有区分度和参考意义；（3）报告的分数是在何种评测设置下得到的（Zero-shot/Few-shot、单次/多次采样、是否使用思维链等），不同设置下的分数是否具有可比性；（4）该分数是否结合了成本/延迟等实际部署约束；（5）单一 Benchmark 的结论是否能被其他独立来源的评测或自身的内部测试所印证。Benchmark 分数应被视为模型能力的"一个参考信号"而非"最终结论"，最终的决策应建立在与自身业务场景紧密结合的综合评估之上。</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

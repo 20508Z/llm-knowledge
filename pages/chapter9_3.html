@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.3 测试生成 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter9_1.html">第9章</a><a class="sep"></a><a href="../#" class="active">9.3</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter9_1.html"><span>9.1 代码生成基础</span><span class="cnt">25</span></a></li><li><a href="chapter9_2.html"><span>9.2 代码理解与分析</span><span class="cnt">20</span></a></li><li><a href="chapter9_3.html" class="active"><span>9.3 测试生成</span><span class="cnt">20</span></a></li><li><a href="chapter9_4.html"><span>9.4 代码补全与IDE集成</span><span class="cnt">25</span></a></li><li><a href="chapter9_5.html"><span>9.5 安全与可靠性</span><span class="cnt">24</span></a></li><li><a href="chapter9_6.html"><span>9.6 工程实践</span><span class="cnt">25</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 9 章 · AI Coding</div>
+      <h1>9.3&nbsp; 测试生成</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">20 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. AI Coding 场景下的 Agent 应该如何设计？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>通常以"理解任务—探索代码库—制定修改计划—执行修改—运行测试验证—根据结果迭代"的循环为核心，关键在于能够利用真实的执行反馈（编译/测试结果）作为修正依据。</p>
+</details>
+<p><strong>2. Agent 的工具调用（Tool Use）接口应该如何设计？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>工具接口应该职责单一、语义清晰（如"读文件""写文件""运行命令""搜索代码"分别独立），并提供结构化的返回结果（而非纯文本）便于模型稳定解析，同时要为每个工具设计合理的错误反馈格式，让模型能根据失败原因调整下一步行动。</p>
+</details>
+<p><strong>3. Agent 如何判断一个任务已经完成？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>通常依赖客观可验证的信号（如相关测试全部通过、编译无报错）而非模型主观判断"感觉做完了"，对于缺乏自动化验证手段的任务，可以要求模型显式列出验收标准并逐项自查，或引入人工确认作为最终判定环节。</p>
+</details>
+<p><strong>4. Agent 如何避免陷入"死循环"（反复修改又反复出错）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>需要设置最大迭代次数或时间预算的硬性上限，并在每次修改后检测状态是否相比上一轮有实质性改善（如失败的测试数量是否减少），如果连续多轮没有改善或出现反复横跳（改了又改回去），应主动中止并转交人工介入而非无限重试。</p>
+</details>
+<p><strong>5. 如何为 Agent 设计合理的"停止条件"，避免过度修改？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>停止条件应该同时包含"正向完成信号"（任务目标达成、测试通过）和"负向保护信号"（修改范围超出预期文件数、连续多轮无进展），二者缺一不可——只有完成信号容易导致 Agent 在无法达成目标时无限尝试，只有保护信号则可能过早中止本可完成的任务。</p>
+</details>
+<p><strong>6. Agent 执行失败后应该如何重试或降级？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>应先分析失败原因（环境问题、理解偏差、任务本身超出能力范围）再决定策略：环境类问题可以直接重试；理解偏差应该重新规划而非简单重复上一次的操作；确认超出当前能力范围时应该主动降级为"给出建议但不自动执行"，交还决策权给人。</p>
+</details>
+<p><strong>7. Agent 的错误处理和异常捕获机制应该如何设计？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>需要区分"预期内的失败"（如测试未通过，属于正常迭代信号）和"意外的系统性错误"（如工具调用崩溃、权限不足），前者应作为反馈继续驱动 Agent 迭代，后者应该立即中止当前任务并明确报告给用户，避免 Agent 在异常状态下继续做出不可预期的操作。</p>
+</details>
+<p><strong>8. AI Coding 场景下 Memory 应该如何设计？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>记忆应包括：项目的架构约定和编码规范、历史修改记录及其原因、之前遇到的坑和解决方案，便于在后续任务中复用这些项目特定知识。</p>
+</details>
+<p><strong>9. Agent 的记忆机制如何处理更新和过期问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>项目规范和最佳实践会随时间演变，过时的记忆如果不及时修正反而会误导后续任务的执行，因此需要为记忆条目附加时间戳或版本标记，并在检测到相关代码/规范已发生变化时主动标记旧记忆失效或触发重新总结，而非让记忆无限期累积。</p>
+</details>
+<p><strong>10. Agent 的记忆应该分为短期记忆和长期记忆吗，分别如何管理？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>短期记忆对应单次任务执行过程中的中间状态（已探索的文件、已尝试的方案），任务结束后可以清空或归档；长期记忆对应跨任务持久保留的项目知识（架构约定、历史踩坑经验），需要单独存储并在新任务开始时按需检索加载，两者的更新频率和生命周期完全不同，不能混为一谈。</p>
+</details>
+<p><strong>11. 长时间运行任务中，如何管理和压缩中间状态/上下文？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以周期性地对已完成步骤的详细过程做摘要压缩，只保留结论性信息（做了什么改动、验证结果如何）而丢弃过程细节，避免上下文随着任务推进无限膨胀直至超出窗口限制，同时摘要机制本身要注意不能丢失后续步骤依赖的关键信息。</p>
+</details>
+<p><strong>12. Agent 自主运行时间过长会带来哪些风险？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>包括错误累积和放大（早期一个小的理解偏差可能在后续步骤中被不断放大）、修改范围失控（偏离最初任务意图）、以及资源和成本消耗过高，这也是为什么长时间自主运行的任务通常需要设置阶段性检查点而非完全放手不管。</p>
+</details>
+<p><strong>13. AI Coding 中的规划应该如何做？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>规划应基于对代码库现状的探索结果（而非凭空假设），明确需要修改/新增哪些文件、修改的大致内容和顺序，并考虑修改对其他模块的潜在影响。</p>
+</details>
+<p><strong>14. Agent 如何平衡探索成本（读取过多文件）和执行效率？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以采用"渐进式探索"策略——先基于任务描述做粗粒度的相关性判断，只深入读取高相关度的文件，执行过程中如果发现信息不足再按需补充探索，而不是一次性读取整个代码库；同时可以复用之前任务积累的仓库结构认知，减少重复探索的开销。</p>
+</details>
+<p><strong>15. Sub-agent/子任务拆分的粒度应该如何把握？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>拆分粒度应该以"可独立验证"为标准——每个子任务最好对应一个可以单独测试或检查结果的最小单元，粒度过粗会导致子任务内部依然存在复杂的多步决策难以把控，粒度过细则会引入过多的协调开销和上下文传递成本。</p>
+</details>
+<p><strong>16. 多 Agent 协作模式（Orchestrator + Worker）在编码场景下如何拆分职责？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Orchestrator 负责理解整体任务、拆分子任务并汇总各 Worker 的执行结果，Worker 负责具体执行某个边界清晰的子任务（如"实现某个函数""修复某个测试失败"），这种分工使得复杂任务的规划能力和具体执行能力可以分别优化，但也需要设计好子任务间的依赖顺序和结果整合机制。</p>
+</details>
+<p><strong>17. AI 如何处理跨多文件的代码修改？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>需要先识别出本次修改涉及的所有相关文件及其依赖关系，规划修改顺序（如先改接口定义再改调用处），并在修改后检查各文件间的一致性。</p>
+</details>
+<p><strong>18. AI Coding 中 Agent 如何理解并遵循项目特定的编码规范（如 Linter 规则）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以在任务执行前主动读取项目中的规范配置文件（如 ESLint、Prettier 配置）和已有代码的风格特征作为约束条件，并在生成修改后调用对应的静态检查工具做验证，将规范检查作为执行反馈闭环的一部分而非仅依赖模型"记住"规范。</p>
+</details>
+<p><strong>19. AI Coding 中如何做版本管理？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>AI 的修改应遵循正常的版本控制流程（分支、提交、PR），每次修改对应清晰的提交记录和说明，便于追溯和必要时的回滚。</p>
+</details>
+<p><strong>20. AI Coding 中如何实现修改的回滚？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>依赖版本控制系统（如 Git）作为天然的回滚机制——每次 AI 修改前确保有清晰的版本快照，修改出现问题时可以方便地回退到之前的提交。</p>
+</details>
+<p><strong>21. 多步骤任务中，Agent 如何做检查点（Checkpoint）恢复？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以在每个关键步骤完成后保存当前的代码状态和任务进度快照，当后续步骤出现问题或需要中断恢复时，可以从最近一个稳定的检查点重新开始，而不必从头重新执行整个任务，既节省成本也降低了因中途失败导致状态混乱的风险。</p>
+</details>
+<p><strong>22. 哪些操作必须引入人工确认（Human-in-the-Loop）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>通常是不可逆或影响范围大的操作，例如删除文件、修改数据库 schema、直接推送到主分支、涉及权限或安全配置的改动，这类操作即使 Agent 有能力自主完成，也应该在执行前暂停并等待人工明确批准。</p>
+</details>
+<p><strong>23. Agent 执行代码时的沙箱隔离与权限控制如何设计？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>应该让 Agent 在与生产环境隔离的沙箱/容器中执行命令和测试，限制其网络访问和文件系统权限范围（如仅能读写指定项目目录），避免因模型的意外行为（如误删文件、执行危险命令）对真实环境造成不可恢复的影响。</p>
+</details>
+<p><strong>24. Agent 在执行破坏性操作（如删除文件）前应该如何设计保护机制？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>除了前置的人工确认外，还可以结合版本控制自动创建快照、对高风险操作设置白名单/黑名单规则、以及要求 Agent 在执行前显式说明操作的影响范围，多层防护共同降低破坏性操作造成不可逆损失的概率。</p>
+</details>
+<p><strong>25. Agent 如何与人类协作完成一个复杂需求（而非全自动）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以将任务拆解为"Agent 提议方案—人工审阅调整—Agent 执行—人工验收"的迭代循环，在关键决策节点（如架构选型、影响范围较大的改动）保留人工判断，而把机械性、可验证的执行环节交给 Agent 自主完成，兼顾效率和可控性。</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

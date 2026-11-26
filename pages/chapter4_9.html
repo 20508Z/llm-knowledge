@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.9 微调评估与调试 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter4_1.html">第4章</a><a class="sep"></a><a href="../#" class="active">4.9</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter4_1.html"><span>4.1 微调基础概念与方法选择</span><span class="cnt">8</span></a></li><li><a href="chapter4_2.html"><span>4.2 LoRA QLoRA与PEFT方法全景</span><span class="cnt">34</span></a></li><li><a href="chapter4_3.html"><span>4.3 指令微调SFT与数据构建</span><span class="cnt">13</span></a></li><li><a href="chapter4_4.html"><span>4.4 预训练vs微调vs继续预训练</span><span class="cnt">5</span></a></li><li><a href="chapter4_5.html"><span>4.5 领域模型构建与垂直领域微调</span><span class="cnt">6</span></a></li><li><a href="chapter4_6.html"><span>4.6 多任务与持续学习微调</span><span class="cnt">6</span></a></li><li><a href="chapter4_7.html"><span>4.7 灾难性遗忘与模型合并</span><span class="cnt">9</span></a></li><li><a href="chapter4_8.html"><span>4.8 微调实践与工程技巧</span><span class="cnt">9</span></a></li><li><a href="chapter4_9.html" class="active"><span>4.9 微调评估与调试</span><span class="cnt">8</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 4 章 · 微调（Fine-Tuning）</div>
+      <h1>4.9&nbsp; 微调评估与调试</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">8 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 进行 SFT 操作时，基座模型选用 Chat 还是 Base？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在进行监督微调（SFT）时，基座模型的选择应根据任务性质和数据集特点决定：
+- 如果任务是对话生成相关，选择 Chat 模型可能更合适，因为它在对话交互方面经过专门优化。
+- 如果任务是单轮文本生成或非对话任务，选择 Base 模型可能更合适，因为它在单轮文本生成任务上表现良好。</p>
+</details>
+<p><strong>2. 如何评估微调后的模型性能？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>评估微调后的模型性能是确保模型能够满足任务需求的重要步骤：
+1. <strong>使用测试集进行评估</strong>：将测试集输入模型，获取模型的预测结果，并与真实标签进行比较。
+2. <strong>选择合适的评估指标</strong>：分类任务使用准确率、召回率、F1 分数等；生成任务使用 BLEU 分数、ROUGE 分数等；多轮对话任务还可以评估对话的连贯性、一致性及用户满意度等。
+3. <strong>进行对比分析</strong>：将微调后的模型与基线模型进行对比，分析性能提升的具体方面。
+4. <strong>用户反馈和实际测试</strong>：在实际应用场景中收集用户反馈，进行 A/B 测试。
+5. <strong>错误分析</strong>：对模型预测错误的样本进行详细分析，找出模型的弱点和不足之处。</p>
+</details>
+<p><strong>3. 微调后模型效果常用哪些评估指标？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>微调后模型效果的评估指标因任务类型而异，常见的包括：</p>
+<p><strong>1. 分类/序列标注任务</strong>：Accuracy、Precision、Recall、F1（以及宏平均/微平均）；混淆矩阵。</p>
+<p><strong>2. 生成任务（翻译、摘要等，有参考答案）</strong>：BLEU、ROUGE、METEOR（基于 n-gram 重叠度）；BERTScore（基于嵌入相似度的语义级评估）。</p>
+<p><strong>3. 开放式生成任务（对话、创作等，无固定参考答案）</strong>：LLM-as-Judge；人工评估；Win Rate / 偏好胜率。</p>
+<p><strong>4. 指令遵循能力</strong>：格式/约束遵循率（自动化检查）；多步骤指令完成度。</p>
+<p><strong>5. 通用能力评测基准</strong>：MMLU、C-Eval 等，监控微调是否对模型的通用能力产生负面影响。</p>
+<p><strong>6. 任务特定的业务指标</strong>：客服场景的"问题解决率"，代码生成场景的"代码可执行通过率/单元测试通过率"等。</p>
+<p><strong>7. 安全性与合规性指标</strong>：通过专门的安全评测集评估微调是否引入了安全风险。</p>
+</details>
+<p><strong>4. 如何构建领域评测集？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>构建领域评测集的步骤如下：
+1. <strong>收集数据</strong>：从互联网、公开数据集或领域专家处获取与目标领域相关的数据，确保数据具有代表性和多样性。
+2. <strong>标注数据</strong>：根据任务类型对数据进行标注，可以人工完成或借助自动化工具。
+3. <strong>划分数据集</strong>：将标注好的数据划分为训练集、验证集和测试集。
+4. <strong>设计评测指标</strong>：根据任务类型选择合适的指标。
+5. <strong>进行评测</strong>：使用评测集对微调后的模型进行评估，计算指标。
+6. <strong>分析和改进</strong>：根据评测结果分析模型表现，并根据需要调整超参数或模型架构。</p>
+</details>
+<p><strong>5. 如何选择合适的预训练模型进行微调？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>选择合适的预训练模型是微调成功的关键：
+1. <strong>任务相关性</strong>：根据任务类型选择与任务最相关的预训练模型。
+2. <strong>模型规模与资源</strong>：考虑模型的大小和计算资源。较大的模型通常具有更强的性能，但也需要更多的显存和计算资源。
+3. <strong>预训练数据的质量和多样性</strong>：选择在大规模、高质量语料上预训练的模型。
+4. <strong>社区支持和文档</strong>：选择有良好社区支持和详细文档的预训练模型。
+5. <strong>实验验证</strong>：如果条件允许，可以尝试多个预训练模型进行微调实验，比较它们在特定任务上的性能。</p>
+</details>
+<p><strong>6. 如何用极少的数据做高效微调？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在标注数据极少（如几十到几百条）的情况下进行高效微调，常见策略包括：
+1. <strong>优先使用 PEFT 方法</strong>：LoRA 等参数高效方法在小数据集上更不容易过拟合，是少样本微调的首选。
+2. <strong>SetFit 类方法（针对分类任务）</strong>：通过对比学习"组合"少量标注样本生成大量训练对，再训练简单分类器。
+3. <strong>数据增强与合成数据</strong>：利用 LLM 对少量种子样本进行改写、扩写、生成相似变体。
+4. <strong>充分利用预训练/通用模型的能力</strong>：选择已经在相关任务/领域上有较好基础能力的预训练模型；考虑使用 In-Context Learning 作为微调的替代或补充。
+5. <strong>迁移学习</strong>：先在相关但数据量较大的任务上微调，再在目标小数据集上进行第二阶段的微调。
+6. <strong>精细的超参数和早停策略</strong>：使用较小的学习率、较少的训练 epoch、较强的早停策略。
+7. <strong>交叉验证</strong>：数据量极少时，采用 k 折交叉验证可以更稳健地评估模型效果。</p>
+</details>
+<p><strong>7. 如果有标注的训练数据很少，如何扩增训练数据的数量？（提示：SetFit）</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>当标注数据极少（如每类只有几十个样本）时，常见的数据扩增和高效利用策略包括：</p>
+<p><strong>1. 数据增强（Data Augmentation）</strong>：文本层面的扰动（同义词替换、EDA、回译）；基于 LLM 的生成式增强；Mixup / 嵌入空间插值。</p>
+<p><strong>2. SetFit 方法（Sentence Transformer Fine-Tuning）</strong></p>
+<p>SetFit 是专门针对"少样本文本分类"设计的高效方法，核心思路分两步：
+- <strong>第一步：对比学习微调嵌入模型</strong>：利用极少量标注样本，构造大量的句子对（同类别正例对、不同类别负例对），用对比学习损失微调一个 Sentence Transformer，使其嵌入空间更好地适配当前分类任务的语义边界。
+- <strong>第二步：训练轻量分类头</strong>：用微调后的嵌入模型对所有标注样本提取嵌入向量，作为特征训练一个简单的分类器（如逻辑回归）。
+SetFit 的核心价值在于："组合"标注样本生成大量句子对，把"少样本分类"问题转化为"对比学习微调+简单分类器"的两步流程。</p>
+<p><img alt="SetFit 极少样本分类微调二阶段工作流" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_setfit_workflow.png" /></p>
+<p><strong>3. 半监督/弱监督方法</strong>：用少量标注数据训练初始模型，对大量未标注数据打"伪标签"，筛选高置信度的伪标签样本加入训练集（自训练，Self-training）。</p>
+</details>
+<p><strong>8. 有人声称一篇文章是用 DeepSeek-R1 生成的，并给了你生成所用的完整提示词，你应该如何证实或证伪这个说法？如何量化计算这个提示词生成这篇文章的概率？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>验证思路</strong>：
+1. <strong>直接复现</strong>：使用提供的完整提示词，多次调用 DeepSeek-R1 模型生成内容，比较生成结果与待验证文章在内容、结构、用词风格上的相似程度。关注核心信息点、论证结构是否高度吻合，以及 R1 模型特有的"思维链"痕迹。
+2. <strong>风格特征分析</strong>：分析待验证文章是否具有 DeepSeek-R1 的统计特征（某些短语的使用频率、句子长度分布等）。
+3. <strong>使用 AI 文本检测工具</strong>：可作为辅助参考但不能作为决定性证据。
+4. <strong>检查内容的时效性与知识边界</strong>：如果文章包含的信息超出了 DeepSeek-R1 训练数据的知识截止时间，可能说明文章并非完全由该模型生成。</p>
+<p><strong>量化计算"该提示词生成这篇文章的概率"</strong>：</p>
+<p>从语言模型的角度，给定提示词 P 和模型 M，生成文章 T 的概率可以表示为：</p>
+<p>$P(T | P, M) = \prod_{i} P(t_i | P, t_1, ..., t_{i-1}, M)$</p>
+<p>如果可以访问模型的 API 并获取 token 级别的 log 概率，可以将文章 T 逐 token 输入模型，获取模型对每个真实 token 的预测概率，将所有 token 的 log 概率相加，得到 $\log P(T | P, M)$。困惑度（Perplexity）可以作为代理指标：$PPL = \exp(-\frac{1}{N} \sum \log P(t_i | ...))$，困惑度越低，说明在该提示词下生成这段文本的"可能性"越高。</p>
+<p><strong>重要局限性</strong>：这个数值本身并不能直接证明文章是否由该模型生成，需要通过大量已知"由该模型生成"和"非该模型生成"的文本样本统计两类样本的概率分布，才能确定一个具有统计意义的判别阈值。</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

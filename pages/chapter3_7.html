@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.7 推理过程 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter3_1.html">第3章</a><a class="sep"></a><a href="../#" class="active">3.7</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter3_1.html"><span>3.1 数学基础</span><span class="cnt">14</span></a></li><li><a href="chapter3_2.html"><span>3.2 预训练基础</span><span class="cnt">33</span></a></li><li><a href="chapter3_3.html"><span>3.3 数据工程</span><span class="cnt">63</span></a></li><li><a href="chapter3_4.html"><span>3.4 预训练工程</span><span class="cnt">47</span></a></li><li><a href="chapter3_5.html"><span>3.5 分布式训练并行策略与显存优化</span><span class="cnt">58</span></a></li><li><a href="chapter3_6.html"><span>3.6 模型压缩</span><span class="cnt">12</span></a></li><li><a href="chapter3_7.html" class="active"><span>3.7 推理过程</span><span class="cnt">13</span></a></li><li><a href="chapter3_8.html"><span>3.8 推理优化与加速</span><span class="cnt">39</span></a></li><li><a href="chapter3_9.html"><span>3.9 推理框架与部署vLLM TensorRT</span><span class="cnt">7</span></a></li><li><a href="chapter3_10.html"><span>3.10 其他</span><span class="cnt">1</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 3 章 · 预训练、推理与工程优化</div>
+      <h1>3.7&nbsp; 推理过程</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">13 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 缓存命中和缓存未命中是什么意思？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在大模型接口里，“缓存命中（cache hit）”与“缓存未命中（cache miss）”描述的是：当前这次请求的可计算部分，是否已经在系统中以可复用的形式被计算过并保存下来。</p>
+<p><strong>请求级缓存</strong>：系统对 prompt 做规范化与哈希，如果完全相同的请求曾被执行过且输出仍有效，直接返回历史结果（零前向计算）。</p>
+<p><strong>前缀级缓存</strong>：系统缓存某个前缀对应的 KV cache 中间状态。“命中”的含义是当前请求的前缀中有一段已在历史请求中出现过，系统可直接复用。一个请求可能前 2000 个 token 命中缓存，而后续 token 未命中。</p>
+<p>缓存命中直接关联三个指标：响应延迟、算力成本和吞吐稳定性。</p>
+</details>
+<p><strong>2. 现在大模型在推理阶段都是左 padding？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在推理阶段，单解码器架构的大模型通常倾向于使用左填充（left-padding）。这是因为模型在生成文本时，会依赖序列中最后一个有效 token 的 logits 来决定下一步输出。如果采用右填充，最后一个 token 很可能是 <code>&lt;pad&gt;</code>，导致错误结果。左填充确保序列的最后一个 token 始终是真实的、有意义的 token。</p>
+<p>此外，左填充使得不同长度的序列在右侧对齐，KV-cache 可以被复用，提高推理效率。</p>
+</details>
+<p><strong>3. 请问温度为 0 一定可以得到确定的输出吗？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>虽然温度为 0 理论上应消除随机性，但在实践中 LLM 的输出仍可能出现轻微变化，原因包括：
+- <strong>MoE 路由效应</strong>：批处理竞争可能导致路由决策不同。
+- <strong>浮点舍入误差</strong>：浮点运算精度有限。
+- <strong>并行性与竞争条件</strong>：GPU 的并行操作可能引入非确定性。</p>
+</details>
+<p><strong>4. 为什么 G4-turbo 在 topp=0.0 的情况下还不能保证预测稳定性？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>即使设置 <code>top_p=0.0</code>，实际采样仍受以下因素干扰：
+- 温度参数的残留影响
+- 浮点数精度限制
+- 并行计算的数值误差
+- Transformer 架构的累积误差</p>
+</details>
+<p><strong>5. 同一个 prompt 复制 5 次进 LLM 为啥得到的输出都不一样？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>采用贪婪解码理论上结果应一致。不一致的原因：
+1. <strong>误差累积</strong>：模型内部的随机性操作（如层归一化）可能影响结果。
+2. <strong>浮点数计算不精确性</strong>：大规模矩阵运算的精度误差会逐渐累积。
+3. <strong>padding 位置影响</strong>：padding 位置的极小值在深层模型中可能被放大。</p>
+</details>
+<p><strong>6. 如何处理语言模型中的长期依赖关系？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>语言模型中的长期依赖关系指的是捕捉序列中相隔较远的单词之间的关系。标准的神经网络通常在这方面表现不佳，因为信息会随着时间的推移而衰减。以下是一些解决长期依赖关系的标准技术：</p>
+<ul>
+<li><strong>循环神经网络（RNN）</strong>：这些网络内部有循环，允许它们存储来自先前输入的信息，并用它来影响当前输入的处理。这种形式的“记忆”可以弥合相隔较远的单词之间的差距。</li>
+<li><strong>长短期记忆网络（LSTM）</strong>：这是一种专门设计用于解决梯度消失问题的 RNN 架构。LSTM 内部有控制信息流动的门，允许它们保留相关信息更长时间，并处理更远距离的依赖关系。</li>
+<li><strong>Transformer-XL</strong>：这是 Transformer 架构的一种改进，另一种用于语言任务的强大神经网络。Transformer-XL 通过在编码新输入片段时保留和利用先前处理步骤中的隐藏状态来解决长期依赖问题。这使它能够在更长的序列中保持上下文。</li>
+<li><strong>注意力机制</strong>：这些技术允许模型专注于当前预测最相关的输入序列的特定部分。即使这些部分相隔较远，关注这些信息部分也有助于模型学习长期依赖关系。</li>
+</ul>
+</details>
+<p><strong>7. 为什么大模型推理时显存涨得那么多还一直占着？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>大模型推理时显存占用高且持续占用，是多种因素叠加的结果，并非单一原因。</p>
+<h4>显存占用的主要来源</h4>
+<ol>
+<li>
+<p><strong>模型参数权重</strong>：大模型参数众多，权重本身占据了显存的基础底线。以 LLaMA-3 70B 模型为例，FP16 精度下参数本身即占用约 $70 \times 2 = 140$ GB 显存。这部分显存在整个推理过程中<strong>始终占用</strong>，无法释放，因为每次前向传播都需要访问全部权重。</p>
+</li>
+<li>
+<p><strong>KV Cache（键值缓存）</strong>：这是推理阶段显存“涨起来”的核心原因。在自回归解码（Autoregressive Decoding）中，每生成一个新 Token，都需要与之前所有 Token 的 Key 和 Value 做 Attention 计算。为避免重复计算，框架会将历史 Token 的 $K$、$V$ 矩阵缓存起来。</p>
+<p>KV Cache 的显存占用约为：
+\[
+    KV Cache = 2 \times L \times H \times d_h \times S \times B \times bytes
+    \]
+其中 $L$ 为层数，$H$ 为注意力头数，$d_h$ 为每头维度，$S$ 为已生成序列长度，$B$ 为批大小。以 LLaMA-3 70B、FP16、batch=1、序列长度 4096 为例，KV Cache 约占 <strong>8 GB</strong>，且随序列长度线性增长——这正是推理过程中显存持续上涨的主要原因。</p>
+</li>
+<li>
+<p><strong>中间激活值</strong>：前向传播过程中，每一层的输入输出张量（形状为 $[B, S, d_{model}]$）需要暂存于显存以完成当前层计算。推理时无需反向传播，故激活值在每层计算完成后即可释放，但在峰值时刻（同时存在多层激活）仍会带来额外显存压力。</p>
+</li>
+<li>
+<p><strong>框架运行时开销</strong>：CUDA 上下文（约 300\~{}500 MB）、NCCL 通信缓冲区（多卡推理时）、cuDNN/cuBLAS 工作区、PyTorch 内存池的预分配碎片等，均会占用一部分显存，且通常在进程退出前不会释放。</p>
+</li>
+<li>
+<p><strong>显存释放延迟</strong>：推理结束后，PyTorch 的显存分配器（caching allocator）并不立即将显存归还给 CUDA 驱动，而是将其保留在内存池中以备复用。因此在 <code>nvidia-smi</code> 中观察到的显存占用可能远高于当前实际使用量，形成“一直占着”的假象。只有调用 <code>torch.cuda.empty_cache()</code> 或进程退出后，显存才会真正归还。</p>
+</li>
+</ol>
+<h4>显存占用随时间变化的典型曲线</h4>
+<pre><code>时间轴 →
+[模型加载] → 显存跳升至参数占用基线（如 140 GB）
+[Prefill 阶段] → 处理输入 prompt，KV Cache 初始化，显存小幅上升
+[Decode 阶段，逐 Token 生成] → KV Cache 随序列长度线性增长，显存持续上涨
+[生成结束] → 显存维持高位（框架缓存，未释放）
+[empty_cache()] → 显存回落至参数基线
+</code></pre>
+<p>% -------------------------------------------------------</p>
+</details>
+<p><strong>8. 大模型推理时显存占用高，有没有解决办法？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>针对不同来源的显存占用，有对应的优化手段：</p>
+<ol>
+<li>
+<p><strong>禁用梯度计算</strong>：推理时使用 <code>torch.no_grad()</code> 或 <code>torch.inference_mode()</code> 上下文管理器，阻止 PyTorch 构建计算图和存储梯度信息。<code>inference_mode</code> 比 <code>no_grad</code> 更彻底，还会禁用版本追踪，显存节省更多，是推理场景的首选。</p>
+</li>
+<li>
+<p><strong>主动释放中间变量</strong>：对不再需要的大张量显式 <code>del</code>，并调用 <code>torch.cuda.empty_cache()</code> 将 PyTorch 缓存池中的空闲显存归还给 CUDA 驱动。注意：<code>empty_cache()</code> 不能释放仍被引用的张量，需先确保变量已无引用。</p>
+</li>
+<li>
+<p><strong>将输出移动到 CPU</strong>：在流式生成场景中，将已生成的 Token 的隐藏状态或 logits 及时移至 CPU（<code>.cpu()</code>），避免 GPU 显存因累积输出而持续增长。</p>
+</li>
+<li>
+<p><strong>KV Cache 优化</strong>：</p>
+<ul>
+<li><strong>PagedAttention（vLLM）</strong>：将 KV Cache 以固定大小的"页"（Page）为单位动态分配，避免为最大序列长度预分配全量显存，显存利用率从约 $30%$ 提升至 $90%$ 以上。</li>
+<li><strong>KV Cache 量化</strong>：将 KV Cache 以 INT8 或 INT4 存储（如 <code>transformers</code> 的 <code>cache_implementation="quantized"</code>），显存降低 $2\sim4\times$，精度损失通常可接受。</li>
+<li><strong>滑动窗口注意力（Sliding Window Attention）</strong>：仅缓存最近 $W$ 个 Token 的 KV，超出窗口的历史 KV 被丢弃，KV Cache 大小从 $O(S)$ 降为 $O(W)$，Mistral 系列采用此方案。</li>
+<li><strong>Multi-Query Attention（MQA）/ GQA</strong>：减少 KV 头数量（所有 Query 头共享少数 KV 头），从源头降低 KV Cache 大小，LLaMA-3、Qwen2 等均采用 GQA。</li>
+</ul>
+</li>
+<li>
+<p><strong>模型参数卸载（Offloading）</strong>：</p>
+<ul>
+<li>使用 <strong>ZeRO-Inference</strong>（DeepSpeed）或 <strong>Accelerate</strong> 的 <code>device_map</code> 功能，将部分层的权重放在 CPU 内存或 NVMe 磁盘，按需搬运到 GPU 计算，以牺牲推理速度换取更低的 GPU 显存占用。</li>
+<li><strong>llama.cpp</strong> 支持将部分层卸载到 GPU（<code>--n-gpu-layers</code>），其余层在 CPU 上计算，实现 GPU/CPU 混合推理。</li>
+</ul>
+</li>
+<li>
+<p><strong>混合精度推理</strong>：使用 BF16 或 FP16 等低精度格式存储和计算，相比 FP32 显存降低 $50%$。BF16 是目前推荐的默认推理精度（动态范围与 FP32 相同，无需损失缩放）。对于更激进的场景，可使用 FP8（H100 原生支持）。</p>
+</li>
+<li>
+<p><strong>模型量化压缩</strong>：</p>
+<ul>
+<li><strong>GPTQ / AWQ</strong>：训练后权重量化（INT4/INT3），在精度损失极小的情况下将模型大小压缩 $4\sim8\times$，如 70B 模型量化后可在单张 A100 80G 上运行。</li>
+<li><strong>GGUF（llama.cpp）</strong>：支持 Q2_K 到 Q8_0 等多种量化级别，适合 CPU 和混合推理场景。</li>
+<li><strong>bitsandbytes</strong>：提供 <code>load_in_8bit</code> 和 <code>load_in_4bit</code> 选项，与 HuggingFace <code>transformers</code> 无缝集成，一行代码即可启用量化加载。</li>
+</ul>
+</li>
+<li>
+<p><strong>批处理与请求调度优化</strong>：</p>
+<ul>
+<li>使用<strong>连续批处理（Continuous Batching）</strong>动态调度请求，避免为等待中的请求预占 KV Cache 显存；</li>
+<li>设置合理的 <code>max_model_len</code> 上限，防止单个超长请求占用过多 KV Cache。</li>
+</ul>
+</li>
+</ol>
+<p>% -------------------------------------------------------</p>
+</details>
+<p><strong>9. 大模型在 GPU 和 CPU 上推理速度如何？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<h4>GPU 推理</h4>
+<p>GPU 的大规模并行架构（数千个 CUDA Core + Tensor Core）使其非常适合 Transformer 中大量的矩阵乘法（GEMM）操作。</p>
+<ul>
+<li><strong>Prefill 阶段（计算密集）</strong>：处理输入 Prompt 时，所有 Token 的 QKV 计算可以并行执行，GPU 的并行优势充分发挥，Tensor Core 利用率高，算术强度（FLOP/Byte）高，通常可达 GPU 峰值算力的 $40%\sim80%$。</li>
+<li><strong>Decode 阶段（访存密集）</strong>：每次只生成一个 Token，矩阵乘法退化为矩阵-向量乘法（GEMV），算术强度极低（约 $1\sim2$ FLOP/Byte），GPU 计算单元大量空闲，瓶颈在 HBM 带宽。A100 的 HBM 带宽为 2 TB/s，H100 为 3.35 TB/s，这也是为何大批量推理（大 batch）能显著提升 Decode 吞吐量（多个请求共享一次权重加载）。</li>
+<li><strong>典型速度</strong>：A100 80G 上，LLaMA-3 70B（BF16）Decode 速度约 $20\sim30$ tokens/s（batch=1），FP8 量化后可达 $40\sim60$ tokens/s。</li>
+</ul>
+<h4>CPU 推理</h4>
+<p>CPU 的核心数少（通常 $16\sim128$ 核），但每核的单线程性能强，适合小模型或量化后的低精度推理。</p>
+<ul>
+<li><strong>SIMD 加速</strong>：现代 CPU（Intel Xeon、AMD EPYC）支持 AVX-512 指令集，可一次处理 16 个 FP32 或 32 个 FP16/BF16 数据，对量化模型（INT8/INT4）加速效果尤为显著。</li>
+<li><strong>内存带宽</strong>：CPU 的 DDR5 内存带宽约 $200\sim400$ GB/s，远低于 A100 的 HBM 带宽（2 TB/s），是 CPU 推理 Decode 速度慢的根本原因。</li>
+<li><strong>典型速度</strong>：双路 Xeon（96 核）上，llama.cpp Q4_K_M 量化的 LLaMA-3 8B 约 $10\sim20$ tokens/s，70B 模型约 $1\sim3$ tokens/s。</li>
+<li><strong>优化工具</strong>：llama.cpp（高度优化的 CPU 推理引擎，支持 AVX2/AVX-512/AMX）、OpenVINO（Intel 专用）、ONNX Runtime（跨平台）。</li>
+</ul>
+<h4>GPU vs CPU 速度对比（以 LLaMA-3 8B 为例）</h4>
+<div class="tex-center">
+<table>
+<thead>
+<tr>
+<th><strong>环境</strong></th>
+<th><strong>精度</strong></th>
+<th><strong>Decode 速度（tokens/s）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A100 80G</td>
+<td>BF16</td>
+<td>$\sim$120</td>
+</tr>
+<tr>
+<td>RTX 4090</td>
+<td>FP16</td>
+<td>$\sim$80</td>
+</tr>
+<tr>
+<td>A100 80G</td>
+<td>INT8</td>
+<td>$\sim$200</td>
+</tr>
+<tr>
+<td>双路 Xeon 96C</td>
+<td>Q4_K_M</td>
+<td>$\sim$15</td>
+</tr>
+<tr>
+<td>Apple M3 Max</td>
+<td>Q4_K_M</td>
+<td>$\sim$50（统一内存带宽优势）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Apple Silicon（M 系列芯片）因其统一内存架构（CPU 和 GPU 共享高带宽内存，约 400 GB/s），在小模型 CPU/GPU 混合推理上表现出色，是消费级本地推理的热门选择。</p>
+<p>% -------------------------------------------------------</p>
+</details>
+<p><strong>10. 如何具体实施 GPU-CPU 混合推理？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>GPU-CPU 混合推理的核心思想是：将计算密集的操作留在 GPU，将显存溢出的部分卸载到 CPU 内存，利用 PCIe/NVLink 带宽在两者间传输数据，在显存受限的情况下实现更大规模模型的推理。</p>
+<h4>异构计算负载分配</h4>
+<ol>
+<li>
+<p><strong>按层划分（Layer-wise Offloading）</strong>：将模型的前 $k$ 层放在 GPU，后 $L-k$ 层放在 CPU（或 NVMe），推理时按顺序搬运层权重执行计算。<code>Accelerate</code> 的 <code>device_map="auto"</code> 会根据可用显存自动确定 $k$。代价是 PCIe 传输（约 16\~{}32 GB/s）成为瓶颈，解码速度可能下降 $5\sim20\times$。</p>
+</li>
+<li>
+<p><strong>按操作类型划分</strong>：</p>
+<ul>
+<li>Prefill 阶段（批量 Token，矩阵并行度高）→ 全部在 GPU 执行，充分利用 Tensor Core；</li>
+<li>Decode 阶段（单 Token，GEMV 操作）→ 部分层或 KV Cache 计算在 CPU 执行，减少 GPU 显存占用；</li>
+<li>数据预处理（Tokenization）和后处理（Sampling、Beam Search）→ CPU 执行，节省 GPU 算力。</li>
+</ul>
+</li>
+<li>
+<p><strong>KV Cache 分级存储</strong>：</p>
+<ul>
+<li>当前活跃请求的 KV Cache → GPU HBM（最快，延迟最低）；</li>
+<li>非活跃或历史 KV Cache → CPU 内存（带宽约 200 GB/s，延迟约 $10\times$ GPU）；</li>
+<li>超长历史上下文 → NVMe SSD（带宽约 7 GB/s，仅用于极端长上下文场景）。
+    LLM.int8() 和 FlexGen 均采用类似的 KV Cache 分级策略。</li>
+</ul>
+</li>
+</ol>
+<h4>内存层级优化</h4>
+<ul>
+<li><strong>NUMA 感知</strong>：在多路 CPU 服务器上，确保模型权重和 KV Cache 分配在与 GPU 直连的 NUMA 节点内存上，避免跨 NUMA 访问带来的额外延迟（跨 NUMA 带宽约为本地的 $50%$）。</li>
+<li><strong>Pinned Memory（锁页内存）</strong>：将 CPU 侧的权重和 KV Cache 分配在锁页内存（<code>torch.cuda.HostAllocator</code> 或 <code>pin_memory=True</code>）中，使 PCIe DMA 传输绕过操作系统 Page 机制，带宽提升约 $2\times$。</li>
+<li><strong>预取（Prefetching）</strong>：在 GPU 执行第 $k$ 层计算时，异步将第 $k+1$ 层的权重从 CPU 搬运到 GPU（通过独立 CUDA Stream），将传输延迟隐藏在计算时间内，是混合推理性能优化的关键。</li>
+</ul>
+<h4>软件栈优化</h4>
+<ul>
+<li><strong>FlexGen</strong>（学术框架）：专门为单 GPU + 大 CPU 内存 + NVMe 的混合推理设计，通过线性规划自动求解最优的层分配和调度策略，支持 OPT-175B 在单张 RTX 3090 上推理。</li>
+<li><strong>llama.cpp</strong>：通过 <code>--n-gpu-layers N</code> 指定 GPU 层数，其余层在 CPU 执行，实现灵活的 GPU/CPU 混合，支持 GGUF 量化格式，是本地部署最成熟的工具。</li>
+<li><strong>DeepSpeed ZeRO-Inference</strong>：支持将权重按需从 CPU/NVMe 流式传输到 GPU，并行执行计算与传输，对 HuggingFace 模型兼容性好。</li>
+</ul>
+<h4>硬件配置优化</h4>
+<ul>
+<li>优先将 GPU 插在直连 CPU 的 PCIe 插槽（PCIe 5.0 x16，带宽约 64 GB/s），避免通过 PCIe Switch 中转导致带宽折半；</li>
+<li>使用 8 通道 DDR5-4800 内存（理论带宽约 307 GB/s），为 CPU 侧计算和数据预取提供充足带宽；</li>
+<li>若预算允许，使用 NVLink（NVIDIA NVLink Switch）将多张 GPU 连接为统一显存池（NVSwitch，双向带宽 900 GB/s），从根本上缓解单卡显存限制。</li>
+</ul>
+<p>% -------------------------------------------------------</p>
+</details>
+<p><strong>11. FP16 在哪些硬件上支持最好？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>FP16（IEEE 754 半精度浮点）的硬件支持质量差异显著，主要体现在专用计算单元、峰值吞吐量和数值处理能力三个维度。</p>
+<h4>NVIDIA GPU（支持最完善）</h4>
+<ul>
+<li><strong>H100/H800</strong>：Hopper 架构，FP16 Tensor Core 峰值达 <strong>989 TFLOPS</strong>（SXM5 版本），同时原生支持 FP8（Transformer Engine），是目前 FP16 推理性能最强的商用 GPU。支持 Transformer Engine 在 FP16 和 FP8 之间动态切换，保证精度的同时最大化吞吐量。</li>
+<li><strong>A100/A800</strong>：Ampere 架构，FP16 Tensor Core 峰值 <strong>312 TFLOPS</strong>，HBM2e 带宽 2 TB/s，是目前大模型推理的主流数据中心 GPU。支持 sparsity（稀疏加速），稀疏 FP16 峰值可达 624 TFLOPS。</li>
+<li><strong>RTX 4090</strong>：Ada Lovelace 架构，FP16 峰值约 <strong>165 TFLOPS</strong>，24 GB GDDR6X（带宽 1 TB/s），适合中等规模模型（7B\~{}13B）的本地 FP16 推理，性价比极高。</li>
+<li><strong>RTX 3090</strong>：Ampere 架构，FP16 峰值约 <strong>71 TFLOPS</strong>，24 GB GDDR6X，可运行 7B FP16 模型或 30B INT4 量化模型。</li>
+<li><strong>注意</strong>：消费级 GPU（RTX 系列）的 FP64 性能被刻意限制（约为 FP32 的 $\frac{1}{64}$），但 FP16 性能不受限，非常适合推理场景。</li>
+</ul>
+<h4>Intel CPU/GPU</h4>
+<ul>
+<li><strong>Intel Xeon Scalable（第四代+）</strong>：通过 <strong>AVX-512 BF16</strong> 指令集支持 BF16（注意：原生 FP16 支持较弱，主要优化方向是 BF16），以及 <strong>AMX（Advanced Matrix Extensions）</strong> 加速 INT8 和 BF16 矩阵运算，峰值可达约 <strong>7 TFLOPS</strong>（BF16），适合大规模 CPU 集群推理。</li>
+<li><strong>Intel Arc GPU / Gaudi2</strong>：Gaudi2 的 FP16 峰值约 <strong>432 TFLOPS</strong>，是 Intel 面向 AI 推理的主要产品，支持 FP16/BF16/FP8，但软件生态相比 NVIDIA 仍有差距。</li>
+</ul>
+<h4>AMD GPU</h4>
+<ul>
+<li><strong>MI300X</strong>：CDNA3 架构，FP16 峰值 <strong>1307 TFLOPS</strong>，HBM3 带宽 <strong>5.3 TB/s</strong>，192 GB HBM3，是目前单卡带宽最高的 AI 加速卡，在 Decode 带宽受限阶段理论优势明显。支持 ROCm 生态，与 PyTorch 兼容性日益改善。</li>
+</ul>
+<h4>边缘/移动芯片</h4>
+<ul>
+<li><strong>NVIDIA Orin-X（Jetson AGX Orin）</strong>：支持 INT8 和 FP16 推理，FP16 峰值约 <strong>275 TOPS</strong>（INT8 等效），TDP 仅 60W，适合自动驾驶、机器人等低功耗场景的端侧推理。</li>
+<li><strong>Apple Silicon（M3/M4 系列）</strong>：统一内存架构（CPU+GPU 共享内存，带宽 300\~{}400 GB/s），支持 FP16 和 Metal Performance Shaders，通过 llama.cpp 的 Metal 后端可高效运行量化模型，在消费级本地推理上竞争力强。</li>
+<li><strong>高通 Snapdragon 8 Gen 3</strong>：NPU 支持 FP16 和 INT8，峰值约 <strong>45 TOPS</strong>，适合手机端 7B 以下小模型的量化推理。</li>
+</ul>
+<p>% -------------------------------------------------------</p>
+</details>
+<p><strong>12. 大模型生成时的参数怎么设置？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>大模型的生成参数控制着解码策略（Decoding Strategy），直接影响输出的质量、多样性和速度。以下是各参数的详细说明与调参建议：</p>
+<ol>
+<li>
+<p><strong>温度（Temperature）</strong>：
+    在 Softmax 之前将 Logits 除以温度 $T$，控制概率分布的平滑程度：
+    \[
+    p_i = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}
+    \]</p>
+<ul>
+<li>$T \to 0$：输出趋近确定性（等同于 Greedy Decoding），始终选最高概率词，适合代码生成、数学推导等需要精确性的场景。</li>
+<li>$T = 1.0$：保持模型原始分布，平衡多样性与准确性。</li>
+<li>$T > 1.0$：分布更均匀，创意性更强但容易产生无意义输出，适合头脑风暴、创意写作。</li>
+<li>实践推荐：对话/问答取 $0.6\sim0.8$，创意生成取 $0.9\sim1.2$，代码生成取 $0.1\sim0.4$。</li>
+</ul>
+</li>
+<li>
+<p><strong>Top-k 采样</strong>：
+    每步仅从概率最高的 $k$ 个 Token 中采样，舍弃长尾低概率词汇，防止模型生成低质量词。</p>
+<ul>
+<li>$k = 1$：等同于贪心解码；$k$ 越大，多样性越强但质量风险越高。</li>
+<li>常用值：$k = 40\sim50$（GPT-2 默认）或 $k = 20\sim30$（质量优先）。</li>
+<li>缺点：固定 $k$ 无法适应分布的动态变化——当模型高度确定时（概率集中），$k=50$ 仍可能引入噪音；当模型不确定时，$k=50$ 可能范围不够。</li>
+</ul>
+</li>
+<li>
+<p><strong>Top-p 采样（Nucleus Sampling）</strong>：
+    动态选取概率累积超过 $p$ 的最小词汇集合进行采样，自适应地调整候选集大小。
+    \[
+    V_p = \arg\min_{V'} \left\{ \sum_{i \in V'} p_i \geq p \right\}
+    \]</p>
+<ul>
+<li>$p = 0.9$：选取累积概率达 $90%$ 的 Token 集合，高确定性时集合小（可能只有 2\~{}3 个词），低确定性时集合大，比 Top-k 更灵活。</li>
+<li>$p = 1.0$：不做任何过滤；$p = 0.0$：等同贪心解码。</li>
+<li>实践推荐：$p = 0.85\sim0.95$，通常与 Temperature 联用（先 Temperature 缩放，再 Top-p 过滤）。</li>
+</ul>
+</li>
+<li>
+<p><strong>Repetition Penalty（重复惩罚）</strong>：
+    对已生成过的 Token 的 Logits 施加惩罚系数 $r > 1$，降低重复出现的概率，缓解模型的"复读机"问题。</p>
+<ul>
+<li>典型值：$r = 1.1\sim1.3$；过大（$> 1.5$）可能导致模型刻意回避合理的词汇。</li>
+<li>适用场景：长文本生成、对话场景，代码生成中有时不适用（关键字本来就需要重复）。</li>
+</ul>
+</li>
+<li>
+<p><strong>最大生成长度（<code>max_new_tokens</code>）</strong>：
+    限制模型最多生成的新 Token 数量，防止无限循环或超出上下文窗口。</p>
+<ul>
+<li>需结合任务类型设置：对话回复 $64\sim256$，摘要 $128\sim512$，代码生成 $256\sim2048$。</li>
+<li>注意与 <code>max_length</code>（输入+输出总长度）的区别，避免 prompt 过长时截断输出。</li>
+</ul>
+</li>
+<li>
+<p><strong>Beam Search（束搜索）</strong>：
+    同时维护 $B$ 条候选序列（Beam），每步扩展后保留累积概率最高的 $B$ 条，最终输出全局概率最高的序列。</p>
+<ul>
+<li>适合需要高质量单一输出的场景（机器翻译、摘要），不适合多样性要求高的场景。</li>
+<li>$B = 4\sim8$ 为常用值；$B$ 越大质量越好但速度越慢（推理时间约为 $B\times$ 贪心解码）。</li>
+<li>大模型推理中，Beam Search 因 KV Cache 需维护 $B$ 份副本而显存开销大，实际部署中更多使用采样策略。</li>
+</ul>
+</li>
+<li>
+<p><strong>KV Cache</strong>：
+    并非严格的生成"参数"，而是影响推理效率的关键机制——缓存历史 Token 的 Key/Value 矩阵，避免在每个 Decode 步重新计算整个序列的 Attention，将 Decode 时间复杂度从 $O(S^2)$ 降至 $O(S)$（$S$ 为当前序列长度）。推理框架（vLLM、TGI、TensorRT-LLM）默认开启，无需手动配置，但需要为其预留足够显存。</p>
+</li>
+</ol>
+<h4>常见场景推荐配置</h4>
+<pre><code># 创意写作（多样性优先）
+temperature=1.1, top_p=0.92, top_k=50, repetition_penalty=1.1
+
+# 对话/问答（平衡）
+temperature=0.7, top_p=0.9, top_k=40, repetition_penalty=1.05
+
+# 代码生成（准确性优先）
+temperature=0.2, top_p=0.95, top_k=10, repetition_penalty=1.0
+
+# 摘要/翻译（确定性优先）
+num_beams=4, temperature=1.0, do_sample=False
+</code></pre>
+<p>% -------------------------------------------------------</p>
+</details>
+<p><strong>13. LLM 推理相比普通 Transformer 推理有什么特殊性？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>LLM 推理与普通 Transformer 推理（如 BERT 式编码器推理）在架构、计算模式和工程挑战上存在本质差异。</p>
+<h4>计算模式的根本差异：自回归解码</h4>
+<p>普通 Transformer 推理（如 BERT 做分类/NER）是<strong>一次性前向传播</strong>：将整个输入序列并行处理，输出结果。而 LLM 推理（GPT 系列、LLaMA 等 Decoder-only 架构）是<strong>自回归逐 Token 生成</strong>：每次前向传播只生成一个 Token，该 Token 又作为下一步的输入，循环 $S_{out}$ 次才能完成一次推理。</p>
+<p>这一差异带来了以下特殊性：</p>
+<ol>
+<li>
+<p><strong>两阶段推理模式（Prefill + Decode）</strong>：</p>
+<ul>
+<li><strong>Prefill（预填充）阶段</strong>：一次性处理完整 Prompt，计算所有输入 Token 的 KV 并缓存，生成第一个输出 Token。此阶段为批量矩阵乘法，<strong>计算密集（Compute-bound）</strong>，GPU 利用率高。</li>
+<li><strong>Decode（解码）阶段</strong>：逐 Token 生成，每步只有一个新 Token 需要计算 Attention（与所有历史 Token 的 KV 做内积），退化为矩阵-向量乘（GEMV），<strong>访存密集（Memory-bound）</strong>，GPU 计算单元大量闲置，瓶颈在 HBM 带宽。
+这导致 LLM 推理的优化策略与普通 Transformer 截然不同：Prefill 优化算法复杂度，Decode 优化内存访问效率。</li>
+</ul>
+</li>
+<li>
+<p><strong>KV Cache 的引入与管理</strong>：
+    普通 Transformer 推理无需 KV Cache（一次性前向，无历史状态）。LLM 推理必须维护 KV Cache 以避免每步重复计算历史序列，带来大量额外显存占用（随序列长度线性增长）和显存管理工程复杂度（PagedAttention、KV 量化、KV 卸载等）。</p>
+</li>
+<li>
+<p><strong>模型规模与层数的量级差异</strong>：
+    BERT-Large 约 340M 参数，24 层；而当前主流 LLM 从 7B 到 405B 参数，层数从 32 层到 126 层，单模型推理的显存需求从 MB 级跃升至百 GB 级，必须引入量化、分布式推理、Offloading 等工程手段。</p>
+</li>
+<li>
+<p><strong>算子实现的演化与特化</strong>：
+    LLM 中的 Attention、FFN 等算子语义与 BERT 相同，但实现层面发生了大量特化：</p>
+<ul>
+<li><strong>FlashAttention</strong>：针对 Decode 阶段的单 Token Attention 进行 IO 优化，避免写入 $N \times N$ 注意力矩阵；</li>
+<li><strong>Paged KV Cache</strong>：将 KV Cache 以页为单位管理（vLLM），避免显存碎片；</li>
+<li><strong>GEMV 专用优化</strong>：Decode 阶段矩阵乘法退化为 GEMV，需专门的 Kernel（如 <code>CUTLASS</code> 的 GEMV 优化或 <code>marlin</code> 的 INT4 GEMV）；</li>
+<li><strong>Continuous Batching</strong>：动态调度不同长度的请求，避免固定批处理的显存浪费和等待延迟；</li>
+<li><strong>算子融合（Kernel Fusion）</strong>：将 RMSNorm + Linear、Attention + Softmax 等连续算子融合为单个 CUDA Kernel，减少显存读写次数（TensorRT-LLM、vLLM 的 Fused Kernels）。</li>
+</ul>
+</li>
+<li>
+<p><strong>服务化与延迟/吞吐量的双重优化目标</strong>：
+    普通 Transformer 推理通常是离线批处理，优化目标单一（最大化吞吐量）。LLM 推理服务需同时满足：</p>
+<ul>
+<li><strong>Time to First Token（TTFT）</strong>：用户提交请求到收到第一个回复 Token 的时间，主要受 Prefill 速度影响；</li>
+<li><strong>Time Per Output Token（TPOT）</strong>：每生成一个 Token 的平均时间，主要受 Decode 速度（HBM 带宽）影响；</li>
+<li><strong>吞吐量（Throughput）</strong>：单位时间内服务的总 Token 数，通过大 batch 和连续批处理提升。
+延迟与吞吐量之间存在权衡（大 batch 提升吞吐但增加延迟），需要根据业务场景进行调优。</li>
+</ul>
+</li>
+<li>
+<p><strong>长上下文的特殊挑战</strong>：
+    随着 LLM 上下文窗口从 4K 扩展到 128K 乃至 1M Token，标准 Attention 的 $O(N^2)$ 计算和 $O(N)$ KV Cache 开销成为主要瓶颈，催生了 FlashAttention、RingAttention（序列并行）、稀疏注意力、线性注意力等一系列专门针对长上下文的推理优化技术，这在普通 Transformer 推理中几乎不存在。</p>
+</li>
+</ol>
+<p><img alt="大模型推理 Prefill (预填充) 与 Decode (解码) 双阶段的硬件瓶颈与特征对比图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_prefill_vs_decode.png" /></p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

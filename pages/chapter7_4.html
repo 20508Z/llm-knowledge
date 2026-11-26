@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.4 检索策略 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter7_1.html">第7章</a><a class="sep"></a><a href="../#" class="active">7.4</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter7_1.html"><span>7.1 RAG基础</span><span class="cnt">15</span></a></li><li><a href="chapter7_2.html"><span>7.2 文档处理与分块</span><span class="cnt">18</span></a></li><li><a href="chapter7_3.html"><span>7.3 嵌入与向量数据库</span><span class="cnt">20</span></a></li><li><a href="chapter7_4.html" class="active"><span>7.4 检索策略</span><span class="cnt">22</span></a></li><li><a href="chapter7_5.html"><span>7.5 上下文压缩与重排</span><span class="cnt">15</span></a></li><li><a href="chapter7_6.html"><span>7.6 高级RAG架构</span><span class="cnt">25</span></a></li><li><a href="chapter7_7.html"><span>7.7 RAG评估</span><span class="cnt">18</span></a></li><li><a href="chapter7_8.html"><span>7.8 RAG与微调的权衡</span><span class="cnt">12</span></a></li><li><a href="chapter7_9.html"><span>7.9 生产部署</span><span class="cnt">15</span></a></li><li><a href="chapter7_10.html"><span>7.10 Graph RAG</span><span class="cnt">12</span></a></li><li><a href="chapter7_11.html"><span>7.11 综合设计</span><span class="cnt">11</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 7 章 · RAG（检索增强生成）</div>
+      <h1>7.4&nbsp; 检索策略</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">22 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 什么是向量数据库？常见的向量数据库有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>向量数据库是专门为存储、索引和检索高维向量设计的数据库，支持近似最近邻（ANN）搜索，能在百万级向量中毫秒级返回最相似的结果。常见向量数据库：
+1. <strong>云托管</strong>：Pinecone（全托管、易用）、Weaviate（支持混合检索）、Qdrant（高性能、开源）；
+2. <strong>开源自部署</strong>：Milvus（大规模生产级）、Chroma（轻量、易集成）、FAISS（Facebook 开源库，底层高效）；
+3. <strong>传统数据库扩展</strong>：pgvector（PostgreSQL 插件）、Elasticsearch 向量搜索。
+选型依据：数据规模、延迟要求、运维能力、混合检索需求。</p>
+</details>
+<p><strong>2. 向量索引、向量数据库和向量插件有什么区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><img alt="向量检索典型索引机制 (Flat vs IVF vs HNSW)" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_vector_indices.png" /></p>
+<p>三者是递进的层次关系，服务于不同的使用场景和规模需求：</p>
+<p><strong>向量索引（Vector Index）</strong>：
+- 最底层的数据结构，专注于向量的存储和近似最近邻（ANN）搜索算法本身；
+- 代表实现：FAISS（Facebook AI Similarity Search）、ScaNN、Annoy；
+- 特点：无持久化存储、无元数据管理、无权限控制，纯粹的向量计算库；
+- 适用：嵌入到应用程序中作为底层计算模块，或小规模内存级向量搜索。</p>
+<p><strong>向量数据库（Vector Database）</strong>：
+- 在向量索引之上构建的完整数据库系统，提供持久化存储、CRUD 操作、元数据过滤、权限管理、高可用等企业级能力；
+- 代表产品：Pinecone、Qdrant、Weaviate、Milvus、Chroma；
+- 特点：支持向量与结构化元数据的联合查询、水平扩展、备份恢复、监控告警；
+- 适用：生产级 RAG 系统，需要持久化、高并发、运维能力的场景。</p>
+<p><strong>向量插件（Vector Plugin）</strong>：
+- 在现有传统数据库（PostgreSQL、Elasticsearch、Redis）上扩展向量搜索能力的插件；
+- 代表实现：pgvector（PostgreSQL）、Elasticsearch kNN、Redis VSS；
+- 特点：复用现有基础设施，向量与业务数据在同一数据库中存储，运维成本低；
+- 局限：向量检索性能通常不如专用向量数据库，大规模场景下扩展性有限；
+- 适用：已有 PostgreSQL/Elasticsearch 基础设施，数据量中等（$<$百万向量），希望快速集成向量搜索的团队。</p>
+<p><strong>选型建议</strong>：快速原型 → Chroma 或 FAISS；中小规模生产 → pgvector 或 Qdrant；大规模生产且有专项运维能力 → Milvus 或 Pinecone。</p>
+</details>
+<p><strong>3. 向量数据库中过滤的类型及挑战有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><img alt="向量检索前过滤与后过滤机制对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_vector_filtering.png" /></p>
+<p>向量数据库中的过滤主要有两种基本方法，各有优缺点和适用场景：</p>
+<p><strong>一、预过滤（Pre-filtering）</strong>：在执行向量相似性搜索之前，先根据元数据约束条件缩小候选集，只在满足条件的子集上进行 ANN 搜索。
+- <strong>优点</strong>：减少向量搜索的候选规模，降低计算成本；精确满足过滤条件，不会返回不符合条件的结果；
+- <strong>缺点</strong>：当过滤条件极为严格（候选集极小）时，ANN 索引的性能优势消失，可能退化为暴力扫描；过滤条件复杂时，元数据索引构建和查询也有额外开销。</p>
+<p><strong>二、后过滤（Post-filtering）</strong>：先执行向量搜索获取 top-k 结果，再对结果应用元数据过滤条件，只保留满足条件的结果。
+- <strong>优点</strong>：充分利用 ANN 索引的效率，向量搜索阶段无额外成本；
+- <strong>缺点</strong>：如果过滤条件较严格，过滤后的结果数量可能远少于 k，需要多次扩大 k 重新检索；最坏情况下 top-k 结果全部被过滤掉，需要完整扫描，效率极低。</p>
+<p><strong>三、混合过滤（内联过滤）</strong>：在向量搜索的同时并行执行元数据过滤，通过 SIMD 指令或位图索引在 ANN 遍历过程中动态排除不符合条件的向量。这是 Qdrant、Weaviate 等现代向量数据库的主流实现，兼顾了准确性和性能。</p>
+<p><strong>核心挑战</strong>：
+1. <strong>过滤选择性与 ANN 精度的矛盾</strong>：过滤条件越严格，候选集越小，ANN 的近似误差越大；
+2. <strong>动态过滤条件的索引维护</strong>：权限、状态等频繁变化的元数据字段需要高效的增量索引更新机制；
+3. <strong>多字段复合过滤的性能</strong>：多个过滤条件的组合（AND/OR）会使索引优化复杂度大幅提升。</p>
+</details>
+<p><strong>4. RAG 中的"召回"和"精排"分别是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>召回（Recall/Retrieval）</strong>：第一阶段检索，从全量向量库中快速找出 top-k 候选文档（通常 k=20–100），使用近似最近邻算法，速度快但精度稍低，目标是尽可能不遗漏相关文档（高召回率）。</p>
+<p><strong>精排（Reranking）</strong>：第二阶段对召回结果重新排序，使用更精准但更慢的模型（Cross-Encoder 交叉编码器），计算 query 与每个候选文档的精确相关性分数，重新排序后取 top-n（n &lt; k）。</p>
+<p>两阶段设计：召回用速度换精度，精排用精度换速度，组合后兼顾效率和质量。</p>
+</details>
+<p><strong>5. 什么是 top-k 检索？k 值如何影响 RAG 的效果？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Top-k 检索：从向量数据库中返回与 query 向量最相似的 k 个文档块。k 值的影响：
+1. <strong>k 太小</strong>：可能遗漏真正相关的文档（低召回率），答案不完整；
+2. <strong>k 太大</strong>：引入更多不相关文档，增加噪声，超出 LLM 上下文窗口，且"lost in the middle"效应加重；
+3. <strong>典型取值</strong>：召回阶段 k=20–50，经过 reranking 后传给 LLM 的数量 n=3–10；
+4. <strong>动态 k</strong>：根据任务类型调整，精确问答 k 小，综合分析 k 大；
+5. <strong>有阈值过滤</strong>：相似度低于阈值的文档即使在 top-k 内也过滤掉，保证最低相关性。</p>
+</details>
+<p><strong>6. 为什么把 Top K 调大之后，整体效果反而更差？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Top K 越大，引入的低相关甚至矛盾内容越多，增加了模型筛选信息的负担，也更容易触发 Lost in the Middle，稀释了高相关内容的权重。具体机制分析：</p>
+<ol>
+<li><strong>信噪比下降</strong>：向量检索的召回结果按相似度排序，排名靠前的 chunk 相关性高，但随着 K 增大，新增的 chunk 相关性越来越低。当 K 从 5 增大到 20 时，后 15 个 chunk 大多是边缘相关甚至无关内容，大量噪声被引入上下文。</li>
+<li><strong>Lost in the Middle 效应</strong>：研究表明，LLM 对放置在上下文中间位置的内容注意力显著低于首尾。K 越大，上下文越长，真正有用的 chunk 被遗漏的概率越高，即使它们在 top-k 的排名靠前也无济于事。</li>
+<li><strong>矛盾信息增多</strong>：K 增大时，不同时间版本、不同来源的文档都被召回，其中可能包含相互矛盾的陈述（如某功能的旧版行为 vs 新版行为），LLM 面对矛盾内容时更容易生成错误或混合的答案。</li>
+<li><strong>LLM 推理负担加重</strong>：从 20 个 chunk 中综合推理比从 5 个 chunk 中推理难度大得多，LLM 更容易在复杂上下文中"迷失方向"，生成表面流畅但实际上断章取义的答案。</li>
+<li><strong>上下文窗口压力</strong>：K 过大可能触及 LLM 的上下文窗口限制，导致末尾的 chunk 被截断，部分信息丢失。</li>
+</ol>
+<p><strong>正确做法</strong>：增大 K 用于扩大召回范围，但不直接全部传给 LLM；配合 Reranking 精排后，只将最相关的 top-3 到 top-5 传给生成阶段，保持信息密度。</p>
+</details>
+<p><strong>7. 什么是语义相似度？余弦相似度和点积在向量检索中如何选择？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>语义相似度</strong>：度量两段文本在语义层面的接近程度，由对应 embedding 向量间的距离/角度表示。</p>
+<p><strong>余弦相似度</strong>：计算两向量夹角的余弦值，只考虑方向不考虑量级，值域 [-1, 1]，适合向量长度不一致的情况（如不同长度文本的 embedding）。</p>
+<p><strong>点积</strong>：同时考虑方向和量级，速度更快（少一步归一化），适合经过 L2 归一化的向量（量级相同时点积=余弦相似度）。</p>
+<p>选择建议：大多数 Embedding 模型输出的向量已归一化，用点积更高效；若向量未归一化，用余弦相似度；FAISS 默认支持内积（等价于归一化后的余弦）。</p>
+</details>
+<p><strong>8. RAG 中的"上下文窗口"限制会带来什么问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>检索内容数量受限</strong>：能传给 LLM 的 chunk 数量有上限，k 值不能无限大；</li>
+<li><strong>Lost in the Middle</strong>：传入的 chunk 过多时，LLM 对中间位置的内容注意力下降，可能忽略重要信息；</li>
+<li><strong>成本增加</strong>：传入的 chunk 越多，每次请求的 token 消耗越高；</li>
+<li><strong>质量与召回率的矛盾</strong>：想要高召回率需要 k 大，但 k 大会超出上下文限制；</li>
+<li>应对策略：Reranking 后只传最相关的少量 chunk、Contextual Compression 压缩每个 chunk、分段处理后汇总（Map-Reduce）。</li>
+</ol>
+</details>
+<p><strong>9. RAG 系统中如何实现语义搜索？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>语义搜索是 RAG 检索组件的核心技术，它使系统能够理解查询和文档的语义含义，而不仅仅依赖关键词匹配。RAG 中语义搜索的完整实现流程如下：</p>
+<p><strong>一、离线索引构建（文档侧）</strong>：
+1. 使用预训练的语义 Embedding 模型（如 BERT、Sentence-BERT、BGE、E5）将文档 chunk 编码为高维稠密向量（通常 768--1536 维）；
+2. 每个向量捕捉了对应文本的语义信息，语义相似的文本在向量空间中距离更近；
+3. 将所有文档向量存储到向量数据库（FAISS、Qdrant、Milvus），并构建 ANN 索引（如 HNSW）支持高效检索。</p>
+<p><strong>二、在线查询处理（查询侧）</strong>：
+1. 使用<strong>与索引阶段完全相同</strong>的 Embedding 模型将用户 query 编码为查询向量；
+2. 在向量数据库中执行近似最近邻搜索（ANN Search），计算查询向量与所有文档向量的相似度（通常用余弦相似度或内积）；
+3. 返回相似度最高的 top-k 文档 chunk，这些文档在语义上与查询最相关。</p>
+<p><strong>三、语义搜索的关键优势</strong>：
+- <strong>同义词理解</strong>："汽车"和"车辆"的向量距离近，无需关键词精确匹配；
+- <strong>跨语言检索</strong>：多语言 Embedding 模型使中文查询可以检索英文文档；
+- <strong>意图理解</strong>：能理解查询背后的意图，而不仅仅是表面词汇；
+- <strong>处理拼写变体</strong>：对轻微拼写错误和缩写有一定容忍度。</p>
+<p><strong>四、常用工具与框架</strong>：LangChain、LlamaIndex 封装了完整的语义搜索流水线；FAISS 提供高效的底层 ANN 计算；Sentence-Transformers 库提供丰富的预训练 Embedding 模型选择。</p>
+</details>
+<p><strong>10. 什么是密集段落检索（DPR），它在 RAG 中如何使用？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>DPR（Dense Passage Retrieval，Karpukhin et al. 2020）是由 Facebook AI Research 提出的开放域问答检索方法，是现代向量检索技术的奠基性工作之一。</p>
+<p><strong>技术原理</strong>：DPR 采用双编码器（Bi-encoder）架构：
+- <strong>问题编码器（Question Encoder）</strong>：将用户问题编码为稠密向量；
+- <strong>段落编码器（Passage Encoder）</strong>：将文档段落编码为稠密向量；
+- 两个编码器分别基于 BERT 预训练，通过对比学习（正负样本对）联合微调，使问题向量与相关段落向量在向量空间中距离更近；
+- 检索时通过最大内积搜索（MIPS）快速找到与问题最相似的段落。</p>
+<p><strong>DPR 在 RAG 中的作用</strong>：
+1. DPR 是 RAG 原始论文（Lewis et al. 2020）中使用的检索组件，证明了密集检索 + 生成的可行性，奠定了现代 RAG 的技术基础；
+2. 相比传统 BM25，DPR 能理解语义相似性（"汽车"和"车辆"被视为相同含义），在开放域问答上的 Recall@k 显著优于 BM25；
+3. DPR 是现代 Embedding 模型（BGE、E5、GTE）的前身，当前 RAG 系统普遍使用更强的预训练 Embedding 模型替代了原始 DPR，但双编码器的核心范式被完整保留。</p>
+<p><strong>现代进展</strong>：DPR 之后，BGE、E5、GTE、Cohere Embed 等更强的 Embedding 模型相继出现，在多数基准上显著超越 DPR，实际生产中已很少直接使用原始 DPR 模型，但其技术思想依然是所有向量检索的基础。</p>
+</details>
+<p><strong>11. 嵌入在 RAG 中扮演什么角色？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>嵌入（Embedding）是 RAG 系统的核心桥梁，它将离散的文本转换为连续的高维向量，使得计算机能够进行语义层面的相似度比较。其在 RAG 中的角色体现在以下几个维度：</p>
+<ol>
+<li><strong>语义表征</strong>：嵌入将文本数据表示为高维向量空间中的点，语义相近的文本在该空间中距离更近，从而支持"意思相同、措辞不同"的跨表达检索。</li>
+<li><strong>离线索引</strong>：在知识库构建阶段，每个文档 chunk 经嵌入模型编码后，其向量被存入向量数据库，形成可高效检索的索引结构。</li>
+<li><strong>在线查询</strong>：用户提问时，同一嵌入模型将 query 编码为向量，在向量数据库中进行近似最近邻搜索，找出语义最接近的 chunk。</li>
+<li><strong>跨语言桥接</strong>：多语言嵌入模型（如 mE5、BGE-M3）可将不同语言的文本映射到共享向量空间，支持中文 query 检索英文文档等跨语言场景。</li>
+<li><strong>质量上限决定</strong>：嵌入模型的质量直接决定了检索的语义匹配能力，是整个 RAG 系统效果的天花板之一——嵌入模型差，后续所有优化都是在错误基础上的补救。</li>
+</ol>
+<p>简言之，嵌入是 RAG 中"理解语义、连接检索与生成"的核心技术，没有高质量的嵌入，RAG 就退化为简单的关键词匹配系统。</p>
+</details>
+<p><strong>12. RAG 中使用哪些类型的生成模型？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>RAG 的生成组件负责接收检索到的上下文和用户 query，生成最终的自然语言答案。常用的生成模型类型及其适用场景：</p>
+<p><strong>一、大型预训练语言模型（LLM）—— 最主流方案</strong>
+- <strong>GPT 系列</strong>（GPT-4o、GPT-4 Turbo）：OpenAI 的闭源模型，综合能力强，API 调用便捷，适合快速落地，但数据需要发送到第三方服务器；
+- <strong>Claude 系列</strong>（Claude 3.5 Sonnet/Haiku）：Anthropic 的闭源模型，在遵循指令和长上下文理解方面表现优秀，适合需要精确引用来源的 RAG 场景；
+- <strong>Gemini 系列</strong>（Google）：超长上下文支持（1M token），适合需要整合大量检索内容的场景。</p>
+<p><strong>二、开源可本地部署的 LLM —— 隐私场景首选</strong>
+- <strong>LLaMA 系列</strong>（Meta LLaMA 3）：最广泛使用的开源基础模型，可本地部署，数据不出域，适合对数据隐私要求高的企业；
+- <strong>Mistral/Mixtral</strong>：欧洲开源 LLM，推理效率高，适合资源受限的部署环境；
+- <strong>Qwen 系列</strong>（阿里）、<strong>GLM 系列</strong>（智谱）：中文理解能力强，适合中文为主的 RAG 系统；
+- <strong>Phi-3</strong>（微软）：小参数量（3.8B）但性能出色，适合边缘部署或低延迟场景。</p>
+<p><strong>三、序列到序列模型（Seq2Seq）—— 轻量特定任务场景</strong>
+- <strong>T5/FLAN-T5</strong>：基于 Encoder-Decoder 架构，适合摘要生成、问答等特定 NLP 任务，参数量小、推理成本低，但综合能力弱于大型 LLM；
+- <strong>BART</strong>：同为 Encoder-Decoder，擅长文本摘要任务，可作为 RAG 中摘要压缩组件。</p>
+<p><strong>四、领域特化模型 —— 垂直场景</strong>
+- 医疗领域：MedPaLM、BioMedLM；
+- 法律领域：LegalBERT 系列；
+- 代码生成：CodeLlama、DeepSeek-Coder。</p>
+<p><strong>选型建议</strong>：生产环境优先选 GPT-4o 或 Claude（快速高质量）；隐私敏感场景用 LLaMA-3 或 Qwen 本地部署；资源受限或高 QPS 场景考虑 Phi-3 或 Mistral 小模型。</p>
+</details>
+<p><strong>13. RAG 如何管理对极大数据集的检索？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>分片（Sharding）</strong>：将语料库分成更小、更易于管理的子集，每个分片独立构建索引，检索时并行查询所有分片并合并结果。</li>
+<li><strong>近似最近邻（ANN）</strong>：使用 FAISS（IVF-PQ）、HNSW 等 ANN 算法进行更快的相似性搜索，用少量精度损失换取数量级的速度提升，从线性扫描 O(n) 降低到近似 O(log n)。</li>
+<li><strong>分布式索引</strong>：利用 Milvus、Weaviate 等支持分布式部署的向量数据库，将索引和检索计算分布在多个节点上，水平扩展存储和查询吞吐量。</li>
+</ul>
+<p><strong>极大数据集的进阶策略</strong>：
+1. <strong>分层检索（Hierarchical Retrieval）</strong>：先用粗粒度索引（文档级摘要向量）快速缩小候选范围，再在候选子集内做精细检索，将全库检索范围从百万级缩小到千级，显著降低计算成本；
+2. <strong>向量压缩（Product Quantization）</strong>：将 float32 向量（4 字节/维）压缩为更小的量化编码（1--2 字节/维），内存占用降低 4--8 倍，使单节点可支持更大规模的内存索引；
+3. <strong>热冷分层存储</strong>：高频访问文档的向量保存在内存索引（毫秒级检索），低频文档的向量存储在磁盘索引（百毫秒级），按访问频率动态调整，平衡成本与性能；
+4. <strong>元数据预过滤</strong>：检索前利用元数据（文档类型、时间范围、部门）缩小候选集，避免在全量数据上做向量搜索。</p>
+</details>
+<p><strong>14. RAG 中的检索和生成如何并行化？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>一、检索内部的并行化</strong>：
+1. <strong>多路检索并行执行</strong>：向量检索、BM25 关键词检索、图检索等多种检索方式可以同时发起，而不是串行等待每种检索完成后再发起下一种，最终合并所有并行检索结果；
+2. <strong>多知识库并行查询</strong>：当 RAG 系统接入多个知识库时，同时向各知识库发起检索请求，以最慢的知识库响应时间为上限，而非各知识库响应时间之和；
+3. <strong>Query 改写并行检索</strong>：Multi-Query RAG 生成多个 query 变体后，并行发起多路检索，而非逐个串行。</p>
+<p><strong>二、检索与其他步骤的并行化</strong>：
+1. <strong>Query 处理与检索并行</strong>：在发起向量检索的同时，并行执行 query 改写、意图分类等预处理步骤（如果两者不相互依赖）；
+2. <strong>检索与上下文压缩流水线</strong>：检索完成后立即发起上下文压缩，同时已确定相关性的 chunk 可以提前开始 Reranking 评分，形成流水线并行；
+3. <strong>Prefetch 预取</strong>：对于可预测的后续查询（如分页场景），在用户查看当前结果时预先检索下一页可能需要的内容。</p>
+<p><strong>三、批处理并行（面向高 QPS 场景）</strong>：
+1. <strong>批量 Embedding 计算</strong>：将多个并发用户的 query Embedding 合并为 batch，一次 GPU 推理处理多个 query，比逐个处理效率高 5--10×；
+2. <strong>批量 Reranking</strong>：同理，将多个用户的候选文档合并批量评分；
+3. <strong>LLM 批量推理</strong>：对于离线或异步场景，将多个生成请求组成 batch 发送给 LLM，利用模型的 KV Cache 共享提升吞吐量。</p>
+<p><strong>工程实现</strong>：Python 中使用 <code>asyncio</code> + <code>aiohttp</code> 实现异步并发检索；多路检索结果用 <code>asyncio.gather()</code> 聚合，实现真正的并行而非并发。</p>
+<p>%% ============================================================
+%% 5. 检索策略（混合检索、Rerank、MMR）
+%% ============================================================</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

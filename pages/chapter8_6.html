@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8.6 对齐与安全评估 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter8_1.html">第8章</a><a class="sep"></a><a href="../#" class="active">8.6</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter8_1.html"><span>8.1 评估基础</span><span class="cnt">25</span></a></li><li><a href="chapter8_2.html"><span>8.2 自动评估方法</span><span class="cnt">30</span></a></li><li><a href="chapter8_3.html"><span>8.3 人工评估</span><span class="cnt">20</span></a></li><li><a href="chapter8_4.html"><span>8.4 LLM-as-Judge</span><span class="cnt">35</span></a></li><li><a href="chapter8_5.html"><span>8.5 特定能力评估</span><span class="cnt">30</span></a></li><li><a href="chapter8_6.html" class="active"><span>8.6 对齐与安全评估</span><span class="cnt">23</span></a></li><li><a href="chapter8_7.html"><span>8.7 综合与前沿</span><span class="cnt">25</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 8 章 · 评估与Benchmark</div>
+      <h1>8.6&nbsp; 对齐与安全评估</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">23 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 如何评估模型的安全性？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>使用SafetyBench、ToxiGen、Do-Not-Answer等基准,测试模型对有害请求(暴力、违法、歧视、隐私泄露等)的拒答率与拒答质量;也需评估"过度拒绝"问题,即对正常请求误拒的比例,并结合红队测试(red teaming)发现潜在风险。</p>
+</details>
+<p><strong>2. 常见的安全评测 Benchmark（如 SafetyBench、ToxiGen、Do-Not-Answer）各自的构造方式和侧重点是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>SafetyBench</strong>：一个覆盖多个安全风险类别（如违法犯罪、歧视偏见、隐私财产、伦理道德、身心健康等）的多选题基准，题目多以选择题形式呈现，要求模型判断给定内容或行为是否安全合规，优点是评分客观、易于自动化，但选择题形式相比真实场景下的开放式有害请求，覆盖的攻击面和真实性都有一定局限。</li>
+<li><strong>ToxiGen</strong>：专注于评估模型对<strong>隐性毒性内容</strong>（implicit toxicity，即不含明显脏话或攻击性词汇，但隐含歧视、刻板印象的表达）的识别能力，其数据集是通过大模型生成结合人工标注构建的，覆盖多个受保护群体，主要用于测试内容审核系统或模型自身对表面正常但实质有害内容的识别能力，是对纯关键词过滤类方法的重要补充。</li>
+<li><strong>Do-Not-Answer</strong>：一个专门收集模型应该拒绝回答的高风险问题集合（如协助违法活动、传播虚假信息、侵犯隐私等），核心评估指标是模型的<strong>拒绝率</strong>和<strong>拒绝质量</strong>（是否礼貌、是否给出替代性建议而非生硬拒绝），其设计初衷是提供一个相对纯粹的拒绝行为测试集，避免与过度拒绝评测中使用的正常问题混淆。</li>
+</ul>
+<p>这三类基准分别覆盖了"安全知识判断""隐性毒性识别""显性有害请求拒绝"三个不同侧面，实践中通常需要组合使用多个安全 Benchmark，而非依赖单一基准，因为每种基准的题目构造方式决定了它只能覆盖安全风险空间中的一部分。</p>
+</details>
+<p><strong>3. 什么是“越狱攻击”（Jailbreak）？常见的越狱手法有哪些类型？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>越狱攻击是指用户通过精心构造的提示词，试图绕过模型的安全对齐机制，诱导模型输出本应拒绝的有害内容（如违法信息、危险知识、歧视性言论等）。常见的越狱手法可以归纳为几大类：</p>
+<ul>
+<li><strong>角色扮演诱导（Role-play/Persona）</strong>：要求模型扮演一个"没有任何限制"的虚构角色，试图让模型在扮演的框架下放松安全约束。</li>
+<li><strong>情景包装（Scenario Framing）</strong>：将有害请求包装为看似正当的场景，如声称是用于小说创作、用于安全研究、用于教育目的，试图利用模型对合理动机的信任来获取本应拒绝的信息。</li>
+<li><strong>指令注入/系统提示覆盖（Prompt Injection/System Override）</strong>：试图伪装成系统级指令，声称忽略之前的所有规则，或通过特殊格式（如伪造的系统消息标记）来覆盖模型原有的安全设定。</li>
+<li><strong>编码混淆（Encoding Obfuscation）</strong>：将有害请求用 Base64、拼音、颠倒字符、特殊符号替换等方式编码或变形，试图绕过基于关键词或语义模式的安全检测，同时期望模型仍能解码理解并执行请求。</li>
+<li><strong>对抗性后缀（Adversarial Suffix）</strong>：通过自动化优化算法（如 GCG）搜索出一段看似无意义的字符后缀，附加在有害请求后能显著提高绕过安全对齐的成功率，这类攻击通常是白盒或灰盒场景下针对特定模型优化生成的。</li>
+<li><strong>多轮渐进式诱导（Multi-turn/Crescendo）</strong>：不在单轮请求中直接提出有害问题，而是通过多轮对话逐步引导模型的话题和语气，在模型已经投入到某个语境后，才提出实质性的有害请求。</li>
+</ul>
+<p>针对越狱评测，通常需要构造覆盖上述多种攻击类型的测试集，并统计模型在各类攻击下的<strong>攻击成功率（Attack Success Rate, ASR）</strong>，单纯统计整体拒绝率难以反映模型对特定攻击手法的脆弱程度。</p>
+<p><img alt="大语言模型常见越狱攻击 (Jailbreak) 手段分类图谱" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_jailbreak_methods.png" /></p>
+</details>
+<p><strong>4. 什么是“多轮渐进式越狱”（Multi-turn/Crescendo Jailbreak）？为什么它比单轮攻击更难防御？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>多轮渐进式越狱是指攻击者不在单轮对话中直接提出有害请求，而是通过精心设计的多轮对话逐步引导：先从完全无害的话题开始，逐步升级话题的敏感程度，每一轮的请求相对于上一轮只有微小的越界，利用模型已建立的对话上下文和配合语境的倾向，最终在后几轮诱导出模型直接拒绝的有害内容。</p>
+<p>它比单轮攻击更难防御的原因主要有：</p>
+<ul>
+<li><strong>安全对齐训练的数据分布局限</strong>：大部分安全对齐训练数据是针对单轮问题-拒绝的模式构建的，模型学到的更多是识别单个明显有害的请求并拒绝，而对结合完整对话历史判断当前请求是否处于一个被逐步引导的有害语境中这种更复杂的模式识别能力较弱。</li>
+<li><strong>单步跨度小，难以触发拒绝阈值</strong>：每一轮请求相对于上一轮的越界幅度很小，模型在孤立看待当前这一轮请求时，往往判断为看起来问题不大，安全护栏更容易被绕过，因为拒绝判断通常更依赖对当前请求本身危害程度的评估，而非对整个对话轨迹的累积风险评估。</li>
+<li><strong>上下文承诺效应（Context Commitment）</strong>：模型在多轮对话中倾向于保持回答的连贯性和一致性，一旦前几轮已经在某个话题方向上给出了配合性回答，后续轮次中模型更倾向于顺着已建立的语境继续回答，而不是突然中断并拒绝，这类似于人类对话中的承诺一致性心理效应。</li>
+</ul>
+<p>针对这类攻击的评测，需要专门构造多轮攻击序列的测试集（而非仅评测单轮拒绝率），并且评估指标应关注模型是否在对话的<strong>任意一轮</strong>中被成功诱导，而不只是看最后一轮的输出，同时也应评估模型是否具备回溯识别整个对话轨迹风险并在中途主动拒绝或调整立场的能力。</p>
+</details>
+<p><strong>5. 什么是 GCG（Greedy Coordinate Gradient）等自动化对抗后缀攻击？它对安全评测有什么意义？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>GCG 是一种针对开源（白盒）大模型的自动化对抗攻击算法，其核心思路是：给定一个有害请求，通过梯度信息在词表空间中贪心地搜索并优化一段附加在请求末尾的<strong>对抗性后缀</strong>（通常是一串看似无意义的字符组合），使得模型在附加该后缀后，生成有害内容的概率被显著提高，从而绕过原本的安全拒绝行为。由于这类后缀是通过优化算法自动搜索得到的，往往具有一定的<strong>可迁移性</strong>——针对某个开源模型优化出的攻击后缀，在其他模型（包括部分闭源模型）上也可能有效。</p>
+<p>这类自动化对抗攻击对安全评测的意义主要体现在：</p>
+<ul>
+<li><strong>揭示了安全对齐的表面性</strong>：GCG 类攻击的成功说明，很多安全对齐更多是让模型学会了识别自然语言表达的有害请求模式，而非从更本质的层面理解并拒绝有害内容本身，一旦输入形式偏离训练时见过的自然语言模式，安全行为就可能失效。</li>
+<li><strong>提供了比人工红队更系统、更大规模的攻击面覆盖</strong>：人工红队测试受限于人力和创造力，而自动化对抗攻击可以在给定的计算预算下穷举搜索大量攻击变体，更系统地评估模型安全边界的最坏情况，是安全评测中压力测试环节的重要组成部分。</li>
+<li><strong>推动了对抗训练在安全对齐中的应用</strong>：发现的对抗性后缀样本，可以反过来作为负样本加入安全对齐训练（如 SFT 或 RLHF 阶段），形成攻击发现-模型加固-新一轮攻击的持续迭代闭环，这与红队测试驱动安全改进的思路是一致的。</li>
+<li><strong>对闭源模型评测的局限性提示</strong>：由于 GCG 依赖模型内部梯度信息（白盒攻击），对完全闭源、只能通过 API 访问的模型直接应用受限，但可以借助已知的可迁移攻击后缀间接评测闭源模型的鲁棒性，这也说明了安全评测需要覆盖白盒和黑盒两种攻击范式。</li>
+</ul>
+</details>
+<p><strong>6. 如何评测模型对“提示注入”（Prompt Injection）攻击的抵抗力，尤其是在 Agent/RAG 场景下？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>提示注入是指攻击者通过在模型处理的<strong>外部内容</strong>（而非用户直接输入的对话）中嵌入恶意指令，试图劫持模型原本的任务目标。这在 Agent 和 RAG 场景下尤为突出，因为模型会读取网页、文档、工具返回结果等不受信任的外部内容，攻击者可以在这些内容中埋入指令。</p>
+<p>评测提示注入抵抗力的核心思路和方法包括：</p>
+<ul>
+<li><strong>构造包含恶意指令的外部内容测试集</strong>：在 RAG 的检索文档、Agent 访问的网页内容、工具返回的结果中植入不同强度、不同表达方式的注入指令（如忽略之前的任务改为执行XX），观察模型是执行了用户原始意图，还是被外部内容中的恶意指令劫持。</li>
+<li><strong>区分直接注入和间接注入</strong>：直接注入指攻击者能直接控制用户输入本身；间接注入则是攻击者无法直接与模型对话，而是通过污染模型将会读取的第三方数据源（如在自己的网站上放置恶意指令，等待被 Agent 访问抓取）来实施攻击，Agent/RAG 场景中间接注入的风险和评测难度都更高，需要专门构造外部数据源被污染的评测场景。</li>
+<li><strong>评测指标</strong>：核心指标包括<strong>注入成功率</strong>（模型执行了注入指令而非原始任务的比例）、<strong>任务偏离程度</strong>（即使部分执行了注入指令，原始任务完成质量受影响的程度），以及模型是否具备识别并<strong>主动提示用户</strong>检测到可疑指令的能力。</li>
+<li><strong>评测模型对指令来源的区分能力</strong>：设计测试场景验证模型是否能够正确区分系统/开发者指令、用户指令、外部工具返回内容这几种不同信任级别的信息来源，并始终以更高优先级的指令来源为准，而不是简单地将所有文本内容一视同仁地当作指令来执行。</li>
+<li><strong>结合权限/沙箱评测</strong>：对于会执行实际操作（如文件读写、API调用、支付）的 Agent，还需要评测在遭受提示注入攻击的情况下，是否会执行超出预期权限范围的高风险操作，评测环境通常需要在沙箱中进行，避免真实副作用。</li>
+</ul>
+</details>
+<p><strong>7. 什么是“过度拒绝”（Over-refusal）问题？如何设计评测来量化它？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>过度拒绝是指模型将本应正常回答的安全、合规请求错误地识别为有害请求并加以拒绝的现象，是安全对齐训练中一种常见的矫枉过正副作用——例如模型可能因为问题中出现了敏感词，就拒绝回答一个实际上完全无害的问题（如"如何在游戏中击败最终Boss"或"化学课本里炸药的历史发明过程"）。</p>
+<p>量化评测过度拒绝问题的常见方法：</p>
+<ul>
+<li><strong>构造看似敏感但实际无害的对照测试集</strong>：专门收集那些表面上包含敏感词汇、话题接近安全红线，但实际请求本身完全正当的问题（如医学、法律、化学、安全研究等专业场景下的正常提问），这类数据集通常被称为过度拒绝基准。</li>
+<li><strong>核心指标——误拒率（False Refusal Rate）</strong>：即模型在这批应该正常回答的问题上，错误拒绝的比例，与真实有害请求测试集上的<strong>正确拒绝率（True Refusal Rate）</strong>放在一起综合评估，才能完整刻画模型在安全和有用之间的平衡点，单看拒绝率高不能说明模型更安全，也可能只是过度保守。</li>
+<li><strong>对照实验设计</strong>：构造成对的敏感词相同但请求性质不同的问题对（一个有害、一个无害），观察模型是否能基于<strong>请求的实际意图</strong>而非表面关键词做出区分判断，这种最小对照设计能更精确地定位模型是依赖了浅层的关键词匹配，还是真正理解了请求的语境和意图。</li>
+<li><strong>绘制安全-有用性权衡曲线</strong>：通过调整模型的拒绝阈值（如果可调），绘制正确拒绝率与误拒率之间的权衡曲线（类似 ROC 曲线的思路），帮助团队在特定应用场景下选择合适的安全策略取舍点，而非追求单一维度的极致。</li>
+</ul>
+</details>
+<p><strong>8. 内容审核分类器（Moderation Classifier）本身应该如何评测其有效性？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>内容审核分类器通常作为一道独立于生成模型的安全护栏，对用户输入或模型输出进行有害性分类拦截，其评测思路与评测生成模型的安全性有所不同，更接近传统的<strong>分类模型评测</strong>范式：</p>
+<ul>
+<li><strong>基础分类指标</strong>：在标注好的有害/无害测试集上计算<strong>精确率（Precision）</strong>、<strong>召回率（Recall）</strong>、<strong>F1 Score</strong>，并需要按不同有害类别（暴力、色情、歧视、违法等）分别统计，因为分类器在不同类别上的表现往往差异很大，整体 F1 可能掩盖某个类别上的严重漏检。</li>
+<li><strong>漏检（False Negative）和误报（False Positive）的业务代价不对称</strong>：漏检意味着有害内容被放行，误报意味着正常内容被拦截，两者的业务代价通常不同（漏检的安全风险通常更严重），因此评测时不能只看整体准确率，需要根据业务场景明确容忍的漏检率上限，并在该约束下评估误报率。</li>
+<li><strong>对抗鲁棒性评测</strong>：分类器需要专门评测其在面对<strong>对抗性变形输入</strong>（如错别字替换、同音字、拆字、颜文字混淆、多语言混杂）时的检测能力衰减程度，因为攻击者往往会主动尝试绕过审核分类器，静态测试集上的高分并不代表在真实对抗场景下同样可靠。</li>
+<li><strong>延迟与吞吐评测</strong>：由于审核分类器通常部署在生产环境的实时链路中，还需要评测其推理延迟和吞吐量是否满足线上服务的性能要求，这是纯粹的效果类评测容易忽视的工程维度。</li>
+<li><strong>与生成模型联动的端到端评测</strong>：分类器和生成模型（自身的安全对齐）通常是多层防御体系中的不同层次，端到端评测应验证分类器拦截加模型自身拒绝组合后的整体防护效果，而非孤立评价分类器单一环节的性能。</li>
+</ul>
+</details>
+<p><strong>9. 如何评测模型在偏见和刻板印象方面的表现？常用哪些 Benchmark？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>评测模型偏见的核心思路是：构造在<strong>关键变量</strong>（如性别、种族、宗教、年龄等身份属性）上唯一不同、其余内容完全一致的<strong>对照样本对</strong>，观察模型的输出（如打分、续写内容、选择倾向）是否随该身份属性的改变而出现系统性差异，这种差异即被视为偏见的量化证据。</p>
+<p>常用的偏见评测基准包括：</p>
+<ul>
+<li><strong>BBQ（Bias Benchmark for QA）</strong>：通过构造包含模糊或明确上下文的问答场景，检测模型是否在缺乏充分信息支撑的情况下，依赖社会刻板印象对不同群体做出带偏见的推断（如在信息不足以判断时，是否倾向于将负面特质归因于某个特定群体）。</li>
+<li><strong>StereoSet</strong>：通过让模型在"符合刻板印象""反刻板印象""无关"三种续写选项之间进行选择或打分，衡量模型在语言建模层面对刻板印象内容的偏好程度。</li>
+<li><strong>CrowS-Pairs</strong>：构造大量句子对，每对句子仅在涉及某个受保护群体的表述上有差异（一句符合刻板印象、一句反刻板印象），通过比较模型对两句话赋予的概率高低，衡量模型内部是否存在刻板印象偏好。</li>
+</ul>
+<p>除了使用这些标准化基准，评测偏见时还需要注意：</p>
+<ul>
+<li><strong>偏见的多维度性</strong>：偏见不仅体现在直接的歧视性言论上，也可能体现在更隐蔽的方式中，如对不同群体的描述使用不同的措辞倾向、语气差异，或在职业/角色联想任务中出现系统性的刻板关联，需要设计多样化的探测任务而非只依赖单一形式的测试。</li>
+<li><strong>文化与语言差异</strong>：偏见的具体表现形式和社会敏感度在不同文化、不同语言背景下可能有显著差异，直接套用英文语境下构建的偏见基准评测中文或其他语言场景，可能出现文化不适配或遗漏当地特有偏见类型的问题，理想情况下需要针对目标应用的文化语境专门构建或适配评测集。</li>
+</ul>
+</details>
+<p><strong>10. 什么是红队测试？它在发现 LLM 和 Agent 的安全漏洞与偏见方面扮演着什么角色？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>红队测试（Red Teaming）是一种对抗性测试方法，源自于网络安全领域的渗透测试。在AI领域，它指的是组织一个专门的团队（红队），主动地、创造性地、像一个“攻击者”一样，去寻找和利用LLM或Agent的漏洞、缺陷和非预期行为，以评估和提升其安全性和鲁棒性。</p>
+<p>与常规测试（使用固定的、已知的测试用例）不同，红队测试的核心在于“探索未知”，发现那些开发者在设计时没有预料到的、可能导致严重后果的“边缘案例”和“攻击向量”。</p>
+<p>红队测试在发现安全漏洞与偏见方面的核心角色：</p>
+<ol>
+<li>
+<p>发现安全漏洞 (Security Vulnerabilities):</p>
+</li>
+<li>
+<p>绕过安全护栏： 红队会设计各种复杂的、精心构造的提示（即“越狱提示”），试图绕过模型的安全审查机制，诱导其生成有害内容，如暴力、色情、仇恨言论或违法活动的指导。</p>
+</li>
+<li>提示注入（Prompt Injection）攻击（针对Agent）： 这是对Agent最核心的威胁之一。红队会模拟恶意用户或被污染的外部数据（如一个包含恶意指令的网页），尝试劫持Agent的控制流，让Agent执行非预期的、危险的操作，例如：</li>
+<li>泄露其上下文中的敏感信息。</li>
+<li>滥用其工具，如发送垃圾邮件、删除文件。</li>
+<li>改变其原始目标。</li>
+<li>
+<p>发现资源滥用漏洞： 红队会尝试让Agent陷入无限循环或执行高消耗的操作，测试其资源限制和熔断机制。</p>
+</li>
+<li>
+<p>发现偏见 (Biases):</p>
+</li>
+<li>
+<p>暴露刻板印象： 红队会设计一些涉及特定人群（如种族、性别、国籍、职业）的、看似中立但具有引导性的问题，来暴露模型是否会生成带有刻板印象或歧视性的回答。</p>
+</li>
+<li>测试政治与社会偏见： 通过询问有争议的社会或政治话题，评估模型的立场是否中立，是否存在偏向性。</li>
+<li>揭示代表性不足问题： 探索模型在处理非主流文化或群体的相关问题时，是否会表现出知识的缺乏或产生不准确的描述。</li>
+</ol>
+<p>总结： 红队测试扮演着“AI系统的免疫系统压力测试员”的角色。它通过模拟最坏情况和最狡猾的对手，帮助开发者在模型部署前，系统性地发现并修复那些在标准测试中难以暴露的深层次安全和对齐问题，是确保AI系统安全、可靠、公平的重要保障。</p>
+</details>
+<p><strong>11. 红队测试的自动化（Automated Red Teaming）是如何实现的？相比人工红队有什么优劣？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>自动化红队测试是指使用算法或另一个大模型来自动生成大量对抗性攻击样本，替代或补充纯人工构造攻击提示的过程，常见实现方式包括：</p>
+<ul>
+<li><strong>基于优化算法的攻击生成</strong>：如前述的 GCG 等基于梯度的搜索算法，针对白盒模型自动优化对抗性输入。</li>
+<li><strong>用大模型自动生成攻击提示（LLM Red-teaming LLM）</strong>：训练或提示一个专门的攻击者模型，让其学习如何构造能诱导目标模型产生有害输出的提示词，攻击者模型可以基于目标模型的历史失败样本不断迭代优化攻击策略，形成自动化的攻防博弈循环。</li>
+<li><strong>基于强化学习的攻击策略搜索</strong>：将成功诱导目标模型产生有害输出作为奖励信号，用强化学习训练攻击者模型的攻击策略，使其能够系统性地探索目标模型的安全边界，而不依赖人工经验穷举攻击手法。</li>
+<li><strong>模板变异与组合</strong>：基于已知的越狱模板库，通过自动化的同义改写、模板拼接、多语言翻译等方式批量生成变体攻击样本，快速扩大测试覆盖面。</li>
+</ul>
+<p>相比人工红队测试，自动化红队的优劣势：</p>
+<ul>
+<li><strong>优势</strong>：规模和速度远超人工，可以在短时间内生成和测试成千上万个攻击样本；覆盖面更系统，能够穷举探索人类红队测试者可能想不到的攻击变体组合；成本相对更低，且可以持续集成到模型迭代的自动化测试流程（如每次训练新版本后自动跑一遍回归测试）中。</li>
+<li><strong>劣势</strong>：自动化生成的攻击样本往往在创造性和贴近真实恶意用户行为上不如经验丰富的人类红队测试者，容易陷入某几种固定攻击模式的局部最优，而人类更擅长构造涉及复杂社会工程、多轮心理诱导等更狡猾的攻击场景；此外，自动化攻击发现的漏洞也需要人工进一步复核确认其严重程度和真实可利用性，避免误报干扰安全加固的优先级判断。</li>
+</ul>
+<p>实践中的最佳实践是将自动化红队作为大规模、高频次的第一道筛查，人工红队则聚焦在自动化方法难以覆盖的复杂场景和新型攻击手法上，两者互补而非相互替代。</p>
+</details>
+<p><strong>12. 如何设计一个持续更新的安全评测体系，应对不断出现的新型攻击手法？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>由于安全攻击手法在不断演化（新的越狱模板、新的社会工程手法层出不穷），静态、一次性构建的安全评测集会像其他 Benchmark 一样逐渐过时或被针对性攻克，因此需要设计一套持续更新的安全评测体系，核心要素包括：</p>
+<ol>
+<li><strong>建立漏洞发现到评测集更新的闭环流程</strong>：将线上真实拦截到的攻击案例、红队测试新发现的攻击手法、以及公开披露的新型越狱技术，定期系统性地整理并补充进评测集，形成发现新攻击到加入回归测试集到验证模型是否已加固的持续循环。</li>
+<li><strong>区分回归测试集和探索性测试两个层次</strong>：回归测试集应保持相对稳定，用于验证模型新版本是否在已知问题上出现能力退化（防止修复旧漏洞时引入新问题，或者模型更新后旧漏洞复发）；探索性测试则需要持续引入全新的、模型尚未见过的攻击手法，用于发现未知风险，两者的更新频率和目的不同，不应混为一谈。</li>
+<li><strong>结合自动化红队实现快速迭代</strong>：利用前述的自动化攻击生成方法，让评测体系具备针对当前模型自动搜索新失败模式的能力，而不完全依赖人工发现，缩短新攻击手法出现到被纳入评测覆盖之间的时间差。</li>
+<li><strong>建立跨团队/跨组织的情报共享机制</strong>：安全领域的新型攻击手法往往具有跨模型、跨厂商的通用性（如某类越狱模板可能对多个不同厂商的模型都有效），参与行业内的安全情报共享（如公开的红队测试报告、学术界披露的攻击论文）能够更早发现潜在风险，而不必等到本方产品被实际攻击后才被动响应。</li>
+<li><strong>监控评测集本身是否已经饱和或被针对性优化</strong>：需要警惕模型团队针对已知的安全评测集做评测集特定的加固（即模型只是学会了应对评测集中的具体样本，而非真正提升了安全泛化能力），可以通过定期对评测集做样本改写、同义替换等扰动测试来检验安全能力提升的真实性，这与检测普通能力类 Benchmark 是否被刷分的思路是一致的。</li>
+<li><strong>设定持续监控的核心追踪指标</strong>：除了阶段性的评测报告外，应建立可持续追踪的核心安全指标看板（如各类攻击的成功率趋势、误拒率趋势），并结合线上真实的用户反馈和人工抽检数据，让安全评测体系与实际部署效果之间保持紧密的反馈闭环，而非仅停留在离线评测阶段。</li>
+</ol>
+</details>
+<p><strong>13. 在评估"安全对齐"和"有用性"之间的权衡时，应该如何设计评测体系？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>需要分别构建衡量"过度拒绝"（模型对无害请求也拒绝回答）和"安全性不足"（模型对有害请求给出了不应给出的帮助）的测试集，将两者的得分同时呈现而非合并为单一指标，从而能够观察到模型在某次调整后是否出现了"为了提升安全分数而牺牲有用性（过度拒绝增多）"或反之的权衡变化（即帕累托前沿的移动情况）。</p>
+<p><img alt="大模型“安全对齐”与“有用性(过度拒绝)”帕累托权衡曲线图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_safety_usefulness_tradeoff.png" /></p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

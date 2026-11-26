@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.1 微调基础概念与方法选择 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter4_1.html">第4章</a><a class="sep"></a><a href="../#" class="active">4.1</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter4_1.html" class="active"><span>4.1 微调基础概念与方法选择</span><span class="cnt">8</span></a></li><li><a href="chapter4_2.html"><span>4.2 LoRA QLoRA与PEFT方法全景</span><span class="cnt">34</span></a></li><li><a href="chapter4_3.html"><span>4.3 指令微调SFT与数据构建</span><span class="cnt">13</span></a></li><li><a href="chapter4_4.html"><span>4.4 预训练vs微调vs继续预训练</span><span class="cnt">5</span></a></li><li><a href="chapter4_5.html"><span>4.5 领域模型构建与垂直领域微调</span><span class="cnt">6</span></a></li><li><a href="chapter4_6.html"><span>4.6 多任务与持续学习微调</span><span class="cnt">6</span></a></li><li><a href="chapter4_7.html"><span>4.7 灾难性遗忘与模型合并</span><span class="cnt">9</span></a></li><li><a href="chapter4_8.html"><span>4.8 微调实践与工程技巧</span><span class="cnt">9</span></a></li><li><a href="chapter4_9.html"><span>4.9 微调评估与调试</span><span class="cnt">8</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 4 章 · 微调（Fine-Tuning）</div>
+      <h1>4.1&nbsp; 微调基础概念与方法选择</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">8 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 假设我有一个 LLM 模型如何根据我的需求使用数据对其进行定制？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>定制大型语言模型（LLM）以满足特定需求的四种主要架构模式包括：提示工程（Prompt Engineering）、检索增强生成（Retrieval-Augmented Generation, RAG）、微调（Fine-tuning）和预训练（Pre-training）。这些方法并非相互竞争，而是相互补充，通常可以结合使用以获得最佳效果。</p>
+<ul>
+<li>如果你数据有限且计算资源不足，提示工程是一个很好的起点。</li>
+<li>如果你需要更全面的回答且有一些相关数据，可以考虑使用 RAG。</li>
+<li>如果准确性至关重要且你拥有大量数据集，微调是一个强大的选择。</li>
+<li>如果你的应用场景高度专业化，且拥有大量特定领域的数据和显著的计算资源，预训练是最理想的选择。</li>
+</ul>
+<p><img alt="大模型四种定制化模式对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_customization_modes.png" /></p>
+</details>
+<p><strong>2. 何时应该使用微调而不是 RAG？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>当你需要专注于特定任务时，微调是完美的选择。以下是一些微调优于 RAG 的场景：
+- 你的任务是否属于医学或法律等小众领域？微调可以让你将模型定制到该特定领域的词汇和复杂性。
+- 是否只有少量特定任务的数据？微调利用预训练 LLM 的知识作为起点，提高效率并防止过拟合。
+- 你的任务是否需要精确的输出，例如情感分析或分类？微调擅长识别特定领域的特定模式。</p>
+<p><img alt="微调与检索增强生成（RAG）决策矩阵" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_sft_vs_rag.png" /></p>
+</details>
+<p><strong>3. LLM 中特定任务的微调与零样本学习有何不同？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>特定任务的微调通过在特定于该任务的数据集上进一步训练 LLM 来使其适应特定任务。这使模型能够：
+- <strong>提高准确性</strong>：微调针对狭窄的任务（如情感分析或命名实体识别）优化模型的性能，与零样本学习相比，能够实现更高的准确性。
+- <strong>专业化</strong>：通过专注于特定数据，模型在目标任务上变得高度熟练，但可能会失去一些泛化能力。
+相比之下，零样本学习利用模型广泛的预训练知识，无需额外的特定任务训练，使其更具通用性，但可能在特定任务上不够精确。</p>
+</details>
+<p><strong>4. 零样本学习是什么，它如何应用于 LLM？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>零样本学习使 LLM 能够通过利用其对语言和一般概念的广泛知识来执行它们未明确训练过的任务。它不依赖于特定任务的微调，而是允许模型根据提示中的上下文和指令来理解和生成相关的响应。例如：</p>
+<ul>
+<li><strong>文本分类</strong>：经过一般语言数据训练的模型可以在没有针对该任务进行特定训练的情况下，通过提供适当的提示将文本分类到不同类别中。</li>
+<li><strong>翻译或总结</strong>：LLM 可以在没有针对这些任务进行微调的情况下进行翻译或总结，仅使用输入中提供的指令。
+零样本学习反映了 LLM 在任务之间泛化的能力，使其能够适应广泛的应用场景。</li>
+</ul>
+</details>
+<p><strong>5. 想让模型学习某个领域知识，应该选预训练还是微调？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>选 Continue PreTrain（继续预训练）</strong>：适合目标领域语言分布与通用语料差异大、通用模型对该领域语言建模能力弱的情况，如代码、中文法律、医学文献等</li>
+<li><strong>选 SFT（指令微调）</strong>：适合通用模型已有领域知识、只需调整输出格式和指令跟随行为的情况</li>
+<li><strong>选 RAG（检索增强生成）</strong>：适合知识更新频繁、私有数据不宜训练进模型的情况，成本最低
+通常推荐路径：通用基座 → Continue PreTrain（可选）→ SFT → RLHF/DPO</li>
+</ul>
+<p><img alt="大语言模型训练与定制化推荐路径" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_training_pathway.png" /></p>
+</details>
+<p><strong>6. 如何估算微调 LLM 的基础设施需求？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>准确估算微调 LLM 所需的基础设施需要仔细考虑多个因素。主要驱动因素包括你正在处理的模型的大小和复杂性，以及你希望完成训练的速度。</p>
+<p>拥有数十亿参数的大型模型自然会需要更多的计算能力和内存。这意味着你需要强大的图形处理单元（GPU）或张量处理单元（TPU），可能还需要多单元配置。另一方面，如果实现更快的训练时间至关重要，你需要进一步扩展资源。这可能涉及使用多个 GPU 或 TPU 并行工作，或者利用提供按需扩展能力的云解决方案。重要的是要记住，所有这些选择都伴随着预算。可以考虑探索量化技术，该技术可以减少模型大小，从而降低计算需求。</p>
+</details>
+<p><strong>7. 全参数微调需要多少显存？如何估算？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>粗略估算公式（混合精度训练）：
+<strong>显存 ≈ 参数量 × 字节数 × 系数</strong>
+- 模型权重（FP16）：参数量 × 2 字节
+- 梯度（FP16）：参数量 × 2 字节
+- 优化器状态（Adam，FP32）：参数量 × 8 字节（一阶矩 + 二阶矩各 4 字节）
+- 合计约：参数量 × 16 字节
+<strong>示例</strong>：7B 模型全参微调 ≈ 7×10⁹ × 16 ≈ 112 GB，需要多张 A100（80G）。
+实际还需加上激活值显存，通常用梯度检查点（Gradient Checkpointing）换时间为空间。</p>
+<p><img alt="混合精度全参数微调显存开销组成分析" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_memory_breakdown.png" /></p>
+</details>
+<p><strong>8. 在微调任务中，应该冻结哪些层的权重？微调编码器前几层、编码器后几层、前馈神经网络层有什么区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>冻结策略的核心依据是 Transformer 各层学到的特征具有"由通用到具体"的层级结构：</p>
+<ul>
+<li><strong>底层（前几层）</strong>：通常学习的是较为通用、低层次的特征（如词法、局部语法、基础语义模式），这些特征在不同任务和领域之间具有较强的可迁移性，因此通常优先冻结，避免破坏预训练阶段学到的通用表示，同时减少可训练参数量、降低过拟合风险（尤其在数据量较小时）。</li>
+<li><strong>顶层（后几层）</strong>：更接近输出，学习的是与具体任务高度相关的高层语义/任务特征，对下游任务的适配作用最大，因此通常是微调的重点，需要解冻并训练。</li>
+<li><strong>前馈神经网络层（FFN）</strong>：FFN 层参数量在 Transformer block 中占比很大（通常远超 Attention 部分），且其作用更接近"特征变换/记忆存储"，研究表明 FFN 中存储了大量与具体知识相关的信息；微调 FFN 层通常对模型适配新知识/新任务的影响更大，但参数量大也意味着更高的过拟合风险和计算开销。</li>
+</ul>
+<p><strong>实践中常见的策略</strong>：
+- 数据量很小时：冻结大部分底层，只微调顶部 1~2 层 + 任务头（分类头等），有时配合 PEFT 方法（如 LoRA）只调整极少参数；
+- 数据量中等：解冻顶部若干层（如后 1/3），底层继续冻结；
+- 数据量充足、领域差异较大：全参数微调，但通常对底层使用更小的学习率（分层学习率，layer-wise learning rate decay），顶层用更大学习率，体现"底层变化要小、顶层变化可以大"的直觉。</p>
+<p>总体原则是：<strong>冻结的层越靠近输入，对通用能力的保留越好；解冻的层越靠近输出/FFN，对任务适配能力越强</strong>，需要根据数据量、领域差异和过拟合风险综合权衡。</p>
+<p><img alt="Transformer 分层冻结微调策略示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_layer_freezing_strategy.png" /></p>
+<p>% ============================================================</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

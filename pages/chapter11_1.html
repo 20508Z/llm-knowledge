@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11.1 长上下文与记忆 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter11_1.html">第11章</a><a class="sep"></a><a href="../#" class="active">11.1</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter11_1.html" class="active"><span>11.1 长上下文与记忆</span><span class="cnt">15</span></a></li><li><a href="chapter11_2.html"><span>11.2 推理模型</span><span class="cnt">20</span></a></li><li><a href="chapter11_3.html"><span>11.3 多模态融合</span><span class="cnt">18</span></a></li><li><a href="chapter11_4.html"><span>11.4 模型编辑与知识注入</span><span class="cnt">15</span></a></li><li><a href="chapter11_5.html"><span>11.5 持续学习</span><span class="cnt">12</span></a></li><li><a href="chapter11_6.html"><span>11.6 高效架构</span><span class="cnt">20</span></a></li><li><a href="chapter11_7.html"><span>11.7 涌现与可解释性</span><span class="cnt">15</span></a></li><li><a href="chapter11_8.html"><span>11.8 AI安全与对齐前沿</span><span class="cnt">20</span></a></li><li><a href="chapter11_9.html"><span>11.9 具身智能</span><span class="cnt">15</span></a></li><li><a href="chapter11_10.html"><span>11.10 世界模型</span><span class="cnt">12</span></a></li><li><a href="chapter11_11.html"><span>11.11 开放式问题</span><span class="cnt">15</span></a></li><li><a href="chapter11_12.html"><span>11.12 系统设计综合题</span><span class="cnt">13</span></a></li><li><a href="chapter11_13.html"><span>11.13 综合面试场景</span><span class="cnt">10</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 11 章 · 前沿话题与综合设计</div>
+      <h1>11.1&nbsp; 长上下文与记忆</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">15 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. Mamba 类模型未来有可能替代 Transformer 吗？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Mamba 是一种基于状态空间模型（SSM）的新架构，具有线性时间复杂度、固定大小状态等优势。</p>
+<p><strong>Mamba 的优势：</strong>
+- 推理效率高：序列长度线性复杂度（Transformer 为二次），处理长序列时显著更快；
+- 显存友好：无需存储全量 KV Cache，推理显存恒定；
+- 长序列建模：理论上可处理任意长度序列而不增加计算量。</p>
+<p><strong>Mamba 的局限：</strong>
+- 并行训练效率：SSM 的递归结构训练时并行度不如 Transformer，但硬件友好的并行扫描算法（Parallel Scan）可缓解；
+- in-context 学习（ICL）能力：当前实验表明 Mamba 在 ICL 和 few-shot 任务上弱于 Transformer；
+- 表达能力：Selective SSM 的 inductive bias 是否足以匹敌全注意力机制仍有争议；
+- 规模扩展验证不足：目前 Mamba 规模仍小于主流 LLM，大规模训练的表现有待验证。</p>
+<p><strong>结论：</strong> 短期内不会替代 Transformer，但<strong>混合架构</strong>（Mamba 层 + Attention 层）是很有潜力的方向，可兼顾两者优势。长期来看，若能在 ICL 和推理能力上取得突破，Mamba 类模型有望在部分场景（长序列、边缘部署）成为 Transformer 的有力替代。</p>
+</details>
+<p><strong>2. RWKV 的工程优势与局限分别是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>RWKV 是结合 RNN 和 Transformer 思想的模型，训练像 Transformer，推理像 RNN。</p>
+<p><strong>工程优势：</strong>
+1. <strong>推理效率极高</strong>：推理时状态固定大小，时间和空间复杂度均为 O(1)/token，适合资源受限设备；
+2. <strong>无 KV Cache 问题</strong>：不需要随上下文增长而增大的 KV Cache，长文本推理显存恒定；
+3. <strong>流式处理友好</strong>：RNN 结构天然支持实时流式输入；
+4. <strong>训练并行</strong>：通过 WKV 算子可实现训练阶段的并行计算，不受 RNN 串行限制。</p>
+<p><strong>局限：</strong>
+1. <strong>有限的回溯能力</strong>：RNN 状态压缩了历史信息，在需要精确回忆早期上下文时（如超长文档中的关键细节）弱于完整注意力机制；
+2. <strong>表达能力上限</strong>：有研究表明 RWKV 在复杂推理和 in-context 学习任务上弱于同规模 Transformer；
+3. <strong>位置敏感性</strong>：RWKV 的时序衰减机制对 token 顺序非常敏感，乱序输入效果下降明显；
+4. <strong>生态相对不成熟</strong>：工具链、微调框架、社区支持相比 Transformer 仍有差距。</p>
+</details>
+<p><strong>3. 大模型长上下文外推的极限在哪里？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>长上下文外推面临多重约束：</p>
+<p><strong>技术瓶颈：</strong>
+1. <strong>注意力复杂度</strong>：标准 Self-Attention 计算复杂度为 O(n²)，128K token 已消耗大量计算，百万 token 级别成本极高；
+2. <strong>位置编码外推</strong>：RoPE 等位置编码在超过训练长度时性能下降，虽有 YaRN、LongRoPE 等缓解方案，但效果有上限；
+3. <strong>困惑度悖论</strong>：评测表明即使外推到 1M token，模型实际"有效利用"的上下文窗口可能远小于此（"Lost in the Middle"现象）；
+4. <strong>显存限制</strong>：KV Cache 与上下文长度线性增长，100K token 的 KV Cache 可能需要数十 GB 显存。</p>
+<p><strong>实际极限：</strong>
+- 目前商业模型（Gemini 1.5 Pro 200K，Claude 3 系列 200K，GPT-4 128K）在数十万 token 级别已有不错表现；
+- 研究级别已探索到 1M token（Gemini 实验、MegaByte 等），但实际理解能力有衰减；
+- 极限更多受制于<strong>有效信息利用率</strong>而非纯粹的技术长度上限。</p>
+</details>
+<p><strong>4. MoE 模型未来发展趋势是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>混合专家（MoE）模型的未来趋势：</p>
+<ol>
+<li><strong>更细粒度的专家划分</strong>：从 token 级路由向更细粒度（sub-token、特征维度）路由发展，提高专家利用率；</li>
+<li><strong>Expert 专业化</strong>：训练出真正具备领域分工的专家（如代码专家、数学专家、多语言专家），而非随机分配；</li>
+<li><strong>动态专家数量</strong>：根据任务复杂度自适应激活不同数量的专家（Adaptive Compute）；</li>
+<li><strong>MoE + 多模态</strong>：不同模态使用不同专家，图像 token 和文本 token 路由到不同专家组（如 MoE-LLaVA）；</li>
+<li><strong>通信优化</strong>：解决分布式 MoE 中 All-to-All 通信开销，是工程上的核心挑战；Expert 本地化（Expert Parallelism + Data Parallelism 结合）；</li>
+<li><strong>训练稳定性</strong>：Expert Collapse（部分专家被过度使用）是训练稳定性的核心问题，负载均衡损失、Expert Dropout 等技术持续演进；</li>
+<li><strong>小模型 MoE 化</strong>：将 MoE 思想应用于小模型（如手机端模型），用稀疏激活实现以小博大。</li>
+</ol>
+</details>
+<p><strong>5. 未来 3 年大模型架构可能出现什么趋势？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>基于当前研究方向的预判：</p>
+<ol>
+<li><strong>混合架构主流化</strong>：Transformer + SSM（Mamba）、Attention + Linear Attention 的混合架构将成为主流，兼顾长序列效率和注意力表达能力；</li>
+<li><strong>原生多模态架构</strong>：不再是"LLM + 视觉适配器"的拼接，而是图像、音频、视频 token 与文本统一建模的原生多模态 Transformer；</li>
+<li><strong>超长上下文成为标配</strong>：百万 token 级上下文窗口逐步普及，稀疏注意力、线性注意力等高效机制成为标配；</li>
+<li><strong>推理效率导向设计</strong>：模型架构设计更注重推理时的 KV Cache 效率、Memory Bandwidth 利用率（GQA、MLA 等方向继续深化）；</li>
+<li><strong>MoE 走向精细化</strong>：从粗粒度专家到细粒度路由，专家专业化程度提升，Expert Parallelism 工程成熟；</li>
+<li><strong>端侧部署架构优化</strong>：专为手机/边缘设备设计的小模型架构（Sub-Billion 参数）成为独立赛道，结合量化、蒸馏、架构搜索；</li>
+<li><strong>Test-Time Compute 架构支持</strong>：为推理阶段扩展计算（Chain-of-Thought、MCTS、Self-Consistency）设计友好的架构，如 Diffusion LM、并行解码。</li>
+</ol>
+</details>
+<p><strong>6. 超大规模模型与高效小模型路线如何选择？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>两条路线各有适用场景，不是非此即彼：</p>
+<p><strong>超大规模模型的优势：</strong>
+- 能力天花板高：复杂推理、创意创作、多步规划等任务，大模型有明显优势；
+- 少样本/零样本泛化强；
+- 涌现能力：部分能力只在大模型中出现；
+- 适合构建通用智能基础设施。</p>
+<p><strong>高效小模型的优势：</strong>
+- 部署成本低：可在消费级 GPU、手机、边缘设备上运行；
+- 推理延迟低：满足实时性要求；
+- 数据安全：本地部署无隐私泄露风险；
+- 特定任务效果接近甚至超越大模型（充分微调后）。</p>
+<p><strong>选择原则：</strong>
+- <strong>任务复杂度</strong>：复杂开放性任务（写作、规划、多步推理）→ 大模型；简单、结构化、领域固定任务 → 小模型；
+- <strong>部署约束</strong>：云端服务 → 大模型可行；边缘/本地/低延迟 → 小模型；
+- <strong>成本预算</strong>：训练和推理成本决定路线选择；
+- <strong>未来趋势</strong>：大模型负责能力前沿探索，小模型负责大规模落地部署，两条路线将长期并存，并通过蒸馏相互促进。</p>
+</details>
+<p><strong>7. 线性注意力（Linear Attention）的核心思想是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>标准 Softmax Attention 的计算复杂度为 $O(n^2)$（$n$ 为序列长度），线性注意力通过将 $softmax(QK^\top)V$ 近似替换为 $\phi(Q)(\phi(K)^\top V)$ 的形式（$\phi$ 为核函数/特征映射），利用矩阵乘法的结合律将复杂度降为 $O(n)$。</p>
+<p><strong>核心 trick：</strong> 把注意力计算重新排列为"先计算 $K^\top V$ 的累积状态，再与 $Q$ 相乘"，使其可以像 RNN 一样以固定大小的状态递推，天然支持流式推理，且推理时无需存储随长度增长的完整 KV Cache。</p>
+<p><strong>代表工作：</strong>
+- Linear Transformer：最早提出用核函数近似 softmax；
+- Performer：用随机特征（FAVOR+）近似 softmax kernel；
+- RetNet：在线性注意力基础上引入显式的衰减机制，兼顾并行训练与递归推理两种形式。</p>
+<p><strong>局限：</strong> 线性化会损失部分 softmax 的"尖锐"选择性，在需要精确检索/复制的任务上通常弱于标准注意力，实践中常与局部窗口注意力或少量全注意力层混合使用以弥补短板。</p>
+</details>
+<p><strong>8. 状态空间模型与 Transformer 的混合架构（如 Jamba）有什么优势？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>纯 SSM（如 Mamba）在 in-context learning、精确检索类任务上偏弱；纯 Transformer 长序列推理的显存和计算成本又居高不下。混合架构在同一模型中交替堆叠 SSM 层与少量 Attention 层，试图兼得两者优势。</p>
+<p><strong>优势：</strong>
+1. 大部分层使用 SSM，显著降低 KV Cache 显存占用和长序列推理成本；
+2. 少量 Attention 层保留精确的长距离检索与 in-context 学习能力，弥补纯 SSM 在这些任务上的短板；
+3. 已有实践（如 Jamba、Zamba）表明，在同等参数量下混合架构可达到接近纯 Transformer 的效果，同时推理吞吐和显存效率显著优于纯 Transformer。</p>
+<p><strong>未来方向：</strong> SSM 与 Attention 层的最优比例、层间排列方式（是均匀交替还是分阶段堆叠）仍是活跃的研究方向，不同任务分布对最优比例的要求也不尽相同。</p>
+</details>
+<p><strong>9. 扩散模型能否用于文本生成？与自回归模型相比优劣如何？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>文本扩散模型通过在离散 token（或其连续嵌入）上定义前向加噪、反向去噪过程，一次性从纯噪声迭代恢复出完整序列，而非自回归模型的逐 token 生成。</p>
+<p><strong>优势：</strong>
+1. 并行生成整个序列，理论上可大幅降低生成延迟，尤其对长文本场景收益明显；
+2. 天然支持双向上下文建模和"填空式"生成（如中间内容修改），更适合可控生成、局部编辑类任务。</p>
+<p><strong>劣势：</strong>
+1. 离散数据的扩散建模比连续图像更困难，需要专门设计（如离散扩散、embedding 空间扩散）；
+2. 目前文本扩散模型的生成质量和训练规模化程度仍落后于主流自回归 LLM；
+3. 采样步数与生成质量存在权衡，减少去噪步数会明显牺牲生成效果。</p>
+<p><strong>结论：</strong> 短期内自回归仍是文本生成的主流范式，但扩散模型在低延迟、可控编辑等细分场景已展现潜力，是值得关注的探索方向之一。</p>
+</details>
+<p><strong>10. FlashAttention 系列的 IO 感知优化思路是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>标准注意力实现需要将 $O(n^2)$ 大小的注意力矩阵物化到显存中，在 HBM（高带宽显存）和 SRAM（片上缓存）之间反复读写，成为长序列场景下的主要瓶颈。</p>
+<p><strong>FlashAttention 的核心思路：</strong> 利用分块（Tiling）技术，将 Q/K/V 切分为适合放入 SRAM 的小块，在 SRAM 内完成局部的 softmax 与加权求和，通过在线 softmax（online softmax，记录运行时的最大值和归一化项并增量更新）避免物化完整的注意力矩阵，从而将 HBM 访存量从 $O(n^2)$ 降到 $O(n)$ 级别。</p>
+<ul>
+<li>FlashAttention-1 主要解决训练阶段的显存墙问题，通过重计算（recomputation）换取显存节省；</li>
+<li>FlashAttention-2 进一步优化了并行策略和 warp 级别的工作划分，减少非矩阵乘法运算占比，实测吞吐提升明显；</li>
+<li>FlashAttention-3 针对 Hopper 架构的异步执行单元和低精度（FP8）计算做了专门优化，进一步压榨硬件利用率。</li>
+</ul>
+<p><strong>意义：</strong> FlashAttention 是"算法不变、只优化访存模式"的典型案例，说明很多时候推理/训练效率瓶颈不在于计算量本身，而在于内存墙，这也是后续 KV Cache 压缩、PagedAttention 等一系列工作的思想源头。</p>
+</details>
+<p><strong>11. 什么是原生稀疏注意力（Native Sparse Attention, NSA）？它与传统稀疏注意力有何不同？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>传统稀疏注意力（如滑动窗口、局部+全局混合、Longformer 式模式）大多是<strong>推理时后处理</strong>或<strong>训练后微调适配</strong>的稀疏化方案，容易造成训练-推理行为不一致，且稀疏模式往往是人工设计的固定规则，难以适配不同任务的信息分布。</p>
+<p><strong>NSA 的核心思路：</strong> 将稀疏化机制设计为<strong>原生可训练</strong>的模块，在预训练阶段就让模型学习"选择性关注"哪些 token 块，通常结合三条并行的信息通路：压缩后的粗粒度全局信息、动态选取的重要 token 块（Top-K 块选择）、以及局部滑动窗口，三者的输出再融合。</p>
+<ul>
+<li>优势：由于稀疏模式是端到端学习出来的，比人工规则更贴合实际的注意力分布，同时训练阶段就采用硬件友好的分块计算模式，训练和推理的加速是一致的，不存在"训练稠密、推理才稀疏"的行为漂移；</li>
+<li>代价：需要重新设计训练 kernel，工程实现复杂度显著高于标准注意力，且稀疏选择机制本身引入了额外的路由/评分开销。</li>
+</ul>
+</details>
+<p><strong>12. Grouped-Query Attention（GQA）与 Multi-Head Latent Attention（MLA）相比，各自的设计取舍是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>GQA 的思路：</strong> 让多个 Query 头共享同一组 Key/Value 头（而不是像 MHA 那样每个 Query 头都有独立的 KV，也不像 MQA 那样所有 Query 头共享唯一一组 KV），在 KV Cache 大小和模型表达能力之间取一个折中点。</p>
+<p><strong>MLA 的思路：</strong> 不是简单地减少 KV 头数，而是先将 KV 投影到一个低秩的潜在向量（latent vector），推理时只需要缓存这个低维潜在表示，在实际计算 Attention 时再动态展开为完整的 K/V，兼顾了显存占用和表达能力。</p>
+<p><strong>对比：</strong>
+- GQA 是"减少头数"的直接压缩，实现简单，但表达能力的损失和头数的减少直接相关；
+- MLA 是"低秩压缩"，理论上能在同等 KV Cache 大小下保留更多信息，DeepSeek 的实践表明 MLA 在效果上可以优于同等压缩率的 GQA/MQA；
+- MLA 的代价是训练和推理阶段的计算图更复杂（需要维护"训练态展开的 MHA" 与"解码态压缩的 MQA" 两种等价形式），工程实现和调试难度更高。</p>
+</details>
+<p><strong>13. 长上下文场景下，位置编码的外推方案有哪些新进展？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>除了传统的绝对位置编码和可学习位置编码外，围绕 RoPE 的外推问题近年出现了几条主要路线：</p>
+<ol>
+<li><strong>插值类方法</strong>：如 Position Interpolation、YaRN，通过对 RoPE 的旋转频率做非线性缩放/插值，让模型在推理时"以为"序列没有超出训练长度，YaRN 进一步针对不同频率维度做了差异化的缩放策略（高频维度少缩放、低频维度多缩放），外推效果优于线性插值；</li>
+<li><strong>分段扩展类方法</strong>：如 LongRoPE，通过进化搜索找到每个维度的最优缩放因子，并结合渐进式的短到长训练策略，实现百万级 token 的外推；</li>
+<li><strong>去位置编码/弱位置编码</strong>：NoPE（No Positional Embedding）研究发现，纯 Decoder-only 因果注意力本身已经能通过因果掩码隐式编码位置信息，完全去掉显式位置编码在某些外推场景下反而表现更稳健；</li>
+<li><strong>注意力约束类方法</strong>：如 ALiBi，通过在注意力分数上叠加与相对距离成正比的线性偏置，天然具备一定的长度外推能力，无需训练时见过长序列。</li>
+</ol>
+<p><strong>共同的局限：</strong> 无论哪种外推方案，"外推到的长度"与"模型能有效利用的长度"之间仍然存在差距（即"Lost in the Middle"现象），外推解决的更多是"不崩溃"问题，而非"充分利用"问题。</p>
+</details>
+<p><strong>14. 什么是注意力残差（Attention Residuals）架构？它试图解决什么问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>标准 Transformer 的残差连接是在每个子层（Attention / FFN）的输出上叠加输入本身，即 $x_{l+1} = x_l + Sublayer(x_l)$。这种设计在层数加深后会出现<strong>信息稀释</strong>问题——随着残差流不断叠加，早期层写入的信息占比越来越小，深层模型的有效容量增长逐渐边际递减。</p>
+<p><strong>注意力残差的思路：</strong> 将残差连接本身也交由注意力机制来学习，即不是简单地把上一层输出原样加回来，而是让模型通过一个类似注意力的机制"有选择性地"决定从历史层中读取多少、读取哪些信息叠加到当前层，从而缓解深层网络中信息随深度衰减的问题。</p>
+<p><strong>效果与代价：</strong> 相关实践显示这类架构可以在同等训练算力下降低训练损失、提升训练效率，同时推理延迟增加有限；但代价是残差路径的设计不再是恒等映射，需要额外的参数和计算来维护跨层的读取机制，工程实现和数值稳定性调试的复杂度更高。</p>
+</details>
+<p><strong>15. MoE 模型的专家路由机制近期有哪些新进展？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在 top-K 路由、负载均衡损失等基础范式之上，近期关于 MoE 路由的改进主要集中在以下几个方向：</p>
+<ul>
+<li><strong>细粒度专家（Fine-grained Experts）</strong>：将专家切分得更小、数量更多，每次激活更多但更小的专家，理论上能以更细的粒度组合出更丰富的能力子集，DeepSeek 等模型的实践证明这种设计可以在同等激活参数量下取得更好效果；</li>
+<li><strong>共享专家（Shared Experts）</strong>：设置若干个始终参与计算的共享专家，专门吸收通用、高频出现的知识，把稀疏路由的专家留给更"专精"的能力，缓解不同专家之间学习到重复内容的冗余问题；</li>
+<li><strong>无辅助损失的负载均衡</strong>：传统 aux loss 会在一定程度上干扰主任务的优化方向，近期出现了通过给每个专家动态调整路由偏置（而非直接惩罚 loss）来实现负载均衡的方案，减少对主任务梯度的干扰；</li>
+<li><strong>跨层专家共享</strong>：探索让相邻层复用部分专家参数，以进一步压缩总参数量，但对模型表达能力的影响仍在验证中。</li>
+</ul>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

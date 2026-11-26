@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.4 预训练工程 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter3_1.html">第3章</a><a class="sep"></a><a href="../#" class="active">3.4</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter3_1.html"><span>3.1 数学基础</span><span class="cnt">14</span></a></li><li><a href="chapter3_2.html"><span>3.2 预训练基础</span><span class="cnt">33</span></a></li><li><a href="chapter3_3.html"><span>3.3 数据工程</span><span class="cnt">63</span></a></li><li><a href="chapter3_4.html" class="active"><span>3.4 预训练工程</span><span class="cnt">47</span></a></li><li><a href="chapter3_5.html"><span>3.5 分布式训练并行策略与显存优化</span><span class="cnt">58</span></a></li><li><a href="chapter3_6.html"><span>3.6 模型压缩</span><span class="cnt">12</span></a></li><li><a href="chapter3_7.html"><span>3.7 推理过程</span><span class="cnt">13</span></a></li><li><a href="chapter3_8.html"><span>3.8 推理优化与加速</span><span class="cnt">39</span></a></li><li><a href="chapter3_9.html"><span>3.9 推理框架与部署vLLM TensorRT</span><span class="cnt">7</span></a></li><li><a href="chapter3_10.html"><span>3.10 其他</span><span class="cnt">1</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 3 章 · 预训练、推理与工程优化</div>
+      <h1>3.4&nbsp; 预训练工程</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">47 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 训练大语言模型存在那些问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>训练大语言模型（LLM）是一项极具挑战性的工程与科学任务，涉及计算、数据、算法、工程等多个层面的复杂问题。以下从多个维度进行详细阐述。</p>
+<h4>1. 高昂的计算资源需求</h4>
+<p>训练现代大语言模型需要数以千计的高性能加速芯片（GPU 或 TPU）持续运行数周乃至数月。以 GPT-3（1750亿参数）为例，其训练估计消耗约 $3.14 \times 10^{23}$ 次浮点运算（FLOP），折合数百万美元的算力成本。这带来了以下具体问题：</p>
+<ul>
+<li><strong>硬件门槛极高：</strong>单张高端 GPU（如 NVIDIA A100/H100）的显存通常为 80GB，而千亿参数模型仅存储权重（以 FP16 计）就需要超过 200GB 显存，必须使用模型并行、张量并行等技术跨多卡分布存储。</li>
+<li><strong>能耗巨大：</strong>训练 GPT-3 估计产生约 552 吨 $\mathrm{CO_2}$ 当量，对环境造成显著负担，引发了学界对"绿色AI"的广泛讨论。</li>
+<li><strong>经济成本难以承受：</strong>对于大多数学术机构和中小企业而言，独立训练前沿 LLM 几乎不具备可行性，加剧了AI能力的集中化趋势。</li>
+</ul>
+<h4>2. 数据的存储、清洗与处理</h4>
+<p>LLM 的训练语料规模通常达到数千亿乃至数万亿 token，原始数据体量动辄以 TB 乃至 PB 计，由此引发一系列数据工程难题：</p>
+<ul>
+<li><strong>数据存储与 I/O 瓶颈：</strong>海量数据需要高速分布式存储系统（如 HDFS、对象存储）支撑，训练过程中数据加载速度若跟不上计算速度，将导致 GPU 空转，降低整体效率。</li>
+<li><strong>数据质量与去重：</strong>网络爬取的原始语料含有大量噪声、重复内容、低质文本乃至有害内容，需要耗费大量人力与算力进行过滤、去重（如 MinHash LSH 等算法）和质量评估。</li>
+<li><strong>数据配比与分布：</strong>不同来源、语言、领域的数据应以何种比例混合，对模型最终性能影响显著，但目前缺乏成熟的理论指导，往往依赖大量消融实验。</li>
+<li><strong>数据版权与隐私风险：</strong>训练数据中可能包含受版权保护的内容或用户隐私信息，带来法律合规风险，也可能导致模型"记忆"并泄露敏感数据。</li>
+</ul>
+<h4>3. 模型收敛速度慢与训练不稳定</h4>
+<p>超大规模模型的训练过程极易出现不稳定现象，常见问题包括：</p>
+<ul>
+<li><strong>损失尖峰（Loss Spike）：</strong>训练过程中损失值可能突然大幅上升，导致模型性能急剧下降，需要从较早的检查点（checkpoint）重启训练，造成大量算力浪费。</li>
+<li><strong>梯度消失与梯度爆炸：</strong>在极深的Transformer网络中，反向传播的梯度可能趋近于零（消失）或急剧放大（爆炸），使训练无法正常进行。常用缓解手段包括梯度裁剪（Gradient Clipping）、权重初始化策略（如 $\mu$P）以及残差连接等。</li>
+<li><strong>学习率调度复杂：</strong>需要精心设计学习率预热（warmup）、衰减策略（如余弦退火），且最优超参数对不同规模模型不具有良好的迁移性。</li>
+<li><strong>收敛速度慢：</strong>即便硬件资源充足，训练数千亿参数模型至收敛也需耗费大量时钟时间，限制了迭代实验的效率。</li>
+</ul>
+<h4>4. 分布式训练中的通信开销与同步问题</h4>
+<p>为应对单卡显存不足的问题，LLM 训练通常采用多种并行策略，但这引入了额外的工程复杂性：</p>
+<ul>
+<li><strong>数据并行（Data Parallelism）：</strong>每张卡持有完整模型副本，处理不同数据批次，训练结束后需通过 AllReduce 操作同步梯度。当卡数极多时，通信带宽成为瓶颈。</li>
+<li><strong>模型并行（Model Parallelism）：</strong>将模型不同层分布到不同设备，设备间需频繁传输激活值，Pipeline Parallelism 虽可缓解部分问题，但引入了"气泡"（bubble）空转时间。</li>
+<li><strong>张量并行（Tensor Parallelism）：</strong>将单层的权重矩阵切分到多卡，要求极高的设备间通信带宽（通常需要 NVLink 等高速互连），对集群网络拓扑要求严苛。</li>
+<li><strong>混合并行的调度复杂性：</strong>实际训练往往同时使用数据并行、流水线并行和张量并行（3D Parallelism），调度与负载均衡的复杂度极高，需要专业框架（如 Megatron-LM、DeepSpeed）支持。</li>
+</ul>
+<h4>5. 模型优化与调试的困难</h4>
+<ul>
+<li><strong>超参数调优代价极高：</strong>学习率、批大小、权重衰减、Dropout 率等超参数对模型性能影响显著，但在超大规模下进行网格搜索几乎不可行，通常只能依赖小规模代理实验（proxy experiments）或经验规则。</li>
+<li><strong>可解释性差：</strong>训练过程中出现的异常行为（如特定任务性能突然下降）难以溯源，模型内部表示对人类而言几乎不透明。</li>
+<li><strong>评估滞后：</strong>训练过程中通常只能监控困惑度（Perplexity）等代理指标，而真实的下游任务性能（如推理、代码生成）只能在训练结束后评估，导致问题发现严重滞后。</li>
+<li><strong>灾难性遗忘（Catastrophic Forgetting）：</strong>在微调阶段，模型在学习新任务时可能遗忘预训练阶段习得的通用能力，需通过正则化或混合数据等手段加以缓解。</li>
+</ul>
+<h4>6. 内存效率与显存优化</h4>
+<ul>
+<li><strong>激活值显存占用：</strong>前向传播过程中产生的中间激活值需保留至反向传播，其显存占用往往数倍于模型参数本身。梯度检查点（Gradient Checkpointing）技术可以用重计算换显存，但增加了约33%的计算量。</li>
+<li><strong>混合精度训练的数值稳定性：</strong>使用 FP16 或 BF16 进行训练可显著降低显存占用和提升计算速度，但数值范围缩小带来的溢出与精度损失问题需要通过损失缩放（Loss Scaling）等技术仔细处理。</li>
+<li><strong>优化器状态开销：</strong>Adam 等自适应优化器需为每个参数维护一阶和二阶矩估计，其显存开销与参数量相当，进一步加剧了显存压力。ZeRO 优化（Zero Redundancy Optimizer）等技术通过分片存储优化器状态来缓解该问题。</li>
+</ul>
+<h4>7. 对齐与安全性问题</h4>
+<p>即便模型成功完成预训练，其行为也未必符合人类意图：</p>
+<ul>
+<li><strong>有害内容生成：</strong>模型可能从训练数据中习得偏见、歧视性言论或有害知识，并在推理阶段复现甚至放大。</li>
+<li><strong>指令遵循能力不足：</strong>预训练模型通常是"补全机器"，难以直接用于对话或指令执行，需要通过监督微调（SFT）和基于人类反馈的强化学习（RLHF）进行对齐，而这些阶段自身也存在数据成本高、奖励模型偏差等问题。</li>
+<li><strong>幻觉（Hallucination）问题：</strong>模型倾向于以流畅自信的语气生成事实错误的内容，如何在训练阶段从根本上抑制幻觉仍是开放性难题。</li>
+</ul>
+<p>综上所述，训练大语言模型是一项横跨算法、系统、数据工程和安全伦理的综合性挑战，任何一个环节的疏失都可能导致训练失败或模型质量不达预期。这也正是为什么前沿 LLM 的训练目前仍集中在少数拥有顶尖工程能力和雄厚资金的机构手中。</p>
+</details>
+<p><strong>2. 训练大模型导致 loss spike 的原因是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>导致 loss spike 的原因用一句话来概括就是：由于使用的是 Adam 优化器，虽然优化效率快，但后期训练中不同 batch 数据之间的分布变化差异较大导致浅层的梯度变化剧烈变成双峰的非稳态，破坏了前期训练过程中的稳态而导致了 loss 的突然增大。</p>
+<p>Loss spike 是指在预训练过程中，尤其是在超大规模模型（参数量超过 100B）预训练时，出现的 loss 值突然飙升的现象。loss spike 会引发一系列问题，比如模型需要耗费很长时间才能恢复到 spike 之前的状态，更严重的情况是 loss 无法再次下降，也就是模型无法再收敛。</p>
+<p>具体过程：
+1. 健康训练过程中模型都有单峰分布，接近正态分布，梯度估计之间的相关性较低。
+2. 持续训练后，浅层（如 embedding 层）的梯度变化不明显，深层的梯度变化会大一些。
+3. 浅层的梯度学废了，梯度 $g \ll \epsilon$，导致 $m \ll \epsilon, v \ll \epsilon$，浅层基本不更新了。
+4. 模型持续学习，深层网络一直在优化和更新，出现一个批次需要“重新考虑”模型早期层中学习的特征图的概率逐渐增加，导致梯度变成双峰的非稳态。</p>
+</details>
+<p><strong>3. 处理大模型训练过程中出现的 loss spike 现象？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>更换训练 batch</strong>：在 PaLM 和 GLM130B 中提到，一旦出现 loss spike 就从检查点在尖峰开始前大约 100 步恢复，跳过大约 200-500 个数据批。</li>
+<li><strong>减小 learning rate</strong>：梯度大就减小学习率，但对模型训练的稳态没有根本性帮助。</li>
+<li><strong>减小 $\epsilon$ 的大小</strong>。</li>
+<li><strong>在分布改变时调学习器</strong>。</li>
+</ol>
+</details>
+<p><strong>4. 大模型训练中 NaN 的常见来源有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>除零或对数零</strong>：softmax 输入极大导致分母溢出；$\log(0)$ 出现在交叉熵计算中；</li>
+<li><strong>FP16 上溢</strong>：激活值超过 FP16 最大值变为 <code>Inf</code>，后续运算产生 NaN；</li>
+<li><strong>梯度爆炸</strong>：梯度值超出浮点表示范围；</li>
+<li><strong>脏数据</strong>：训练语料中存在含 NaN 的样本或极端 token id；</li>
+<li><strong>不稳定的初始化</strong>：权重初始化方差过大导致前向传播初期即溢出。</li>
+</ul>
+<p><strong>排查流程：</strong>注册前向/反向 hook 逐层打印统计量（均值、方差、最大值），定位第一个出现 NaN 的层，再针对性修复。</p>
+</details>
+<p><strong>5. 学习率预热（Warmup）在大模型训练中的作用是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>训练初期模型参数随机初始化，梯度方差极大；若直接使用目标学习率，易导致参数剧烈震荡甚至 loss spike。Warmup 策略在前 $T_w$ 步将学习率从 $0$（或极小值）线性增大至目标值 $\eta_{\max}$：</p>
+<p>$$
+	\eta_t = \eta_{\max} \cdot \frac{t}{T_w}, \quad t \leq T_w
+$$</p>
+<p>之后通常配合余弦退火或多项式衰减：</p>
+<p>$$
+	\eta_t = \eta_{\min} + \frac{1}{2}(\eta_{\max} - \eta_{\min})\left(1 + \cos\frac{\pi (t - T_w)}{T - T_w}\right)
+$$</p>
+<p>典型 warmup 步数为总训练步数的 $1%\sim2%$（如 GPT-3 使用 375M tokens 的 warmup）。</p>
+</details>
+<p><strong>6. Z-loss 和 Auxiliary Loss 如何提升训练稳定性？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>Z-loss</strong>（由 PaLM 等工作引入）对 softmax 输入的 logit 幅度加以惩罚，防止 logit 过大导致数值不稳定：</p>
+<p>$$
+	\mathcal{L}_z = \alpha \cdot \frac{1}{B} \sum_{i=1}^{B} \left(\log \sum_j e^{z_{ij}}\right)^2
+$$</p>
+<p>其中 $z_{ij}$ 为第 $i$ 个样本的 logit 向量，$\alpha$ 为超参数（典型值 $10^{-4}$）。</p>
+<p><strong>MoE Auxiliary Loss</strong>：在混合专家（MoE）模型中，为防止路由坍塌（所有 token 涌入少数专家），引入负载均衡辅助损失：</p>
+<p>$$
+	\mathcal{L}_{aux} = \alpha \cdot E \sum_{i=1}^{E} f_i \cdot P_i
+$$</p>
+<p>其中 $f_i$ 为专家 $i$ 实际处理的 token 比例，$P_i$ 为路由器分配给专家 $i$ 的平均概率，$E$ 为专家数量。</p>
+</details>
+<p><strong>7. 简单说一下混合精度训练的原理？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>混合精度训练（Mixed Precision Training）的核心思想是：在训练过程中同时使用低精度（FP16 或 BF16）和高精度（FP32）进行计算，以在保证数值稳定性的前提下，充分利用低精度运算的速度优势和显存优势。</p>
+<h4>为什么需要混合精度？</h4>
+<ul>
+<li><strong>FP32 的问题</strong>：单精度浮点数（32位）虽然数值稳定，但每个参数占用 4 字节，大模型训练时显存压力极大，且 GPU 的 FP32 计算吞吐量低于 FP16。</li>
+<li><strong>纯 FP16 的问题</strong>：半精度浮点数（16位）动态范围较窄（最大约 65504，最小正规化数约 $6\times10^{-5}$），直接用于梯度更新时容易发生数值溢出或精度丢失，导致模型不收敛。</li>
+<li><strong>混合精度的折中</strong>：前向/反向传播中使用 FP16 加速计算，参数更新时使用 FP32 保证精度，兼顾效率与稳定性。</li>
+</ul>
+<h4>核心机制</h4>
+<p>混合精度训练是指使用 FP16 存储权重、激活值和计算梯度，同时维护一个 FP32 权重备份（Master Weight），在做梯度更新时使用 FP32 更新。</p>
+<p>流程如下：
+1. 把神经网络权重参数由初始化的 FP32 转为 FP16；
+2. 用 FP16 进行前向和后向计算，并进行梯度计算；
+3. 把 FP16 的梯度转为 FP32；
+4. 使用 FP32 的梯度和学习率相乘；
+5. 使用 FP32 更新网络权重，得到 FP32 的更新后的权重。</p>
+<h4>关于 BF16</h4>
+<p>在实际工程中，BF16（Brain Float 16）正逐步取代 FP16。BF16 与 FP32 共享相同的指数位宽（8位），因此动态范围与 FP32 一致，溢出问题大幅减少，无需损失缩放。A100/H100 等新一代 GPU 以及 TPU 均对 BF16 有原生硬件支持，是目前大模型训练的主流精度选择。</p>
+<p>在模型中，如果使用 FP16 代替 FP32，就可能出现超过这个范围的数值，导致上溢或下溢。在混合精度训练中，采用“损失缩放”技术以防止数值过小导致精度损失。</p>
+<p>% -------------------------------------------------------</p>
+</details>
+<p><strong>8. 混合精度训练的基本流程</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li>
+<p><strong>初始化模型和优化器</strong>：定义神经网络模型，并将其权重初始化为 FP32 格式。同时为优化器（如 Adam）维护 FP32 的一阶/二阶动量副本。</p>
+</li>
+<li>
+<p><strong>权重转换为 FP16</strong>：将 FP32 主权重（Master Weight）拷贝并转换为 FP16，用于后续计算。每次迭代开始时执行此步骤。</p>
+</li>
+<li>
+<p><strong>前向传播（FP16）</strong>：使用 FP16 格式的权重进行前向传播计算，中间激活值也以 FP16 存储，从而节省显存、提升计算吞吐量。Tensor Core 单元在 FP16 下的理论吞吐量是 FP32 的 $8\times$（A100 上约为 312 TFLOPS vs 19.5 TFLOPS）。</p>
+</li>
+<li>
+<p><strong>损失计算（FP32）</strong>：计算损失函数时，通常将最终的 Logits 或 Loss 累积到 FP32 格式，以确保数值稳定性，避免大规模求和导致的精度损失。</p>
+</li>
+<li>
+<p><strong>损失缩放（Loss Scaling）</strong>：在反向传播前，将 FP32 损失值乘以一个缩放因子 $s$（如 $s=2^{15}$），使梯度值落在 FP16 的可表示范围内，防止梯度下溢。</p>
+</li>
+<li>
+<p><strong>反向传播（FP16）</strong>：使用 FP16 格式计算梯度，此时梯度值已经过缩放，数值较大，不易下溢。</p>
+</li>
+<li>
+<p><strong>梯度反缩放与检查</strong>：将 FP16 梯度除以缩放因子 $s$ 还原为真实梯度，并转换为 FP32。同时检查梯度中是否存在 <code>Inf</code> 或 <code>NaN</code>——若存在，则跳过本步骤的参数更新，并缩小缩放因子；若连续若干步无异常，则适当增大缩放因子（即动态损失缩放策略）。</p>
+</li>
+<li>
+<p><strong>更新权重（FP32）</strong>：使用反缩放后的 FP32 梯度，通过优化器更新 FP32 主权重。Adam 的动量状态也全程以 FP32 维护，保证数值精度。</p>
+</li>
+<li>
+<p><strong>重复训练过程</strong>：重复上述步骤，直到模型收敛。</p>
+</li>
+</ol>
+<h4>显存分析</h4>
+<p>以参数量为 $\Phi$ 的模型为例，混合精度训练的显存占用约为：
+- FP16 参数：$2\Phi$ 字节
+- FP32 主权重备份：$4\Phi$ 字节
+- FP32 梯度：$4\Phi$ 字节
+- FP32 优化器状态（Adam）：$8\Phi$ 字节（一阶 $4\Phi$ + 二阶 $4\Phi$）
+- <strong>合计</strong>：约 $18\Phi$ 字节（对比纯 FP32 约 $16\Phi$ 字节）</p>
+<p>可见混合精度并不比纯 FP32 省显存，其主要收益在于前向/反向传播中激活值以 FP16 存储，从而大幅减少激活值的显存占用（尤其在序列长、批量大时效果显著），并充分利用 Tensor Core 的计算加速。</p>
+<p>% -------------------------------------------------------</p>
+</details>
+<p><strong>9. 混合精度训练的优点是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li>
+<p><strong>减少激活值显存占用</strong>：前向传播中间激活值以 FP16 存储，对于长序列、大批量的训练场景，可将激活显存降低约 $50%$，使更大模型能够在有限硬件上训练，或允许使用更大的批量大小（Batch Size）以提升训练效率。</p>
+</li>
+<li>
+<p><strong>显著加速训练过程</strong>：现代 GPU（如 A100、H100）和 TPU 均配备了专用的 Tensor Core 单元，对 FP16/BF16 矩阵乘法有硬件加速，理论计算吞吐量是 FP32 的数倍乃至十余倍，可显著缩短单步训练时间。</p>
+</li>
+<li>
+<p><strong>通过动态损失缩放保持模型精度</strong>：动态损失缩放（Dynamic Loss Scaling）自动调整缩放因子，在防止梯度下溢的同时避免梯度上溢，使模型的最终精度与纯 FP32 训练相当。</p>
+</li>
+<li>
+<p><strong>兼容性好，易于落地</strong>：主流深度学习框架（PyTorch、TensorFlow、JAX）均原生支持混合精度训练，PyTorch 提供 <code>torch.cuda.amp</code> 模块，通过 <code>GradScaler</code> 和 <code>autocast</code> 两个 API 即可一键启用，对训练代码侵入性极小。</p>
+</li>
+<li>
+<p><strong>与其他优化技术正交</strong>：混合精度可以与 ZeRO、梯度累积、激活重计算等技术叠加使用，进一步提升训练效率。</p>
+</li>
+</ul>
+<p>% -------------------------------------------------------</p>
+</details>
+<p><strong>10. 混合精度训练的缺点是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li>
+<p><strong>实现复杂度较高</strong>：相比纯 FP32 训练，混合精度需要额外维护 FP32 主权重副本、实现损失缩放逻辑、处理梯度检查等步骤，训练代码的调试难度有所上升。尽管框架封装降低了门槛，但在自定义算子或特殊网络结构中，仍需手动指定哪些操作使用 FP16、哪些保持 FP32。</p>
+</li>
+<li>
+<p><strong>在某些情况下需要手动干预损失缩放参数</strong>：动态损失缩放在大多数场景下可自动工作，但对于梯度分布极不稳定的模型（如某些 GAN 或强化学习策略网络），可能需要手动设定初始缩放因子或调整增长/缩减策略。</p>
+</li>
+<li>
+<p><strong>数值稳定性风险</strong>：部分操作（如 Softmax、LayerNorm、Batch Normalization 中的方差计算）在 FP16 下容易产生数值不稳定。需要显式将这些操作标记为 FP32 执行，否则可能导致训练发散。</p>
+</li>
+<li>
+<p><strong>FP16 特有的溢出风险</strong>：FP16 最大可表示数约为 65504，当梯度值较大（如训练初期或学习率过高时）容易发生上溢，产生 <code>Inf</code> 或 <code>NaN</code>，需要额外的溢出检测机制。BF16 在一定程度上缓解了这一问题。</p>
+</li>
+<li>
+<p><strong>硬件依赖性</strong>：Tensor Core 加速需要矩阵维度满足特定对齐要求（如 A100 要求 FP16 矩阵维度为 16 的倍数），若网络结构不满足条件，实际加速比可能远低于理论值。此外，部分旧型号 GPU（如 GTX 10 系）对 FP16 的支持有限，加速效果不佳。</p>
+</li>
+<li>
+<p><strong>调试困难</strong>：由于精度损失，混合精度训练中出现的数值问题（如梯度消失、NaN 传播）往往比 FP32 训练更难定位和复现。</p>
+</li>
+</ul>
+<p>% -------------------------------------------------------</p>
+</details>
+<p><strong>11. 混合精度训练中溢出问题的原因？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li>
+<p><strong>数值范围限制</strong>：FP16 的数值范围比 FP32 小得多，更容易出现上溢和下溢。具体而言，FP16 的最大正数约为 $6.55\times10^4$，最小正规化数约为 $6.10\times10^{-5}$；而 FP32 的最大正数约为 $3.4\times10^{38}$，最小正规化数约为 $1.18\times10^{-38}$。动态范围的差异达到数十个数量级，使得 FP16 在训练过程中极易遇到边界。</p>
+</li>
+<li>
+<p><strong>激活函数和梯度问题</strong>：某些激活函数（如 <code>exp</code>、<code>softmax</code>）在计算过程中会产生极大或极小的中间值，容易导致 FP16 数值溢出；训练后期梯度通常较小（尤其在深层网络中），容易下溢为零，导致参数得不到有效更新，即“梯度消失”问题在 FP16 下更为严峻。</p>
+</li>
+<li>
+<p><strong>梯度缩放问题</strong>：损失缩放因子过大时，梯度值经过缩放后可能超过 FP16 的上限（约 65504），产生 <code>Inf</code>，进而在反向传播中传播为 <code>NaN</code>，污染整个梯度。反之，缩放因子过小则无法有效防止下溢。</p>
+</li>
+<li>
+<p><strong>累积误差</strong>：大规模加法累积（如 LayerNorm 中的均值/方差计算、Softmax 的归一化分母）在 FP16 下的舍入误差会随加数个数增多而放大，导致计算结果严重偏离 FP32 参考值。</p>
+</li>
+<li>
+<p><strong>硬件和软件支持不完善</strong>：部分硬件（如早期 GPU）的 FP16 运算单元不支持 <code>subnormal</code>（次正规化数）处理，会将极小数直接截断为零，加剧下溢问题；部分框架的自定义算子未经过 FP16 适配，也可能引入数值问题。</p>
+</li>
+<li>
+<p><strong>模型和数据类型转换</strong>：在 FP32 与 FP16 之间转换数据类型时，超出 FP16 范围的 FP32 值会被截断为 <code>Inf</code>，这在转换大权重矩阵时尤为需要注意。</p>
+</li>
+</ol>
+<p>% -------------------------------------------------------</p>
+</details>
+<p><strong>12. 如何解决溢出问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li>
+<p><strong>损失缩放（Loss Scaling）</strong>：在反向传播前，将损失值乘以一个较大的缩放因子 $s$，使梯度值放大后落在 FP16 的可表示范围内；反向传播完成后再除以 $s$ 还原真实梯度。<strong>动态损失缩放</strong>（Dynamic Loss Scaling）策略：</p>
+<ul>
+<li>若当前步梯度中存在 <code>Inf</code>/<code>NaN</code>，则跳过参数更新，并将 $s$ 乘以缩减因子（如 $s \leftarrow s / 2$）；</li>
+<li>若连续 $N$（如 2000）步未出现溢出，则将 $s$ 乘以增长因子（如 $s \leftarrow s \times 2$），以尽量保持较大的缩放因子。</li>
+</ul>
+</li>
+<li>
+<p><strong>使用 FP32 权重副本</strong>：维护一个 FP32 的主权重（Master Weight）用于梯度累积和参数更新，FP16 权重仅用于前向/反向计算，从根本上保证了参数更新的精度。</p>
+</li>
+<li>
+<p><strong>对关键操作显式使用 FP32</strong>：对于容易导致溢出的操作，显式地使用 FP32 进行计算。常见需要 FP32 的操作包括：</p>
+<ul>
+<li>Softmax 及其交叉熵损失</li>
+<li>LayerNorm、BatchNorm 中的方差计算</li>
+<li>大规模向量点积的累积
+在 PyTorch <code>autocast</code> 中，框架会自动将上述操作保持为 FP32，用户无需手动干预。</li>
+</ul>
+</li>
+<li>
+<p><strong>切换至 BF16</strong>：BF16 与 FP32 共享相同的指数位宽（8位），动态范围与 FP32 一致（最大约 $3.4\times10^{38}$），从根本上消除了 FP16 的溢出风险，是目前训练大模型的首选精度格式。在支持 BF16 的硬件（A100、H100、TPU）上，可直接用 BF16 替代 FP16，无需损失缩放。</p>
+</li>
+<li>
+<p><strong>梯度裁剪（Gradient Clipping）</strong>：在参数更新前对梯度的 L2 范数进行裁剪（如 <code>max_norm=1.0</code>），防止梯度爆炸导致的上溢，同时也有助于训练稳定性。</p>
+</li>
+<li>
+<p><strong>硬件和软件优化</strong>：确保使用支持 FP16/BF16 加速的硬件（A100、H100、4090 等），并使用成熟的深度学习框架（PyTorch <code>amp</code>、TensorFlow <code>tf.keras.mixed_precision</code>）以获得经过充分测试的数值稳定实现。</p>
+</li>
+</ol>
+<p>% -------------------------------------------------------</p>
+</details>
+<p><strong>13. 损失缩放的流程是怎么样的？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>损失缩放（Loss Scaling）技术是混合精度训练过程中保证梯度数值稳定的核心机制。其根本原因在于：FP16 的下溢阈值约为 $6\times10^{-5}$，而深度网络反向传播中的梯度值往往远小于此，直接在 FP16 下计算会导致梯度被截断为零，参数无法更新。</p>
+<h4>静态损失缩放</h4>
+<p>使用固定的缩放因子 $s$（如 $s=2^{15}=32768$），整个训练过程中保持不变。缺点是需要人工选择合适的 $s$，过大容易上溢，过小防溢效果差。</p>
+<h4>动态损失缩放（主流方案）</h4>
+<p>流程如下：
+1. <strong>计算损失值</strong>：在前向传递中以 FP32 计算损失值 $\mathcal{L}$。
+2. <strong>缩放损失值</strong>：将损失值乘以缩放因子 $s$，得到缩放后的损失 $\hat{\mathcal{L}} = s \cdot \mathcal{L}$，确保其落在 FP16 可表示范围内。
+3. <strong>反向传递</strong>：对缩放后的损失 $\hat{\mathcal{L}}$ 进行反向传播，计算 FP16 格式的缩放梯度 $\hat{g} = s \cdot g$（由链式法则，损失缩放等价于梯度缩放）。
+4. <strong>溢出检测</strong>：检查所有参数的梯度中是否存在 <code>Inf</code> 或 <code>NaN</code>。若存在，则：
+    - 跳过本步骤的参数更新（不调用 <code>optimizer.step()</code>）；
+    - 将缩放因子减半：$s \leftarrow s / 2$；
+    - 进入下一个训练步。
+5. <strong>反缩放权重梯度</strong>：若无溢出，则在梯度裁剪或其他梯度相关计算之前，将缩放梯度除以 $s$ 还原真实梯度：$g = \hat{g} / s$，并转换为 FP32。
+6. <strong>梯度裁剪</strong>（可选）：对还原后的 FP32 梯度进行 L2 范数裁剪。
+7. <strong>参数更新</strong>：使用 FP32 梯度更新 FP32 主权重。
+8. <strong>动态调整缩放因子</strong>：若连续 $N$ 步（如 2000 步）未出现溢出，则将缩放因子加倍：$s \leftarrow s \times 2$，以保持尽可能大的缩放因子，最大化防溢效果。</p>
+<h4>PyTorch 实现示意</h4>
+<pre><code>scaler = torch.cuda.amp.GradScaler()  # 自动管理动态缩放因子
+
+for data, target in dataloader:
+optimizer.zero_grad()
+with torch.cuda.amp.autocast():   # 自动将操作转为 FP16/BF16
+output = model(data)
+loss = criterion(output, target)
+
+scaler.scale(loss).backward()     # 缩放损失并反向传播
+scaler.unscale_(optimizer)        # 反缩放梯度（用于梯度裁剪）
+torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+scaler.step(optimizer)            # 检查溢出，若无则更新参数
+scaler.update()                   # 动态调整缩放因子
+</code></pre>
+<p>% -------------------------------------------------------</p>
+<p><img alt="混合精度训练中的动态损失缩放 (Loss Scaling) 决策控制流图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_loss_scaling_flow.png" /></p>
+</details>
+<p><strong>14. 什么是浮点数的动态范围？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>浮点数的动态范围（Dynamic Range）指的是它能够表示的数值范围，包括非常小的数（接近零）和非常大的数。IEEE 754 标准定义了常用浮点格式，其核心组成如下：</p>
+<h4>浮点数的结构</h4>
+<p>一个浮点数由三部分组成：符号位（Sign）、指数位（Exponent）和尾数位（Mantissa/Fraction），其值为：
+\[
+(-1)^{S} \times 2^{E - bias} \times (1 + M)
+\]</p>
+<p>各精度格式的对比如下：</p>
+<div class="tex-center">
+<table>
+<thead>
+<tr>
+<th><strong>格式</strong></th>
+<th><strong>总位数</strong></th>
+<th><strong>符号位</strong></th>
+<th><strong>指数位</strong></th>
+<th><strong>尾数位</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP64（双精度）</td>
+<td>64</td>
+<td>1</td>
+<td>11</td>
+<td>52</td>
+</tr>
+<tr>
+<td>FP32（单精度）</td>
+<td>32</td>
+<td>1</td>
+<td>8</td>
+<td>23</td>
+</tr>
+<tr>
+<td>BF16</td>
+<td>16</td>
+<td>1</td>
+<td>8</td>
+<td>7</td>
+</tr>
+<tr>
+<td>FP16（半精度）</td>
+<td>16</td>
+<td>1</td>
+<td>5</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h4>动态范围与精度对比</h4>
+<ul>
+<li><strong>FP32</strong>：最大正数约 $3.4\times10^{38}$，最小正规化数约 $1.18\times10^{-38}$，有效十进制位约 7 位。</li>
+<li><strong>FP16</strong>：最大正数约 $6.55\times10^{4}$（65504），最小正规化数约 $6.10\times10^{-5}$，有效十进制位约 3 位。动态范围远小于 FP32，是混合精度训练中溢出问题的根源。</li>
+<li><strong>BF16</strong>：指数位与 FP32 相同（8位），因此动态范围与 FP32 一致，但尾数位只有 7 位，精度（有效十进制位约 2$\sim$3 位）低于 FP32，高于 FP16。</li>
+</ul>
+<h4>上溢与下溢</h4>
+<ul>
+<li><strong>上溢（Overflow）</strong>：当数值超过浮点格式的最大可表示数时，结果被表示为 $\pm\infty$（<code>Inf</code>）。后续参与计算时，<code>Inf</code> 会传播为 <code>NaN</code>，导致梯度污染。</li>
+<li><strong>下溢（Underflow）</strong>：当数值绝对值过小，小于最小正规化数时，会被表示为次正规化数（Subnormal）乃至直接截断为零。梯度下溢为零会导致参数无法更新。</li>
+</ul>
+<p>% -------------------------------------------------------</p>
+</details>
+<p><strong>15. 为什么深度学习通常默认采用单精度 FP32 进行训练，而不是双精度 FP64？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>主要原因是深度学习对数值精度的实际需求与 FP64 的理论精度之间存在巨大落差，而代价上 FP64 却远高于 FP32：</p>
+<ul>
+<li>
+<p><strong>精度需求匹配</strong>：对于深度学习而言，FP32 的精度（约 7 位有效十进制数）已经足够。神经网络的训练本质上是一个随机优化过程（SGD/Adam），噪声本身就是训练的组成部分，极高的数值精度不但不能改善最终模型质量，反而可能使模型过拟合于训练批次的数值噪声。相比之下，需要极高精度的科学计算（如有限元分析、气象模拟）或金融计算（如高精度利率建模）才真正需要 FP64。</p>
+</li>
+<li>
+<p><strong>显存与带宽开销</strong>：FP64 每个参数占 8 字节，是 FP32 的 2 倍，相同显存下可训练的模型规模缩小一半，且显存带宽利用率降低。</p>
+</li>
+<li>
+<p><strong>计算吞吐量差距悬殊</strong>：现代 GPU 的 FP32 吞吐量远高于 FP64。以 NVIDIA A100 为例，FP32 峰值性能约为 19.5 TFLOPS，而 FP64 仅约 9.7 TFLOPS（非 Tensor Core），差距约 $2\times$；而对于消费级 GPU（如 RTX 4090），FP64 性能甚至只有 FP32 的 $\frac{1}{64}$，完全不适合作为默认训练精度。</p>
+</li>
+<li>
+<p><strong>硬件生态优化方向</strong>：GPU 厂商（NVIDIA、AMD）和 AI 芯片（TPU、Ascend）均以 FP32/FP16/BF16 为深度学习的主要优化方向，Tensor Core 不支持 FP64 矩阵加速，生态上也默认 FP32。</p>
+</li>
+</ul>
+<p>% -------------------------------------------------------</p>
+</details>
+<p><strong>16. 为什么乘法用 FP16 而加法累积要用 FP32？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>这一设计原则源于浮点误差的<strong>传播模式</strong>不同：</p>
+<h4>乘法误差的特点</h4>
+<p>浮点乘法的相对误差是有界的，约为机器精度 $\epsilon_{mach}$（FP16 约为 $9.8\times10^{-4}$）。每次乘法引入的误差是相对误差，不会随乘法次数线性累积（因为后续乘法的误差是在新的结果上施加的相对误差）。因此，单次矩阵乘法中各元素的乘法操作，其数值误差在可接受范围内。</p>
+<h4>加法累积误差的特点</h4>
+<p>加法累积（如向量内积 $\sum_{i=1}^{N} a_i b_i$）中，每一步的绝对误差会被带入下一步的加法中，形成误差的<strong>线性累积</strong>：</p>
+<p>\[
+累积误差 \approx N \cdot \epsilon_{mach} \cdot \max|a_i b_i|
+\]</p>
+<p>当 $N$ 很大时（如 Transformer 中 $d_{model} = 4096$ 的内积），FP16 的累积误差可能达到结果本身的量级，严重影响数值稳定性。使用 FP32 累积则可将误差限制在 $\epsilon_{mach}^{FP32} \approx 1.2\times10^{-7}$ 量级，远低于 FP16 的 $\epsilon_{mach}^{FP16} \approx 9.8\times10^{-4}$。</p>
+<h4>工程实现</h4>
+<p>现代 GPU 的 Tensor Core 正是基于这一原理设计的：矩阵乘加操作（GEMM）中，乘法以 FP16 执行，但累加寄存器（Accumulator）为 FP32，即所谓的“FP16 乘、FP32 累加”，在保证计算速度的同时维护数值精度。</p>
+<p>% -------------------------------------------------------</p>
+</details>
+<p><strong>17. 是否所有操作都可以使用 FP16 进行计算？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>并非所有操作都适合使用 FP16 计算。根据操作的数值特性，可以分为以下几类：</p>
+<ol>
+<li>
+<p><strong>可以安全使用 FP16 的操作</strong>：</p>
+<ul>
+<li>矩阵乘法（GEMM）：乘法部分使用 FP16，累加使用 FP32（Tensor Core 默认行为），是 FP16 加速的主要收益来源，也是 Transformer 中计算量最大的操作。</li>
+<li>逐元素操作（Element-wise Operations）：如 <code>ReLU</code>、<code>GELU</code>、加法等，输入输出范围有限，FP16 精度通常足够。</li>
+<li>卷积操作：与矩阵乘法类似，Tensor Core 支持 FP16 卷积加速，数值风险可控。</li>
+</ul>
+</li>
+<li>
+<p><strong>需要 FP32 的操作</strong>：</p>
+<ul>
+<li><strong>向量点积与大规模求和</strong>：如前所述，在 FP32 中累积，以确保数值精度（Tensor Core 已在硬件层面实现 FP32 累加）。</li>
+<li><strong>Softmax</strong>：涉及 <code>exp</code> 操作，输入值若较大（如注意力分数在训练初期可能较大），容易导致 FP16 上溢；分母的求和累积也需要 FP32。PyTorch <code>autocast</code> 默认将 Softmax 保持为 FP32。</li>
+<li><strong>LayerNorm / BatchNorm</strong>：均值和方差的计算涉及大规模累积，FP16 精度不足；此外，方差很小时开方操作也容易下溢。</li>
+<li><strong>损失函数计算</strong>：如交叉熵损失，通常需要 FP32 以保证数值稳定性（尤其是 <code>log-softmax</code> 部分）。</li>
+<li><strong>优化器状态更新</strong>：Adam 的动量、方差估计及参数更新全程使用 FP32，以保证长期积累的参数更新精度。</li>
+<li><strong>梯度累积</strong>：多个微批次梯度的求和应在 FP32 中进行，避免多次 FP16 加法的误差累积。</li>
+</ul>
+</li>
+<li>
+<p><strong>视情况而定的操作</strong>：</p>
+<ul>
+<li><strong>Dropout</strong>：操作本身（生成随机掩码并置零）数值上无风险，FP16 即可；但需注意其后接的操作是否需要 FP32。</li>
+<li><strong>Embedding 查表</strong>：输出通常直接送入后续层，FP16 存储可节省显存，但若后续有累积操作则需转换为 FP32。</li>
+<li><strong>Position Encoding</strong>：数值范围有限，FP16 通常安全，但与序列长度增大时的三角函数计算需要注意精度。</li>
+</ul>
+</li>
+</ol>
+<h4>实际使用建议</h4>
+<p>使用 PyTorch <code>autocast</code> 时，框架会根据预设的白名单/黑名单自动决定每个操作的精度，用户通常无需手动干预。对于自定义算子或特殊需求，可以在 <code>autocast</code> 上下文内使用 <code>torch.amp.autocast(enabled=False)</code> 局部退出，强制特定操作以 FP32 执行：</p>
+<pre><code>with torch.cuda.amp.autocast():
+output = model(input)                # 自动使用 FP16/FP32
+with torch.cuda.amp.autocast(enabled=False):
+sensitive_output = sensitive_op(output.float())  # 强制 FP32
+</code></pre>
+</details>
+<p><strong>18. 大模型训练中的显存优化手段有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>混合精度训练</strong>：参数用 BF16/FP16 存储，显存减半；</li>
+<li><strong>梯度检查点（Gradient Checkpointing）</strong>：前向传播不保存中间激活，反向传播时重新计算，以计算换显存，激活显存从 $O(L)$ 降至 $O(\sqrt{L})$；</li>
+<li><strong>ZeRO 优化器</strong>（DeepSpeed）：将优化器状态、梯度、参数分片到多卡，ZeRO-3 可将显存压缩至 $1/N$（$N$ 为卡数）；</li>
+<li><strong>Flash Attention</strong>：重写注意力计算核，避免 $O(n^2)$ 的注意力矩阵显存占用；</li>
+<li><strong>CPU Offload</strong>：将优化器状态卸载至 CPU 内存；</li>
+<li><strong>减小批大小 + 梯度累积</strong>：用多步小批量模拟大批量，降低单步峰值显存。</li>
+</ul>
+</details>
+<p><strong>19. 大模型训练中数据并行、模型并行、流水线并行的区别是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>数据并行（Data Parallelism, DP）</strong>：每张卡保存完整模型副本，不同卡处理不同数据子集，反向传播后 all-reduce 同步梯度。简单高效，但单卡需能容纳完整模型；</li>
+<li><strong>张量并行（Tensor Parallelism, TP）</strong>：将单层的权重矩阵按行或列切分到多卡，每张卡计算矩阵乘法的一部分，适合超大单层（如 FFN、Attention）；</li>
+<li><strong>流水线并行（Pipeline Parallelism, PP）</strong>：将模型按层切分，不同卡负责不同层，数据以 micro-batch 形式流水线式流动，减少卡间等待（bubble）的关键在于合理划分阶段；</li>
+<li><strong>3D 并行</strong>：同时结合 DP + TP + PP，是训练千亿参数模型的主流策略（如 Megatron-LM）。</li>
+</ul>
+<p><img alt="数据并行 (DP)、张量并行 (TP) 与流水线并行 (PP) 的模型切分与数据流对比图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_parallelism_comparison.png" /></p>
+</details>
+<p><strong>20. 大模型训练中学习率调度策略有哪些，如何选择？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>常见学习率调度策略：</p>
+<ul>
+<li>
+<p><strong>线性预热 + 余弦退火</strong>：目前最主流，预热后学习率按余弦曲线平滑衰减至 $\eta_{\min}$：</p>
+<p>$$
+    \eta_t = \eta_{\min} + \frac{1}{2}(\eta_{\max}-\eta_{\min})\left(1+\cos\frac{\pi t}{T}\right)
+    $$</p>
+</li>
+<li>
+<p><strong>线性预热 + 线性衰减</strong>：实现简单，衰减较激进；</p>
+</li>
+<li><strong>Constant with Warmup</strong>：预热后保持恒定，适合继续预训练（continual pretraining）场景；</li>
+<li><strong>WSD（Warmup-Stable-Decay）</strong>：Minimax 等工作采用，先预热，长期稳定训练，最后快速衰减，便于在任意 checkpoint 处结束训练。</li>
+</ul>
+<p>选择建议：超大规模从头训练首选余弦退火；继续预训练或微调可用 constant 或 WSD。</p>
+</details>
+<p><strong>21. 大模型训练中 Optimizer 通常选择什么，为什么不用 SGD？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>大模型预训练几乎统一使用 <strong>AdamW</strong> 优化器：</p>
+<p>$$
+	m_t = \beta_1 m_{t-1} + (1-\beta_1) g_t, \quad
+	v_t = \beta_2 v_{t-1} + (1-\beta_2) g_t^2
+$$</p>
+<p>$$
+	\theta_t = \theta_{t-1} - \eta \cdot \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon} - \eta \lambda \theta_{t-1}
+$$</p>
+<p>相比 SGD，AdamW 的优势：
+- 自适应学习率：对每个参数独立调整步长，不同层梯度量级差异大时仍能稳定收敛；
+- 动量机制：加速稀疏梯度方向的收敛；
+- Weight Decay 解耦（AdamW vs Adam）：将权重衰减从梯度更新中分离，正则化效果更纯粹。</p>
+<p>SGD 需要大量调参且对学习率敏感，在亿级参数规模下几乎不可用。</p>
+</details>
+<p><strong>22. 大模型训练中 batch size 如何设置，与学习率的关系是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>大模型训练通常使用极大的全局 batch size（如 GPT-3 使用 3.2M tokens/batch），原因：
+- 更充分利用集群计算效率（减少通信占比）；
+- 梯度估计更准确，训练更稳定。</p>
+<p><strong>线性缩放规则（Linear Scaling Rule）</strong>：batch size 扩大 $k$ 倍时，学习率同步扩大 $k$ 倍，保持每次参数更新的期望等效：</p>
+<p>$$
+	\eta' = k \cdot \eta
+$$</p>
+<p>但该规则在 batch size 过大时失效，需配合 warmup 使用。实践中还常用<strong>平方根缩放</strong>：$\eta' = \sqrt{k} \cdot \eta$。</p>
+</details>
+<p><strong>23. 大模型训练的 Checkpoint 策略如何设计？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>保存频率</strong>：通常每隔固定步数（如 1000 步）或固定 token 数保存一次，在存储开销与容灾粒度间权衡；</li>
+<li><strong>异步保存</strong>：Checkpoint 写盘与训练并行进行，避免阻塞 GPU；</li>
+<li><strong>保存内容</strong>：模型参数、优化器状态（AdamW 的 $m_t, v_t$）、学习率调度状态、随机数种子、当前训练步数及数据位置（用于精确断点续训）；</li>
+<li><strong>容灾回滚</strong>：检测到 NaN/loss spike 时，自动回滚到上一个健康 checkpoint 并跳过或过滤异常数据批次；</li>
+<li><strong>分布式 Checkpoint</strong>：ZeRO-3 下各卡仅持有参数分片，需协同保存/加载（如 DeepSpeed 的 <code>save_checkpoint</code>）。</li>
+</ul>
+</details>
+<p><strong>24. 什么是过拟合，如何防止它？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>过拟合发生在模型记忆训练数据模式而不是泛化到未见数据时。预防措施包括：
+- <strong>正则化</strong>：对大权重进行惩罚（例如 L2 正则化）。
+- <strong>Dropout</strong>：在训练期间随机禁用神经元以促进鲁棒性。
+- <strong>数据增强</strong>：扩大训练数据的多样性。
+- <strong>提前停止</strong>：当验证性能停滞时停止训练。
+- <strong>更简单的模型</strong>：降低复杂性以防止过拟合。</p>
+</details>
+<p><strong>25. 如何处理 LLM 中的过拟合？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>过拟合可能导致 LLM 产生荒谬的输出，或者过于模仿训练数据。我们可以借鉴其他机器学习模型中用于处理过拟合的技术。一种方法是数据增强，即通过创建现有示例的变体人工扩展训练数据。这迫使 LLM 学习底层模式，而不是记忆特定的短语。此外，还可以采用正则化技术，例如 Dropout。Dropout 在训练过程中随机停用神经元，防止模型过度依赖任何单一特征，从而促进更好的泛化能力。</p>
+</details>
+<p><strong>26. 缩放定律分析如何帮助优化 LLM 的设计？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>缩放定律分析提供了模型性能如何随参数、数据集大小和计算资源而变化的见解。通过研究这些关系，开发人员可以：</p>
+<ul>
+<li><strong>优化模型大小</strong>：确定增加参数数量的收益递减点，帮助在模型复杂性和性能之间取得平衡。</li>
+<li><strong>提高计算效率</strong>：缩放定律指导计算资源的分配，确保模型在与其大小相对应的最优数据量上进行训练。</li>
+<li><strong>最大化性能</strong>：了解缩放定律使开发人员能够微调架构、训练数据和计算分配，以在资源限制内实现最佳性能。
+缩放定律对于开发既高性能又计算高效的 LLM 至关重要。</li>
+</ul>
+</details>
+<p><strong>27. 大模型训练中需要监控哪些关键指标？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>1. Loss 曲线</strong>
+- <strong>训练 loss</strong>：应平滑下降，出现尖峰（spike）需立即排查；
+- <strong>验证 loss</strong>：与训练 loss 的差距反映过拟合程度；
+- <strong>困惑度（Perplexity）</strong>：$PPL = e^{\mathcal{L}}$，直观衡量语言模型质量。</p>
+<p><strong>2. 梯度范数（Gradient Norm）</strong></p>
+<p>$$
+	\|\mathbf{g}\|_2 = \sqrt{\sum_i g_i^2}
+$$</p>
+<p>梯度范数应在合理范围内波动，持续增大预示梯度爆炸，持续趋近于零则预示梯度消失或学习停滞。</p>
+<p><strong>3. 激活值分布</strong>
+- 各层激活值的均值与方差；
+- 出现大量饱和（激活值趋于极值）或全零（Dead Neuron）时，说明初始化或归一化存在问题；
+- 关注 Attention 权重分布，是否出现注意力坍塌（某些头退化为均匀分布）。</p>
+<p><strong>4. 学习率与优化器状态</strong>
+- 当前学习率是否按调度曲线正常变化；
+- Adam 的二阶矩 $v_t$ 异常增大说明某参数梯度方差极高。</p>
+<p><strong>5. 硬件与效率指标</strong>
+- GPU 利用率（MFU，Model FLOP Utilization）；
+- 显存占用、通信耗时（all-reduce 时间占比）；
+- 吞吐量（tokens/sec）是否稳定。</p>
+</details>
+<p><strong>28. 如何判断模型是否在有效训练？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>有效训练的信号：</strong>
+- 训练 loss 稳定下降，无长期平台期；
+- 验证 loss 同步下降，与训练 loss 差距可控；
+- 梯度范数在合理区间（如 $[0.1, 5.0]$）波动；
+- 下游抽样任务准确率随训练步数提升。</p>
+<p><strong>欠拟合信号的识别：</strong>
+- 训练 loss 和验证 loss 均居高不下，双双停止下降；
+- 模型生成内容重复、语义混乱；
+- 梯度范数极小（$< 10^{-3}$），参数几乎不更新；
+- 学习率过小或 warmup 未结束导致的前期停滞；
+- 数据质量差（大量噪声、重复数据）导致有效信号不足。</p>
+<p><strong>排查步骤：</strong>检查学习率调度 $\rightarrow$ 核查数据管道是否正常 $\rightarrow$ 验证模型初始化 $\rightarrow$ 小规模过拟合实验（能否在小数据集上 loss 降至极低）。</p>
+</details>
+<p><strong>29. 训练过程中如何做 Evaluation？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>1. Held-out Perplexity</strong></p>
+<p>从训练集中划出不参与训练的验证集，定期计算困惑度：</p>
+<p>$$
+	PPL_{val} = \exp\left(-\frac{1}{N}\sum_{i=1}^{N} \log P(x_i \mid x_{<i})\right)
+$$</p>
+<p>验证集应覆盖多个领域（代码、自然语言、数学等），分域报告 PPL 可诊断数据配比问题。</p>
+<p><strong>2. 下游任务抽样评估</strong>
+- 每隔固定步数（如 5000 步）在代表性 benchmark 上评估，如 MMLU、HellaSwag、ARC 等；
+- 采用 few-shot 方式（0-shot / 5-shot）避免引入微调偏差；
+- 仅抽取部分子集以控制评估耗时（如每个任务抽 200 样本）。</p>
+<p><strong>3. 生成质量人工抽样</strong></p>
+<p>定期对固定 prompt 集合做生成，人工或用强模型评分，捕捉 PPL 无法反映的退化现象（如重复、幻觉）。</p>
+</details>
+<p><strong>30. 如何通过日志和可视化工具诊断训练问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>常用工具：</strong>TensorBoard、Weights &amp; Biases（WandB）、MLflow。</p>
+<p><strong>关键实践：</strong>
+- <strong>标量面板</strong>：同屏对比 train loss、val loss、grad norm、lr，异常点一目了然；
+- <strong>直方图面板</strong>：每隔 N 步记录各层权重、梯度、激活值分布，观察分布漂移；
+- <strong>自定义 Alert</strong>：在 WandB 中设置 loss $>$ 阈值或 grad norm $>$ 阈值时触发报警；
+- <strong>step 与 token 双轴</strong>：横轴同时显示训练步数和已消耗 token 数，便于跨实验对比；
+- <strong>系统指标</strong>：GPU 利用率、显存、网络带宽同步上报，将训练效率与模型指标联动分析；
+- <strong>实验版本管理</strong>：记录每次实验的超参数、代码 commit hash，便于复现与对比。</p>
+<p>% =============================================</p>
+</details>
+<p><strong>31. 大规模训练中的硬件故障如何处理？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>大规模集群（数百至数千 GPU）训练时，硬件故障（GPU 宕机、网络中断、存储错误）是常态而非意外。</p>
+<p><strong>主要策略：</strong>
+- <strong>定期 Checkpoint</strong>：每隔固定步数保存完整训练状态，故障后回滚至最近健康点，典型间隔为 500$\sim$2000 步；
+- <strong>异步 Checkpoint</strong>：写盘与训练并行，避免阻塞 GPU（如 PyTorch 的 <code>async_save</code>）；
+- <strong>弹性训练（Elastic Training）</strong>：框架（如 PyTorch Elastic、Horovod）支持节点动态加入/退出，剩余节点可继续训练而无需重启整个任务；
+- <strong>自动重启</strong>：结合调度系统（SLURM、Kubernetes）配置健康检查与自动重提交，检测到进程异常退出后自动拉起并从最近 Checkpoint 恢复；
+- <strong>冗余通信拓扑</strong>：使用支持容错的 all-reduce 库（如 NCCL 的 <code>ncclCommAbort</code> + 重建机制）。</p>
+</details>
+<p><strong>32. 从 Checkpoint 恢复训练时需要注意哪些一致性问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>恢复训练时若状态不一致，轻则 loss 出现异常跳变，重则结果不可复现。需关注：</p>
+<ul>
+<li><strong>RNG 状态（随机数生成器）</strong>：必须恢复 CPU、CUDA、numpy、Python 各层的随机数种子状态，否则 dropout、数据增强等随机操作的序列发生偏移，影响可复现性；</li>
+<li><strong>数据偏移（Data Offset）</strong>：记录已消耗的数据集位置（文件索引 + 行偏移），恢复后从断点处继续读取，避免重复消耗或跳过数据；</li>
+<li><strong>优化器状态</strong>：AdamW 的一阶矩 $m_t$、二阶矩 $v_t$ 及当前步数 $t$ 必须完整恢复，缺失会导致自适应学习率重置，出现 loss 跳升；</li>
+<li><strong>学习率调度状态</strong>：调度器的当前步数需与模型步数严格对齐；</li>
+<li><strong>分布式一致性</strong>：ZeRO 分片下各卡保存各自的参数/优化器分片，恢复时需保证卡数与分片策略不变，或使用支持重分片的工具（如 DeepSpeed 的 <code>zero_to_fp32.py</code>）。</li>
+</ul>
+<p>% =============================================</p>
+</details>
+<p><strong>33. Continual Pretraining 与从头预训练的区别与注意事项？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>区别：</strong>
+- <strong>从头预训练</strong>：随机初始化参数，在全量混合数据上训练，需要消耗数万亿 token；
+- <strong>Continual Pretraining（CPT）</strong>：在已有预训练模型基础上，针对特定领域（如医疗、代码、中文）或更新知识继续训练，起点已具备通用能力，所需 token 量少得多（通常数十亿至数千亿）。</p>
+<p><strong>CPT 注意事项：</strong>
+- <strong>灾难性遗忘（Catastrophic Forgetting）</strong>：新数据占比过高会覆盖原有通用能力，需混入一定比例通用语料（如 10%$\sim$20%）进行"回放"；
+- <strong>学习率设置</strong>：应远小于从头训练时的峰值，通常取原峰值的 $1/10$，并配合短暂 warmup；
+- <strong>数据分布匹配</strong>：目标领域数据需与原训练数据格式一致（Tokenization 相同），避免分布跳变；
+- <strong>评估基线</strong>：CPT 前后需在通用 benchmark 和目标领域 benchmark 上双向评估，确认"得"与"失"的权衡。</p>
+</details>
+<p><strong>34. Long-context 预训练有哪些工程挑战？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>将上下文窗口从 4K 扩展至 128K 乃至更长，面临以下挑战：</p>
+<p><strong>1. 计算与显存</strong></p>
+<p>标准注意力计算复杂度为 $O(n^2)$，序列长度翻倍则注意力显存翻 4 倍。解决方案：
+- <strong>Flash Attention</strong>：IO 感知的分块注意力计算，显存从 $O(n^2)$ 降至 $O(n)$；
+- <strong>序列并行（Sequence Parallelism）</strong>：将长序列切分到多卡，配合 Ring Attention 实现跨卡注意力计算。</p>
+<p><strong>2. 位置编码外推</strong></p>
+<p>RoPE 在训练长度外的泛化能力有限，常用扩展方案：
+- <strong>Position Interpolation</strong>：将位置索引压缩至训练范围内，$pos' = pos \times \frac{L_{train}}{L_{target}}$；
+- <strong>YaRN</strong>：对不同频率分量采用不同缩放策略，效果优于线性插值；
+- <strong>LongRoPE</strong>：搜索非均匀缩放因子，最大程度保留短距离位置信息。</p>
+<p><strong>3. 训练数据</strong></p>
+<p>长文本语料稀缺，需专门收集书籍、长文档、代码仓库等，并设计合理的序列拼接与截断策略。</p>
+</details>
+<p><strong>35. 退火阶段（Annealing）数据配比调整策略？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>退火阶段指训练末期学习率快速衰减的阶段（通常为最后 5%$\sim$10% 的 token）。此阶段数据配比调整至关重要：</p>
+<ul>
+<li><strong>提高高质量数据比例</strong>：减少网页语料，增大书籍、论文、高质量问答数据的权重，让模型在收敛前"精炼"知识；</li>
+<li><strong>加入目标领域数据</strong>：若有特定下游方向，退火阶段混入相关数据可显著提升领域能力（成本远低于 CPT）；</li>
+<li><strong>减少噪声数据</strong>：过滤低质量、重复比例高的来源；</li>
+<li><strong>WSD 策略</strong>：Warmup-Stable-Decay 训练范式将退火阶段独立设计，便于在任意 stable 阶段 checkpoint 接入不同的退火数据配方，提升实验灵活性。</li>
+</ul>
+</details>
+<p><strong>36. 预训练数据的质量过滤策略有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>启发式规则过滤</strong>：<ul>
+<li>语言检测（去除非目标语言）；</li>
+<li>长度过滤（过短文本、仅含标点/数字的文本）；</li>
+<li>字符级质量指标（字母比例、特殊字符比例、行平均长度）；</li>
+<li>困惑度过滤：用小型语言模型对文本打分，过滤 PPL 极高（乱码）或极低（模板重复）的文本。</li>
+</ul>
+</li>
+<li><strong>模型打分</strong>：训练分类器（如基于 fastText 或小型 BERT）区分高质量文本（如维基百科）与低质量文本，过滤低分样本（CCNet、FineWeb 均采用此策略）；</li>
+<li><strong>内容安全过滤</strong>：去除色情、暴力、仇恨言论等有害内容；</li>
+<li><strong>个人信息过滤</strong>：正则匹配去除手机号、邮箱、身份证等 PII 信息。</li>
+</ul>
+</details>
+<p><strong>37. 如何进行数据去重？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>重复数据会导致模型记忆特定内容、降低数据多样性、虚报 token 消耗量。</p>
+<p><strong>1. 精确去重</strong>
+- 对文本计算 MD5/SHA 哈希，完全相同则删除；
+- 仅能处理完全重复，无法捕捉近似重复。</p>
+<p><strong>2. MinHash 近似去重</strong>
+- 将文本表示为 $n$-gram 集合，用 MinHash 签名近似估计 Jaccard 相似度：</p>
+<pre><code>$$
+    J(A, B) = \frac{|A \cap B|}{|A \cup B|} \approx \Pr[\min h(A) = \min h(B)]
+    $$
+</code></pre>
+<ul>
+<li>配合 LSH（局部敏感哈希）高效找出相似文档对，时间复杂度远低于两两比较；</li>
+<li>典型阈值：Jaccard $> 0.8$ 则视为重复，保留其一。</li>
+</ul>
+<p><strong>3. SimHash / 语义去重</strong>
+- SimHash 对词频向量做随机投影，生成定长二进制签名，汉明距离小则相似；
+- 语义去重：用嵌入模型计算文本向量，余弦相似度超过阈值则去重，计算成本最高但效果最好。</p>
+</details>
+<p><strong>38. 数据配比（Data Mixture）如何设计？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>数据配比直接影响模型的能力边界，设计原则：</p>
+<ul>
+<li><strong>基于下游目标</strong>：若目标为通用模型，需均衡覆盖自然语言、代码、数学、多语言；若目标为代码模型，代码数据比例可提升至 50%+；</li>
+<li><strong>经验配比参考</strong>：LLaMA 3 使用约 50% 通用网页 + 25% 代码 + 数学、多语言等；</li>
+<li><strong>Scaling Law 指导</strong>：在小模型上穷举配比方案，用验证集 PPL 或下游任务表现预测最优配比，再迁移至大模型（DoReMi、RegMix 等方法）；</li>
+<li><strong>动态配比</strong>：训练过程中根据各域 loss 下降速度动态调整权重，对收益下降的域减少采样。</li>
+</ul>
+</details>
+<p><strong>39. 训练数据的 Tokenization 策略如何选择？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>| |p{3.5cm}|p{3cm}|} |
+| --- |
+| <strong>方法</strong> |
+| BPE |
+| WordPiece |
+| SentencePiece |
+| Byte-level BPE |</p>
+<p><strong>选择建议：</strong>
+- 多语言大模型首选 <strong>SentencePiece + BPE</strong>（如 LLaMA、Qwen）；
+- 英文为主可选 <strong>Byte-level BPE</strong>（如 GPT-2/3/4）；
+- 词表大小通常在 32K$\sim$128K，更大词表提升压缩率但增加 Embedding 参数量。</p>
+</details>
+<p><strong>40. 数据顺序与 Curriculum Learning 对训练有何影响？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>数据顺序的影响：</strong>
+- 随机打乱是基础操作，避免模型过度拟合某一数据来源的顺序规律；
+- 同一文档内部保持顺序，不同文档间随机；
+- 数据 epoch 顺序不同会影响收敛路径，但最终效果差异通常较小。</p>
+<p><strong>Curriculum Learning（课程学习）：</strong>模拟人类由易到难的学习过程，按照样本难度递增安排训练顺序。</p>
+<ul>
+<li><strong>难度度量</strong>：PPL（用小模型打分）、文本长度、词汇复杂度等；</li>
+<li><strong>潜在收益</strong>：早期接触简单样本有助于稳定初始训练，加速收敛；</li>
+<li><strong>局限性</strong>：大规模预训练中收益不稳定，实现复杂度高；目前更多用于微调阶段而非预训练阶段；</li>
+<li><strong>隐式课程</strong>：退火阶段提高数据质量本质上也是一种由"粗"到"精"的课程策略。</li>
+</ul>
+</details>
+<p><strong>41. 大模型训练 OOM 问题：性能提升 trick</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>常见解决/缓解 OOM 的技巧：</p>
+<ol>
+<li><strong>混合精度训练（FP16/BF16）</strong>：减少激活值和梯度的显存占用。</li>
+<li><strong>梯度累积（Gradient Accumulation）</strong>：将大 batch size 拆分为多个小 micro-batch 顺序计算梯度并累加，模拟大 batch 训练。</li>
+<li><strong>梯度检查点/激活重计算</strong>：训练时不保存所有中间激活值，反向传播时重新计算，用计算时间换显存空间。</li>
+<li><strong>ZeRO 系列优化（DeepSpeed）</strong>：将优化器状态、梯度、参数分片到多个 GPU。</li>
+<li><strong>模型并行/张量并行/流水线并行</strong>：将模型本身切分到多张卡上。</li>
+<li><strong>CPU/NVMe Offload</strong>：将优化器状态、部分参数 offload 到 CPU 内存或磁盘。</li>
+<li><strong>使用更高效的 attention 实现（如 Flash Attention）</strong>：减少中间矩阵显存占用。</li>
+<li><strong>减小序列长度/batch size</strong>，或使用更高效的优化器（如 8-bit Adam）。</li>
+<li><strong>LoRA/QLoRA 等 PEFT 方法</strong>：大幅减少需要保存梯度和优化器状态的参数量。</li>
+</ol>
+</details>
+<p><strong>42. 大模型推理时，显存中有哪几部分数据？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>模型参数（Model Weights）</strong>：占用显存的主要部分，大小取决于参数量和精度。</li>
+<li><strong>KV Cache</strong>：自回归生成时缓存每一层每个 token 的 Key 和 Value 向量。大小与层数、batch_size、序列长度、head 数、head_dim 成正比，是推理阶段增长最快的部分。</li>
+<li><strong>激活值（Activations）</strong>：当前正在计算的中间结果，推理时通常只需保留当前 token 的激活。</li>
+<li><strong>临时缓冲区/中间计算结果</strong>：如 attention score 矩阵、softmax 中间结果等。</li>
+<li><strong>调度/碎片化开销</strong>：如 vLLM 中的 PagedAttention 块管理元数据等。</li>
+</ol>
+<p>推理阶段显存需求远小于训练阶段，主要矛盾集中在<strong>模型参数 + KV Cache</strong>。</p>
+</details>
+<p><strong>43. 模型训练和推理时各占用多少显存？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>训练阶段（以全量微调、Adam 优化器为例，FP16 混合精度）</strong>：
+- <strong>模型参数</strong>：FP16 约 2 bytes $\times$ 参数量；FP32 主权重副本再加 4 bytes $\times$ 参数量。
+- <strong>梯度</strong>：约 2 bytes $\times$ 参数量（FP16）。
+- <strong>优化器状态（Adam）</strong>：一阶动量 + 二阶动量（FP32），约 8 bytes $\times$ 参数量。
+- <strong>激活值</strong>：与 batch size、序列长度、层数成正比，可通过梯度检查点压缩。</p>
+<p>粗略估算：每个参数约需 16-18 bytes，7B 模型约需 110-130GB 显存（不含激活值）。</p>
+<p><strong>推理阶段</strong>：仅需模型参数（如 FP16 约 2 bytes $\times$ 参数量）+ KV Cache + 少量激活值，7B 模型 FP16 推理基础约 14GB + KV Cache。</p>
+</details>
+<p><strong>44. 什么是混合精度训练？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>混合精度训练</strong>指在训练过程中<strong>同时使用低精度（FP16/BF16）和高精度（FP32）</strong>数据类型，以在保持训练数值稳定性的同时大幅降低显存占用并加速计算。</p>
+<p>典型实现方式：
+- <strong>前向和反向传播</strong>：使用 FP16/BF16 进行。
+- <strong>主权重副本</strong>：保留 FP32 精度的参数副本用于参数更新。
+- <strong>损失缩放（Loss Scaling）</strong>：将损失值乘以较大的缩放因子，使梯度数值范围落在 FP16 可表示范围内。</p>
+<p><strong>FP16 vs BF16</strong>：FP16 精度更高但动态范围较小，需要损失缩放；BF16 与 FP32 指数位宽度相同，数值更稳定，通常无需损失缩放，是目前大模型训练中更常用的选择。</p>
+</details>
+<p><strong>45. 常用优化器介绍</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>SGD / SGD with Momentum</strong>：最基础的优化器，大模型训练中较少单独使用。</li>
+<li><strong>Adagrad</strong>：为每个参数维护历史梯度平方和，自适应调整学习率，但学习率过早趋近于 0。</li>
+<li><strong>RMSProp</strong>：用梯度平方的指数移动平均代替累加和，避免学习率过快衰减。</li>
+<li><strong>Adam</strong>：结合 Momentum 和 RMSProp，目前是最常用的优化器，超参数通常为 $\beta_1$=0.9, $\beta_2$=0.95。</li>
+<li><strong>AdamW</strong>：将权重衰减与梯度更新解耦，目前是 LLM 训练的事实标准优化器。</li>
+<li><strong>Lion</strong>：只需维护一份动量状态，更新方向基于动量的符号，显存占用更低。</li>
+<li><strong>Adafactor</strong>：通过对二阶动量矩阵做低秩分解来减少显存占用，常用于超大规模模型训练。</li>
+</ol>
+</details>
+<p><strong>46. 常见优化器在训练时占用显存大小</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>以参数量为 N、FP32 为基准，优化器状态的显存占用（不含参数本身和梯度）：</p>
+<ul>
+<li><strong>SGD（无 momentum）</strong>：0（不需要额外状态）。</li>
+<li><strong>SGD with Momentum</strong>：约 4N bytes。</li>
+<li><strong>Adam / AdamW</strong>：一阶动量 + 二阶动量，约 8N bytes，即每个参数额外需要 8 bytes。</li>
+<li><strong>Adafactor</strong>：通过对二阶动量做行列分解，显存占用远小于 Adam。</li>
+<li><strong>Lion</strong>：只需 1 份动量状态，约 4N bytes，是 Adam 的一半。</li>
+</ul>
+<p>使用 AdamW + 混合精度时，每个参数总显存开销 $\approx$ 2(FP16参数) + 2(FP16梯度) + 4(FP32参数副本) + 8(Adam状态) = 16 bytes。</p>
+</details>
+<p><strong>47. 大模型训练模式和推理模式的主要流程和区别是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>训练模式</strong>：采用教师强制（Teacher Forcing），真实目标序列的前一个 token 作为解码器当前时间步的输入。使用遮罩机制确保每个时间步只能看到之前的 token。</p>
+<p><strong>推理模式</strong>：自回归生成，解码器每一步生成一个 token，并将其反馈为下一个时间步的输入，一直到生成结束标志或达到最大长度。</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

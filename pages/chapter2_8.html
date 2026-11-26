@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.8 上下文加载与去重 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter2_1.html">第2章</a><a class="sep"></a><a href="../#" class="active">2.8</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter2_1.html"><span>2.1 高质量提示设计基础</span><span class="cnt">16</span></a></li><li><a href="chapter2_2.html"><span>2.2 上下文窗口管理与预算分配</span><span class="cnt">23</span></a></li><li><a href="chapter2_3.html"><span>2.3 少样本提示与ICL基础</span><span class="cnt">16</span></a></li><li><a href="chapter2_4.html"><span>2.4 ICL示例选择、顺序与格式</span><span class="cnt">24</span></a></li><li><a href="chapter2_5.html"><span>2.5 ICL机理、理论与优化策略</span><span class="cnt">33</span></a></li><li><a href="chapter2_6.html"><span>2.6 链式思考CoT与推理增强</span><span class="cnt">18</span></a></li><li><a href="chapter2_7.html"><span>2.7 滚动摘要与结构化状态</span><span class="cnt">20</span></a></li><li><a href="chapter2_8.html" class="active"><span>2.8 上下文加载与去重</span><span class="cnt">20</span></a></li><li><a href="chapter2_9.html"><span>2.9 Prompt Caching与上下文工程</span><span class="cnt">20</span></a></li><li><a href="chapter2_10.html"><span>2.10 Prompt Injection与安全防护</span><span class="cnt">22</span></a></li><li><a href="chapter2_11.html"><span>2.11 Prompt评估与AB测试</span><span class="cnt">37</span></a></li><li><a href="chapter2_12.html"><span>2.12 自动Prompt优化APE DSPy</span><span class="cnt">20</span></a></li><li><a href="chapter2_13.html"><span>2.13 各场景Prompt设计</span><span class="cnt">59</span></a></li><li><a href="chapter2_14.html"><span>2.14 Prompt Engineering进阶技巧</span><span class="cnt">22</span></a></li><li><a href="chapter2_15.html"><span>2.15 Prompt Engineering安全与鲁棒性</span><span class="cnt">15</span></a></li><li><a href="chapter2_16.html"><span>2.16 上下文工程多组件集成与Agent应用</span><span class="cnt">36</span></a></li><li><a href="chapter2_17.html"><span>2.17 评估监控MLOps与持续优化</span><span class="cnt">8</span></a></li><li><a href="chapter2_18.html"><span>2.18 综合开放题系统设计与工程权衡</span><span class="cnt">17</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 2 章 · Prompt & Context Engineering</div>
+      <h1>2.8&nbsp; 上下文加载与去重</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">20 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 上下文（Context）在 LLM 中的作用？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>上下文是每次向 LLM 发送请求时附带的所有文本内容，是模型"感知世界"的唯一信息来源。具体而言，上下文通常由以下几个部分构成：</p>
+<ul>
+<li><strong>System Prompt</strong>：定义模型的角色、行为准则、输出格式等全局指令</li>
+<li><strong>历史对话</strong>：多轮对话中已发生的 user/assistant 消息序列</li>
+<li><strong>检索文档</strong>：通过 RAG 等机制动态注入的外部知识片段</li>
+<li><strong>工具定义</strong>：描述模型可调用工具的 schema（函数名、参数、返回值格式）</li>
+<li><strong>结构化状态</strong>：Agent 场景中的任务状态、中间结果等</li>
+</ul>
+<p>模型在生成每一个 token 时，都基于整个上下文进行注意力计算，因此上下文的质量直接决定输出质量。上下文工程（Context Engineering）的核心目标是：<strong>在有限的 token 预算内，最大化上下文的信息密度和相关性</strong>。</p>
+<p>一个常见的误区是"上下文越长越好"。实际上，冗余、无关的上下文不仅浪费 token 预算，还会分散模型注意力，导致关键信息被"稀释"，反而降低输出质量。因此，如何精心设计、动态裁剪上下文，是构建高质量 LLM 应用的核心工程挑战。</p>
+</details>
+<p><strong>2. 什么是 JIT（Just-In-Time）上下文加载？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>JIT 上下文加载（Just-In-Time Context Loading）是一种"按需、即时"地将信息注入上下文的策略，而非在请求开始前将所有可能用到的信息预先全部加载进 prompt。</p>
+<p>这一概念类比于软件工程中的<strong>懒加载（Lazy Loading）</strong>：不在初始化时加载所有资源，而是在真正需要某段资源时才将其引入。具体到 LLM 场景：</p>
+<ul>
+<li><strong>传统预加载</strong>：将完整的产品手册、用户历史、知识库全部塞入 prompt，不管当前 query 是否用得上</li>
+<li><strong>JIT 加载</strong>：先理解用户意图，再精准检索当前 query 所需的那几段内容，只注入这些内容</li>
+</ul>
+<p>JIT 的核心思想是：<strong>信息在被需要的那一刻才出现在上下文中</strong>。这样既节省了 token，又避免了无关信息对模型的干扰，是构建大规模、高效 LLM 应用的重要工程范式。</p>
+<p><img alt="MMR (最大边界相关性) 检索重排机制示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_mmr_concept.png" /></p>
+</details>
+<p><strong>3. JIT 上下文加载和预加载（Eager Loading）各有什么优缺点？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<table>
+<thead>
+<tr>
+<th><strong>方式</strong></th>
+<th><strong>优点</strong></th>
+<th><strong>缺点</strong> \ \hline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预加载</td>
+<td>实现简单，延迟低</td>
+<td>token 浪费，无关信息干扰模型 \ \hline</td>
+</tr>
+<tr>
+<td>JIT 加载</td>
+<td>token 高效，减少干扰</td>
+<td>实现复杂，可能引入检索延迟 \ \hline</td>
+</tr>
+</tbody>
+</table>
+<p>具体展开：</p>
+<h4>预加载的适用场景与局限</h4>
+<p>预加载适合知识库小且内容固定的场景（如只有几十条 FAQ），此时将全部内容注入 prompt 代价可接受，且避免了检索环节可能出错的风险。但当知识库规模扩大到数万乃至数百万条时，预加载变得不可行——不仅 token 成本爆炸，模型在海量无关内容中提取关键信息的能力也会显著下降（即"Lost in the Middle"问题）。</p>
+<h4>JIT 加载的核心收益</h4>
+<p>JIT 方案在大规模场景下优势明显：每次请求只注入与当前 query 高度相关的少量片段（通常 Top-3 至 Top-10），既降低了 token 消耗，又让模型的注意力高度集中于相关内容。代价是需要引入检索模块（向量数据库、BM25 索引等），并承担额外的检索延迟（通常 50--300ms）。</p>
+<p>对于知识库超大、但每次只需少量信息的场景（如企业知识库问答、客服机器人），JIT 明显优于预加载。</p>
+</details>
+<p><strong>4. JIT 上下文加载有哪些常见实现方式？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li>
+<p><strong>RAG（检索增强生成）</strong>：最主流的 JIT 实现方式。对用户 query 做向量检索（或混合检索），从知识库中取 Top-K 相关片段注入上下文。检索质量直接决定 JIT 效果，因此 embedding 模型的选择和索引构建至关重要。</p>
+</li>
+<li>
+<p><strong>Tool Call 按需拉取</strong>：让模型通过工具调用主动请求信息（如查数据库、读文件、调 API）。模型自己决定需要哪些信息、何时获取，灵活性最高，但依赖模型的工具调用能力，且每次工具调用引入一次额外的网络/计算延迟。</p>
+</li>
+<li>
+<p><strong>意图路由（Intent Routing）</strong>：根据对用户意图的分类，动态决定注入哪个 system prompt 模块。例如，识别出用户问题属于"退款问题"时，才将退款政策模块注入 prompt；若属于"物流查询"，则注入物流模块。避免了将所有业务规则全量注入的浪费。</p>
+</li>
+<li>
+<p><strong>延迟加载文档（Lazy Document Loading）</strong>：将长文档拆分为固定大小的块（chunk），建立索引。检索时只召回命中的块，而非注入整篇文档。这是处理超长文档（如技术手册、合同文本）时的标准做法。</p>
+</li>
+</ol>
+<p>以上方式可以组合使用。例如，一个成熟的 Agent 系统可能同时使用 RAG 做知识检索、意图路由做 system prompt 动态组装、tool call 做实时数据拉取。</p>
+</details>
+<p><strong>5. 什么是上下文去重（Context Deduplication）？为什么需要它？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>上下文去重是指在构建 prompt 时，检测并移除重复或高度相似的内容片段，确保注入模型的每一段内容都提供增量信息价值。</p>
+<h4>为什么需要去重？</h4>
+<ul>
+<li>
+<p><strong>RAG 场景下的多次命中</strong>：同一段文本可能被多个不同 query 同时检索到（如一段核心政策描述在多个问题下都高度相关），不去重会导致该片段在上下文中重复出现。</p>
+</li>
+<li>
+<p><strong>多轮对话中的内容累积</strong>：assistant 在上一轮的回复内容，有时会被下一轮重新注入（如某些框架将全部历史消息序列化后重新传入），导致相同信息反复出现。</p>
+</li>
+<li>
+<p><strong>Token 浪费</strong>：重复内容直接占用宝贵的 token 预算，但不提供任何额外信息。在 128k token 的上下文窗口中，10% 的重复即意味着浪费约 12k token。</p>
+</li>
+<li>
+<p><strong>模型注意力偏差</strong>：Transformer 的注意力机制对频繁出现的内容会分配更高权重。重复内容会人为放大该部分的影响，使模型输出向重复内容偏移，破坏生成的平衡性。</p>
+</li>
+</ul>
+</details>
+<p><strong>6. 上下文去重有哪些常见策略？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li>
+<p><strong>精确去重（哈希匹配）</strong>：对每个文本片段计算 MD5 或 SHA-256 哈希值，维护一个已有片段的哈希集合。每次加入新片段前查集合，若命中则直接丢弃。计算成本极低（O(1) 查找），适合处理完全相同的重复片段（如同一篇文档被检索两次）。</p>
+</li>
+<li>
+<p><strong>语义去重（向量相似度）</strong>：对片段计算 embedding 向量，通过余弦相似度判断语义相似程度。相似度超过阈值（如 0.95）的片段视为语义重复，保留相关性更高的一个。能处理"表述不同但含义相同"的情况，但计算成本高于哈希去重。</p>
+</li>
+<li>
+<p><strong>段落合并</strong>：对来自同一文档的相邻片段，检测其是否在原文中连续（通过位置索引判断），若连续则合并为一个完整段落，避免碎片化重复和边界信息丢失。</p>
+</li>
+<li>
+<p><strong>对话级去重</strong>：在多轮对话场景中，检测当前轮次注入的内容是否与历史消息高度重叠。例如，若用户在新消息中引用了 assistant 上一轮的完整回复，则无需再次注入该历史消息。</p>
+</li>
+</ol>
+<p>实践中，通常将精确去重作为第一道过滤（成本低、效果好），再对剩余片段做语义去重，形成两级去重流水线。</p>
+</details>
+<p><strong>7. RAG 中如何判断两个检索片段是否"语义重复"？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>语义重复判断的核心是向量相似度计算。实践中采用<strong>贪心去重</strong>流程：</p>
+<pre><code>from sklearn.metrics.pairwise import cosine_similarity
+
+def is_duplicate(emb1, emb2, threshold=0.95):
+sim = cosine_similarity([emb1], [emb2])[0][0]
+return sim &gt; threshold
+
+def greedy_dedup(chunks, embeddings, threshold=0.95):
+selected = []
+selected_embs = []
+for chunk, emb in zip(chunks, embeddings):
+if all(not is_duplicate(emb, s_emb, threshold)
+for s_emb in selected_embs):
+selected.append(chunk)
+selected_embs.append(emb)
+return selected
+</code></pre>
+<p>具体流程：将检索结果按相关性得分降序排列，依次遍历每个片段，加入前检查它与已选集合中所有片段的最大余弦相似度，超过阈值则跳过。这保证了最终选入上下文的片段集合中，任意两个片段之间的语义相似度均低于阈值。</p>
+<p>阈值的选择需根据场景调整：
+- <strong>0.95 以上</strong>：只去除几乎完全相同的片段，保留细微差异
+- <strong>0.85--0.95</strong>：去除高度相似的片段，适合一般 RAG 场景
+- <strong>0.85 以下</strong>：激进去重，可能损失有价值的补充信息，慎用</p>
+</details>
+<p><strong>8. MMR（Maximal Marginal Relevance）是什么？它如何解决去重问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>MMR 是一种在检索结果中同时平衡"相关性"和"多样性"的经典算法，每次从候选集中选取得分最高的片段加入结果集：</p>
+<pre><code>MMR(d) = λ · sim(d, query) - (1-λ) · max sim(d, already_selected)
+</code></pre>
+<ul>
+<li><strong>第一项</strong> $\lambda \cdot sim(d, query)$：片段与原始 query 的相关性，越高越好</li>
+<li><strong>第二项</strong> $(1-\lambda) \cdot \max sim(d, already_selected)$：片段与已选集合中最相似片段的相似度，作为惩罚项，越高代表越重复，得分越低</li>
+<li><strong>$\lambda$ 参数</strong>：控制两者权重的平衡旋钮。$\lambda=1$ 退化为纯相关性排序（不去重）；$\lambda=0$ 退化为纯多样性选择（不考虑相关性）；实践中通常取 $\lambda \in [0.5, 0.7]$</li>
+</ul>
+<p>相较于简单的贪心去重，MMR 的优势在于：去重的同时保留了多样性——不是简单丢弃相似片段，而是通过得分权衡，在相关性损失最小的前提下最大化内容多样性。例如，同一话题的两篇文章，如果一篇侧重优点、一篇侧重缺点，MMR 会倾向于同时保留两者，而非仅因相似度高就丢弃其中一篇。</p>
+</details>
+<p><strong>9. JIT 加载中，如何决定"什么时候"触发上下文加载？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>触发时机的选择直接影响系统的延迟和检索质量，常见策略如下：</p>
+<ul>
+<li>
+<p><strong>每次请求前触发</strong>：最简单直接的策略，每轮对话开始时都执行一次检索，将结果注入本轮上下文。实现无状态、易于维护，适合信息更新频繁或 query 变化大的场景。缺点是每轮都有检索开销。</p>
+</li>
+<li>
+<p><strong>意图变化时触发</strong>：通过意图分类器或话题相似度检测，判断用户当前 query 的话题是否相对上一轮发生了显著变化。若话题连贯（如连续追问同一问题），则复用上一轮的检索结果；若话题切换，才重新触发检索。能有效减少重复检索开销。</p>
+</li>
+<li>
+<p><strong>模型主动触发（Tool Call）</strong>：将检索能力封装为工具，让模型在生成过程中自主判断何时需要补充信息，通过工具调用主动拉取。灵活性最高，但对模型的工具调用能力要求较高，且可能引入多轮工具调用的累积延迟。</p>
+</li>
+<li>
+<p><strong>置信度触发</strong>：对模型输出进行置信度评估（如通过自我评分或不确定性检测），若模型判断自身知识不足以回答当前问题，则触发补充检索并重新生成。适合对准确性要求极高的场景（如医疗、法律），但实现复杂且会增加整体响应时间。</p>
+</li>
+</ul>
+<p>生产中最常用的是"每次请求前 RAG 检索"，结合<strong>查询缓存</strong>（对相同或相似 query 的检索结果缓存一定时间）来避免重复检索，兼顾实时性和效率。</p>
+</details>
+<p><strong>10. 上下文去重后，如何处理被去除片段中可能包含的独特信息？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>去重并非简单地"丢弃相似内容"，需要防止有价值的独特信息随之流失：</p>
+<ol>
+<li>
+<p><strong>信息差异提取</strong>：在判定两个片段为重复后，不直接丢弃，而是对比两者内容，提取差异部分（如不同的数据、不同的日期、补充的细节），将差异内容以简洁形式追加到保留片段之后。</p>
+</li>
+<li>
+<p><strong>元数据独立保留</strong>：即使两个片段正文内容高度相似，其元数据（来源、作者、发布时间、版本号）可能不同且有价值。去重时保留所有来源的元数据引用，使模型可以感知信息的多源性。</p>
+</li>
+<li>
+<p><strong>场景自适应阈值</strong>：对高风险场景（医疗诊断、法律条款、金融合规）将相似度阈值调高至 0.99，只去除几乎完全相同的内容，最大限度保留可能存在细微差异的片段；对低风险场景（通用知识问答）可使用较低阈值（0.85--0.90）以节省 token。</p>
+</li>
+<li>
+<p><strong>软去重（降权而非丢弃）</strong>：不完全丢弃高相似度片段，而是降低其在排序中的权重，使其在预算充足时仍能被纳入上下文，预算不足时才被优先裁剪。这是一种更温和的去重策略，在信息完整性和 token 效率之间取得平衡。</p>
+</li>
+</ol>
+</details>
+<p><strong>11. 在 Agent 场景中，JIT 上下文加载如何与工具调用结合？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在 Agent 架构中，工具调用天然是 JIT 加载的最佳载体——模型在推理过程中动态决定需要哪些信息，并主动发起工具调用来获取：</p>
+<pre><code>User: 帮我分析最近三个月的销售数据，找出下滑最快的品类
+
+Agent Thought: 需要先获取销售数据，再进行统计分析
+Action: query_database(table=&quot;sales&quot;, date_range=&quot;last_3_months&quot;,
+group_by=&quot;category&quot;)
+Observation: [返回各品类销售数据]
+
+Agent Thought: 需要计算各品类环比变化率
+Action: calculate_trend(data=..., metric=&quot;mom_growth_rate&quot;)
+Observation: [返回趋势分析结果]
+
+Agent Final Answer: 根据数据，下滑最快的品类是...
+</code></pre>
+<p>这一模式的核心优势在于：
+- <strong>精准按需</strong>：模型只拉取当前推理步骤真正需要的数据，而非预先加载整个数据库
+- <strong>动态上下文构建</strong>：每次工具调用的返回结果动态追加到上下文，形成推理链，支持多步骤复杂任务
+- <strong>外部系统集成</strong>：通过工具调用，JIT 加载的信息来源可以扩展到任意外部系统（数据库、API、文件系统），而不局限于预构建的向量索引</p>
+<p>工程实现时需注意：多次工具调用的累积延迟可能显著，应对频繁访问的工具结果做本地缓存，并设置最大工具调用次数限制，防止推理陷入无限循环。</p>
+</details>
+<p><strong>12. 如何衡量 JIT 加载的效果？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>完整的 JIT 效果评估体系应涵盖效率、质量、可靠性三个维度：</p>
+<ul>
+<li>
+<p><strong>Token 节省率</strong>：$\frac{预加载 token 数 - JIT token 数}{预加载 token 数}$，直接衡量 JIT 的资源效率，通常期望达到 50%--80%</p>
+</li>
+<li>
+<p><strong>检索延迟</strong>：JIT 引入的额外检索时间，关注 P50（中位数延迟）和 P95（长尾延迟）。P95 延迟过高会影响用户体验，通常期望 P95 &lt; 500ms</p>
+</li>
+<li>
+<p><strong>任务准确率</strong>：与预加载方案对比，在相同测试集上的回答准确率。JIT 方案的准确率不应显著低于预加载（通常允许 ±2% 以内的波动）</p>
+</li>
+<li>
+<p><strong>召回率（Recall）</strong>：JIT 方案是否遗漏了任务所需的关键信息。可通过构造"关键信息必须来自特定文档"的测试案例，检验检索模块是否成功召回</p>
+</li>
+<li>
+<p><strong>上下文利用率</strong>：注入的上下文中，实际被模型引用（可通过引用来源追踪或注意力权重分析）的比例。利用率低说明检索精度不足，注入了过多无关内容</p>
+</li>
+</ul>
+</details>
+<p><strong>13. 上下文窗口利用率低是什么原因？如何通过 JIT 和去重解决？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<h4>低利用率的根本原因</h4>
+<ul>
+<li><strong>无关内容注入</strong>：检索精度不足，召回了大量与 query 相关性低的文档片段</li>
+<li><strong>重复内容堆积</strong>：多次检索命中同一片段，或历史对话中相同信息反复出现</li>
+<li><strong>System Prompt 臃肿</strong>：将所有业务规则、边界情况都写入静态 system prompt，而大多数规则在当前 query 下并不需要</li>
+<li><strong>粗粒度文档切分</strong>：检索单元（chunk）过大，命中一个 chunk 但只有其中一小段与 query 相关，其余内容都是"搭便车"的冗余</li>
+</ul>
+<h4>解决方案</h4>
+<ul>
+<li>
+<p><strong>JIT 精准检索</strong>：优化 embedding 模型和检索策略，提高召回片段的相关性，从根源减少无关内容注入</p>
+</li>
+<li>
+<p><strong>去重流水线</strong>：引入哈希去重 + 语义去重两级过滤，清除冗余内容，让每个 token 都承载独特信息</p>
+</li>
+<li>
+<p><strong>模块化 System Prompt</strong>：将 system prompt 拆分为多个功能模块，根据意图路由动态组装，每次只注入当前 query 需要的模块</p>
+</li>
+<li>
+<p><strong>内容压缩</strong>：对长文档先做摘要，用摘要替代原始全文注入。若模型判断摘要信息不够，再通过 tool call 拉取原文特定段落</p>
+</li>
+<li>
+<p><strong>细粒度切分</strong>：将文档切分粒度调小（如 256 token 每块），配合句子级别的 embedding，提高检索的精准度，减少"搭便车"内容</p>
+</li>
+</ul>
+</details>
+<p><strong>14. 如何防止 JIT 检索引入的上下文与对话历史产生矛盾？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>JIT 检索可能引入过时或与用户陈述不一致的文档，需要系统性的矛盾预防和处理机制：</p>
+<ol>
+<li>
+<p><strong>文档时效过滤</strong>：在检索阶段加入时间维度的过滤条件，优先召回最新版本的文档（如"只检索 30 天内更新的内容"），从源头避免过时信息进入上下文。</p>
+</li>
+<li>
+<p><strong>优先级声明</strong>：在 system prompt 中明确信息优先级规则，例如："若检索到的参考文档与用户在本次对话中明确陈述的事实存在冲突，以用户陈述为准；若文档内部存在版本冲突，以发布时间最新的为准。"</p>
+</li>
+<li>
+<p><strong>显式来源标注</strong>：在注入每个检索片段时，附带来源信息和更新时间（如"[来源：产品手册 v2.3，更新于 2024-11]"），让模型在生成时能感知信息的时效性，并在必要时向用户说明文档可能过时。</p>
+</li>
+<li>
+<p><strong>注入前一致性校验</strong>：在将检索结果注入上下文前，通过规则或轻量级模型快速检查其与当前对话历史是否存在明显矛盾（如数值冲突、事实对立）。若检测到矛盾，优先提示用户确认，而非直接注入可能误导模型的冲突信息。</p>
+</li>
+</ol>
+</details>
+<p><strong>15. 大规模 RAG 系统中，上下文去重的性能瓶颈在哪里？如何优化？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<h4>性能瓶颈</h4>
+<p>语义去重的核心瓶颈在于相似度计算的复杂度：对 $n$ 个候选片段做两两相似度比较，复杂度为 $O(n^2)$。当每次请求的候选片段数较少（如 Top-20）时影响不大，但在离线去重整个语料库（数百万片段）时，$O(n^2)$ 复杂度完全不可行。此外，为每个片段计算 embedding 本身也有一定的推理成本。</p>
+<h4>优化方案</h4>
+<ul>
+<li>
+<p><strong>局部敏感哈希（LSH，Locality Sensitive Hashing）</strong>：将高维 embedding 向量通过哈希函数映射到低维桶（bucket），相似向量大概率落入同一桶。只对同桶内的片段做精确相似度计算，将整体复杂度从 $O(n^2)$ 降至接近 $O(n)$，以少量精度损失换取数量级的性能提升。</p>
+</li>
+<li>
+<p><strong>离线预聚类去重</strong>：在构建知识库时（离线阶段）对全量语料做聚类，将语义相近的文档归入同一簇，并在簇内提前完成去重。在线检索时，直接从已去重的语料库中召回结果，无需在线去重，彻底消除在线去重开销。</p>
+</li>
+<li>
+<p><strong>两级过滤流水线</strong>：先用哈希精确去重（$O(1)$ 查找，成本极低）处理完全相同的片段，再对通过精确去重的片段子集做语义去重。由于精确重复通常占比较高，第二级语义去重的候选集规模大幅缩小，整体耗时显著降低。</p>
+</li>
+<li>
+<p><strong>在线去重候选集限制</strong>：在实时 RAG 请求中，只对 Top-K 检索结果（如 Top-20）做语义去重，而不是对全量索引做去重。Top-20 的两两比较只有 190 次，完全可以在毫秒级完成，不会成为性能瓶颈。</p>
+</li>
+</ul>
+</details>
+<p><strong>16. JIT 加载失败（检索到无关内容）时，模型应该如何表现？如何设计兜底机制？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<h4>失败场景的识别</h4>
+<p>检索失败通常表现为：向量检索返回的 Top-K 结果与 query 的相关性得分均低于预设阈值（如余弦相似度 &lt; 0.6），说明知识库中不存在与当前 query 匹配的内容。</p>
+<h4>兜底机制设计</h4>
+<ol>
+<li>
+<p><strong>相关性阈值过滤</strong>：为每个检索片段设定最低相关性准入门槛，低于阈值的片段一律不注入上下文，宁缺毋滥。这避免了"注入无关内容反而误导模型"的情况，比强行注入低质量内容更好。</p>
+</li>
+<li>
+<p><strong>模型行为显式声明</strong>：在 system prompt 中预先声明检索失败时的行为准则，例如："若提供的参考资料不足以支撑回答，请直接告知用户'暂无相关资料'，不要基于参考资料之外的内容编造答案。"这将兜底行为内化为模型的指令遵循，而非依赖模型自发判断。</p>
+</li>
+<li>
+<p><strong>多路检索提升召回</strong>：同时使用<strong>关键词检索（BM25）</strong>和<strong>向量语义检索</strong>两条并行检索通道，取两者结果的并集后再做去重和相关性过滤。两者互补：BM25 擅长精确关键词匹配（应对专有名词、代码等），向量检索擅长语义理解（应对同义词、泛化表达），混合召回能显著降低检索失败率。</p>
+</li>
+<li>
+<p><strong>优雅降级策略</strong>：当检索确实失败且无法召回有效内容时，系统回退到模型自身参数知识进行回答，并在回复中明确标注："未找到相关文档，以下回答基于模型通用知识，请注意核实。"这保证了系统在知识库缺失的边界情况下仍能提供有价值的响应，而不是直接报错或返回空回复。</p>
+</li>
+</ol>
+</details>
+<p><strong>17. 如何设计一个"上下文预算分配"系统，合理分配 JIT 加载的 token 配额？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>上下文预算分配是将有限的 token 窗口按优先级和用途进行精细化管理的工程系统。以 128k token 窗口为例：</p>
+<pre><code>总预算：128k tokens
+├── System Prompt：固定 2k（角色定义、行为准则、格式规范）
+├── 对话历史：动态，最多 20k（滚动摘要管理，超出时压缩早期历史）
+├── 检索文档：动态，最多 60k（JIT 分配）
+│   ├── 核心相关片段：40k（高优先级，直接回答 query 所需）
+│   └── 补充上下文：20k（低优先级，背景知识，预算不足时舍弃）
+├── 结构化状态：固定 1k（Agent 任务状态、变量等）
+└── 输出预留：45k（为模型生成留足空间）
+</code></pre>
+<h4>实现要点</h4>
+<ul>
+<li>
+<p><strong>优先级顺序填充</strong>：按 System Prompt $\to$ 结构化状态 $\to$ 对话历史 $\to$ 核心检索片段 $\to$ 补充上下文的顺序依次填充，超出总预算时从最低优先级开始裁剪</p>
+</li>
+<li>
+<p><strong>对话历史滚动压缩</strong>：当历史消息超出分配配额时，对早期历史做递进式摘要（Progressive Summarization）：先将最早的 N 轮压缩为一段摘要，释放 token 空间用于新消息</p>
+</li>
+<li>
+<p><strong>动态预算调整</strong>：根据任务类型动态调整各模块配额。例如，分析型任务需要更多检索文档空间；创作型任务输出更长，需要为生成预留更多 token</p>
+</li>
+<li>
+<p><strong>预算感知检索</strong>：在 JIT 检索阶段即感知当前剩余预算，动态调整召回片段数量（如当前可用 token 为 30k 时，只召回约 30k token 的内容，而非固定 Top-K 再截断）</p>
+</li>
+</ul>
+</details>
+<p><strong>18. 上下文去重与信息多样性之间如何平衡？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>去重过激会损失多角度信息，去重不足则浪费 token，平衡两者需要细粒度的策略设计：</p>
+<ul>
+<li>
+<p><strong>分层去重策略</strong>：对<strong>同一来源</strong>的内容使用严格阈值（如 0.90），重点避免同一文档被多次注入；对<strong>不同来源</strong>的内容使用宽松阈值（如 0.97），保留不同作者、不同机构对同一话题的差异视角。</p>
+</li>
+<li>
+<p><strong>观点多样性保护</strong>：对于意见类、评价类内容，在相似度计算之外引入情感/立场分析。即使两篇文章文本相似度较高（如都在讨论某项政策），若情感倾向或核心立场不同（一篇支持、一篇反对），则强制保留两者，不触发去重。</p>
+</li>
+<li>
+<p><strong>主题覆盖完整性校验</strong>：去重完成后，对最终入选片段做主题覆盖检查——提取原始 Top-K 结果的主要话题簇，验证去重后的结果集是否仍覆盖所有话题簇。若某个话题簇的内容被全部去重移除，则从该簇中强制保留相关性最高的一个片段。</p>
+</li>
+<li>
+<p><strong>用户可控去重强度</strong>：对外暴露 <code>dedup_threshold</code> 参数，允许调用方根据具体业务场景调整去重激进程度。高准确性场景（如医疗、法律）可设置较高阈值（保留更多内容），高效率场景（如通用问答）可设置较低阈值（激进去重）。</p>
+</li>
+</ul>
+</details>
+<p><strong>19. 流式输出（Streaming）场景下，JIT 上下文加载如何处理？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>流式输出要求第一个 token 尽快出现（低首字节延迟），而 JIT 检索需要在生成前完成，两者存在天然的延迟矛盾。主要解决方案：</p>
+<ul>
+<li>
+<p><strong>并行预检索</strong>：当用户正在输入时（检测到用户停止打字的瞬间），立即触发基于当前输入的预检索，与用户的"提交思考时间"并行执行。用户点击发送时，检索结果可能已经就绪，从而将检索延迟隐藏在用户交互延迟内。</p>
+</li>
+<li>
+<p><strong>投机性预加载（Speculative Loading）</strong>：基于对话历史预测用户最可能的下一个话题或 query，提前触发相关内容的检索并缓存结果。若预测命中，用户提问时可直接使用缓存的检索结果，检索延迟为零。</p>
+</li>
+<li>
+<p><strong>分阶段生成</strong>：将生成过程拆分为两个阶段——第一阶段基于模型自身参数知识快速生成初步回答（极低延迟，立即开始流式输出）；第二阶段检索完成后，生成引用注解和来源标注，以增量方式追加到第一阶段输出后面。适合对首字节延迟极度敏感的场景。</p>
+</li>
+<li>
+<p><strong>流式检索与增量生成</strong>：检索系统返回第一个高置信度片段时即开始生成，后续检索到的片段动态追加到上下文中，影响后续 token 的生成。这需要特殊的推理框架支持增量上下文更新，实现复杂度较高，但能同时兼顾低延迟和高质量。</p>
+</li>
+</ul>
+</details>
+<p><strong>20. 在多模态场景（图文混合）中，JIT 上下文加载和去重有哪些特殊挑战？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>多模态场景在 JIT 加载和去重上面临文本场景所没有的特殊困难：</p>
+<h4>主要挑战</h4>
+<ul>
+<li>
+<p><strong>图片 token 消耗高</strong>：一张中等分辨率图片可能占用 1000--2000 tokens（取决于模型的视觉编码策略），是文本片段的数倍乃至数十倍。若预加载所有相关图片，token 预算会被迅速耗尽，JIT 加载在多模态场景下尤为关键。</p>
+</li>
+<li>
+<p><strong>跨模态语义去重困难</strong>：一张产品图和一段描述该产品的文字，语义高度重叠，但无法用文本哈希或纯文本 embedding 检测到这种重叠。需要跨模态 embedding 模型（如 CLIP）将图文映射到统一向量空间，才能进行跨模态相似度计算。</p>
+</li>
+<li>
+<p><strong>检索粒度不对等</strong>：文本可以按句子、段落做细粒度切分，但图片是不可分割的整体。文本可以只注入一个段落，图片只能全量注入，导致检索粒度存在根本性不对等。</p>
+</li>
+<li>
+<p><strong>多模态相关性判断复杂</strong>：当用户 query 本身是图文混合时（如上传一张图并附文字说明），相关性判断需要理解图文联合语义，单模态检索模型无法胜任，需要多模态检索模型。</p>
+</li>
+</ul>
+<h4>解决思路</h4>
+<ul>
+<li>
+<p><strong>图片文本化代理检索</strong>：为每张图片生成高质量文本描述（caption 或 alt text），用文本描述建立检索索引。JIT 检索时先通过文本索引定位相关图片，确认相关后再将原图注入上下文。这将多模态检索问题转化为文本检索问题，复用成熟的文本 JIT 基础设施。</p>
+</li>
+<li>
+<p><strong>统一多模态向量空间</strong>：使用 CLIP 或类似的多模态 embedding 模型，将图片和文本映射到同一向量空间，支持"文字 query 检索图片"和"跨模态去重"（检测图片与描述它的文字之间的语义重叠），从根本上解决跨模态相似度计算问题。</p>
+</li>
+</ul>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

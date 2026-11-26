@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.17 评估监控MLOps与持续优化 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter2_1.html">第2章</a><a class="sep"></a><a href="../#" class="active">2.17</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter2_1.html"><span>2.1 高质量提示设计基础</span><span class="cnt">16</span></a></li><li><a href="chapter2_2.html"><span>2.2 上下文窗口管理与预算分配</span><span class="cnt">23</span></a></li><li><a href="chapter2_3.html"><span>2.3 少样本提示与ICL基础</span><span class="cnt">16</span></a></li><li><a href="chapter2_4.html"><span>2.4 ICL示例选择、顺序与格式</span><span class="cnt">24</span></a></li><li><a href="chapter2_5.html"><span>2.5 ICL机理、理论与优化策略</span><span class="cnt">33</span></a></li><li><a href="chapter2_6.html"><span>2.6 链式思考CoT与推理增强</span><span class="cnt">18</span></a></li><li><a href="chapter2_7.html"><span>2.7 滚动摘要与结构化状态</span><span class="cnt">20</span></a></li><li><a href="chapter2_8.html"><span>2.8 上下文加载与去重</span><span class="cnt">20</span></a></li><li><a href="chapter2_9.html"><span>2.9 Prompt Caching与上下文工程</span><span class="cnt">20</span></a></li><li><a href="chapter2_10.html"><span>2.10 Prompt Injection与安全防护</span><span class="cnt">22</span></a></li><li><a href="chapter2_11.html"><span>2.11 Prompt评估与AB测试</span><span class="cnt">37</span></a></li><li><a href="chapter2_12.html"><span>2.12 自动Prompt优化APE DSPy</span><span class="cnt">20</span></a></li><li><a href="chapter2_13.html"><span>2.13 各场景Prompt设计</span><span class="cnt">59</span></a></li><li><a href="chapter2_14.html"><span>2.14 Prompt Engineering进阶技巧</span><span class="cnt">22</span></a></li><li><a href="chapter2_15.html"><span>2.15 Prompt Engineering安全与鲁棒性</span><span class="cnt">15</span></a></li><li><a href="chapter2_16.html"><span>2.16 上下文工程多组件集成与Agent应用</span><span class="cnt">36</span></a></li><li><a href="chapter2_17.html" class="active"><span>2.17 评估监控MLOps与持续优化</span><span class="cnt">8</span></a></li><li><a href="chapter2_18.html"><span>2.18 综合开放题系统设计与工程权衡</span><span class="cnt">17</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 2 章 · Prompt & Context Engineering</div>
+      <h1>2.17&nbsp; 评估监控MLOps与持续优化</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">8 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 如何评估一个上下文工程方案的"效率"？有哪些核心指标？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>Token 利用率</strong>：实际对输出有贡献的 token 数 / 总输入 token 数（可用消融实验估计——移除某部分内容后输出质量是否下降）；</li>
+<li><strong>任务成功率</strong>：在固定上下文预算下，任务完成的比例，预算越小成功率越高说明效率越高；</li>
+<li><strong>冗余率</strong>：上下文中重复或高度相似内容的比例；</li>
+<li><strong>缓存命中率</strong>：Prompt Caching 的命中率，反映静态/动态内容划分是否合理；</li>
+<li><strong>压缩损失</strong>：压缩前后任务质量的差异（理想情况下压缩不应显著降低质量）；</li>
+<li><strong>Token-to-Quality 比</strong>：单位 token 带来的质量提升（边际收益），用于判断是否值得增加上下文内容；</li>
+<li><strong>延迟</strong>：上下文长度对 TTFT 和总响应时间的影响。</li>
+</ol>
+</details>
+<p><strong>2. 如何通过消融实验（Ablation）评估上下文中各组成部分的价值？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>基线建立</strong>：使用完整上下文，记录任务在测试集上的表现（准确率、质量评分）；</li>
+<li><strong>逐项移除</strong>：分别移除上下文中的某个组成部分（如移除长期记忆、移除某类检索结果、移除部分对话历史），重新评估表现；</li>
+<li><strong>对比分析</strong>：计算每次移除后的性能下降幅度，下降越大说明该部分越重要；</li>
+<li><strong>组合实验</strong>：测试不同组合（移除A+B vs. 只移除A），识别组件间的依赖关系；</li>
+<li><strong>成本-收益曲线</strong>：将每个组件的 token 成本与其对性能的贡献绘制成曲线，识别"高成本低贡献"的组件作为优化目标；</li>
+<li><strong>场景细分</strong>：不同类型的任务可能对同一组件的依赖程度不同，分场景做消融分析更有指导意义。</li>
+</ol>
+</details>
+<p><strong>3. 在生产环境中，如何监控上下文工程系统的健康状况？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>关键监控指标：</p>
+<ol>
+<li>**Token 消耗分布**：按上下文组成部分（System Prompt/检索/历史/记忆）统计 token 占比，识别异常增长；</li>
+<li>**压缩触发频率**：压缩操作的触发次数和频率，频繁触发可能说明预算分配不合理；</li>
+<li>**缓存命中率**：Prompt Cache 的命中率趋势，下降可能说明上下文结构发生了意外变化；</li>
+<li>**任务失败率与上下文长度的关联**：分析是否存在"上下文越长，失败率越高"的相关性；</li>
+<li>**压缩前后质量对比**：对触发了压缩的任务，对比压缩前后的输出质量（用 LLM-judge）；</li>
+<li>**异常检测**：单次请求的 token 数突然激增（可能是某个组件出现了bug，注入了大量冗余内容）；</li>
+<li>**Dashboard**：可视化上述指标，按时间趋势和按场景分类展示。</li>
+</ol>
+</details>
+<p><strong>4. 如何设计 A/B 测试来比较两种不同的上下文组织策略？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>变量隔离</strong>：两个版本只改变上下文组织方式（如顺序、压缩策略、预算分配），保持模型版本和其他配置不变；</li>
+<li><strong>流量分割</strong>：按用户/会话哈希将流量分为两组；</li>
+<li><strong>核心指标</strong>：任务成功率、输出质量评分（LLM-judge）、平均 token 消耗、平均延迟、缓存命中率；</li>
+<li><strong>细分分析</strong>：按任务类型（简单 vs. 复杂）、对话长度（短 vs. 长）分别分析，因为上下文策略的影响在不同场景下可能不同；</li>
+<li><strong>长任务专项分析</strong>：对于 Agent 长任务，重点关注"任务后期"（上下文已经过多次压缩）的表现是否退化；</li>
+<li><strong>样本量与显著性</strong>：根据预期效果大小计算所需样本量，用统计检验判断差异显著性。</li>
+</ol>
+</details>
+<p><strong>5. 如何排查"上下文中信息被忽略"（模型没有利用某段重要信息）的问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>排查步骤：</p>
+<ol>
+<li>**位置分析**：检查该信息在上下文中的位置——是否处于"中间"区域（Lost in the Middle 高发区）；</li>
+<li>**格式检查**：信息的呈现格式是否清晰、是否与周围内容混淆，是否有明确的标记（标题、分隔符）使其突出；</li>
+<li>**冗余检查**：该信息周围是否有大量噪声内容，稀释了其权重；</li>
+<li>**指令明确性**：System Prompt 或任务指令中是否明确告知模型"必须参考某类信息"；</li>
+<li>**重新定位测试**：将该信息移到上下文的开头或紧邻 query 的位置，观察是否改善；</li>
+<li>**信息密度测试**：将该信息进行结构化/加粗/独立分段处理，测试格式调整后是否被利用；</li>
+<li>**模型能力测试**：用更强的模型测试相同上下文，如果效果显著改善，说明问题在于当前模型的长上下文处理能力上限。</li>
+</ol>
+</details>
+<p><strong>6. 在迭代优化上下文工程方案时，应该如何避免"过度工程化"（为了优化而引入不必要的复杂度）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>从简单开始</strong>：初版方案应是最简单的（全部内容直接拼接），只有在遇到明确问题（超预算、质量差）时才引入复杂机制；</li>
+<li><strong>数据驱动</strong>：每个优化决策都应该基于实际监控数据（如"检索结果占了60% token但贡献度低"），而不是凭直觉；</li>
+<li><strong>复杂度成本评估</strong>：每引入一种压缩/管理机制，都要评估其带来的工程维护成本（更多的边界情况、更难调试）vs. 其收益（节省多少token、提升多少质量）；</li>
+<li><strong>渐进式引入</strong>：先解决影响最大的问题（如最耗 token 的组件），验证有效后再处理下一个；</li>
+<li><strong>可回退设计</strong>：复杂机制应该可以被禁用，回退到简单方案，便于对比和应急；</li>
+<li><strong>避免"为了缓存而缓存"</strong>：如果某部分内容变化频繁，强行将其设计为"可缓存"反而增加复杂度且收益有限。</li>
+</ol>
+</details>
+<p><strong>7. 如何构建一个针对长上下文场景的专项评估基准（Benchmark）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>任务设计</strong>：构造需要利用长上下文中"分散信息"的任务——如"在一份100页的文档中，第3页和第87页分别提到了相关信息，回答需要综合两者"（多跳信息检索）；</li>
+<li><strong>位置敏感性测试</strong>：设计"needle in haystack"类测试，将关键信息放在文档的不同位置（开头/25%/50%/75%/结尾），测试模型在不同位置的召回准确率，绘制位置-准确率曲线；</li>
+<li><strong>干扰项密度测试</strong>：在保持关键信息位置不变的情况下，逐步增加无关内容的比例，测试准确率如何随噪声增加而下降；</li>
+<li><strong>多信息整合测试</strong>：关键答案需要综合上下文中 N 处分散的信息（N=2,3,5...），测试随 N 增加准确率的变化；</li>
+<li><strong>评估指标</strong>：除了最终答案准确率，还应记录"模型是否引用了正确的信息源"（通过要求引用来验证）；</li>
+<li><strong>跨模型对比</strong>：用相同基准测试不同模型/版本，建立长上下文能力的横向对比。</li>
+</ol>
+</details>
+<p><strong>8. 如何量化"上下文压缩"对下游任务质量的长期累积影响（多次压缩后的退化）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>多代压缩模拟</strong>：模拟一个长任务经历多次（如 5、10、20 次）滚动摘要压缩后，构建对应的"N 代压缩后"上下文版本；</li>
+<li><strong>信息保真度追踪</strong>：定义一组关键信息点（人工标注的"必须保留的事实"），追踪这些信息点在每代压缩后是否仍然存在或被正确表达；</li>
+<li><strong>下游任务测试</strong>：在每代压缩后的上下文基础上，让模型完成需要利用早期信息的后续任务，评估准确率随压缩代数的变化趋势；</li>
+<li><strong>退化曲线</strong>：绘制"压缩代数 vs. 信息保真度/任务准确率"曲线，识别退化的拐点（如第几代压缩后质量开始显著下降）；</li>
+<li><strong>改进验证</strong>：测试不同压缩策略（结构化摘要 vs. 自然语言摘要、不同压缩比例）对退化曲线的影响，选择退化最慢的策略；</li>
+<li><strong>实践阈值</strong>：基于退化曲线，为生产系统设定"最大允许压缩代数"，超过后建议任务分段或人工介入。</li>
+</ol>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

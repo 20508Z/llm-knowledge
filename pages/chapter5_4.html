@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.4 DPO与偏好优化 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter5_1.html">第5章</a><a class="sep"></a><a href="../#" class="active">5.4</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter5_1.html"><span>5.1 RLHF基础</span><span class="cnt">23</span></a></li><li><a href="chapter5_2.html"><span>5.2 奖励模型</span><span class="cnt">20</span></a></li><li><a href="chapter5_3.html"><span>5.3 PPO算法细节</span><span class="cnt">25</span></a></li><li><a href="chapter5_4.html" class="active"><span>5.4 DPO与偏好优化</span><span class="cnt">30</span></a></li><li><a href="chapter5_5.html"><span>5.5 GRPO与其他RL算法</span><span class="cnt">20</span></a></li><li><a href="chapter5_6.html"><span>5.6 对齐税与安全性</span><span class="cnt">15</span></a></li><li><a href="chapter5_7.html"><span>5.7 宪法AI与RLAIF</span><span class="cnt">22</span></a></li><li><a href="chapter5_8.html"><span>5.8 数据与反馈收集</span><span class="cnt">20</span></a></li><li><a href="chapter5_9.html"><span>5.9 对齐评估</span><span class="cnt">15</span></a></li><li><a href="chapter5_10.html"><span>5.10 综合与前沿</span><span class="cnt">26</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 5 章 · 强化学习与后训练对齐</div>
+      <h1>5.4&nbsp; DPO与偏好优化</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">30 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 重要性采样的基本原理是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>重要性采样（Importance Sampling, IS）是一种解决"从分布 $p$ 计算期望，但只能从分布 $q$ 采样"问题的统计技术，是 PPO 算法的数学基础。</p>
+<p><strong>核心思想</strong>：利用期望的定义，通过引入比值权重 $w(x) = p(x)/q(x)$，将原本需要从 $p$ 采样的期望转化为在 $q$ 上的加权期望：
+\[\mathbb{E}_{x \sim p}[f(x)] = \mathbb{E}_{x \sim q}\left[\frac{p(x)}{q(x)} f(x)\right] = \mathbb{E}_{x \sim q}[w(x) \cdot f(x)]\]
+其中 $w(x) = p(x)/q(x)$ 称为<strong>重要性权重（Importance Weight）</strong>，用于"校正"$q$ 和 $p$ 之间的分布差异。</p>
+<p><strong>直观理解</strong>：若 $q$ 在某区域的概率比 $p$ 更高，则从 $q$ 采样时该区域被过度采样，需要用小权重 $w < 1$ 向下校正；若 $q$ 在某区域概率比 $p$ 更低，则被欠采样，需要用大权重 $w > 1$ 向上校正。</p>
+<p><strong>应用前提</strong>：$q(x) > 0$ 的地方 $p(x)$ 也必须 $> 0$（支撑集包含条件），否则某些 $p$ 下高概率的区域在 $q$ 下从未被采样到，期望估计将出现严重误差。</p>
+<p><strong>在 PPO 中的应用</strong>：允许用旧策略 $\pi_{\theta_old}$ 采集的数据来更新新策略 $\pi_\theta$，重要性权重为 $\pi_\theta(a|s)/\pi_{\theta_old}(a|s)$。PPO 的 clip 机制正是为了约束此权重不偏离 1 太远，从而控制方差。</p>
+<p><img alt="重要性采样修正概率分布偏差原理" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_importance_sampling.png" /></p>
+</details>
+<p><strong>2. 重要性采样的作用是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在强化学习和 LLM RL 中，重要性采样解决了一个核心工程问题：<strong>如何复用旧策略生成的数据来更新新策略</strong>，使得 on-policy 方法在保证理论正确性的同时提高样本利用效率。</p>
+<p><strong>1. 在 PPO 中的核心作用</strong></p>
+<p>PPO 在每轮 rollout 后，会对同一批数据进行<strong>多个 epoch 的小批量更新</strong>（通常 2-4 epoch）。在第一次更新后，策略参数 $\theta$ 已经改变（$\theta \neq \theta_old$），但数据仍然是由旧策略 $\pi_{\theta_old}$ 生成的。重要性权重 $\frac{\pi_\theta(a|s)}{\pi_{\theta_old}(a|s)}$ 用于修正这种分布差异，使得"用旧数据更新新策略"在数学上是合法的：
+\[\mathcal{L}^{IS} = \mathbb{E}_{(s,a) \sim \pi_{\theta_old}}\left[\frac{\pi_\theta(a|s)}{\pi_{\theta_old}(a|s)} \cdot A(s,a)\right]\]</p>
+<p><strong>2. 提升样本效率</strong></p>
+<p>没有重要性采样的纯 on-policy 方法（如 REINFORCE）每次更新后必须丢弃所有数据重新采样，极其浪费。重要性采样使得每批 rollout 数据可以被多次使用，显著降低了在线采样（即昂贵的 LLM 自回归生成）的频率。</p>
+<p><strong>3. PPO 的 Clip 机制</strong></p>
+<p>由于重要性权重方差与 $p$/$q$ 的差异正相关，PPO 通过裁剪权重：$clip(\pi_\theta/\pi_{\theta_old}, 1-\varepsilon, 1+\varepsilon)$，限制权重不超出安全范围，在保证复用旧数据的同时控制方差，防止策略跳跃式更新。</p>
+<p><strong>4. 在 GRPO 中的体现</strong></p>
+<p>GRPO 同样使用重要性采样比（ratio）来计算目标函数，保留了 PPO 的 clip 机制，确保多步更新时策略偏移不超出安全范围。</p>
+</details>
+<p><strong>3. 解释一下 PPO 算法重要性采样的原理</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>PPO 算法中重要性采样的核心原理是利用旧策略的数据来估计新策略的期望回报，从而避免每次策略更新后都需要重新采样数据。</p>
+<p>$$
+	\mathbb{E}_{a \sim \pi_\theta} \left[ f(a) \right] = \mathbb{E}_{a \sim \pi_{\theta_{old}}} \left[ \frac{\pi_\theta (a|s)}{\pi_{\theta_{old}}(a|s)} f(a) \right]
+$$</p>
+<p>其中 $\frac{\pi_\theta}{\pi_{\theta_{old}}}$ 是重要性权重，用于修正动作分布差异。</p>
+</details>
+<p><strong>4. 为什么计算重要性参数用 log 相减后再 exp 而不是直接除？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>数值稳定性</strong>：概率值可能非常小，直接计算会导致数值下溢或溢出。</li>
+<li><strong>计算效率</strong>：log_softmax 是原生操作，比先计算概率再取对数更高效。</li>
+<li><strong>梯度计算</strong>：对数概率的梯度计算更数值稳定。</li>
+<li><strong>数学一致性</strong>：概率的乘法在对数空间变为加法。</li>
+</ol>
+</details>
+<p><strong>5. 离散 KL 散度的推导过程</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>1. KL 散度的定义</strong></p>
+<p>KL 散度（Kullback-Leibler Divergence）的定义为：</p>
+<p>$$
+	KL[q, p] = \mathbb{E}_{x \sim q} \left[ \log \frac{q(x)}{p(x)} \right]
+$$</p>
+<p><strong>2. k1 估计器</strong></p>
+<p>k1 是 KL 散度的朴素蒙特卡洛估计器，直接基于 KL 散度的定义：</p>
+<p>$$
+	k1 = \frac{1}{N} \sum_{i=1}^N \log \frac{q(x_i)}{p(x_i)}
+$$</p>
+<p>性质：无偏性，但高方差。</p>
+<p><strong>3. k2 估计器</strong></p>
+<p>k2 是基于二阶近似的估计器，利用了 KL 散度在 $p \approx q$ 时的局部性质：</p>
+<p>$$
+	k2 = \frac{1}{2} \left( \log \frac{p(x)}{q(x)} \right)^2
+$$</p>
+<p>性质：低方差，但有偏性。</p>
+<p><strong>4. k3 估计器</strong></p>
+<p>k3 结合了 k1 和控制变量（control variate）的思想：</p>
+<p>$$
+	k3 = (r - 1) - \log r, \quad r = \frac{p(x)}{q(x)}
+$$</p>
+<p>性质：无偏性，低方差，稳定性好。</p>
+</details>
+<p><strong>6. 近似 KL 散度的计算</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>KL 散度的完整形式可能没有解析解，计算复杂度高。近似方法需要考虑偏差和方差。</p>
+<p><strong>前向 KL 散度近似</strong>：</p>
+<p>$$
+	Forward KL = \mathbb{E}_{x \sim q} \left[ \log \frac{q(x)}{p(x)} \right] \approx -\log x
+$$</p>
+<p><strong>反向 KL 散度近似</strong>：</p>
+<p>$$
+	Reverse KL = \mathbb{E}_{x \sim p} \left[ \log \frac{p(x)}{q(x)} \right] \approx x \log x
+$$</p>
+<p>前向 KL 对小概率事件极其敏感（mode-covering），反向 KL 对大概率更敏感（mode-seeking）。在大语言模型和生成任务中，反向 KL 通常更受青睐。</p>
+</details>
+<p><strong>7. PPO 等 RL 算法中怎么算 KL 散度的？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在 PPO、GRPO 等算法中，KL 散度的计算方式如下：</p>
+<p><strong>PPO</strong>：通常使用 $KL(\pi_\theta | \pi_{ref})$，即反向 KL。</p>
+<p><strong>GRPO</strong>：同样使用 $KL(\pi_\theta | \pi_{ref})$。</p>
+<p>令 $x = \frac{\pi_\theta(a|s)}{\pi_{old}(a|s)}$，则：
+- Forward KL: $-\log x$
+- Reverse KL: $x \log x$</p>
+<p>正向 KL 倾向于使模型分布覆盖目标分布的所有支持点（mode-covering），反向 KL 倾向于使模型分布在目标分布的高概率区域（mode-seeking）。</p>
+</details>
+<p><strong>8. 具体怎么计算 KL 散度，KL 散度和交叉熵有什么关系？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>KL 散度的计算</strong>：</p>
+<p>对于两个概率分布 P 和 Q（定义在同一空间上），KL 散度（Kullback-Leibler Divergence）定义为：</p>
+<p>\[
+KL(P||Q) = \Sigma_{x} P(x) · log(P(x)/Q(x)) = E_{x~P}[log P(x) - log Q(x)]
+\]</p>
+<p>（连续分布则用积分代替求和）。</p>
+<p><strong>在 LLM 场景中的计算</strong>：对于策略 $\pi_{\theta}$ 和参考策略 $\pi_{ref}$，在给定上下文 s 下，对词表中所有可能的下一个 token：</p>
+<p>\[
+KL(\pi_{\theta}(·|s)||\pi_{ref}(·|s)) = \Sigma_{token v} \pi_{\theta}(v|s) · log(\pi_{\theta}(v|s)/\pi_{ref}(v|s))
+\]</p>
+<p>由于词表很大，直接对所有 token 求和计算成本较高，实践中常用<strong>蒙特卡洛采样估计</strong>：对于实际采样得到的 token $y_t$，用 log $\pi_{\theta}$($y_t$|$s_t$) - log $\pi_{ref}$($y_t$|$s_t$) 作为该位置 KL 散度的（有偏但简单的）单样本估计；为了得到方差更低、(近似)无偏的估计，常用如前述的 <strong>k3 估计器</strong>：</p>
+<p>\[
+KL_estimate = \pi_{ref}(y_t|s_t)/\pi_{\theta}(y_t|s_t) - log(\pi_{ref}(y_t|s_t)/\pi_{\theta}(y_t|s_t)) - 1
+\]</p>
+<p>这个表达式利用了 $e^x$ - x - 1 ≥ 0（当 x=log($\pi_{ref}$/$\pi_{\theta}$)时）的性质，保证估计值恒为非负（与KL散度本身非负的性质一致），且方差更低。</p>
+<p><strong>KL 散度与交叉熵的关系</strong>：</p>
+<p>交叉熵（Cross-Entropy）定义为：</p>
+<p>\[
+H(P,Q) = -\Sigma_{x} P(x)·log Q(x) = E_{x~P}[-log Q(x)]
+\]</p>
+<p>而 P 的熵（Entropy）为：</p>
+<p>\[
+H(P) = -\Sigma_{x} P(x)·log P(x) = E_{x~P}[-log P(x)]
+\]</p>
+<p>KL 散度可以表示为交叉熵与熵的差：</p>
+<p>\[
+KL(P||Q) = \Sigma_{x} P(x)·log(P(x)/Q(x)) = \Sigma_{x} P(x)·log P(x) - \Sigma_{x} P(x)·log Q(x) = -H(P) + H(P,Q) = H(P,Q) - H(P)
+\]</p>
+<p>即：<strong>KL(P||Q) = 交叉熵 H(P,Q) - 熵 H(P)</strong></p>
+<p><strong>直观理解</strong>：
+- 交叉熵 H(P,Q) 表示"用分布 Q 来编码来自分布 P 的数据所需的平均编码长度（比特数，若以2为底）"；
+- 熵 H(P) 是"用分布 P 自身（最优编码）来编码来自 P 的数据所需的平均编码长度"，是理论最小值；
+- <strong>KL 散度即为"用 Q 编码而非用 P 编码所产生的'额外'编码长度"</strong>，衡量了 Q 与真实分布 P 之间的"差距"。</p>
+<p><strong>在机器学习训练中的体现</strong>：在分类/语言建模任务中，常见的交叉熵损失 -$\sum$ $y_true$·log $y_pred$，如果将 $y_true$ 视为真实分布 P（通常是one-hot分布，熵H(P)=0），$y_pred$ 视为模型预测分布 Q，那么此时<strong>最小化交叉熵等价于最小化 KL(P||Q)</strong>（因为 H(P)=0 是常数，不影响优化），这就是为什么交叉熵损失和KL散度在分类问题的优化中是"等价"的——但在一般情况下（P不是退化的one-hot分布时），两者相差一个常数项 H(P)。</p>
+<p><strong>总结</strong>：KL散度计算公式为 KL(P||Q)=$E_{x~P}$[log P(x)-log Q(x)]，在 LLM-RL 中常用 k3 估计器进行低方差估计；KL散度与交叉熵的关系是 <strong>KL(P||Q) = H(P,Q) - H(P)</strong>，即KL散度是交叉熵减去真实分布的熵，当真实分布是确定性分布（熵为0，如标准分类任务的one-hot标签）时，最小化交叉熵等价于最小化KL散度。</p>
+<p><img alt="KL 散度在策略约束中防止模型崩溃的作用" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_kl_constraint_effect.png" /></p>
+</details>
+<p><strong>9. RL 中的 KL 散度系数怎么设置？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>不同论文中的设置：
+- OpenAI（InstructGPT/PPO-RLHF）：KL reward coefficient $\approx 0.01-0.02$
+- DPO：默认 $\beta = 0.1$；TL;DR 实验 $\beta = 0.5$
+- DeepSeek（DeepSeekMath/GRPO）：KL = 0.04
+- Qwen2.5-Math：KL = 0.001</p>
+<p>没有“万能”数值，各论文反复强调要 tune KL——太小会允许模型偏离 reference 导致灾难性退化，太大会抑制收益。</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

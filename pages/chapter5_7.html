@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.7 宪法AI与RLAIF · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter5_1.html">第5章</a><a class="sep"></a><a href="../#" class="active">5.7</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter5_1.html"><span>5.1 RLHF基础</span><span class="cnt">23</span></a></li><li><a href="chapter5_2.html"><span>5.2 奖励模型</span><span class="cnt">20</span></a></li><li><a href="chapter5_3.html"><span>5.3 PPO算法细节</span><span class="cnt">25</span></a></li><li><a href="chapter5_4.html"><span>5.4 DPO与偏好优化</span><span class="cnt">30</span></a></li><li><a href="chapter5_5.html"><span>5.5 GRPO与其他RL算法</span><span class="cnt">20</span></a></li><li><a href="chapter5_6.html"><span>5.6 对齐税与安全性</span><span class="cnt">15</span></a></li><li><a href="chapter5_7.html" class="active"><span>5.7 宪法AI与RLAIF</span><span class="cnt">22</span></a></li><li><a href="chapter5_8.html"><span>5.8 数据与反馈收集</span><span class="cnt">20</span></a></li><li><a href="chapter5_9.html"><span>5.9 对齐评估</span><span class="cnt">15</span></a></li><li><a href="chapter5_10.html"><span>5.10 综合与前沿</span><span class="cnt">26</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 5 章 · 强化学习与后训练对齐</div>
+      <h1>5.7&nbsp; 宪法AI与RLAIF</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">22 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 简单说下 GRPO 算法？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>GRPO（Group Relative Policy Optimization）是 DeepSeek 提出的 PPO 简化改进版，核心创新是<strong>用组内相对奖励归一化替代 Critic 模型</strong>来估计优势函数，在降低训练复杂度的同时保持了策略优化的有效性。</p>
+<p><strong>核心思想</strong>：</p>
+<p>对于每个 prompt $x$，使用当前策略采样 $G$ 条回复 $\{o_1, o_2, ..., o_G\}$，对每条回复获得奖励分数 $\{r_1, r_2, ..., r_G\}$。将组内奖励归一化作为每条回复的优势估计：
+\[A_i = \frac{r_i - mean(r_1,...,r_G)}{std(r_1,...,r_G)}\]
+组内均值扮演了 PPO 中 Critic（基线）的角色，避免了维护和训练额外 Critic 模型的需要。</p>
+<p><strong>与 PPO 相比的关键区别</strong>：
+- <strong>去除 Critic</strong>：显存从 4 个模型降为 2-3 个，训练流程更简单；
+- <strong>优势估计更简单</strong>：无需 GAE，直接用组内相对奖励；
+- <strong>需要同 prompt 多次采样</strong>：每个 prompt 需采样 G 条回复（通常 G=8-64），rollout 成本增加；
+- <strong>特别适合推理型任务</strong>：有客观可验证奖励（数学、代码）时，组内相对比较信号清晰有效。</p>
+<p>GRPO 的 KL 约束通过在损失函数中直接加入 token 级 KL 散度惩罚项来实现，而非像 PPO 那样在 reward 中减去 KL 惩罚，两种方式在实践中效果相近。</p>
+<p><img alt="GRPO 组内归一化与优势计算机制示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_grpo_mechanism.png" /></p>
+</details>
+<p><strong>2. GRPO 算法的目标函数？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>GRPO 的目标函数继承了 PPO 的 clip 机制，同时融入了组内归一化优势估计和 KL 散度惩罚：</p>
+<p><strong>完整目标函数</strong>：</p>
+<p>对于 prompt $q$ 和从当前策略采样的 $G$ 条输出 $\{o_i\}_{i=1}^G$：</p>
+<p>\[
+\mathcal{L}_{GRPO}(\theta) = -\mathbb{E}_{q, \{o_i\}} \left[\frac{1}{G}\sum_{i=1}^G \frac{1}{|o_i|}\sum_{t=1}^{|o_i|} \left(\min\left(ratio_{i,t} A_i,\ clip(ratio_{i,t}, 1-\varepsilon, 1+\varepsilon) A_i\right) - \beta \cdot KL_{i,t}\right)\right]
+\]</p>
+<p><strong>各符号含义</strong>：
+- $ratio_{i,t} = \pi_\theta(o_{i,t}|q, o_{i,<t}) / \pi_{\theta_old}(o_{i,t}|q, o_{i,<t})$：第 $i$ 条回复第 $t$ 个 token 的重要性采样比；
+- $A_i = (r_i - \mu_r) / \sigma_r$：组内归一化后的优势估计（$\mu_r$、$\sigma_r$ 分别是 $G$ 条回复奖励的均值和标准差）；
+- $KL_{i,t}$：当前策略与参考策略的 token 级 KL 散度，实践中常用 k3 估计器：$\pi_ref/\pi_\theta - \log(\pi_ref/\pi_\theta) - 1$（保证非负且数值稳定）；
+- $\varepsilon$：clip 范围，通常为 0.2；
+- $\beta$：KL 惩罚系数，通常为 0.01-0.1。</p>
+<p><strong>目标函数的设计意图</strong>：
+1. <strong>clip 机制</strong>：防止策略更新过于激进，保证训练稳定性；
+2. <strong>KL 惩罚</strong>：防止策略偏离参考模型过远，防止灾难性遗忘；
+3. <strong>组内归一化</strong>：用组内相对奖励替代绝对优势，消除不同 prompt 间奖励尺度的差异，降低训练方差。</p>
+</details>
+<p><strong>3. 解释下 GRPO 的基本原理？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>GRPO 的基本原理是通过在组内进行归一化处理来替代 PPO 中的价值评估模型，以此减少计算资源的需求。具体操作步骤如下：
+1. <strong>样本分组</strong>：对于每个问题，生成 G 个不同的输出结果，然后计算这些结果的奖励值的均值和标准差。
+2. <strong>优势评估</strong>：对于每个输出，计算其相对于组内平均奖励的优势值 $A_i = \frac{r_i - mean(r)}{std(r)}$。
+3. <strong>策略调整</strong>：通过最大化经过限制的策略比率与优势值的乘积来进行策略优化。</p>
+<p>GRPO 与 PPO 的主要区别在于：无需价值模型，减少训练过程中所需的参数数量和内存消耗；组内竞争，优势的计算是基于组内的相对表现，更适合于稀疏奖励。</p>
+</details>
+<p><strong>4. GRPO、PPO 与 DPO 区别是什么</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>GRPO（Group Relative Policy Optimization）</strong> 是 DeepSeek 提出的一种 RL 算法，可以理解为对 PPO 的简化改进，三者的关系和区别：</p>
+<p><strong>1. 是否需要 Critic（价值模型）</strong></p>
+<ul>
+<li><strong>PPO</strong>：需要训练一个独立的 Critic（价值模型）来估计 V(s)，用于计算优势函数（GAE）；</li>
+<li><strong>GRPO</strong>：<strong>去除了 Critic</strong>，对于同一个 prompt，采样<strong>一组（group）多个回复</strong>（如 G 个），用这组回复的<strong>奖励的均值和标准差</strong>对每个回复的奖励进行归一化，直接作为该回复的"优势"——即：</li>
+</ul>
+<p>\[
+A_i = (r_i - mean({r_1,...,r_G})) / std({r_1,...,r_G})
+\]</p>
+<p>这种"组内相对比较"替代了"价值函数估计的基准线"，从而省去了 Critic 模型，显著降低显存和计算开销；
+- <strong>DPO</strong>：完全不需要价值模型，也不需要在线采样和奖励模型，是离线对比学习。</p>
+<p><strong>2. 是否需要在线采样（On-policy）</strong></p>
+<ul>
+<li><strong>PPO 和 GRPO</strong>：都是<strong>在线（on-policy）强化学习</strong>——需要用当前策略模型实时生成样本（rollout），再用奖励模型/规则对这些样本打分，进行迭代优化；</li>
+<li><strong>DPO</strong>：是<strong>离线（offline）</strong>方法——直接基于预先收集好的偏好数据集 (x, $y_w$, $y_l$) 进行训练，不需要在训练过程中进行模型生成。</li>
+</ul>
+<p><strong>3. 奖励的来源与形式</strong></p>
+<ul>
+<li><strong>PPO</strong>：通常依赖一个学习得到的奖励模型（神经网络），对生成内容打出一个标量分数；</li>
+<li><strong>GRPO</strong>：奖励可以来自奖励模型，也可以是<strong>基于规则的奖励</strong>（如数学题答案是否正确、代码是否通过测试），GRPO 在 DeepSeek 系列模型中常与基于规则的奖励结合，用于训练推理能力；</li>
+<li><strong>DPO</strong>：不需要显式的奖励，奖励"隐式"地体现在策略与参考模型的对数概率比中（参考第418题）。</li>
+</ul>
+<p><strong>4. 训练涉及的模型数量</strong></p>
+<ul>
+<li><strong>PPO</strong>：4个（Actor、Critic、Reward Model、Reference Model）；</li>
+<li><strong>GRPO</strong>：3个（Actor、Reward Model（如果用神经网络奖励模型；若是规则奖励则不需要）、Reference Model）——省去了 Critic；</li>
+<li><strong>DPO</strong>：2个（策略模型、参考模型）。</li>
+</ul>
+<p><strong>5. 训练稳定性与样本效率</strong></p>
+<ul>
+<li>PPO 和 GRPO 由于是在线方法，训练动态更复杂，但能够"探索"策略当前分布之外、更优的输出；</li>
+<li>DPO 训练更稳定（接近监督学习），但局限于预先准备好的偏好数据所体现的"偏好方向"，无法在训练中探索新的、数据中未覆盖的输出模式。</li>
+</ul>
+<p><strong>总结</strong>：
+- PPO 是经典的、需要 Critic 估计价值函数的在线RL方法；
+- GRPO 通过"组内相对奖励归一化"替代 Critic，简化了 PPO，仍是在线方法，常配合规则奖励用于推理能力训练；
+- DPO 是完全离线的对比学习方法，不需要在线采样和价值/奖励模型（基于现成偏好数据训练）。
+三者在"是否需要Critic"、"在线vs离线"、"奖励来源"、"涉及模型数量"等维度上依次简化。</p>
+</details>
+<p><strong>5. 你知道Deepseek的GRPO吗，它和PPO的主要区别是什么？优劣是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>GRPO（Group Relative Policy Optimization）是 DeepSeek 在训练 DeepSeek-R1 时采用的核心 RL 算法，是 PPO 的重要改进变体。</p>
+<p><strong>核心区别：Critic 的替代方式</strong></p>
+<table>
+<thead>
+<tr>
+<th><strong>维度</strong></th>
+<th><strong>PPO</strong></th>
+<th><strong>GRPO</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型数量</td>
+<td>4个（Actor+Critic+RM+Ref）</td>
+<td>2-3个（Actor+Ref+可选RM）</td>
+</tr>
+<tr>
+<td>优势估计</td>
+<td>Critic网络 + GAE</td>
+<td>组内奖励归一化</td>
+</tr>
+<tr>
+<td>每个prompt采样</td>
+<td>1条（通常）</td>
+<td>G条（G=8~64）</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>Critic预测值</td>
+<td>组内奖励均值</td>
+</tr>
+<tr>
+<td>KL约束</td>
+<td>奖励中减去KL惩罚</td>
+<td>损失中加KL惩罚项</td>
+</tr>
+</tbody>
+</table>
+<p><strong>GRPO 的优势</strong>：
+- <strong>显存更友好</strong>：去除 Critic，每个模型的大小与 Actor 相当，节省约 1/4 的总显存；
+- <strong>工程更简单</strong>：无需维护和训练 Critic 网络，消除了 Critic 滞后于 Actor 学习的问题；
+- <strong>优势估计更直观</strong>：组内相对奖励归一化直接反映"同 prompt 下哪条回复更好"，在有客观验证奖励的任务上特别有效；
+- <strong>适合推理型任务</strong>：DeepSeek-R1 实践证明，在数学推理上 GRPO 效果优于 PPO。</p>
+<p><strong>GRPO 的劣势</strong>：
+- <strong>Rollout 成本更高</strong>：每个 prompt 需要采样 G 条回复（通常 8-64 条），总 rollout 计算量比 PPO 高 G 倍；
+- <strong>全对/全错问题</strong>：若同一 prompt 的所有 G 条回复奖励相同（如全做对或全做错），组内标准差为 0，无法计算有意义的优势估计，该批数据浪费（DAPO 的动态采样机制正是为此设计）；
+- <strong>开放性任务适应性较差</strong>：对于没有客观奖励信号的开放性任务，组内相对比较的信号质量依赖奖励模型的精度，效果不如 PPO 稳定。</p>
+</details>
+<p><strong>6. GRPO 与 PPO 的区别；优势归一化如何解决值函数估计问题</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>GRPO 与 PPO 的核心区别</strong>：
+- <strong>是否需要 Critic</strong>：PPO 需要训练一个与策略模型规模相当的价值网络；GRPO 完全去掉了 critic。
+- <strong>Advantage 的计算方式</strong>：PPO 使用 Advantage = Reward - V(s)；GRPO 对同一个 prompt 采样一组回复，用组内奖励的均值和标准差做归一化：Advantage$_i$ = (R$_i$ - mean(R$_{group}$)) / std(R$_{group}$)。</p>
+<p><strong>优势归一化如何解决值函数估计问题</strong>：</p>
+<p>PPO 中价值网络的训练目标依赖于策略本身（非平稳目标），且价值网络的估计误差会直接污染 advantage 的计算。GRPO 通过"组内相对比较"完全规避了价值函数估计这一难题——不需要预测"这个回复期望能拿多少分"，只需要知道"在这组回复里相对表现如何"，天然更稳健。</p>
+</details>
+<p><strong>7. GRPO/PPO 是 on policy 还是 off policy 的，DPO 呢</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>On-policy vs Off-policy 的定义</strong>：
+- <strong>On-policy</strong>：用于更新策略的数据，必须是由<strong>当前（或接近当前）正在被优化的策略</strong>生成的；
+- <strong>Off-policy</strong>：可以使用由<strong>其他策略（如历史版本的策略、其他模型）</strong>生成的数据来更新当前策略。</p>
+<p><strong>PPO</strong>：<strong>On-policy（严格来说是"近端on-policy"）</strong></p>
+<ul>
+<li>PPO 的标准流程是：用当前策略 $\pi_{\theta_{old}}$ 生成一批样本（rollout），然后用这批样本对策略进行<strong>若干次（通常2-4个epoch）</strong>的小批量更新；</li>
+<li>由于策略在这几次更新中会发生变化（$\pi_{\theta}$ 与 $\pi_{\theta_{old}}$ 产生差异），严格意义上后续的更新使用的数据已经不是"完全on-policy"（数据由$\pi_{\theta_{old}}$生成，但当前策略已经是$\pi_{\theta}$）；</li>
+<li>但 PPO 的裁剪机制正是为了<strong>限制这种"off-policy程度"</strong>，确保 $\pi_{\theta}$ 与 $\pi_{\theta_{old}}$ 的差异不会太大，使得用 $\pi_{\theta_{old}}$ 生成的数据对 $\pi_{\theta}$ 的更新仍然是一个"合理的近似"——这种性质有时被称为<strong>"near on-policy"</strong>。</li>
+</ul>
+<p><strong>GRPO</strong>：与 PPO 类似，<strong>On-policy（near on-policy）</strong></p>
+<ul>
+<li>GRPO 同样是用当前策略采样一组回复（rollout），基于这组回复的奖励计算优势并更新策略，整体流程的"在线"性质与PPO一致；</li>
+<li>同样，由于一次rollout后可能进行多步更新，也存在类似PPO的"near on-policy"特性，KL惩罚和裁剪机制（如果使用）起到类似的约束作用。</li>
+</ul>
+<p><strong>DPO</strong>：<strong>Off-policy</strong></p>
+<ul>
+<li>DPO 训练所用的偏好数据 (x,$y_w$,$y_l$) 通常是<strong>预先收集好的</strong>——这些回复可能是由初始的SFT模型、其他模型、甚至人类撰写的，与"当前正在被优化的策略 $\pi_{\theta}$"没有直接关系；</li>
+<li>训练过程中<strong>不进行任何在线采样</strong>，完全基于这个固定的、预先准备好的数据集进行优化，因此是典型的<strong>off-policy（甚至可以说是完全离线，offline）方法</strong>。</li>
+</ul>
+<p><strong>补充——"on-policy 程度"的谱系</strong>：
+- 完全 on-policy：每生成一个样本就立即用它更新一次策略，再用新策略生成下一个样本（理论上最纯粹，但效率极低）；
+- PPO/GRPO：批量采样+多轮小批量更新，是"近端on-policy"，在效率和on-policy性质之间取得平衡；
+- DPO：完全基于历史/预先准备的数据，off-policy程度最高（数据生成时的策略与当前策略可能差异巨大）。</p>
+<p><strong>总结</strong>：<strong>PPO 和 GRPO 都是（近端）on-policy 方法</strong>——它们依赖于用当前策略（或刚更新前的策略）生成的样本进行优化，并通过裁剪/KL约束控制"近似on-policy"的程度；<strong>DPO 是 off-policy（离线）方法</strong>，直接使用预先收集的、可能与当前策略分布无关的偏好数据进行训练。</p>
+</details>
+<p><strong>8. GRPO 为什么加上 KL 散度，用的 KL 散度是正向 KL 散度还是反向？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>为什么 GRPO 加上 KL 散度</strong>：</p>
+<p>与 PPO 中的 KL 惩罚的motivation一致（参考第398、411题），GRPO 在优化目标中加入策略模型 $\pi_{\theta}$ 与参考模型 $\pi_{ref}$ 之间的 KL 散度，作用是：
+- <strong>约束策略模型不要偏离参考模型（通常是SFT模型）太远</strong>，防止灾难性遗忘、保持模型的通用能力；
+- <strong>防止 reward hacking / 过度优化</strong>：在没有 Critic 提供"基准"约束的情况下（GRPO去除了Critic），KL 惩罚成为约束策略更新幅度、防止策略"走向极端"的重要机制。</p>
+<p><strong>正向 KL 还是反向 KL</strong>：</p>
+<p>GRPO（以及 PPO 在 LLM 场景下的常见实现）中使用的是 <strong>KL($\pi_{\theta}$ || $\pi_{ref}$)</strong>，即：</p>
+<p>\[
+KL(\pi_{\theta} || \pi_{ref}) = E_{y~\pi_{\theta}}[log(\pi_{\theta}(y|x)/\pi_{ref}(y|x))]
+\]</p>
+<p>这是以<strong>当前策略 $\pi_{\theta}$ 为采样分布</strong>的 KL 散度，在统计学习中通常称为相对于 $\pi_{ref}$ 的<strong>"反向 KL"（reverse KL，因为如果将 $\pi_{ref}$ 视为"真实分布"，$\pi_{\theta}$ 视为"近似分布"，KL(近似||真实) 通常被称为反向 KL，对应于"模式寻找/mode-seeking"行为）</strong>。</p>
+<p>（注：正向/反向 KL 的命名约定在不同文献中可能有差异，这里采用更常见的约定——以"被优化的分布"作为 KL(·||·) 的第一个参数，称为该方向的 KL）</p>
+<p>GRPO 论文及多数 LLM-RL 实现中，KL 惩罚项的具体形式通常采用如下的<strong>无偏估计（k3估计器）</strong>：</p>
+<p>\[
+KL_term = \pi_{ref}(y|x)/\pi_{\theta}(y|x) - log(\pi_{ref}(y|x)/\pi_{\theta}(y|x)) - 1
+\]</p>
+<p>这是 KL($\pi_{\theta}$||$\pi_{ref}$) 的一种实现方式，在实践中具有更好的数值稳定性（恒为非负，且方差较小）。</p>
+<p><strong>反向 KL 的特点（mode-seeking）</strong>：使用 KL($\pi_{\theta}$||$\pi_{ref}$) 进行优化时，由于期望是在 $\pi_{\theta}$ 下取的，优化过程倾向于让 $\pi_{\theta}$ 集中在 $\pi_{ref}$ 概率较高的区域（即"模式寻找"），这与 RLHF 场景下"希望策略模型不偏离参考模型的主要行为模式太远，但仍可以在其支持范围内进行调整以提高奖励"的需求是相符的。</p>
+<p><strong>总结</strong>：GRPO 加入 KL 散度的目的与 PPO 一致——<strong>约束策略不偏离参考模型太远，防止灾难性遗忘和过度优化（reward hacking）</strong>；使用的是 <strong>KL($\pi_{\theta}$||$\pi_{ref}$)</strong>（以当前策略为采样分布的"反向 KL"，mode-seeking 性质），实践中常采用 k3 估计器等无偏、低方差的具体计算形式。</p>
+</details>
+<p><strong>9. GRPO 中 KL 惩罚项的作用；过大/过小的影响</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>GRPO 在目标函数中加入 KL 散度惩罚项（$\beta \cdot KL(\pi_\theta || \pi_ref)$），与 PPO 中的 KL 惩罚机制一致，但实现方式略有不同。</p>
+<p><strong>KL 惩罚项的作用</strong>：
+- <strong>防止策略偏离参考模型过远</strong>：限制当前策略 $\pi_\theta$ 与参考策略 $\pi_ref$（通常是 SFT 模型）的 KL 散度，防止模型"遗忘"预训练和 SFT 阶段学到的通用语言能力；
+- <strong>防止 Reward Hacking</strong>：GRPO 去除了 Critic，优势估计的唯一约束来自组内归一化。若没有 KL 惩罚，策略可能快速收敛到奖励模型的漏洞；
+- <strong>信息正则化</strong>：从信息论角度，KL 惩罚限制了每次更新引入的"信息量"，使策略更新更稳健。</p>
+<p><strong>$\beta$ 过大的影响</strong>：
+- 策略被过度约束，无法从奖励信号中学习到新的推理模式；
+- KL 惩罚主导了损失，策略更新几乎为零，等价于没有做 RL；
+- 训练曲线显示奖励几乎不提升，KL 散度长期接近 0。</p>
+<p><strong>$\beta$ 过小的影响</strong>：
+- 策略可以自由偏离参考模型，短期奖励快速上升，但可能出现输出可读性下降、幻觉增加、语言退化等问题；
+- KL 散度急剧增大，可能触发灾难性遗忘；
+- Reward Hacking 风险显著升高，模型找到奖励模型的"快捷方式"而非真正学习推理。</p>
+<p><strong>实践建议</strong>：通常设置 $\beta \in [0.01, 0.1]$，同时监控 KL 散度的绝对值（建议控制在 0.05-0.3 nats 范围内），根据训练曲线动态调整。</p>
+</details>
+<p><strong>10. 不考虑 cpu-offload，GRPO 训练时，显存里有几个模型，分别是什么</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>GRPO 相比 PPO 去除了 Critic（价值模型），显存中需要的模型数量为 <strong>3 个</strong>（如果使用神经网络奖励模型）或 <strong>2 个</strong>（如果使用基于规则的奖励，不需要神经网络奖励模型）：</p>
+<ol>
+<li><strong>Actor（策略模型）</strong>：需要训练，维护参数、梯度、优化器状态；</li>
+<li><strong>Reference Model（参考模型）</strong>：参数冻结，仅用于前向推理计算 KL 散度；</li>
+<li><strong>Reward Model（奖励模型，如适用）</strong>：参数冻结，仅用于前向推理对生成内容打分；如果奖励完全基于规则（如数学答案正确性判断、代码执行结果），则<strong>不需要这个模型</strong>。</li>
+</ol>
+<p><strong>与PPO（4个模型：Actor、Critic、Reward Model、Reference Model）相比，GRPO去除了Critic，因此模型数量减少1个</strong>——这是 GRPO 相比 PPO 显存效率提升的主要来源之一（Critic 通常与 Actor 规模相近，去除它能节省接近"一个完整模型+其优化器状态"的显存）。</p>
+<p><strong>总结</strong>：GRPO 显存中通常包含 <strong>Actor（训练）+ Reference Model（冻结）+ Reward Model（冻结，若使用基于规则的奖励则可省去）</strong>，相比 PPO 少了 Critic 这一模型，是 GRPO "更轻量"的核心体现之一。</p>
+<p><img alt="PPO 与 GRPO 训练期显存常驻模型对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_ppo_vs_grpo_memory.png" /></p>
+</details>
+<p><strong>11. 同上，PPO 呢？DPO 呢？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>PPO</strong>：显存中需要 <strong>4 个模型</strong>：</p>
+<ol>
+<li><strong>Actor（策略模型）</strong>：需要训练（参数+梯度+优化器状态）；</li>
+<li><strong>Critic（价值模型）</strong>：需要训练（参数+梯度+优化器状态）；</li>
+<li><strong>Reward Model（奖励模型）</strong>：参数冻结，仅前向推理；</li>
+<li><strong>Reference Model（参考模型）</strong>：参数冻结，仅前向推理。</li>
+</ol>
+<p>其中 Actor 和 Critic 需要维护完整的训练状态（梯度+优化器状态，对Adam而言这部分通常是参数量的数倍），是显存开销的主要来源；Reward Model 和 Reference Model 只需要前向推理，相对开销较小（但仍需要加载完整的模型参数）。</p>
+<p><strong>DPO</strong>：显存中需要 <strong>2 个模型</strong>：</p>
+<ol>
+<li><strong>策略模型 $\pi_{\theta}$</strong>：需要训练（参数+梯度+优化器状态）；</li>
+<li><strong>参考模型 $\pi_{ref}$</strong>：参数冻结，仅前向推理（用于计算 DPO 损失中 $\pi_{ref}$ 部分的对数概率）。</li>
+</ol>
+<p>DPO 不需要 Critic 和 Reward Model，显存需求是四者中最低的。<strong>进一步优化</strong>：由于 $\pi_{ref}$ 在整个训练过程中参数不变，其对训练数据（固定的偏好数据集）的输出 log $\pi_{ref}$(y|x) 理论上可以<strong>预先计算并缓存</strong>，训练时直接读取缓存值，从而在训练阶段完全不需要将 $\pi_{ref}$ 模型加载到显存中（进一步降低显存需求），这是 DPO 相比在线RL方法在工程上的一个额外优势。</p>
+<p><strong>总结</strong>：模型数量对比——<strong>PPO: 4个（Actor训练+Critic训练+RM冻结+Ref冻结）；GRPO: 2~3个（Actor训练+Ref冻结+可选RM冻结）；DPO: 2个（策略训练+Ref冻结，且Ref可预计算缓存进一步省去）</strong>，显存需求依次递减，这也是 GRPO 和 DPO 相比 PPO 在工程实现和资源需求上更"友好"的重要原因。</p>
+</details>
+<p><strong>12. GRPO 训练时，梯度是如何反向传播的</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>GRPO 的损失函数（针对单个prompt的一组G个回复）大致形式为：</p>
+<p>\[
+L_GRPO(\theta) = -E_{q,{o_i}}[ (1/G) \Sigma_{i=1}^G (1/|o_i|) \Sigma_{t=1}^{|o_i|} ( min(ratio_{i,t}·A_i, clip(ratio_{i,t},1-\varepsilon,1+\varepsilon)·A_i) - \beta·KL_{i,t} ) ]
+\]</p>
+<p>梯度反向传播的具体过程：</p>
+<p><strong>1. 前向计算</strong></p>
+<ul>
+<li>对于每个采样到的回复 $o_i$ 中的每个 token $y_{i,t}$，分别用当前策略 $\pi_{\theta}$ 和参考模型 $\pi_{ref}$（以及生成时使用的旧策略 $\pi_{\theta_{old}}$）计算其对数概率 log $\pi_{\theta}$($y_{i,t}$|$s_{i,t}$)、log $\pi_{ref}$($y_{i,t}$|$s_{i,t}$)；</li>
+<li>计算 $ratio_{i,t}$ = $\pi_{\theta}$($y_{i,t}$|$s_{i,t}$) / $\pi_{\theta_{old}}$($y_{i,t}$|$s_{i,t}$)（旧策略的概率在采样时已记录，作为常数，不参与梯度计算）；</li>
+<li>计算组内归一化的优势 $A_i$（标量，对该回复中所有token共享，因为是基于整条轨迹的最终奖励计算的）；</li>
+<li>计算 $KL_{i,t}$（基于 $\pi_{\theta}$ 和 $\pi_{ref}$ 的对数概率，参考第422、423题）。</li>
+</ul>
+<p><strong>2. 损失计算</strong></p>
+<ul>
+<li>对每个 token 位置，计算 min(ratio·A, clip(ratio,1-$\varepsilon$,1+$\varepsilon$)·A) - $\beta$·KL 这一项；</li>
+<li>对一个回复内的所有 token 求平均（按token数归一化），再对一组G个回复求平均，得到该prompt对应的损失值（再对batch内多个prompt求平均/求和）。</li>
+</ul>
+<p><strong>3. 反向传播</strong></p>
+<ul>
+<li><strong>梯度只通过 $\pi_{\theta}$（当前策略模型）的前向计算路径反向传播</strong>——$\pi_{\theta_{old}}$（生成rollout时使用的策略，是常数）和 $\pi_{ref}$（参考模型，参数冻结）不参与梯度更新，它们的输出在反向传播中被视为常数；</li>
+<li>具体来说：</li>
+<li><strong>$ratio_{i,t}$ = $\pi_{\theta}$($y_{i,t}$|$s_{i,t}$) / $\pi_{\theta_{old}}$($y_{i,t}$|$s_{i,t}$)</strong> 中，分子 $\pi_{\theta}$(·) 是 $\theta$ 的函数，需要计算梯度；分母 $\pi_{\theta_{old}}$(·) 是常数；</li>
+<li><strong>clip 操作</strong>：当 ratio 落在 [1-$\varepsilon$,1+$\varepsilon$] 区间内时，clip(ratio,·,·)=ratio，梯度正常通过；当 ratio 超出该区间被裁剪时，clip(·)的输出变为一个与$\theta$无关的常数（1-$\varepsilon$ 或 1+$\varepsilon$），此时<strong>该 token 位置对应的这一项关于 $\theta$ 的梯度为 0</strong>（如果 min 操作选择了被裁剪的这一项，参考第428、429题）；</li>
+<li><strong>$KL_{i,t}$</strong> 中，$\pi_{\theta}$(·) 部分需要计算梯度，$\pi_{ref}$(·) 是常数；</li>
+<li>
+<p><strong>$A_i$</strong> 是基于"整条轨迹的最终奖励"计算的标量（组内归一化后），在反向传播中被视为<strong>对该轨迹所有token位置都相同的常数权重</strong>（不对 $A_i$ 本身求梯度，因为奖励本身不是 $\theta$ 的可微函数——奖励来自奖励模型/规则的输出，不参与端到端的梯度传播）。</p>
+</li>
+<li>
+<p>最终，损失函数关于 $\theta$ 的梯度，本质上是对 <strong>"log $\pi_{\theta}$($y_{i,t}$|$s_{i,t}$) 关于 $\theta$ 的梯度"</strong> （这是标准的语言模型 token 级别梯度，可以通过标准的反向传播/自动微分计算）乘以相应的（与$\theta$无关的）"权重系数"（由 ratio、$A_i$、clip 状态、KL 项共同决定）的加权和。</p>
+</li>
+</ul>
+<p><strong>总结</strong>：GRPO 的梯度反向传播本质上是：<strong>对每个生成token位置的 log $\pi_{\theta}$($y_t$|$s_t$)（标准语言模型的token级对数概率，可通过常规的Transformer前向+自动微分计算梯度）</strong>，乘以一个由"$组内归一化优势A_i$、PPO式裁剪后的ratio梯度因子、KL惩罚项关于$\theta$的梯度"共同决定的标量权重，再对所有token、所有回复求和/平均；$\pi_{\theta_{old}}$ 和 $\pi_{ref}$ 的输出在此过程中均作为<strong>不参与梯度计算的常数</strong>。</p>
+</details>
+<p><strong>13. 为什么 GRPO 和 PPO 都要对 rA, clip(1-e, 1+e, r)A 再取一个 min，而不是直接用 clip(1-e, 1+e, r)A</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>直接用 clip(ratio,1-$\varepsilon$,1+$\varepsilon$)·A 的问题</strong>：</p>
+<p>如果只用裁剪后的项 clip(ratio,1-$\varepsilon$,1+$\varepsilon$)·A 作为目标，会出现以下问题：</p>
+<p>考虑 A&gt;0（该动作是"好"动作，应该提高其概率，即希望 ratio 增大）的情况：
+- 如果 ratio 已经超过 1+$\varepsilon$（即新策略相对旧策略，该动作的概率已经提高了超过 $\varepsilon$ 的比例），裁剪后 clip(ratio,·,·)=1+$\varepsilon$（常数）；
+- 此时如果<strong>只用裁剪后的值</strong>，目标函数关于 $\theta$ 的梯度为 0（因为裁剪后的值是常数）——这看起来"合理"，因为我们确实想限制更新幅度；
+- 但是，考虑另一种情况：如果当前 ratio &lt; 1（即更新方向是<strong>降低</strong>该"好动作"的概率，这是与"A&gt;0应该提高概率"的目标<strong>相反</strong>的方向！），且裁剪后 clip(ratio,1-$\varepsilon$,1+$\varepsilon$)·A 在某些情况下可能仍然给出一个会<strong>继续朝错误方向更新</strong>的梯度（如果只看裁剪后的值，没有与未裁剪的值进行比较，可能无法正确识别"当前更新方向是否正确"）。</p>
+<p><strong>min 操作的作用——构造一个"悲观（pessimistic）下界"</strong>：</p>
+<p>PPO/GRPO 的目标函数 min(ratio·A, clip(ratio,1-$\varepsilon$,1+$\varepsilon$)·A) 的设计意图是构造原始目标 ratio·A 的一个<strong>下界（pessimistic lower bound）</strong>，具体行为：</p>
+<ul>
+<li><strong>当 A&gt;0</strong>（好动作，希望提高概率，即希望 ratio↑）：</li>
+<li>如果 ratio 在 [1-$\varepsilon$, 1+$\varepsilon$] 内：min(ratio·A, clip·A) = ratio·A（两者相等，正常更新）；</li>
+<li>如果 ratio &gt; 1+$\varepsilon$（更新已经"过头"，提高概率的幅度已经超过限制）：clip·A = (1+$\varepsilon$)·A &lt; ratio·A，min取clip·A，<strong>此时梯度为0（不再继续提高该动作的概率）</strong>——正确地"刹车"；</li>
+<li>
+<p>如果 ratio &lt; 1-$\varepsilon$（即尽管A&gt;0，但当前更新却在<strong>降低</strong>该动作的概率，这是不应该发生的"反向"更新）：clip·A=(1-$\varepsilon$)·A，而ratio·A &lt; (1-$\varepsilon$)·A（因为ratio&lt;1-$\varepsilon$，A&gt;0），所以 min 取 <strong>ratio·A（未裁剪的值）</strong>，梯度不为0，<strong>目标函数会继续惩罚这种"反向"更新</strong>，促使ratio回升——这正是 min 操作的关键价值：<strong>对于"朝错误方向移动过远"的情况，不进行裁剪，让梯度继续起作用，纠正这种错误方向的更新</strong>。</p>
+</li>
+<li>
+<p><strong>当 A&lt;0</strong>（坏动作，希望降低概率，即希望 ratio↓），对称地分析，结论相同：min操作确保"如果当前更新正朝着错误方向（提高了坏动作的概率）移动过远"，梯度依然有效，能够纠正回来；只有"朝正确方向移动且已经达到限制"时，梯度才被置零。</p>
+</li>
+</ul>
+<p><strong>直观总结</strong>：<strong>clip 本身只是"限制变化范围"，但不区分"变化的方向是否正确"</strong>；<strong>min 操作的作用是：只有当"朝正确方向的更新幅度超过限制"时才停止更新（裁剪生效），而"朝错误方向的更新"无论幅度大小都不会被裁剪屏蔽（即始终保留纠正信号）</strong>。这确保了目标函数 min(...) 始终是原始目标 ratio·A 的一个<strong>下界</strong>（悲观估计），使得优化过程"保守"但不会"放任错误方向的更新不被纠正"，从而实现"限制好的更新幅度，但不限制对坏更新方向的纠正"这一更合理的行为。</p>
+<p><strong>总结</strong>：单独使用 clip(ratio,·,·)·A 无法区分"当前更新方向是否正确"，可能在"更新方向错误"时也错误地将梯度置零（放任错误）；而 <strong>min(ratio·A, clip(ratio,·,·)·A) 构造了原始目标的一个悲观下界，确保"朝正确方向的过度更新"被限制（裁剪生效，梯度归零），而"朝错误方向的更新"始终保留纠正梯度</strong>，这是 PPO/GRPO 裁剪机制设计的核心精妙之处。</p>
+</details>
+<p><strong>14. GRPO 训练时，被 clip 掉的 token 对 loss 和梯度有贡献吗？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>结合第428题的分析：</p>
+<p><strong>"被clip掉"的准确含义</strong>：指在 min(ratio·A, clip(ratio,1-$\varepsilon$,1+$\varepsilon$)·A) 中，<strong>min 操作选择了"裁剪后的项 clip(ratio,·,·)·A"</strong>（而不是未裁剪的 ratio·A），这发生在"朝正确方向的更新幅度已经超过限制"的情况（如第428题分析的：A&gt;0且ratio&gt;1+$\varepsilon$，或A&lt;0且ratio&lt;1-$\varepsilon$）。</p>
+<p><strong>对 loss 的贡献</strong>：</p>
+<ul>
+<li>在这种情况下，min(...)=clip(ratio,1-$\varepsilon$,1+$\varepsilon$)·A，其中 clip(ratio,1-$\varepsilon$,1+$\varepsilon$) 的值是<strong>常数（1+$\varepsilon$ 或 1-$\varepsilon$，与当前$\theta$的具体取值无关，因为已经被裁剪到边界值）</strong>，A 也是常数（与$\theta$无关，是预先计算好的优势值）；</li>
+<li>因此该 token 对应的这一项 <strong>数值上仍然是一个具体的数（非零）</strong>，会<strong>贡献到 loss 的数值（即总的损失值的大小）</strong>中——也就是说，被clip的token在"loss的数值大小"上是有贡献的（loss不会忽略这些token，它们的"裁剪后数值"仍会被计入总损失的计算）。</li>
+</ul>
+<p><strong>对梯度的贡献</strong>：</p>
+<ul>
+<li>但是，由于 clip(ratio,1-$\varepsilon$,1+$\varepsilon$)·A 这一项<strong>关于 $\theta$ 的梯度为 0</strong>（因为它是一个不依赖于$\theta$的常数——裁剪操作的输出值固定为边界值1+$\varepsilon$或1-$\varepsilon$，乘以常数A，整体是常数）；</li>
+<li>因此，<strong>被clip掉的token，对该步更新的梯度贡献为0</strong>——即这些token不会对参数更新产生任何影响（不会推动$\theta$朝任何方向变化）。</li>
+</ul>
+<p><strong>总结</strong>：被 clip 掉的 token：
+- <strong>对 loss 的数值有贡献</strong>（裁剪后的值仍是一个具体数字，计入总损失的计算结果中，影响你看到的"loss曲线"的数值）；
+- <strong>对梯度（参数更新）没有贡献</strong>（梯度为0，这些token在当前更新步不会影响参数的变化方向和幅度）。</p>
+<p>这种设计正是裁剪机制的目的所在——<strong>当某个token的更新已经"达到限制"（朝正确方向移动足够多），就不再继续推动它（梯度归零，停止更新这部分），但其对应的"目标函数值"仍然被如实记录在总的loss中</strong>，这样可以让我们通过观察loss的变化、以及"有多少比例的token被clip"等统计量，来监控训练的状态（如果大量token被clip，可能意味着策略更新过快/学习率过大，需要调整）。</p>
+</details>
+<p><strong>15. 可以用 GRPO 来训练非 reasoning 任务不？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>GRPO 理论上可以用于非推理（non-reasoning）任务，但实际效果需要根据任务特性评估。</p>
+<p><strong>GRPO 工作的前提条件</strong>：</p>
+<p>GRPO 的机制依赖于：(1) 同一 prompt 采样 G 条回复；(2) 对这 G 条回复计算奖励；(3) 用组内奖励的相对大小估计优势。这些要素在非推理任务中同样适用，前提是能够设计合适的奖励信号。</p>
+<p><strong>适合使用 GRPO 的非推理场景</strong>：
+- <strong>有客观评判标准的格式类任务</strong>：如"生成符合指定格式的 JSON 输出"（格式合规性可用规则检测，给出 0/1 奖励）；
+- <strong>对话安全性训练</strong>：组内多次采样，用安全分类器打分，GRPO 优化安全行为；
+- <strong>指令遵循评估可量化的任务</strong>：如"生成长度在 100-200 字之间的摘要"（长度合规率可精确计算）；
+- <strong>工具调用任务</strong>：用任务完成率（程序执行结果）作为客观奖励，GRPO 很自然地适用。</p>
+<p><strong>非推理任务使用 GRPO 的挑战</strong>：
+- <strong>奖励设计困难</strong>：开放性写作、创意生成等任务缺乏客观奖励，依赖 LLM-as-Judge 引入噪声；
+- <strong>全对/全错问题更严重</strong>：对于相对简单的格式遵循任务，模型可能在训练早期就以高概率满足所有要求，导致组内奖励方差趋近 0，失去有效梯度信号；
+- <strong>不如 DPO 高效</strong>：对于通用对话对齐任务，DPO 更简单且往往效果相当。</p>
+<p>结论：<strong>GRPO 可用于非推理任务，但最适合奖励信号明确、客观可验证的场景</strong>；主观性强的任务建议优先考虑 DPO 或 PPO+RM。</p>
+</details>
+<p><strong>16. GRPO 能否使用 off-policy 的数据辅助 reward 计算？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>GRPO 标准流程的 on-policy 性质</strong>：</p>
+<p>如第424题所述，GRPO 标准上是（近端）on-policy的——优势 $A_i$ 的计算依赖于"对同一个prompt，用当前策略采样一组G个回复"的奖励进行组内归一化。</p>
+<p><strong>能否引入off-policy数据</strong>——可以，但需要考虑以下方式和注意事项：</p>
+<p><strong>1. 用于扩充"组"的样本来源</strong></p>
+<ul>
+<li>理论上，组内归一化只需要"一组针对同一个prompt的、带有奖励的回复"，这些回复<strong>不一定必须全部来自当前策略的实时采样</strong>——例如，可以将<strong>历史版本策略生成的回复、或其他来源（如人类撰写、更强模型生成）的回复</strong>也纳入这个"组"中，与当前策略采样的回复一起计算组内的均值和标准差，用于归一化；</li>
+<li>这样做的<strong>潜在价值</strong>：如果当前策略对某个prompt生成的G个回复<strong>奖励都相近（如都做对了或都做错了，即"全对/全错"问题，参考第432题）</strong>，引入一些"已知质量差异较大"的off-policy回复（如一个高质量的参考答案、或一个已知质量很差的历史回复）加入这个组，可以<strong>人为引入区分度</strong>，避免组内方差为0导致无效梯度。</li>
+</ul>
+<p><strong>2. 重要性采样修正</strong></p>
+<ul>
+<li>如果off-policy的回复也被用于<strong>计算梯度</strong>（而不仅仅是用于"扩充组以计算归一化统计量"），严格来说需要考虑<strong>重要性采样修正</strong>——因为这些回复并非由当前策略 $\pi_{\theta}$ 生成，直接用它们计算 log $\pi_{\theta}$($y_t$|$s_t$) 并参与梯度更新，其"重要性采样比值" $\pi_{\theta}$(y|x)/$\pi_{behavior}$(y|x)（$\pi_{behavior}$是生成该off-policy样本时的策略）可能与"由$\pi_{\theta_{old}}$生成的on-policy样本"的ratio分布差异很大，可能引入额外的方差/偏差；</li>
+<li>一种相对简单且常见的处理方式是：<strong>off-policy的样本只用于"计算组内统计量（均值、标准差）"，而不直接参与"梯度计算"</strong>——即只让当前策略采样的回复参与梯度更新，但归一化时参考的"基准"（均值/标准差）可以综合考虑off-policy样本，这样可以在不引入复杂的重要性采样修正的情况下，利用off-policy数据"丰富"归一化的统计基准。</li>
+</ul>
+<p><strong>3. Replay Buffer 思路</strong></p>
+<ul>
+<li>类似于传统RL中的experience replay，可以维护一个<strong>缓冲区</strong>，存储近期若干个训练步中（由略早的策略版本）生成的(prompt, response, reward)样本，在计算某个prompt当前的"组"时，<strong>补充加入缓冲区中该prompt（或相似prompt）历史采样的样本</strong>，增加组的"多样性"和样本量，但同样需要注意这些"略旧"的样本与当前策略之间的分布差异（"近端off-policy"，与PPO允许的"on-policy近似"程度类似，差异不能太大）。</li>
+</ul>
+<p><strong>总结</strong>：GRPO 标准上是on-policy的，但<strong>可以在一定程度上引入off-policy数据</strong>，主要用途是<strong>辅助"组"的构建以增加组内奖励的区分度（缓解全对/全错导致的方差为0问题）</strong>；若off-policy样本也直接参与梯度计算，则需要考虑<strong>重要性采样修正</strong>以避免引入额外的偏差；一种相对稳妥的折中做法是<strong>让off-policy样本只参与归一化统计量的计算，梯度更新仍主要基于on-policy（当前策略）采样的样本</strong>，这样可以在保持训练相对稳定的同时，一定程度上提升样本利用效率和应对"全对/全错"组的问题。</p>
+</details>
+<p><strong>17. REINFORCE++ 的主要思想是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>REINFORCE++ 是 REINFORCE 算法的增强版本，通过引入 PPO 的关键优化技术来提升训练效率和稳定性，同时<strong>保持不需要 Critic 网络的简洁性</strong>。</p>
+<p><strong>REINFORCE 的局限</strong>：</p>
+<p>标准 REINFORCE 使用整条轨迹的真实回报作为策略梯度权重，高方差、需要等完整 episode、样本利用率低。</p>
+<p><strong>REINFORCE++ 的核心改进</strong>：
+- <strong>引入 PPO 的 clip 机制</strong>：通过重要性采样比的裁剪，允许每批数据进行多次小批量更新，提升样本利用效率，防止策略更新过激；
+- <strong>奖励归一化</strong>：对 batch 内的奖励值进行 z-score 归一化，消除奖励尺度带来的梯度方差；
+- <strong>引入优化的基线（Baseline）</strong>：使用 batch 内奖励的均值作为 baseline，从回报中减去基线降低方差：$\hat{G}_t = G_t - b$；
+- <strong>KL 散度惩罚</strong>：加入策略偏离参考模型的 KL 惩罚，防止过度优化。</p>
+<p><strong>与 GRPO 的区别</strong>：
+- REINFORCE++ 每个 prompt 通常采样 1-2 条回复，batch 级别做归一化，计算开销更低；
+- GRPO 每个 prompt 采样 G 条（G=8-64），组内归一化，信噪比更高；
+- 两者都不需要 Critic，实现复杂度相近；
+- REINFORCE++ 是 GRPO 的"轻量版"，在资源有限时是更实用的选择。</p>
+<p>REINFORCE++ 在多篇论文中被验证，在中小规模模型上以更低的计算开销实现了接近 PPO 的对齐效果。</p>
+</details>
+<p><strong>18. 了解 Reinforce/ReMax/Dr.GRPO/$\lambda$-GRPO/... 吗</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>REINFORCE</strong>：</p>
+<p>最经典的策略梯度算法，梯度形式为：</p>
+<p>\[
+∇J(\theta) = E[∇log \pi_{\theta}(a|s) · R]
+\]</p>
+<p>即用"整条轨迹的总回报 R"直接加权"对数概率的梯度"，不使用价值函数/baseline，<strong>方差很大</strong>（这也是后续Actor-Critic、PPO等方法引入baseline/价值函数的motivation）。在LLM场景下，REINFORCE对应于：对每个采样的回复，用其奖励直接乘以该回复所有token的对数概率梯度之和。</p>
+<p><strong>ReMax</strong>：</p>
+<p>在 REINFORCE 的基础上引入一个简单但有效的 <strong>baseline（基准线）</strong>：对同一个prompt，除了采样得到的回复（用于计算梯度），还<strong>额外用贪心解码（greedy decoding）生成一个"基准回复"</strong>，将该基准回复的奖励作为baseline，从采样回复的奖励中减去这个baseline，作为REINFORCE的"修正后回报"：</p>
+<p>A = R(采样回复) - R(贪心回复)</p>
+<p>这种baseline的引入显著降低了REINFORCE的方差，同时<strong>不需要训练额外的价值函数（Critic）</strong>，相比PPO更简单，论文中展示了其在RLHF任务上的有效性和效率优势（去除了Critic带来的显存和训练开销）。</p>
+<p><strong>Dr.GRPO（"Done Right" GRPO）</strong>：</p>
+<p>如第430题所述，<strong>指出并修正 GRPO 中两个可能引入偏差的归一化操作</strong>：
+1. GRPO 用<strong>回复长度归一化</strong>每个token的损失（即损失除以|$o_i$|），Dr.GRPO 指出这会导致<strong>不同长度的回复对总损失的"贡献权重"不一致</strong>，可能引发模型对回复长度的系统性偏好（如倾向于生成更短或更长的内容，取决于奖励与长度的相关性）；
+2. GRPO 用<strong>组内奖励的标准差</strong>对优势进行归一化（$A_i$ = ($r_i$-mean)/std），Dr.GRPO 指出当组内奖励的方差很小（如所有回复奖励相近）时，除以一个很小的std会<strong>放大优势的数值，可能导致训练不稳定或引入与"真实质量差异"不成比例的梯度幅度</strong>。
+- Dr.GRPO 的"修正"是<strong>去除这两个归一化操作</strong>（或采用更合理的归一化方式），使优化目标更直接地反映"奖励本身的相对大小"，减少因归一化引入的额外偏差。</p>
+<p><strong>$\lambda$-GRPO（概念性说明，因为这是较新/较小众的变体，可能指代不同的具体改进）</strong>：</p>
+<p>通常指在 GRPO 的优势计算或损失函数中引入一个额外的超参数 $\lambda$，用于<strong>在不同的优势估计方式之间进行插值/混合</strong>（类似GAE中$\lambda$的作用，在"完全依赖组内归一化"和"其他形式的基准估计"之间权衡），或用于动态调节KL惩罚系数、裁剪范围等随训练进程变化的超参数，目标是在训练的不同阶段（如早期需要更多探索，后期需要更稳定收敛）采用不同的优化行为。</p>
+<p><strong>总结</strong>：这些算法构成了"策略梯度方法在LLM-RL场景下不断简化Critic依赖、修正归一化偏差、提升训练稳定性"的演进脉络——REINFORCE是最基础的高方差方法；ReMax用"贪心解码的奖励"作为简单baseline降低方差且不需要Critic；GRPO用"组内相对归一化"替代Critic；Dr.GRPO进一步指出并修正GRPO归一化操作中潜在的长度偏差和方差放大问题；$\lambda$-GRPO等变体则通过引入额外超参数提供更灵活的优势估计/正则化调度方式。</p>
+</details>
+<p><strong>19. GRPO 有哪些改进思路，能不能说说具体的几个算法</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>GRPO 提出后，针对其存在的一些问题（如长度偏差、训练稳定性、采样效率等），学术界和工业界提出了多种改进算法，主要包括：</p>
+<p><strong>1. DAPO（Decoupled Clip and Dynamic Sampling Policy Optimization）</strong>：
+- 针对 GRPO 中存在的"熵崩塌（entropy collapse）"、训练不稳定、长序列的梯度问题等，提出了多项改进（参考第432题详细展开），如解耦的裁剪范围（Clip-Higher）、动态采样过滤掉"全对/全错"的样本组、token级别的损失计算（而非按样本平均）、超长序列的奖励塑形等。</p>
+<p><strong>2. Dr.GRPO（Done Right GRPO）</strong>：
+- 指出 GRPO 中"按回复长度归一化损失"以及"用标准差归一化优势"这两个设计可能引入<strong>长度偏差</strong>——较短或较长的回复在损失计算中获得的"权重"不一致，可能导致模型倾向于生成特定长度的输出而非基于内容质量；Dr.GRPO 提出去除这些可能引入偏差的归一化操作，使优化目标更"纯粹"地反映奖励信号本身。</p>
+<p><strong>3. GSPO（Group Sequence Policy Optimization）</strong>：
+- 将 GRPO 中<strong>token级别的重要性采样比值（ratio）改为序列级别</strong>，即用整条回复序列的概率比（通常以几何平均的形式计算）替代逐token的比值，缓解长序列中token级ratio方差过大、累积误差导致的训练不稳定问题（参考第433、434题）。</p>
+<p><strong>4. ReMax</strong>：
+- 一种更简化的策略梯度方法，使用"贪心解码下的奖励"作为baseline（而非GAE或组内归一化），结合REINFORCE算法的思想，去除Critic，论文中展示了其相比PPO在LLM对齐任务上更简单且有效。</p>
+<p><strong>5. $\lambda$-GRPO 等其他变体（思路性补充）</strong>：
+- 引入额外的超参数（如$\lambda$）来调节优势估计中"组内归一化"与其他基准线方法的混合比例，或调节KL惩罚/裁剪范围等关键超参数的动态调度策略，以适应训练不同阶段的需求。</p>
+<p><strong>6. VAPO、其他工业界改进</strong>：
+- 一些大厂在 GRPO 基础上结合 PPO 的部分组件（如重新引入价值函数但采用更高效的估计方式）、改进的优势估计方法、针对推理任务的特殊奖励塑形（如对中间推理步骤的过程奖励）等，形成各自的"GRPO+"变体。</p>
+<p><strong>总结</strong>：GRPO 的主要改进方向集中在<strong>消除长度偏差（Dr.GRPO）、提升训练稳定性和样本利用效率（DAPO的多项改进、动态采样）、降低长序列ratio估计的方差（GSPO的序列级重要性采样）、进一步简化算法结构（ReMax去除Critic的另一种实现）</strong>等几个维度，这些改进算法大多是针对 GRPO 在大规模推理模型训练（如DeepSeek-R1类工作）实践中暴露出的具体问题而提出的针对性优化。</p>
+</details>
+<p><strong>20. DAPO 对 GRPO 的改进有哪些</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>DAPO（Decoupled Clip and Dynamic sAmpling Policy Optimization）针对 GRPO 在大规模推理模型训练中暴露出的若干问题，提出了以下几项关键改进：</p>
+<p><strong>1. Clip-Higher（解耦的裁剪范围）</strong></p>
+<ul>
+<li>标准 PPO/GRPO 使用对称的裁剪范围 [1-$\varepsilon$, 1+$\varepsilon$]；DAPO 观察到，对称裁剪可能导致<strong>"低概率token的概率难以被有效提升"</strong>——当一个token当前概率很低（模型"不自信"，但实际上是个好动作，A&gt;0）时，对称的上界 1+$\varepsilon$ 限制了 ratio 能够增长的幅度，从而限制了该token概率提升的速度，可能导致<strong>熵过早下降（entropy collapse）</strong>，模型过早地变得"确定"、丧失探索能力；</li>
+<li>DAPO 提出<strong>解耦上下裁剪范围</strong>，使用更大的上界 $\varepsilon_{high}$（允许"好的但当前概率低"的token概率有更大的提升空间），下界 $\varepsilon_{low}$ 保持较小，即 clip(ratio, 1-$\varepsilon_{low}$, 1+$\varepsilon_{high}$)，缓解熵崩塌问题，保持训练过程中的探索性。</li>
+</ul>
+<p><strong>2. 动态采样（Dynamic Sampling）/ 过滤"全对"或"全错"的样本组</strong></p>
+<ul>
+<li>对于某个prompt，如果采样的一组G个回复<strong>全部正确（奖励都相同，如都是1）或全部错误（奖励都相同，如都是0）</strong>，那么组内归一化的优势 $A_i$ = ($r_i$ - mean)/std 中，<strong>std=0</strong>，导致优势计算出现数值问题（除以0）$或者所有A_i$=0（无有效梯度信号）；</li>
+<li>DAPO 提出<strong>动态采样</strong>：检测并<strong>过滤掉这种"全对/全错"的样本组</strong>（这些组不提供有效的训练信号），并<strong>重新采样</strong>新的prompt/回复组以补足batch，确保每个用于训练的样本组都包含"有区分度"的奖励差异，提升样本利用效率和训练信号的有效性。</li>
+</ul>
+<p><strong>3. Token级别的策略梯度损失（Token-level Policy Gradient Loss）</strong></p>
+<ul>
+<li>标准 GRPO 先对每个回复内的token损失求平均（按回复长度归一化），再对组内多个回复求平均；DAPO 指出这种"先归一化再平均"的方式，使得<strong>不同长度的回复中每个token对最终损失的"权重"不同</strong>（长回复中每个token的权重被稀释）；</li>
+<li>DAPO 改为<strong>直接在所有(回复,token)对的层面上统一计算损失</strong>（不先按回复长度归一化），使得每个token无论来自长回复还是短回复，对损失的贡献权重更"公平"，缓解长度相关的偏差。</li>
+</ul>
+<p><strong>4. 超长样本的奖励塑形（Overlong Reward Shaping）</strong></p>
+<ul>
+<li>对于推理任务，模型生成的回复有时会<strong>超出预设的最大长度限制而被截断</strong>，如果直接对这类被截断的（不完整）回复按照"错误"处理给予负奖励，可能会给模型传递"不应该产生长输出"的错误信号（实际上输出可能是"正在推理中但还没结束"，而非"内容本身有错"）；</li>
+<li>DAPO 提出对超长被截断的样本采用特殊的<strong>奖励塑形</strong>策略（如不直接给予强烈的负奖励，或根据截断的具体情况给予中性/软惩罚），减少这种"长度截断"对奖励信号造成的噪声和偏差。</li>
+</ul>
+<p><strong>总结</strong>：DAPO 的四项核心改进——<strong>Clip-Higher（解耦裁剪范围，缓解熵崩塌）、动态采样（过滤无效样本组，提升样本利用率）、Token级损失计算（缓解长度权重偏差）、超长样本奖励塑形（减少截断带来的奖励噪声）</strong>——分别针对 GRPO 在"探索性维持"、"训练信号有效性"、"长度偏差"和"奖励信号噪声"这几个不同维度的问题进行了针对性优化，是 GRPO 在大规模推理模型训练实践中的重要改进版本。</p>
+</details>
+<p><strong>21. GSPO 对 GRPO 的改进有哪些</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>GSPO（Group Sequence Policy Optimization）针对 GRPO（以及 PPO）中<strong>token级别重要性采样比值（importance ratio）</strong>可能带来的问题，提出了核心改进：</p>
+<p><strong>问题背景</strong>：</p>
+<p>GRPO/PPO 中，重要性采样比值 $ratio_t$ = $\pi_{\theta}$($y_t$|$s_t$)/$\pi_{\theta_{old}}$($y_t$|$s_t$) 是<strong>逐token计算</strong>的。在长序列生成场景下（如复杂推理任务，输出可能包含数千个token）：
+- 每个token的ratio都存在一定的估计噪声/方差；
+- 这些token级的ratio在通过裁剪、min操作等方式影响梯度时，<strong>误差可能在序列中累积</strong>，导致整体训练的方差增大、不稳定性增加，尤其在使用MoE等结构、或者token级概率本身波动较大的模型中更明显。</p>
+<p><strong>GSPO 的核心改进——序列级别的重要性采样</strong>：</p>
+<p>GSPO 提出，将重要性采样比值的计算从"逐token"改为<strong>"整条序列（response）级别"</strong>，具体地，定义序列级别的重要性比值为：</p>
+<p>\[
+s(\theta) = (\pi_{\theta}(y|x) / \pi_{\theta_{old}}(y|x))^{(1/|y|)}
+\]</p>
+<p>即<strong>整条序列的概率比值，取几何平均（按序列长度取根，相当于取对数概率差的平均后再指数化）</strong>——这一比值是一个<strong>标量</strong>，代表"整条回复在新旧策略下概率比的几何平均水平"，而不是为每个token单独维护一个比值。</p>
+<p>基于这个序列级别的比值，GSPO 的目标函数对<strong>整条序列</strong>（而不是逐token）应用裁剪和优势加权：</p>
+<p>$L_GSPO$ ∝ min(s($\theta$)·A, clip(s($\theta$),1-$\varepsilon$,1+$\varepsilon$)·A)</p>
+<p><strong>改进的效果</strong>：
+- <strong>降低方差</strong>：序列级别的比值是对整条序列所有token概率比的"几何平均"，相当于对逐token的噪声进行了"平滑/平均"，显著降低了重要性采样比值的方差；
+- <strong>避免误差累积</strong>：不再有"逐token误差在序列内累积放大"的问题，因为优化目标和裁剪都作用在"整条序列"这一聚合后的量上；
+- <strong>更适合长序列/复杂推理任务</strong>：在输出序列很长（如包含大量推理步骤的CoT）的场景下，GSPO相比GRPO/PPO展现出更稳定的训练曲线，尤其在MoE模型上效果更明显（MoE模型的token级概率可能因路由的变化而产生额外波动，序列级聚合能更好地平滑这种波动）。</p>
+<p><strong>总结</strong>：GSPO 的核心改进是将 GRPO（及PPO）中<strong>逐token计算的重要性采样比值，改为整条序列级别（通过几何平均聚合）的比值</strong>，并基于这个序列级比值进行裁剪和优势加权，从而<strong>显著降低了重要性采样的方差，避免逐token误差在长序列中累积</strong>，使训练更稳定，尤其适合长输出/复杂推理任务和MoE模型的RL训练场景。</p>
+</details>
+<p><strong>22. GSPO 为什么用几何平均值，不用算数平均</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>GSPO 中序列级别的重要性比值定义为：</p>
+<p>\[
+s(\theta) = (\pi_{\theta}(y|x)/\pi_{\theta_{old}}(y|x))^{(1/|y|)} = \exp\left(\frac{1}{|y|} \cdot \sum_{t} [\log \pi_{\theta}(y_t|s_t) - \log \pi_{\theta_{old}}(y_t|s_t)]\right)
+\]</p>
+<p>即对<strong>每个token的对数概率比 (log $\pi_{\theta}$($y_t$|$s_t$) - log $\pi_{\theta_{old}}$($y_t$|$s_t$)) 取算术平均，再取指数</strong>——这等价于对<strong>每个token的概率比 $\pi_{\theta}$($y_t$|$s_t$)/$\pi_{\theta_{old}}$($y_t$|$s_t$) 取几何平均</strong>。选择几何平均（而非对每个token的概率比直接取算术平均）的原因：</p>
+<p><strong>1. 与"整条序列的联合概率比"在数学上的自然对应关系</strong></p>
+<ul>
+<li>整条序列的联合概率比为 $\pi_{\theta}$(y|x)/$\pi_{\theta_{old}}$(y|x) = $\Pi_{t}$ [$\pi_{\theta}$($y_t$|$s_t$)/$\pi_{\theta_{old}}$($y_t$|$s_t$)]（各token概率比的<strong>乘积</strong>，因为序列概率是各token条件概率的乘积）；</li>
+<li>几何平均正是"对一组数值的乘积取n次方根"，即 $(\Pi_{t} a_t)^{(1/n)}$，这与"序列联合概率比"的乘积结构<strong>天然一致</strong>——几何平均可以理解为"将整条序列的联合概率比，归一化到与单个token概率比相同的'量级'"（取n次方根抵消了n个比值相乘带来的量级膨胀/缩小）；</li>
+<li>如果用算术平均（对各token概率比直接取平均 (1/n)$\Sigma_{t}$ [$\pi_{\theta}$($y_t$|$s_t$)/$\pi_{\theta_{old}}$($y_t$|$s_t$)]），这个量<strong>没有与"序列联合概率"的直接数学对应关系</strong>，其数值含义不如几何平均清晰。</li>
+</ul>
+<p><strong>2. 数值稳定性——避免长序列下"联合概率比"的数值爆炸/下溢</strong></p>
+<ul>
+<li>如果直接使用整条序列的联合概率比 $\Pi_{t} ratio_t$（不取任何平均/根），当序列长度n很大时，即使每个token的ratio_t只是略微偏离1（如1.01或0.99），n个这样的值相乘，结果可能呈<strong>指数级增长或衰减</strong>（$1.01^{1000}$ 是一个巨大的数，$0.99^{1000}$ 接近0），导致数值上溢/下溢，训练极不稳定；</li>
+<li>取几何平均（n次方根）后，s($\theta$) 的数值范围被"压缩"回与单个token ratio相近的量级（接近1附近），<strong>避免了长序列导致的数值爆炸问题</strong>，这是几何平均在数值稳定性上的关键优势。</li>
+</ul>
+<p><strong>3. 对数空间中的"平均对数概率比"具有更直接的统计意义</strong></p>
+<ul>
+<li>几何平均对应于"对数概率比的算术平均后再指数化"——而"对数概率比的算术平均"本身就是一个在统计上有意义的量（类似于"平均每个token的概率变化程度"），用这个量来代表"整条序列的整体概率变化趋势"，比直接对原始概率比取算术平均（容易被某个token的极端值主导）更稳健。</li>
+</ul>
+<p><strong>4. 算术平均的潜在问题</strong></p>
+<ul>
+<li>如果对各token的原始概率比 $ratio_t$ 取算术平均，<strong>$某一个token的ratio_t如果异常大$（如某个token的概率在新策略下突然变得很高），会主导整个平均值</strong>，使得序列级别的比值无法反映"大多数token的整体变化趋势"，几何平均（对数空间的平均）对这种"个别极端值"的敏感性远低于算术平均（对数压缩了数值的动态范围）。</li>
+</ul>
+<p><strong>总结</strong>：选择几何平均的核心原因是：<strong>(1) 几何平均与"序列联合概率比"（各token概率比的乘积）在数学结构上天然对应，取n次方根恰好抵消了乘积带来的量级变化；(2) 几何平均（即对数空间的算术平均再指数化）能将长序列下可能"指数级爆炸/衰减"的联合概率比，压缩回与单个token比值相近的合理数值范围，保证数值稳定性；(3) 对数空间的平均对个别token的极端值不敏感，比直接对原始比值算术平均更稳健</strong>，这些特性使几何平均成为序列级重要性采样比值的更自然、更稳定的选择。</p>
+</details>
+<p><strong>23. GSPO和DAPO有听说过吗？他们和GRPO有什么区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>DAPO 和 GSPO 都是针对 GRPO 实际训练中暴露问题的改进算法，分别来自字节跳动/阿里和腾讯的研究团队。</p>
+<p><strong>DAPO（Decoupled Clip and Dynamic Sampling Policy Optimization）</strong>：</p>
+<p><strong>GRPO 存在的问题</strong>：(1) 对称 clip 范围限制了低概率好动作的提升空间，导致 entropy collapse；(2)"全对/全错"样本组提供零方差梯度，浪费计算资源。</p>
+<p><strong>DAPO 的改进</strong>：
+- <strong>Clip-Higher</strong>：解耦上下 clip 范围，使用更大的上界 $\varepsilon_high > \varepsilon_low$，允许低概率好 token 有更大的提升空间，缓解 entropy collapse；
+- <strong>Dynamic Sampling</strong>：过滤全对/全错的样本组，重新采样，确保每组都有有效的梯度信号；
+- <strong>Token 级损失</strong>：改为对所有 token 统一权重，不按回复长度归一化；
+- <strong>超长奖励塑形</strong>：对被截断的超长回复采用特殊奖励处理。</p>
+<p><strong>GSPO（Group Sequence Policy Optimization，腾讯）</strong>：</p>
+<p><strong>GRPO 存在的问题</strong>：逐 token 的重要性采样比在长序列中方差累积，导致训练不稳定，在 MoE 模型上尤为明显。</p>
+<p><strong>GSPO 的改进</strong>：将 token 级 ratio 聚合为<strong>序列级几何平均 ratio</strong>：$s(\theta) = (\pi_\theta(y|x)/\pi_{\theta_old}(y|x))^{1/|y|}$，基于序列级 ratio 做 clip 和优势加权，大幅降低长序列中的方差累积问题。</p>
+<p><strong>三者对比</strong>：GRPO 是基础版本；DAPO 主要解决探索多样性和采样效率问题；GSPO 主要解决长序列训练稳定性问题。实践中可以组合使用各自的改进思路。</p>
+<p><img alt="DAPO 与 GSPO 对 GRPO 的优化机制对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_dapo_vs_gspo.png" /></p>
+</details>
+<p><strong>24. 如何看待一大堆算法号称性能超越 PPO 这一现象？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>近年来陆续出现大量声称"超越 PPO"的 RL 对齐算法，这一现象需要批判性地理解。</p>
+<p><strong>为什么会出现这种现象</strong>：</p>
+<ul>
+<li><strong>评测基准的局限</strong>：很多"超越 PPO"的声称基于特定的、对自身算法有利的评测设置（特定任务、特定 prompt 分布、特定评测指标）。换一套基准，优势可能消失；</li>
+<li><strong>PPO 基线没有调优</strong>：PPO 的超参数（KL 系数、clip 范围、GAE $\lambda$、学习率等）调参极为繁琐，论文中作为"基线"的 PPO 往往未经充分调优，给了对比方法轻松"超越"的空间；</li>
+<li><strong>训练成本的不公平比较</strong>：某些"更简单"的方法（如 DPO）确实在某些指标上超越了 PPO，但其数据要求、应用场景有限制，并非全方位超越；</li>
+<li><strong>发表偏见</strong>：声称超越 SOTA 的论文更容易被接收，即使效果提升微小或不稳健。</li>
+</ul>
+<p><strong>如何理性看待</strong>：</p>
+<ul>
+<li><strong>区分"在特定设置下超越"和"全面超越"</strong>：目前没有一种方法在所有任务、所有规模、所有资源约束下都超越 PPO；</li>
+<li><strong>关注真正的改进维度</strong>：GRPO（减少显存）、DPO（降低工程复杂度）、DAPO（改善探索）等算法确实在<strong>特定维度</strong>上有实质改进，值得关注；</li>
+<li><strong>PPO 的核心价值是鲁棒性</strong>：经过数年工程打磨，PPO 在各种任务和规模下都能提供稳定可靠的结果，这种"泛化鲁棒性"是许多新算法难以匹敌的；</li>
+<li><strong>新算法的价值在于降低门槛</strong>：GRPO、DPO 等方法的真正价值不是"更强"，而是"更可及"——让更多团队能够在资源有限的情况下训练对齐模型。</li>
+</ul>
+<p>结论：以审慎态度对待"超越 PPO"的声称，重点关注算法在哪些维度、什么条件下改进了什么，而非轻信绝对化的比较结论。</p>
+</details>
+<p><strong>25. 分析一下 RLHF 的替代算法的局限性</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>近年涌现的 RLHF 替代算法各自有其适用场景，但也存在不可忽视的局限性：</p>
+<p><strong>1. DPO 系列的局限性</strong></p>
+<ul>
+<li><strong>Off-policy 问题</strong>：训练数据固定，随着策略演化，数据与当前策略分布偏差越来越大，影响学习质量；</li>
+<li><strong>探索能力缺失</strong>：DPO 只能学习数据集中已存在的"好回复"，无法像 PPO 那样通过在线探索发现训练数据分布之外的更优策略；对于推理型任务，这一局限尤为明显；</li>
+<li><strong>数据质量高度敏感</strong>：偏好数据对构建质量极为依赖，若 chosen/rejected 差异过小，或数据分布不合理，训练效果很差；</li>
+<li><strong>理论上限受限于参考模型</strong>：DPO 的优化空间被参考模型分布所约束，如果参考模型（SFT 模型）本身质量有限，DPO 的效果上限也受限。</li>
+</ul>
+<p><strong>2. GRPO 的局限性</strong></p>
+<ul>
+<li><strong>Rollout 成本高</strong>：每个 prompt 需采样 G 条回复（G=8-64），总计算量远超 PPO；</li>
+<li><strong>全对/全错退化</strong>：若同 prompt 的所有回复奖励相同，组内方差为 0，该批数据浪费；</li>
+<li><strong>对开放任务适应性差</strong>：依赖客观可验证奖励，对主观性强的任务（创意写作、通用对话）效果不如 PPO+RM 组合。</li>
+</ul>
+<p><strong>3. Best-of-N 的局限性</strong></p>
+<ul>
+<li><strong>推理成本随 N 线性增长</strong>：N=64 意味着推理成本扩大 64 倍，难以大规模部署；</li>
+<li><strong>不改变模型本身能力</strong>：推理时的 BoN 只是更好地"发掘"模型的已有能力，不能让模型学到新技能。</li>
+</ul>
+<p><strong>PPO 的不可替代性</strong>：</p>
+<p>在需要<strong>在线探索</strong>、处理<strong>主观偏好对齐</strong>、追求<strong>绝对效果上限</strong>的场景中，PPO 仍然是最可靠的选择。替代算法的核心价值是<strong>降低工程门槛和资源需求</strong>，而非在所有场景下超越 PPO。</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

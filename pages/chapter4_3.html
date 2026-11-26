@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.3 指令微调SFT与数据构建 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter4_1.html">第4章</a><a class="sep"></a><a href="../#" class="active">4.3</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter4_1.html"><span>4.1 微调基础概念与方法选择</span><span class="cnt">8</span></a></li><li><a href="chapter4_2.html"><span>4.2 LoRA QLoRA与PEFT方法全景</span><span class="cnt">34</span></a></li><li><a href="chapter4_3.html" class="active"><span>4.3 指令微调SFT与数据构建</span><span class="cnt">13</span></a></li><li><a href="chapter4_4.html"><span>4.4 预训练vs微调vs继续预训练</span><span class="cnt">5</span></a></li><li><a href="chapter4_5.html"><span>4.5 领域模型构建与垂直领域微调</span><span class="cnt">6</span></a></li><li><a href="chapter4_6.html"><span>4.6 多任务与持续学习微调</span><span class="cnt">6</span></a></li><li><a href="chapter4_7.html"><span>4.7 灾难性遗忘与模型合并</span><span class="cnt">9</span></a></li><li><a href="chapter4_8.html"><span>4.8 微调实践与工程技巧</span><span class="cnt">9</span></a></li><li><a href="chapter4_9.html"><span>4.9 微调评估与调试</span><span class="cnt">8</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 4 章 · 微调（Fine-Tuning）</div>
+      <h1>4.3&nbsp; 指令微调SFT与数据构建</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">13 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 预训练和 SFT 操作有什么不同？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>目标</strong>：预训练通过无监督学习从大规模文本语料库中学习通用的语言表示和语言知识；SFT 在特定任务上进一步优化模型性能。</li>
+<li><strong>数据</strong>：预训练使用大规模的无标签文本数据；SFT 使用带有标签的任务相关数据。</li>
+<li><strong>训练方式</strong>：预训练采用无监督学习方式；SFT 采用有监督学习方式。</li>
+<li><strong>模型调整</strong>：预训练从随机初始化的参数开始训练；SFT 通常以预训练模型的参数作为初始化。</li>
+</ul>
+</details>
+<p><strong>2. 大模型 LLM 进行 SFT 时在学习什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在大语言模型进行有监督微调（SFT）时，模型主要学习以下内容：
+1. <strong>任务特定的标签预测</strong>：模型学习根据输入文本预测正确的标签或目标输出。
+2. <strong>上下文理解和语言模式</strong>：模型利用预训练阶段学到的语言知识，进一步理解任务相关的上下文信息。
+3. <strong>特征提取和表示学习</strong>：模型通过任务数据学习更有效的特征表示，以便更好地区分不同类别或完成任务目标。
+4. <strong>任务相关的优化</strong>：模型通过反向传播和优化算法调整参数，以最小化任务相关的损失函数。
+5. <strong>适应特定领域或风格</strong>：如果任务数据来自特定领域或具有特定风格，模型学习适应这些领域或风格的语言表达方式。</p>
+</details>
+<p><strong>3. SFT 阶段能学习到新的知识吗？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在 SFT 阶段，模型可以在一定程度上学习新知识，但这种学习是基于预训练知识的优化和扩展，而非完全从零开始。</p>
+<p><strong>可以学习新知识的情况</strong>：如果 SFT 阶段的数据包含与预训练阶段不同的模式、规律或特征，模型可以通过学习这些数据来获取新知识。例如，通过领域特定的数据微调，模型可以学习到该领域的专业术语和逻辑关系。</p>
+<p><strong>学习能力有限的情况</strong>：如果新知识与预训练阶段的知识完全无关，或者超出了模型的理解范围，模型很难真正学会这些新知识。SFT 阶段的训练是基于预训练模型的参数进行微调，模型的学习能力受到预训练参数的约束。</p>
+</details>
+<p><strong>4. 指令微调的好处是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在大模型训练中进行指令微调（Instruction Fine-tuning）的好处包括：
+1. <strong>个性化适应</strong>：通过指令微调，可以使用特定任务或领域的数据对模型进行优化，使其更好地适应任务需求。
+2. <strong>性能提升</strong>：通过指令微调，可以调整模型参数和结构，提升任务性能。
+3. <strong>控制模型行为</strong>：通过指令微调，可以引入特定指令或约束，使模型行为更符合任务需求。
+4. <strong>数据效率</strong>：通过指令微调，可以利用通用数据上的预训练知识，结合少量特定任务数据进行微调，节省数据资源。
+5. <strong>提高训练效率</strong>：通过指令微调，可以在预训练模型基础上进行微调，避免从头开始训练，节省时间和资源。</p>
+</details>
+<p><strong>5. 如何构建 SFT 的微调数据？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>构建监督微调（SFT）数据集需要以下步骤：
+1. <strong>收集原始数据</strong>：首先收集与目标任务相关的数据，如对话数据、分类数据等，确保数据具有代表性和多样性。
+2. <strong>标注数据</strong>：为每个样本提供正确的标签或目标输出，确保标注的准确性和一致性。
+3. <strong>划分数据集</strong>：将数据划分为训练集、验证集和测试集，分别用于模型训练、超参数调整和最终评估。
+4. <strong>数据预处理</strong>：根据任务需求，对数据进行清洗、分词、去除停用词等处理，使其适合模型输入。
+5. <strong>格式转换</strong>：将数据转换为适合模型训练的格式，如文本文件、JSON 格式等。
+6. <strong>模型微调</strong>：使用处理后的数据对基础模型进行微调，选择合适的微调方法和超参数。
+7. <strong>模型评估</strong>：使用测试集评估微调后的模型性能，根据结果进一步优化模型。</p>
+</details>
+<p><strong>6. 微调数据集应该如何构建？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>构建高质量微调数据集需要关注数据来源、数据质量、数据多样性和数据格式等多个方面：</p>
+<p><strong>1. 数据来源</strong></p>
+<ul>
+<li><strong>人工标注</strong>：质量可控但成本较高，适合关键场景或种子数据；</li>
+<li><strong>现有公开数据集</strong>：利用与任务相关的开源数据集；</li>
+<li><strong>业务日志/历史数据</strong>：从实际业务系统中收集的真实用户输入和理想输出，贴近真实分布；</li>
+<li><strong>LLM 生成数据（合成数据）</strong>：用更强的模型生成大量训练样本，需要后续质量过滤；</li>
+<li><strong>数据增强</strong>：对已有数据进行改写、扩充。</li>
+</ul>
+<p><strong>2. 数据质量控制</strong></p>
+<ul>
+<li><strong>去重</strong>：避免数据集中存在大量近似重复的样本；</li>
+<li><strong>去噪/过滤低质量样本</strong>：过滤格式错误、内容空洞、答案明显错误的样本；</li>
+<li><strong>去除敏感/有害内容</strong>；</li>
+<li><strong>答案准确性核验</strong>：对于事实性任务，需要确保标注答案本身是正确的。</li>
+</ul>
+<p><strong>3. 数据多样性</strong></p>
+<ul>
+<li>覆盖任务的各种子场景/边缘情况；</li>
+<li>指令表达方式的多样性，提升模型对不同表达方式的泛化能力；</li>
+<li>包含简单到复杂的不同难度样本。</li>
+</ul>
+<p><strong>总结</strong>：数据质量和多样性往往比单纯的数据数量对最终效果的影响更大，"少而精"通常优于"多而杂"。</p>
+</details>
+<p><strong>7. 指令微调的数据格式一般怎么设计？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>1. 基础三元组格式</strong></p>
+<p>最经典的格式（如 Alpaca 格式）包含三个字段：instruction（任务指令）、input（可选具体输入）、output（期望的模型输出）。</p>
+<p><strong>2. 对话格式（Multi-turn / Chat Format）</strong></p>
+<p>对于对话模型，通常采用"消息列表"的格式，每条消息包含角色（role）和内容（content），包括 system/user/assistant 三种角色。</p>
+<p><strong>3. 损失计算范围（Loss Masking）</strong></p>
+<p>在指令微调中，<strong>通常只对 assistant（模型回复）部分的 token 计算损失</strong>，对 instruction/input/system/user 部分的 token 不计算损失（label 设为 -100）。</p>
+<p><strong>4. 特殊 token 与结束符</strong></p>
+<p>每轮对话之间通常用特殊的角色标记 token 和结束符分隔，确保模型在推理时能正确判断"何时该结束当前轮的生成"。</p>
+</details>
+<p><strong>8. 如果微调数据模板中缺少了结束标记 <code>&lt;/s&gt;会产生什么影响？</code></strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>结束标记（EOS, End-of-Sequence token）用于标示一段生成内容的结束，如果微调数据模板中缺少这个标记，会产生以下影响：</p>
+<p><strong>1. 模型无法学会"何时停止生成"</strong></p>
+<p>模型在该位置上没有学到"应该输出 EOS"的信号，导致推理时模型可能无法正确地自然停止生成，而是持续生成内容直到达到最大长度限制才被强制截断。</p>
+<p><strong>2. 生成内容"停不下来"/出现冗余内容</strong></p>
+<p>模型在给出本应是完整的回答之后，继续生成额外的、不相关甚至重复的内容，出现"一直说下去"的现象。</p>
+<p><strong>3. 多轮对话场景下轮次边界混乱</strong></p>
+<p>模型可能在多轮对话推理时无法正确区分轮次边界，造成对话流程混乱。</p>
+<p><strong>解决方法</strong>：检查并修正训练数据的模板，确保每个训练样本中 assistant 回复的末尾正确附加了 EOS token，且该位置的 EOS token 也参与损失计算。</p>
+</details>
+<p><strong>9. 在微调过程中，损失函数应该仅计算输出部分，还是同时计算输入和输出部分？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>方案一：仅计算输出（assistant 回复）部分的损失（loss masking）</strong></p>
+<p>这是目前主流的指令微调标准做法。</p>
+<p>优点：
+- 训练目标与实际使用场景一致；
+- 避免模型学习"复述输入"的不必要倾向；
+- 是绝大多数开源指令微调数据集和训练框架的默认/推荐做法。</p>
+<p><strong>方案二：同时计算输入和输出部分的损失</strong></p>
+<p>即对整个序列都进行语言建模损失计算，类似纯粹的"继续预训练"。</p>
+<p>缺点：
+- 训练目标与推理任务不一致；
+- 如果输入部分远长于输出部分，损失中绝大部分的梯度来自于"预测输入"，对真正期望优化的"生成输出能力"的贡献占比反而被压低。</p>
+<p><strong>总结</strong>：仅计算输出部分的损失（loss masking）是绝大多数指令微调场景下的正确做法。</p>
+</details>
+<p><strong>10. 如何提升模型的指令跟随能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>提升模型指令跟随（Instruction Following）能力的常见方法：</p>
+<ol>
+<li><strong>高质量、多样化的指令微调数据</strong>：覆盖广泛的任务类型、指令措辞方式、复杂度层次。</li>
+<li><strong>严格遵循格式/约束类指令的专项数据</strong>：大量构造"带有明确约束条件的指令及完全符合约束的回复"，强化模型对约束条件的敏感性。</li>
+<li><strong>复杂指令的分解与多步推理训练</strong>：训练数据中应包含多子任务组合指令及对应的完整覆盖所有子要求的回复。</li>
+<li><strong>RLHF / DPO 等偏好优化</strong>：通过人类对模型输出的偏好标注，进一步优化模型在"是否精确满足指令"维度上的表现。</li>
+<li><strong>评估与迭代</strong>：建立专门评估"指令遵循度"的评测集，针对薄弱环节补充对应的训练数据，形成迭代循环。</li>
+</ol>
+</details>
+<p><strong>11. 现有一个若干篇文章组成的企业知识库，希望通过 SFT 方法让模型记住，如何将其转换成适合 SFT 的数据集？如何确定 SFT 所需数据集的大小？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>将知识库转换为 SFT 数据集的方法</strong>：</p>
+<p><strong>1. 生成问答对（QA Pair Generation）</strong>
+- 对知识库中的每篇文章，使用 LLM 自动生成多个相关的问题及对应的标准答案，形成 (question, answer) 形式的 SFT 样本；
+- 问题应多样化，同一个知识点可以从不同角度、不同措辞方式提问，增加模型对该知识点的"记忆冗余度"。</p>
+<p><strong>2. 文章摘要与改写</strong>：让模型学习对文章内容进行摘要、改写、不同风格的复述。</p>
+<p><strong>3. 填空/补全类任务</strong>：构造"给定文章的一部分，补全/续写剩余部分"的训练样本。</p>
+<p><strong>4. 多轮对话形式</strong>：将知识包装成"用户咨询-模型解答"的多轮对话场景。</p>
+<p><strong>重要的权衡考虑</strong>：SFT（参数内记忆）并不是存储和更新知识库内容最理想的方式。在实践中，<strong>RAG（检索增强生成）通常是比纯 SFT 更适合"让模型利用企业知识库回答问题"的方案</strong>——"SFT 负责能力，RAG 负责知识"。</p>
+<p><strong>确定 SFT 数据集大小的考虑因素</strong>：知识库的规模与知识点数量、每个知识点的"曝光"次数、基座模型规模、以及过拟合与遗忘的平衡。</p>
+</details>
+<p><strong>12. 微调后的模型上线后发现一些反复出错的用例，应当怎样修改 SFT 数据集？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>针对上线后发现的反复出错用例，修改流程通常包括：</p>
+<ol>
+<li><strong>错误案例的收集与分类</strong>：系统化收集线上反馈的错误用例，对错误进行分类归因，识别错误模式的共性。</li>
+<li><strong>针对性补充训练样本</strong>：构造对应的"正确示范"训练样本，且应围绕该错误模式构造一批"举一反三"的变体样本，让模型学习的是"该类问题的正确处理方式"而非"特定输入的特定答案"。</li>
+<li><strong>反例/对比样本（可选，用于偏好优化阶段）</strong>：将"模型当前的错误输出"作为负例，"修正后的正确输出"作为正例，构造偏好对用于 DPO/RLHF。</li>
+<li><strong>避免引入新的不平衡/遗忘</strong>：新增数据应与原有数据集混合进行增量微调，并监控原有评测集的指标是否保持稳定。</li>
+<li><strong>回归测试集的建设</strong>：将已发现的错误用例整理为回归测试集，每次模型迭代后都在该测试集上验证。</li>
+</ol>
+</details>
+<p><strong>13. 模型对话轮次较多后，出现模型重复用户的提问或者之前轮次的回答等"复读机"问题，应该怎样通过微调方法解决？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>"复读机"问题的微调解决方法：</p>
+<ol>
+<li><strong>检查并修正训练数据中的多轮对话样本</strong>：排查训练数据本身是否存在"assistant 回复中包含对用户提问的复述"等样本，清洗/过滤或改写这类样本。</li>
+<li><strong>增加"长对话、低重复"的正例数据</strong>：专门构造长度较长（多轮）、且 assistant 回复始终简洁、不重复历史内容的高质量多轮对话样本。</li>
+<li><strong>构造针对性的负例/偏好对（DPO）</strong>：收集模型当前产生的"复读"输出作为负例，人工编写简洁、不重复的版本作为正例，通过 DPO 直接训练模型"避免复读"这一具体行为模式。</li>
+<li><strong>检查上下文长度与位置编码问题</strong>：若复读主要出现在对话轮次较多时，可能与位置编码的外推问题有关，需要检查长文本/长对话相关的训练数据是否充足。</li>
+<li><strong>System Prompt 的强化</strong>：在训练数据的 system prompt 中加入"不要重复用户的问题"等明确指令，并确保训练数据中的 assistant 回复确实符合这一指令。</li>
+</ol>
+<p>% ============================================================</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

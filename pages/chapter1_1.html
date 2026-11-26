@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.1 大模型基本认知 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter1_1.html">第1章</a><a class="sep"></a><a href="../#" class="active">1.1</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter1_1.html" class="active"><span>1.1 大模型基本认知</span><span class="cnt">33</span></a></li><li><a href="chapter1_2.html"><span>1.2 大模型架构与原理</span><span class="cnt">107</span></a></li><li><a href="chapter1_3.html"><span>1.3 训练与推理</span><span class="cnt">19</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 1 章 · 大模型基础知识点</div>
+      <h1>1.1&nbsp; 大模型基本认知</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">33 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 简单介绍一下大模型</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>大模型：一般指1亿以上参数的模型，但是这个标准一直在升级，目前万亿参数以上的模型也有了。大语言模型
+（Large Language Model，LLM）是针对语言的大模型。</p>
+</details>
+<p><strong>2. 大模型后面跟的如 5B、7B、31B 等指什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>5B、7B、31B 等：这些一般指参数的个数，B 是 Billion（十亿）的意思。例如，15B 是 150 亿参数。</p>
+</details>
+<p><strong>3. 大模型具有什么优点？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li>可以利用大量的无标注数据来训练一个通用的模型，然后再用少量的有标注数据来微调模型，以适应特定的任务。这种预训练和微调的方法可以减少数据标注的成本和时间，提高模型的泛化能力。</li>
+<li>可以利用生成式人工智能技术来产生新颖和有价值的内容，例如图像、文本、音乐等。这种生成能力可以帮助用户在创意、娱乐、教育等领域获得更好的体验和效果。</li>
+<li>可以利用涌现能力（Emergent Capabilities）来完成一些之前无法完成或者很难完成的任务，例如数学应用题、常识推理、符号操作等。这种涌现能力可以反映模型的智能水平和推理能力。</li>
+</ol>
+</details>
+<p><strong>4. 大模型具有什么缺点？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li>需要消耗大量的计算资源和存储资源来训练和运行，这会增加经济和环境的负担。据估计，训练一个 GPT-3 模型需要消耗约 30 万美元，并产生约 284 吨二氧化碳排放。</li>
+<li>需要面对数据质量和安全性的问题，例如数据偏见、数据泄露、数据滥用等。这些问题可能会导致模型产生不准确或不道德的输出，并影响用户或社会的利益。</li>
+<li>需要考虑可解释性、可靠性、可持续性等方面的挑战，例如如何理解和控制模型的行为、如何保证模型的正确性和稳定性、如何平衡模型的效益和风险等。这些挑战需要多方面的研究和合作，以确保大模型能够健康地发展。</li>
+</ol>
+</details>
+<p><strong>5. 说下 LLM 的关键参数是哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>LLM 是复杂的 AI 模型，其性能受到几个关键参数的影响。理解这些参数对于有效地开发、训练和利用 LLM 至关重要。</p>
+<p>以下是其中一些最重要的参数的分解：</p>
+<ul>
+<li>
+<p><strong>LLM 架构</strong>：这指的是用于 LLM 的神经网络的底层设计和结构。它决定了模型在学习和处理信息方面的效率，以及其在处理不同任务时的稳定性和通用性。常见的 LLM 架构包括表现卓越的 Transformer，它在处理长文本序列方面表现出色。</p>
+</li>
+<li>
+<p><strong>模型大小（参数）</strong>：这指的是 LLM 神经网络中的数值总数（权重和偏差）。简单来说，它反映了模型的复杂性。一般来说，参数更多的大型模型在处理复杂任务方面具有更强的能力，能够产生更细致的输出。然而，它们也需要更多的计算资源来进行训练和推理。</p>
+</li>
+<li>
+<p><strong>训练数据的质量和数量</strong>：LLM 所使用的训练数据对其输出的质量和相关性有显著影响。高质量、多样化且相关的数据可以产生更准确、更可靠的模型。训练数据的量也很重要，通常数据集越大，模型性能越好，但同时需要更多的训练时间和资源。</p>
+</li>
+<li>
+<p><strong>超参数</strong>：这些是控制 LLM 学习过程的设置。它们不像模型参数那样直接编码知识，而是指导模型如何从训练数据中学习。超参数的例子包括学习率、批量大小和优化器类型。调整这些设置可以微调学习过程，并针对特定任务优化模型的性能。</p>
+</li>
+</ul>
+</details>
+<p><strong>6. LLM 是如何工作的？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>LLM 使用词嵌入来处理文本，这是一种多维的词表示方法，能够捕捉词的含义及其与其他词的关系。这使得 Transformer 模型（一种深度学习技术）能够通过编码器理解句子中的上下文和关系。凭借这些知识，解码器可以根据提示或情境生成类似人类的文本。</p>
+</details>
+<p><strong>7. 什么是生成模型和判别模型？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>生成模型</strong>：这些模型学习数据的底层概率分布以生成新的、相似的数据样本。它们对输入特征 $\mathbf{x}$ 及其对应的标签 $y$ 进行建模，能够回答“给定 $\mathbf{x}$，$y$ 的概率是多少？”和“对于 $y$，可能的 $\mathbf{x}$ 是什么？”等问题。<ul>
+<li><strong>应用</strong>：文本生成（GPT）、图像合成（GANs）、语音生成。</li>
+<li><strong>示例</strong>：GPT 通过预测下一个词来生成类似人类的文本。</li>
+</ul>
+</li>
+<li><strong>判别模型</strong>：这些模型专注于学习不同类别之间的决策边界。它们直接对 $P(y|\mathbf{x})$ 进行建模，即给定输入 $\mathbf{x}$ 时标签 $y$ 的概率，而不学习数据分布。<ul>
+<li><strong>应用</strong>：分类任务（例如垃圾邮件检测、情感分析）。</li>
+<li><strong>示例</strong>：BERT 将文本分类为正面或负面情感等类别。</li>
+</ul>
+</li>
+</ul>
+</details>
+<p><strong>8. 你觉得NLP和LLM最大的区别是什么？两者有何共同和不同之处？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>NLP（自然语言处理）和LLM（大型语言模型）之间是领域与技术、一般与具体的关系。LLM是NLP发展至今最前沿、最具影响力的一项技术范式，它在很大程度上重塑了NLP领域。</p>
+<p>共同之处：</p>
+<ul>
+<li>最终目标一致： 两者的根本目标都是实现人工智能对人类语言的理解、生成、和运用，即所谓的“人工智能皇冠上的明珠”。</li>
+<li>技术根基相通： 现代NLP和LLM都建立在深度学习，特别是神经网络的基础上。Transformer架构是连接两者的关键桥梁，从BERT到GPT，都是其思想的延伸和发展。</li>
+</ul>
+<p>最大的区别与不同之处：最大的区别在于研究和应用范式的根本性转变，从“为每个任务训练一个模型”转向“用一个模型解决所有任务”。</p>
+<p>具体可以从以下几个维度来看：</p>
+<ol>
+<li>
+<p>任务处理范式 (Task-Handling Paradigm)：</p>
+</li>
+<li>
+<p>传统NLP： 奉行“分而治之”的策略。研究者会针对每一个具体的NLP任务（如机器翻译、情感分析、命名实体识别）设计特定的模型架构、损失函数和训练数据集，遵循<code>Pre-train -&gt; Fine-tune</code>的流程。每个模型都是一个“专家”。</p>
+</li>
+<li>
+<p>LLM： 追求“大一统”的通用模型。通过在海量数据上进行大规模预训练，一个LLM基础模型就具备了解决多种任务的潜力。用户通过设计不同的 提示（Prompt） 或提供 上下文示例（In-context Learning） 来引导模型完成任务，大大简化了开发流程，甚至实现了 零样本（Zero-shot） 和 少样本（Few-shot） 学习。</p>
+</li>
+<li>
+<p>模型能力与“涌现” (Model Capabilities &amp; Emergence)：</p>
+</li>
+<li>
+<p>传统NLP： 模型的能</p>
+</li>
+</ol>
+<p>力是明确且有限的，通常与其训练目标直接相关。</p>
+<ul>
+<li>
+<p>LLM： 当模型规模（参数、数据、算力）跨越某个阈值后，会表现出小模型上不存在的 “涌现能力” (Emergent Abilities) 。例如，复杂的逻辑推理（思维链, Chain-of-Thought）、代码生成、遵循复杂指令等。这些能力不是被直接训练的，而是从海量数据中自发学习到的。</p>
+</li>
+<li>
+<p>规模 (Scale)：</p>
+</li>
+<li>
+<p>传统NLP： 模型参数量通常在百万级到几亿级（例如，BERT-base约1.1亿）。</p>
+</li>
+<li>
+<p>LLM： 参数量从百亿（Billion）起步，发展到千亿甚至万亿级别。训练数据和所需计算资源也比传统NLP模型高出几个数量级。</p>
+</li>
+<li>
+<p>交互与应用方式 (Interaction &amp; Application)：</p>
+</li>
+<li>
+<p>传统NLP： 通常以API形式被集成到软件中，输入输出格式相对固定。</p>
+</li>
+<li>LLM： 催生了以对话和指令为核心的全新交互方式（如ChatGPT），使得AI更加平易近人。应用也从后端工具演变为可以直接面向用户的产品。</li>
+</ul>
+<p>总结： 如果说传统NLP是在打造一支由各种“工具专家”组成的工具箱，那么LLM则是在努力打造一个“瑞士军刀”式的通用智能工具，它可能在某些特定任务上不如专用工具精细，但其通用性、灵活性和强大的涌现能力是前所未有的。</p>
+</details>
+<p><strong>9. 涌现能力你解释下</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>对“涌现能力”的理解： “涌现能力”（Emergent Abilities）是指那些在小型模型中不存在或表现不佳，但当模型规模（包括参数量、训练数据和计算量）达到某个临界点后，突然出现并显著超越随机水平的能力。</p>
+<p>它的核心特征是非线性和不可预测性：</p>
+<ul>
+<li>非线性增长： 这种能力的性能表现并不随着模型规模的增加而平滑、线性地提升。相反，它会在某个规模区间内发生“相变”式的跃迁，性能从接近随机猜测的水平迅速提升到非常高的水平。</li>
+<li>非直接训练： 这些高级能力通常不是通过特定的监督学习目标直接训练出来的。例如，我们没有直接教模型如何“一步一步思考”，但当模型足够大时，它通过学习海量文本中的逻辑关系，自发地获得了这种能力。</li>
+</ul>
+<p>典型的涌现能力例子包括：</p>
+<ol>
+<li>思维链（Chain-of-Thought, CoT）： 在面对需要多步推理的数学或逻辑问题时，通过提示模型“一步一步地思考”，大模型可以生成一个连贯的推理过程并得出正确答案。小模型则无法利用这种提示。</li>
+<li>上下文学习（In-context Learning）： 无需更新模型权重，仅在Prompt中提供几个任务示例（Few-shot），大模型就能“学会”并执行这个新任务。</li>
+<li>执行复杂指令： 理解并遵循包含多个步骤、约束和否定逻辑的复杂人类指令。</li>
+</ol>
+<p>出现的模型规模： 涌现能力出现的具体规模没有一个固定的数值，它取决于能力本身、模型架构、数据质量和评估任务的复杂性。</p>
+<p>然而，根据Google等机构的标志性研究，许多引人注目的涌现能力，例如思维链推理，通常是在模型参数规模达到百亿（tens of billions）到千亿（a hundred billion） 级别时开始出现的。</p>
+<ul>
+<li>例如，在Google PaLM模型的实验中，思维链推理能力在62B参数的模型上开始显现，而在8B和16B的模型上则完全无效。这种能力随着模型增长到540B时变得更加强大和稳定。</li>
+</ul>
+<p>总而言之，“涌现能力”是“量变引起质变”在大型模型领域的生动体现，它表明单纯地扩大规模可以解锁全新的、更高级的认知能力，这也是当前LLM研究持续推动模型规模增长的核心驱动力之一。</p>
+</details>
+<p><strong>10. 涌现能力是啥原因？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li>任务的评价指标不够平滑；</li>
+<li>复杂任务 vs 子任务：比如我们假设某个任务 T 有 5 个子任务 Sub-T 构成，每个 sub-T 随着模型增长，指标从 40% 提升到 60%，但是最终任务的指标只从 1.1% 提升到了 7%，也就是说宏观上看到了涌现现象，但是子任务效果其实是平滑增长的。</li>
+</ol>
+</details>
+<p><strong>11. 什么是幻觉，以及如何通过提示工程加以控制？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>幻觉（Hallucination）</strong>是指大语言模型生成了看似合理但实际上不准确、不真实甚至凭空捏造的内容。这是当前大模型面临的核心挑战之一。</p>
+<p><strong>产生原因</strong>：
+1. <strong>数据层面</strong>：训练数据本身包含大量虚假、过时或矛盾的内容。模型在预训练阶段对这些噪声数据进行了记忆与拟合，导致其在生成时可能复现或衍生错误信息。此外，训练数据的覆盖不均匀也会造成模型对某些领域知识的"过度自信"。</p>
+<ol>
+<li>
+<p><strong>模型层面</strong>：大语言模型本质上是基于概率的生成系统，其输出是对下一个 token 的条件概率分布进行采样的结果。模型并不具备真正的"理解"或"事实核查"能力，而是倾向于生成在统计上"听起来合理"的文本，这从根本上决定了幻觉问题难以完全消除。</p>
+</li>
+<li>
+<p><strong>解码策略层面</strong>：解码参数（如 temperature、top-p、top-k）对幻觉的产生有显著影响。较高的温度值会引入更大的随机性，增加模型偏离事实的概率；而过于贪婪（greedy）的解码方式则可能放大模型的偏见。选择合适的解码策略可以在一定程度上抑制幻觉。</p>
+</li>
+<li>
+<p><strong>知识边界层面</strong>：模型的知识存在截止日期（knowledge cutoff），对训练数据之后发生的新事件、新知识一无所知。当用户提问超出模型知识范围的内容时，模型往往不会拒绝回答，而是倾向于"编造"一个看似合理的答案，这是幻觉产生的高频场景。</p>
+</li>
+</ol>
+<p><strong>解决方案</strong>：
+1. <strong>数据层面</strong>：在预训练和微调阶段引入更高质量、经过人工审核的数据集，减少噪声与错误信息的比例。通过数据去重、事实核查流水线以及基于人类反馈的强化学习（RLHF）等手段，引导模型输出更加准确、可靠的内容。同时，可以在微调阶段加入"不知道"样本，显式训练模型在知识边界处承认不确定性。</p>
+<ol>
+<li>
+<p><strong>RAG（检索增强生成）层面</strong>：将外部知识库与模型推理相结合。在生成回答之前，先从可信知识源（如企业文档、实时数据库、互联网）中检索与问题相关的上下文片段，再将其作为提示的一部分输入模型。RAG 能够有效缓解知识过时和知识覆盖不足导致的幻觉，是目前工业界最主流的幻觉缓解方案之一。</p>
+</li>
+<li>
+<p><strong>提示工程层面</strong>：通过精心设计提示词来约束模型行为，主要策略包括：</p>
+<ul>
+<li><strong>明确指示不确定性</strong>：在提示中要求模型在不确定时明确说明，例如"如果你不确定，请直接回答'我不知道'"。</li>
+<li><strong>引导逐步推理（Chain-of-Thought）</strong>：要求模型先列出推理步骤再给出结论，有助于暴露并减少逻辑错误。</li>
+<li><strong>提供参考上下文</strong>：在提示中附上相关背景资料，让模型基于给定事实回答，而非依赖参数记忆。</li>
+<li><strong>输出约束与格式化</strong>：限定模型的输出格式（如 JSON、结构化列表），减少模型"自由发挥"的空间。</li>
+<li><strong>自我验证提示</strong>：要求模型生成答案后再次检验自身输出的逻辑一致性，例如"请重新核查你的回答是否与以上材料矛盾"。</li>
+</ul>
+</li>
+</ol>
+</details>
+<p><strong>12. 如何在不同层面控制 LLM 的幻觉？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>LLM 的幻觉（Hallucination）是指模型生成与事实不符、凭空捏造或前后矛盾的内容。可以从以下几个层面加以控制：</p>
+<p><strong>数据层面：</strong>
+- <strong>高质量训练数据</strong>：在预训练和微调阶段使用经过严格清洗、去重、事实核查的数据集，减少噪声与错误信息的引入。
+- <strong>知识截止标注</strong>：对训练数据标注时间戳，使模型学会区分"已知"与"未知"，避免对过期信息过度自信。
+- <strong>负样本训练</strong>：引入包含幻觉内容的负样本，通过对比学习使模型识别并拒绝生成此类内容。</p>
+<p><strong>模型训练层面：</strong>
+- <strong>RLHF（基于人类反馈的强化学习）</strong>：通过人类标注员对幻觉输出打低分，利用 PPO 等算法引导模型趋向事实性回答。
+- <strong>直接偏好优化（DPO）</strong>：以更稳定的方式对比"幻觉回答"与"事实回答"，优化模型偏好。
+- <strong>不确定性建模</strong>：训练模型输出置信度估计，当模型对某问题不确定时显式表达"我不知道"，而非强行生成答案。
+- <strong>自一致性训练（Self-Consistency）</strong>：对同一问题生成多条推理链，选取一致性最高的答案，过滤偶发性幻觉。</p>
+<p><strong>推理与解码层面：</strong>
+- <strong>温度调节</strong>：降低采样温度（Temperature），使模型输出更集中于高概率 token，减少随机幻觉。
+- <strong>束搜索（Beam Search）</strong>：相比贪心解码，束搜索在全局序列层面寻优，有助于生成更连贯、更事实性的输出。
+- <strong>思维链提示（Chain-of-Thought, CoT）</strong>：引导模型逐步推理，暴露中间步骤以便检错，降低跳跃式幻觉。
+- <strong>检索增强生成（RAG）</strong>：在生成前检索外部知识库，将检索到的文档作为上下文注入 Prompt，将生成锚定在真实来源上。</p>
+<p><strong>系统与工程层面：</strong>
+- <strong>工具调用（Tool Use）</strong>：赋予模型调用搜索引擎、计算器、数据库查询等工具的能力，将需要精确性的任务外包给可靠的外部系统。
+- <strong>事实核查模块</strong>：在输出后接入独立的事实验证器（如基于 NLI 的核查模型），过滤与参考文档矛盾的陈述。
+- <strong>输出后处理与过滤</strong>：使用规则引擎或分类器识别高风险幻觉模式（如不存在的引用、伪造数据），并触发重试或警告。
+- <strong>人机协作审核</strong>：对高风险场景（医疗、法律、金融）引入人工复核环节，作为最后一道防线。</p>
+<p><strong>提示词（Prompt）层面：</strong>
+- <strong>明确约束指令</strong>：在 System Prompt 中要求模型"若不确定则明确说明"、"仅基于所提供的上下文作答"。
+- <strong>提供参考文档</strong>：将权威来源直接放入上下文，要求模型据此作答而非依赖参数化记忆。
+- <strong>分步验证提示</strong>：要求模型在给出最终答案前先列出证据，再得出结论，形成自我审查闭环。</p>
+</details>
+<p><strong>13. 如何提高 LLM 的准确性和可靠性，并使其回答可验证？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>提高 LLM 的准确性与可靠性，并赋予其回答可验证性，需要从生成机制、知识来源、输出格式和评估体系等多维度协同推进。</p>
+<p><strong>知识来源的可靠性：</strong>
+- <strong>检索增强生成（RAG）</strong>：将模型与实时或领域专有知识库结合，生成时引用具体文档段落，使每个陈述都有溯源依据。
+- <strong>知识图谱集成</strong>：将结构化知识图谱（如 Wikidata、企业知识库）引入推理过程，确保实体关系的准确性。
+- <strong>定期知识更新</strong>：对专有模型进行持续微调或知识注入，避免知识过时导致的错误。</p>
+<p><strong>输出的可溯源性与可引用性：</strong>
+- <strong>来源引用</strong>：强制模型在回答中标注信息来源（文档名、页码、URL），使用户可独立核实。
+- <strong>引文一致性验证</strong>：引入后处理步骤，自动检查模型引用的来源是否真实存在，且引用内容是否与原文一致。
+- <strong>结构化输出（JSON/XML）</strong>：以结构化格式输出答案，字段包含"主张"、"依据"、"置信度"，便于下游系统自动验证。</p>
+<p><strong>推理过程的透明化：</strong>
+- <strong>思维链（CoT）与思维树（ToT）</strong>：要求模型显式输出推理步骤，使人类或自动化工具可逐步审查逻辑链条。
+- <strong>自我反思（Self-Reflection）</strong>：在生成答案后，提示模型对自身输出进行批判性审查，识别潜在错误并修正。
+- <strong>多路径推理与多数投票</strong>：对同一问题并行生成多个独立推理路径，选取多数一致的答案，过滤偶然性错误。</p>
+<p><strong>外部验证与工具增强：</strong>
+- <strong>工具调用</strong>：对数值计算调用计算器，对实时信息调用搜索引擎，对代码调用解释器执行验证，将精确性任务委托给确定性系统。
+- <strong>独立验证器</strong>：部署专门的验证模型（Critic Model）或基于自然语言推理（NLI）的核查器，对主模型的输出进行二次鉴定。
+- <strong>代码生成与执行验证</strong>：对可编程验证的问题（数学、逻辑、数据分析），令模型生成代码并实际执行，以执行结果反向校验文字答案。</p>
+<p><strong>校准与不确定性量化：</strong>
+- <strong>置信度输出</strong>：训练或提示模型输出对每个陈述的置信度评分，使用户对高不确定性答案保持警惕。
+- <strong>校准评估（Calibration）</strong>：定期在基准数据集上测量模型置信度与实际准确率的吻合程度，对过度自信的模型进行校准微调。
+- <strong>拒绝回答机制</strong>：当模型判断自身知识不足以支撑准确回答时，明确输出"无法确定"，而非生成低质量猜测。</p>
+<p><strong>评估体系的持续建立：</strong>
+- <strong>事实性基准测试</strong>：使用 TruthfulQA、FActScore、FEVER 等专项基准持续评估模型事实准确率，跟踪版本间变化。
+- <strong>领域专家标注</strong>：在医疗、法律、金融等专业领域引入领域专家对输出进行评分，构建高质量评估集。
+- <strong>红队测试（Red Teaming）</strong>：通过对抗性提示主动探测模型的幻觉边界，发现系统性薄弱点并针对性改进。
+- <strong>用户反馈闭环</strong>：收集生产环境中用户对答案准确性的反馈，作为持续微调和监控的数据来源。</p>
+</details>
+<p><strong>14. 大模型产生复读机的原因和解决方法是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>现象描述</strong>：从数据上来看，attention 时候会跳过这部分信息依然从之前的 context 后进行预测然后得到 predict，但是 predict 对于 attention 的贡献很小，导致模型预测 predict 的下一个内容还是将注意力放在前面的 content 中，从而导致了循环往复的预测。</p>
+<p><strong>原因</strong>：
+1. <strong>数据偏差</strong>：大型语言模型通常是通过预训练阶段使用大量的无标签数据进行训练的。如果训练数据中含有大量的重复文本或者某些特定的句子或短语出现频率较高，模型在生成文本时就有可能倾向于复制这些常规的模式。
+2. <strong>训练目标的限制</strong>：大型语言模型的训练通常是基于自监督的学习方法，通过预测下一个词或掩盖词、短语来学习语言模型。这样的训练目标可能使得模型更倾向于生成与输入相似的文本，导致复读机问题的出现。
+3. <strong>缺乏多样性的训练数据</strong>：虽然大型语言模型能够处理大规模的数据，但如果训练数据中缺乏多样性的语言表达和语境，模型可能无法学习到足够的多样性和创造性，导致复读机问题的出现。
+4. <strong>模型结构和参数设置</strong>：大型语言模型的结构和参数也可能对复读机问题产生影响。比如，模型的注意力机制和生成策略可能导致模型更倾向于复制输入的文本。</p>
+<p><strong>解决方法</strong>：</p>
+<p>目前针对 LLM 重复生成的问题，主要有两种策略，一种是基于训练思想，一种是基于解码策略。</p>
+<ol>
+<li>
+<p><strong>训练策略</strong>：整体思想就是通过构造伪数据，即短语重复、句子重复等伪数据，如短语或句子重复 N 遍，然后设计重复惩罚项来抑制大模型生成重复句子。引入相关的 loss，如 DITTO 方法。重复惩罚项通过设计损失函数来达成，其中 $\lambda$ 是惩罚因子，对不同的任务可能取不同的值。</p>
+</li>
+<li>
+<p><strong>基于解码的策略</strong>：基于解码策略包含诸多方法，如 beam search、random search（topK, topP）、温度、ngram 等。</p>
+<ol>
+<li><strong>集束搜索（beam search）</strong>：针对贪心策略的改进，思想就是稍微放宽一些考察范围。即在每一个时间步，不再只保留当前分数最高的 1 个输出（贪心策略），而是保留 <code>num_beams</code> 个，当 <code>num_beams</code>=1 时，集束搜索就退化成了贪心搜索。</li>
+<li><strong>random search（topK, topP）</strong>：topK 即从概率最高的 K 个 token 中进行筛选，即允许其他高分 tokens 有机会被选中。topP 将可能性之和不超过特定值的 top tokens 列入候选名单，topP 通常设置较高的值，目的是限制可能被采样的低概率 token 的长尾。</li>
+<li><strong>温度 T</strong>：较低的温度意味着较少的随机性，温度为 0 将始终产生相同的输出，较高的温度意味着更多的随机性，可以帮助模型给出更有创意的输出。</li>
+</ol>
+</li>
+</ol>
+<blockquote>
+<p><strong>参考</strong>
+1. <a href="https://zhuanlan.zhihu.com/p/672261242">https://zhuanlan.zhihu.com/p/672261242</a>
+2. <a href="https://zhuanlan.zhihu.com/p/666918508">https://zhuanlan.zhihu.com/p/666918508</a>
+3. Learning to Break the Loop: Analyzing and Mitigating Repetitions for Neural Text Generation</p>
+</blockquote>
+</details>
+<p><strong>15. 如何评估 LLM 的性能？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>评估 LLM 的性能需要综合考虑成本、用户体验和负责任的 AI 实践。传统的基准数据集对于 LLM 来说有限，因此需要通过真实世界用户流量进行评估。这有助于衡量类似人类的能力，并确保安全且有价值的用户体验。</p>
+<p>关键指标包括：
+- GPU 利用率（成本估算）。
+- 负责任的 AI（检测和缓解风险）。
+- 性能（延迟）。
+- 实用性（用户价值）。</p>
+<p>A/B 测试对于衡量 LLM 功能的影响也至关重要。这包括启动实验（暗模式、受控推出）和发布后实验（影子实验、常规 A/B 测试），以优化这些功能。</p>
+</details>
+<p><strong>16. 什么是Scaling Laws？它揭示了模型性能、计算量和数据量之间的什么关系？这对LLM的研发有什么指导意义？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>什么是Scaling Laws？ Scaling Laws（尺度定律）是由OpenAI、DeepMind等机构通过大量实验发现的一系列经验性规律。它揭示了大型语言模型的性能（通常以交叉熵损失函数Loss来衡量）与三个关键资源要素——模型参数规模（N）、训练数据集大小（D）和训练所用的计算量（C）——之间存在着可预测的幂律关系（Power-Law Relationship）。</p>
+<p>揭示了什么关系？</p>
+<ol>
+<li>性能的可预测性： Scaling Laws表明，模型的性能损失会随着N、D、C的增加而平滑地、可预测地下降。这种关系可以用一个幂律公式来描述，例如，当数据和计算量足够时，模型损失 L 与模型参数量 N 的关系大致为： $L(N) \propto N^{-\alpha}$ ，其中 $\alpha$ 是一个小的正指数。这意味着我们可以通过在小规模模型上的实验结果，来外推（predict）更大规模模型可能达到的性能。</li>
+<li>瓶颈效应： 模型的最终性能会被N、D、C中最受限的那个因素所制约。如果仅仅增加模型大小而不增加数据量，性能提升会很快达到瓶颈；反之亦然。为了有效提升模型性能，必须协同扩展这三个要素。</li>
+<li>资源的最优分配： 对于一个给定的计算预算（FLOPs），存在一个最优的模型大小（N）和数据量（D）的组合。DeepMind的Chinchilla论文是一个里程碑式的发现，它修正了早期认为应该优先扩大模型规模的观点，指出为了达到计算最优，模型参数量和训练数据量应该近似1:20的比例进行扩展。例如，训练一个70B参数的模型，大约需要1.4万亿个token的数据。</li>
+</ol>
+<p>对LLM研发的指导意义：</p>
+<ol>
+<li>科学指导项目规划： 在投入数百万甚至数千万美元进行一次大规模训练之前，研究机构可以先通过小规模实验拟合出自己数据集和模型架构下的Scaling Law。这使得他们能够科学地预测最终模型的性能，评估项目的投资回报率，并合理申请计算资源。</li>
+<li>优化资源配置，避免浪费： Scaling Laws，特别是Chinchilla定律，为如何高效使用计算预算提供了明确的指导。它告诉我们，与其训练一个参数巨大但数据不足的模型（over-trained），不如用同样的算力去训练一个参数稍小但数据更充分的模型（under-trained），后者效果可能更好。这促使业界从单纯追求“大参数”转向“大参数与大数据的平衡”。</li>
+<li>强调数据的重要性： Scaling Laws的发现，让学术界和工业界都更加深刻地认识到，高质量、大规模的训练数据和模型参数规模同等重要，甚至在某些阶段更为关键。这推动了数据工程、数据清洗和高质量合成数据生成等领域的发展。</li>
+</ol>
+</details>
+<p><strong>17. 各厂家开源的 Base、Chat、Instruction 之间有什么区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Base、Chat 和 Instruction 是三种不同的大模型版本，分别通过不同的训练或微调方式得到的。目前大模型训练分为三阶段：预训练（pre-train）、监督微调（SFT）、人类反馈强化学习（RLHF）。通过三阶段训练，分别得到 Base 模型和 Chat 模型。</p>
+<ol>
+<li>
+<p><strong>Base 模型（基座模型）</strong>：Base 模型是通过第一阶段预训练（pre-train）得到的。它在大量未标注的数据上进行预训练，学习语言的广泛特征。Base 模型具有庞大的参数规模，能够在文本生成、语义理解和语言翻译等多样化任务中表现出色。该模型的通用性很好，无特定的任务偏好，适配一些任务需要微调。</p>
+</li>
+<li>
+<p><strong>Chat 模型（聊天模型）</strong>：Chat 模型是在 Base 模型的基础上，通过第二阶段的监督微调（SFT）和第三阶段的强化学习（RLHF）得到的。Chat 模型经过通用任务的微调和强化，使其具备对话能力、推理能力、用户偏好对齐或者其他自然语言理解（NLU）的能力。该模型结合了人类偏好，能进行流畅对话，有一定的情感和礼貌控制，在聊天和交互场景下应用广泛。</p>
+</li>
+<li>
+<p><strong>Instruction 模型（指令模型）</strong>：Instruction 模型经过指令微调的模型，能够理解和执行复杂的自然语言指令。很多垂领模型，都是在预训练模型的基础上，通过针对性的指令微调，可以更好地适应最终任务和对齐用户偏好。在进行指令微调的时候，会将指令以及对应的回答拼接成文本，然后用于微调模型。该模型主要针对特定场景下的指令响应，能完成特定的任务，且有清晰的输出。</p>
+</li>
+</ol>
+</details>
+<p><strong>18. 目前主流的开源模型体系有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>目前主流的开源模型体系分为三种：</p>
+<p><strong>第一种：prefix Decoder 系</strong>
+- 介绍：输入双向注意力，输出单向注意力
+- 代表模型：ChatGLM、ChatGLM2、U-PaLM</p>
+<p><strong>第二种：causal Decoder 系</strong>
+- 介绍：从左到右的单向注意力
+- 代表模型：LLaMA-7B、LLaMa 衍生物</p>
+<p><strong>第三种：Encoder-Decoder</strong>
+- 介绍：输入双向注意力，输出单向注意力
+- 代表模型：T5、Flan-T5、BART</p>
+<p><img alt="三种主流 Decoder 架构对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter1/decoder_architectures.png" /></p>
+</details>
+<p><strong>19. GPT-4 与 GPT-3 有何不同？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>多模态输入</strong>：GPT-4 可以处理文本和图像，使其在视觉问答等任务中具有多功能性。</li>
+<li><strong>更大的上下文窗口</strong>：GPT-4 可以处理比 GPT-3 更长的输入序列，提高了长篇讨论或文档的连贯性。</li>
+<li><strong>准确性</strong>：由于改进的训练和增加的参数，语言理解、逻辑推理和事实正确性得到了增强。</li>
+<li><strong>多语言能力</strong>：改善了对更广泛语言的处理，使 GPT-4 在全球范围内更具可访问性。</li>
+</ul>
+</details>
+<p><strong>20. LLama1、LLama2 和 LLama3 的区别有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li>
+<p><strong>参数规模</strong>：第一代和第二代的 Llama 模型都包含了四个不同参数规模的版本，其中最小的模型参数规模在 70 亿，往上分别有 130 亿、340 亿和 700 亿（第一代最高的是 650 亿）。而第三代 Llama3 模型，目前公开的只有 80 亿参数规模版本和 700 亿版本。根据透露，最高的参数版本是 4000 亿参数规模的模型，目前还在训练中。</p>
+</li>
+<li>
+<p><strong>模型结构</strong>：LLama3 全部都用了 GQA 来实现加速训练和推理。</p>
+</li>
+<li>
+<p><strong>上下文长度</strong>：Llama 三代模型的上下文长度分别是 2K、4K 和 8K，虽然 Llama3 训练是 8K 上下文，但是按照目前业界的技术，应该是可以继续拓展到更长上下文的。</p>
+</li>
+<li>
+<p><strong>词汇表</strong>：在 Llama1 和 Llama2 中，MetaAI 的词汇表都是 32K 大小，这可能与前两代模型的训练数据差距不大有关。而第三代的 Llama3 模型的词汇表大小变为 128K，也就是说它的 tokenizer 有了较大的变化。更大的词汇表意味着更强的语义表达能力，也是支持更多语言的一个基础。</p>
+</li>
+<li>
+<p><strong>训练数据</strong>：Llama3 模型的训练数据大幅增长，Llama3 的训练数据达到了 15 万亿，比第一代和第二代 Llama 模型加在一起还多好几倍。第一代的小一点的模型训练数据是 1 万亿 tokens，而较大的 650 亿规模的模型训练数据是 1.4 万亿 tokens。到了第二代 Llama2 系列，训练数据都增长到了 2 万亿 tokens。</p>
+</li>
+<li>
+<p><strong>训练时长</strong>：在 Llama1 论文发布的时候，训练 Llama1 模型可能花费了几百万上千万美金。原因是 650 亿参数的 Llama1 模型训练了 102 万个 GPU 小时，按照公有云 A100 租赁的价格打折计算，这个成本也是几百万美金。到了 Llama3 模型这里，训练成本的增长更为恐怖，Llama3-8B 模型的训练时长比 650 亿参数规模的 Llama1 模型还长。</p>
+</li>
+<li>
+<p><strong>评价指标</strong>：三代不同 Llama 系列在综合理解评测基准 MMLU、数学推理 GSM8K 以及代码能力 HumanEval 的评测结果显示，Llama3 相比 Llama2 的提升应该是比 Llama2 相比 Llama1 的提升要高的多的。</p>
+</li>
+</ul>
+<p><img alt="LLama 系列模型参数对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter1/llama_comparison.png" /></p>
+</details>
+<p><strong>21. ChatGLM 架构特点</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li>早期 ChatGLM 采用<strong>Prefix LM</strong> 注意力模式——对输入的前缀部分使用双向注意力，对待生成部分使用单向注意力。</li>
+<li><strong>自回归空白填充（Autoregressive Blank Infilling）</strong> 预训练目标：在文本中随机挖去若干连续片段，模型需要自回归地填补这些空白。</li>
+<li><strong>2D 位置编码</strong>：分别编码 token 在原始序列中的位置和在被填充 span 中的相对位置。</li>
+<li>后续版本（ChatGLM2/3）逐步向标准 Decoder-only + Causal LM 架构靠拢，引入 MQA、FlashAttention 以及更长的上下文窗口支持。</li>
+</ul>
+</details>
+<p><strong>22. 当前主流开源大模型架构主要包括哪些结构？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>LLaMA 系列采用<strong>Decoder-only Transformer</strong> 架构，主要特点：</p>
+<ul>
+<li><strong>预归一化（Pre-normalization）+ RMSNorm</strong>：在每个子层的输入端做归一化，并使用 RMSNorm 替代 LayerNorm，省去均值计算，计算更高效、训练更稳定。</li>
+<li><strong>SwiGLU 激活函数</strong>：FFN 层使用 SwiGLU 替代标准 ReLU/GeLU，在相同参数量下提升模型表达能力。</li>
+<li><strong>旋转位置编码（RoPE）</strong>：将位置信息通过旋转矩阵作用在 Q、K 向量上，具备更好的相对位置建模能力和长度外推性。</li>
+<li><strong>因果自注意力（Causal Self-Attention）</strong>：每个 token 只能 attend 到自己及之前的 token。</li>
+<li><strong>无 bias 设计</strong>：大多数线性层不使用 bias 项，简化模型、提升训练稳定性。</li>
+<li><strong>Tokenizer</strong>：使用 BPE（Byte-Pair Encoding，基于 SentencePiece）。</li>
+</ul>
+<p>后续大多数开源模型（Qwen、Mistral、Baichuan 等）都沿用了这套基本范式，差异主要在于注意力的具体变体（如 GQA/MQA）、激活函数细节、归一化位置等微调。</p>
+</details>
+<p><strong>23. 开源框架了解过哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>开源框架：</p>
+<ul>
+<li>基础框架： PyTorch 是目前大模型研究和开发的事实标准，提供了灵活的张量计算和自动微分能力。</li>
+<li>模型与生态： Hugging Face Transformers 是最重要的模型库和生态系统，它极大地降低了使用和分享模型的门槛。</li>
+<li>大规模训练： DeepSpeed (微软) 和 Megatron-LM (英伟达) 是进行大规模分布式训练的核心框架，它们实现了上述的3D并行、ZeRO等关键技术。</li>
+<li>高效推理： vLLM, TensorRT-LLM 等框架专注于优化LLM的推理速度和吞吐量，通过PagedAttention等技术来解决KV Cache的显存瓶颈。</li>
+</ul>
+</details>
+<p><strong>24. LLM 与传统聊天机器人的区别是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<div class="tex-center">
+<table>
+<thead>
+<tr>
+<th><strong>对比维度</strong></th>
+<th><strong>传统聊天机器人</strong></th>
+<th><strong>LLM</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知识来源</td>
+<td>人工编写的规则与模板</td>
+<td>海量文本数据训练</td>
+</tr>
+<tr>
+<td>理解能力</td>
+<td>关键词匹配、有限意图识别</td>
+<td>深层语义理解、上下文建模</td>
+</tr>
+<tr>
+<td>覆盖范围</td>
+<td>封闭域（预设场景）</td>
+<td>开放域（任意话题）</td>
+</tr>
+<tr>
+<td>多轮对话</td>
+<td>依赖显式状态机管理</td>
+<td>隐式上下文建模，自然衔接</td>
+</tr>
+<tr>
+<td>输出方式</td>
+<td>固定模板填充</td>
+<td>自由文本生成</td>
+</tr>
+<tr>
+<td>维护成本</td>
+<td>需频繁人工更新规则</td>
+<td>微调或 Prompt 即可适配</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>传统聊天机器人基于预设规则和固定模板进行响应，只能处理有限的场景，无法应对超出预设范围的问题（即“out-of-scope”问题）；一旦用户意图偏离预定义路径，系统便无法给出合理响应。</p>
+<p>LLM 通过在海量文本上进行预训练，内化了丰富的语言知识与世界知识，能够理解复杂语义、处理开放域问题、进行多轮对话，输出更自然流畅，且不受预设回答限制。经过指令微调（Instruction Tuning）和 RLHF 对齐后，LLM 还能更好地遵循用户意图，显著提升交互质量。</p>
+</details>
+<p><strong>25. 大语言模型有哪些典型的应用场景？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li>
+<p><strong>文本生成</strong>：文章写作、代码生成、摘要生成。LLM 可根据简短 Prompt 生成高质量长文，也可将长文压缩为摘要，或根据自然语言描述自动生成代码（如 GitHub Copilot）。</p>
+</li>
+<li>
+<p><strong>对话交互</strong>：智能客服、虚拟助手。相比传统规则机器人，LLM 可以处理开放域问题、维持多轮上下文，显著提升用户体验。</p>
+</li>
+<li>
+<p><strong>信息抽取</strong>：命名实体识别（NER）、关系抽取、事件抽取。LLM 可通过 Prompt 或少量标注样本（Few-shot）完成结构化信息的提取，大幅降低标注成本。</p>
+</li>
+<li>
+<p><strong>语言翻译</strong>：多语言互译。LLM 在低资源语言对上的翻译质量也有显著提升，并能处理领域专业术语。</p>
+</li>
+<li>
+<p><strong>问答系统</strong>：知识库问答（KBQA）、阅读理解（MRC）。结合检索增强生成（RAG），LLM 可基于外部知识库回答时效性问题，缓解幻觉问题。</p>
+</li>
+<li>
+<p><strong>情感分析</strong>：舆情监控、评论分析、用户意见挖掘。LLM 对细粒度情感（如讽刺、隐含情绪）的理解能力优于传统分类模型。</p>
+</li>
+<li>
+<p><strong>推理与规划</strong>：Agent 任务规划、工具调用（Function Calling）、多步推理。LLM 结合思维链（Chain-of-Thought）提示或 ReAct 框架，可完成复杂的多步骤任务自动化。</p>
+</li>
+<li>
+<p><strong>代码辅助</strong>：代码补全、Bug 修复、代码解释、测试用例生成，已成为软件开发的重要辅助工具。</p>
+</li>
+<li>
+<p><strong>多模态理解</strong>：结合视觉编码器（如 LLaVA、GPT-4V），LLM 可理解图文混合输入，应用于图像描述、文档理解等场景。</p>
+</li>
+</ul>
+</details>
+<p><strong>26. LLM 存在哪些局限性？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li>
+<p><strong>幻觉问题（Hallucination）</strong>：LLM 会生成看似合理但实际错误的内容，尤其在事实性知识、数字计算、引用来源等方面。根本原因在于 LLM 是基于统计规律生成文本，而非基于结构化知识库进行检索，无法保证事实一致性。</p>
+</li>
+<li>
+<p><strong>知识截止（Knowledge Cutoff）</strong>：训练数据有时间限制，无法感知最新信息（如最新政策、实时新闻）。可通过 RAG、联网搜索等方式缓解。</p>
+</li>
+<li>
+<p><strong>复杂推理能力有限</strong>：在多步数学推理、形式逻辑、符号计算等任务上容易出错。思维链（CoT）提示可部分改善，但仍不及专用符号系统可靠。</p>
+</li>
+<li>
+<p><strong>上下文长度限制</strong>：超出上下文窗口后早期信息会被遗忘（“Lost in the Middle”现象）。尽管现代模型的上下文窗口已扩展至数十万 token，但对超长文档的有效利用仍是挑战。</p>
+</li>
+<li>
+<p><strong>一致性问题</strong>：同一问题以不同方式提问可能得到矛盾的答案，模型输出对 Prompt 措辞高度敏感。</p>
+</li>
+<li>
+<p><strong>领域知识不足</strong>：在高度专业化的垂类领域（如医学、法律、金融）中，通用模型的深度掌握有限，需通过领域微调或 RAG 补充专业知识。</p>
+</li>
+<li>
+<p><strong>计算资源消耗大</strong>：大规模 LLM 的训练和推理需要大量 GPU 资源，部署成本高，边缘设备难以运行。</p>
+</li>
+<li>
+<p><strong>可解释性差</strong>：LLM 的决策过程是黑盒的，难以对其输出给出可信赖的解释，在高风险场景（医疗、司法）中存在信任障碍。</p>
+</li>
+</ul>
+</details>
+<p><strong>27. 使用大模型需要考虑哪些伦理与安全问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li>
+<p><strong>偏见与歧视</strong>：训练数据中的偏见（性别、种族、文化等）会被模型学习并放大，导致不公平的输出，影响边缘群体。</p>
+</li>
+<li>
+<p><strong>隐私保护</strong>：训练数据可能包含用户敏感信息，存在记忆泄露风险（Memorization）。研究表明 LLM 可能在特定 Prompt 下复现训练数据中的个人信息（如邮箱、身份证号）。</p>
+</li>
+<li>
+<p><strong>知识产权</strong>：生成内容可能侵犯版权，训练数据的使用授权问题在法律层面尚存争议（如 OpenAI 与多家出版商的诉讼）。</p>
+</li>
+<li>
+<p><strong>滥用风险</strong>：LLM 可被用于生成虚假信息（Deepfake 文本）、钓鱼攻击内容、恶意代码、自动化诈骗等，对社会安全构成威胁。</p>
+</li>
+<li>
+<p><strong>环境成本</strong>：大模型训练消耗大量算力，碳排放不容忽视。训练 GPT-3 估计产生约 500 吨 CO$_2$，相当于数十辆燃油汽车一年的排放量。</p>
+</li>
+<li>
+<p><strong>对齐问题（Alignment）</strong>：模型行为可能与人类价值观和预期目标不一致，包括目标错位（Specification Gaming）、奖励黑客（Reward Hacking）等问题，是 AI 安全领域的核心研究方向。</p>
+</li>
+<li>
+<p><strong>依赖与去技能化</strong>：过度依赖 LLM 可能导致用户自身能力退化，在教育、写作等领域引发争议。</p>
+</li>
+<li>
+<p><strong>监管合规</strong>：不同国家和地区对 AI 生成内容的监管要求不同（如欧盟 AI Act），企业需应对复杂的合规挑战。</p>
+</li>
+</ul>
+</details>
+<p><strong>28. 训练数据中的偏差会对 LLM 产生什么影响？如何缓解？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>影响</strong>：模型会从数据中学习并复现偏见，例如性别偏见（职业词汇与性别的关联）、种族偏见、立场偏见、文化偏见等，在下游任务中可能造成不公平的输出，甚至对特定群体产生系统性伤害。偏见可能在模型扩大规模后进一步放大（“scaling amplifies bias”）。</p>
+<p><strong>缓解方法</strong>：
+- <strong>数据层面</strong>：数据清洗与去偏（过滤歧视性内容）、在预训练阶段对数据进行多样性筛选、构建多样化且平衡的标注数据进行微调，确保数据来源的地域、文化、性别等维度的代表性。</p>
+<ul>
+<li>
+<p><strong>训练层面</strong>：使用 RLHF（Reinforcement Learning from Human Feedback）等对齐技术，通过人类反馈纠正偏差行为；引入对抗训练（Adversarial Training），主动检测并惩罚偏见输出。</p>
+</li>
+<li>
+<p><strong>评估层面</strong>：建立专门的偏见评估基准（如 WinoBias、BBQ），在模型发布前进行系统性偏见检测。</p>
+</li>
+<li>
+<p><strong>部署层面</strong>：增加输出过滤与内容审核机制（Content Moderation），对高风险输出进行拦截或人工复核。</p>
+</li>
+<li>
+<p><strong>提示工程层面</strong>：通过精心设计的 Prompt（如角色扮演、明确约束）引导模型输出更公平的内容。</p>
+</li>
+</ul>
+</details>
+<p><strong>29. 什么情况下用 BERT 模型，什么情况下用大语言模型？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<table>
+<thead>
+<tr>
+<th><strong>维度</strong></th>
+<th><strong>BERT</strong></th>
+<th><strong>LLaMA / ChatGLM</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>架构</td>
+<td>Encoder-only</td>
+<td>Decoder-only</td>
+</tr>
+<tr>
+<td>适合任务</td>
+<td>文本分类、NER、相似度、抽取式问答</td>
+<td>文本生成、对话、推理、指令跟随</td>
+</tr>
+<tr>
+<td>推理方式</td>
+<td>双向理解，一次编码</td>
+<td>自回归逐 token 生成</td>
+</tr>
+<tr>
+<td>资源需求</td>
+<td>较低，适合部署</td>
+<td>较高，需要 GPU</td>
+</tr>
+<tr>
+<td>典型场景</td>
+<td>情感分析、实体识别、句对匹配</td>
+<td>智能客服、代码生成、内容创作</td>
+</tr>
+<tr>
+<td>推理速度</td>
+<td>快（一次前向传播）</td>
+<td>慢（逐 token 自回归）</td>
+</tr>
+<tr>
+<td>微调成本</td>
+<td>低（数千样本即可）</td>
+<td>相对较高（需 LoRA 等高效微调）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>选用建议</strong>：
+- 若任务是<strong>理解型</strong>（分类、匹配、抽取），输入输出均为固定格式，且对推理速度和部署成本敏感，优先选用 BERT 系列模型。
+- 若任务是<strong>生成型</strong>（对话、写作、推理、指令跟随），或需要处理开放域问题，优先选用 LLM。
+- 对于<strong>边界场景</strong>（如生成式问答、摘要），可考虑 Encoder-Decoder 架构（如 T5、BART），兼顾理解与生成能力。</p>
+</details>
+<p><strong>30. 各个专业领域是否需要各自的大模型来服务？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>不一定，取决于场景需求与成本约束：
+- <strong>通用大模型 + RAG</strong>：可以满足大多数知识检索类需求，成本低、更新快，无需重新训练模型即可注入最新领域知识。适合知识查询、文档问答等场景。</p>
+<ul>
+<li>
+<p><strong>领域微调模型（SFT/RLHF）</strong>：适合对输出格式、专业术语、行业规范有强要求的场景（如医疗诊断报告、法律文书、金融研报），需要模型“说行话”、遵守领域特定规范。</p>
+</li>
+<li>
+<p><strong>Continue PreTrain（领域持续预训练）</strong>：适合通用模型在该领域语料上覆盖不足、需要从语言分布层面适配的情况（如金融、代码、中文法律），通过在大量领域语料上继续预训练，使模型内化领域知识。</p>
+</li>
+<li>
+<p><strong>从头训练的领域专用模型</strong>：仅在数据私有性极强、合规要求严格（如医院内部数据不可外发）或通用模型架构不适配的极端场景下考虑，成本极高，通常不推荐。</p>
+</li>
+</ul>
+<p>总体趋势是：通用模型能力越来越强（GPT-4、Claude 3.5 等在多数专业任务上已接近专家水平），领域模型的价值更多体现在<strong>数据私有性、合规要求和极致性能</strong>上。</p>
+</details>
+<p><strong>31. Encoder-only 结构能适合于生成式任务吗？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>目前基于 Encoder-only 的结构（如 BERT）主要用于编码信息，而不太适合于生成式任务。但从技术上也是可以进行生成式任务的，做法是将最后一个 token 进行 mask，模拟自回归解码。</p>
+<p>然而，存在以下核心问题：</p>
+<ol>
+<li>
+<p><strong>训练-推理不一致（Train-Test Mismatch）</strong>：模型在训练阶段从未专门针对“只 mask 最后一个 token”进行优化（BERT 的 MLM 是随机 mask 15% 的 token），因此在 inference 时将最后一个 token 做 mask 与训练分布不符，导致泛化能力差。</p>
+</li>
+<li>
+<p><strong>无法复用 KV Cache</strong>：Encoder-only 模型使用<strong>双向注意力</strong>（Bidirectional Attention），即每个 token 都能看到序列中所有其他 token（包括其右侧的 token）。这使得后面的 token 会影响前面 token 的表征，导致每生成一个新 token 后，所有历史 token 的表征都需要重新计算，无法像 Decoder-only 模型那样复用 KV Cache，推理效率极低。</p>
+</li>
+<li>
+<p><strong>缺乏自回归训练目标</strong>：Encoder-only 模型的预训练目标（MLM、NSP）与生成式任务所需的“给定前缀预测下一个 token”目标不匹配，模型未学会条件生成的概率分布 $P(x_t \mid x_1, \ldots, x_{t-1})$。</p>
+</li>
+</ol>
+</details>
+<p><strong>32. 可以用 BERT 做生成式任务吗？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>技术上可以，但效果通常不如专门的生成式模型。BERT 的核心训练任务包括掩码语言模型（MLM）和下一句预测（NSP），这种双向上下文理解能力使得 BERT 在自然语言理解任务中表现出色。</p>
+<p>当用于生成式任务时，BERT 可以通过以下方式实现：
+- <strong>文本填充（Text Infilling）</strong>：给定一段部分缺失的文本，BERT 可以根据双向上下文信息预测缺失的部分，这与其 MLM 预训练目标高度一致，效果尚可。</p>
+<ul>
+<li>
+<p><strong>文本续写</strong>：可以通过迭代式 mask-then-predict 的技巧实现，但由于 BERT 未针对自回归生成进行训练，生成文本的连贯性通常较弱。</p>
+</li>
+<li>
+<p><strong>UniLM 方案</strong>：微软提出的 UniLM 通过在 BERT 基础上设计不同的 Attention Mask（单向、双向、Seq-to-Seq 混合）来同时支持理解与生成任务，是在 BERT 框架下扩展生成能力的代表性工作。</p>
+</li>
+</ul>
+</details>
+<p><strong>33. BERT 做生成式任务的效果为何不如现有的大模型？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>BERT 在生成式任务中的局限性：
+1. <strong>生成连贯性不足</strong>：BERT 的训练目标是独立地预测各个被掩盖的单词，不同 mask 位置之间<strong>条件独立</strong>，模型未学会生成一段前后连贯、逻辑一致的长文本。而 GPT 等自回归模型通过链式条件概率 $P(x_1, \ldots, x_n) = \prod_{t=1}^n P(x_t \mid x_{<t})$ 显式建模文本的序列依赖关系。</p>
+<ol>
+<li>
+<p><strong>生成长度受限</strong>：BERT 的位置编码上限通常为 512 个 token，而现代生成式大模型（LLaMA、Qwen 等）的上下文窗口已扩展至数万至数十万 token，能够生成更长的文本。</p>
+</li>
+<li>
+<p><strong>缺乏明确的生成目标</strong>：专门的生成式模型（如 GPT 系列）通过<strong>自回归语言建模</strong>（Causal Language Modeling, CLM）进行预训练，其训练目标与生成任务直接对齐；而 BERT 的 MLM 目标与自回归生成存在根本性的目标不匹配。</p>
+</li>
+<li>
+<p><strong>规模差距</strong>：现代生成式大模型的参数量通常在数十亿至数千亿级别（BERT-Large 仅约 3.4 亿参数），更大的参数规模带来了更强的知识记忆能力和生成质量，即 Scaling Law 效应。</p>
+</li>
+<li>
+<p><strong>缺乏指令跟随能力</strong>：当前生成式大模型经过指令微调（Instruction Tuning）和 RLHF，能够理解并遵循复杂的用户指令；而 BERT 未经过此类对齐训练，难以处理开放式生成指令。</p>
+</li>
+</ol>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

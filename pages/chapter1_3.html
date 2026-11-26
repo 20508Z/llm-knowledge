@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.3 训练与推理 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter1_1.html">第1章</a><a class="sep"></a><a href="../#" class="active">1.3</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter1_1.html"><span>1.1 大模型基本认知</span><span class="cnt">33</span></a></li><li><a href="chapter1_2.html"><span>1.2 大模型架构与原理</span><span class="cnt">107</span></a></li><li><a href="chapter1_3.html" class="active"><span>1.3 训练与推理</span><span class="cnt">19</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 1 章 · 大模型基础知识点</div>
+      <h1>1.3&nbsp; 训练与推理</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">19 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 大模型 LLM 的训练目标是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>根据已有词预测下一个词，训练目标为最大似然函数：</p>
+<p><strong>训练效率</strong>：
+- Prefix Decoder $<$ Causal Decoder
+- Causal Decoder 结构会在所有 token 上计算损失，而 Prefix Decoder 只会在输出上计算损失。</p>
+<p>随机替换掉一些文本段，训练语言模型去恢复被打乱的文本段。目标函数为：</p>
+<p>$$
+    \mathcal{L} = -\sum_{i} \log P(w_i | w_{<i})
+$$</p>
+<p><strong>去噪自编码器</strong>：
+- 实现难度更高
+- 采用去噪自编码器作为训练目标的任务有 GLM-130B、T5</p>
+</details>
+<p><strong>2. LLM 通常是通过什么方式训练的？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>LLM 训练的核心是一个基于 Transformer 的神经网络，拥有数十亿参数。这些参数连接各层的节点，使模型能够学习复杂的关联关系。LLM 在大规模的高质量文本和代码数据集上进行训练。这些数据为模型提供了学习语言模式的原材料。在训练过程中，模型会根据前面的词预测序列中的下一个词。然后，它会调整内部参数以改进预测，本质上是通过大量的示例进行自我学习。训练完成后，LLM 可以针对特定任务进行微调。</p>
+</details>
+<p><strong>3. L1和L2正则化分别是什么，什么场景适合使用呢？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>L1和L2正则化都是在机器学习和深度学习中用于防止模型过拟合的常用技术。它们通过在模型的损失函数（Loss Function）中添加一个代表模型复杂度的惩罚项来实现这一目标。</p>
+<pre><code>**L1 正则化**
+</code></pre>
+<ul>
+<li>定义： L1正则化添加的惩罚项是模型所有权重参数 $w_i$ 的绝对值之和，乘以一个正则化系数 $\lambda$。</li>
+</ul>
+<p>\[Loss_{L1} = Original Loss + \lambda \sum_{i} |w_i|\]</p>
+<ul>
+<li>核心作用：产生稀疏性 (Sparsity)。</li>
+</ul>
+<p>在梯度下降优化过程中，L1惩罚项会驱使那些对模型贡献不大的特征的权重最终变为精确的0。这相当于从模型中完全移除了这些特征。</p>
+<ul>
+<li>适用场景：特征选择 (Feature Selection)。</li>
+</ul>
+<p>当你的数据集中包含大量特征，但你怀疑其中许多特征是冗余或无用的时，L1正则化非常有用。它能够自动地“筛选”出最重要的特征，简化模型，提高解释性。</p>
+<pre><code>**L2 正则化**
+</code></pre>
+<ul>
+<li>定义： L2正则化添加的惩罚项是模型所有权重参数 $w_i$ 的平方和，乘以一个正则化系数 $\lambda$。</li>
+</ul>
+<p>\[Loss_{L2} = Original Loss + \lambda \sum_{i} w_i^2\]</p>
+<ul>
+<li>核心作用：权重衰减 (Weight Decay)。</li>
+</ul>
+<p>L2正则化会惩罚大的权重值，它会促使模型的权重参数尽可能小，趋近于0但通常不会等于0。这使得模型的权重分布更加平滑和分散，避免模型过度依赖少数几个高权重的特征。</p>
+<ul>
+<li>适用场景：通用性的过拟合防治。</li>
+</ul>
+<p>L2是更常用、更通用的正则化方法。当特征之间可能存在相关性（共线性），或者你认为绝大多数特征都对预测有或多或少的贡献时，L2是首选。它能有效地提高模型的泛化能力，使其在未见过的数据上表现更好。在深度学习中，“权重衰减”通常就是指L2正则化。</p>
+<p>总结对比： | 对比项       | L1 正则化                              | L2 正则化                | | :----------- | :------------------------------------- | :----------------------- | | 惩罚项   | 权重的绝对值之和 (L1范数)              | 权重的平方和 (L2范数)    | | 效果     | 权重稀疏化，部分权重为0                | 权重平滑化，权重趋近于0  | | 主要用途 | 特征选择，简化模型                     | 防止过拟合，提升泛化能力 | | 解的特性 | 不稳定，数据微小变动可能导致特征集变化 | 稳定，解是唯一的         |</p>
+</details>
+<p><strong>4. 在训练一个百或千亿参数级别的 LLM 时，你会面临哪些主要的工程和算法挑战？（例如：显存、通信、训练不稳定性等）</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>训练百亿或千亿参数级别的LLM是一个巨大的系统工程，涉及硬件、软件和算法的深度协同。其挑战主要体现在以下三个方面：</p>
+<ol>
+<li>
+<p>显存挑战 (Memory Wall):</p>
+</li>
+<li>
+<p>问题： 一个千亿参数的模型，其模型参数、梯度、优化器状态（如Adam中的动量和方差）加起来需要数TB的存储空间，远远超出了任何单张GPU的显存（目前最先进的H100也只有80GB）。</p>
+</li>
+<li>解决方案（3D并行）：</li>
+<li>数据并行 (Data Parallelism, DP): 最基础的并行方式。在每张卡上都保留一份完整的模型副本，但将数据切分成多个batch，每张卡处理一个batch。计算完成后通过All-Reduce操作同步梯度。这种方式不能解决单卡显存不足的问题。</li>
+<li>流水线并行 (Pipeline Parallelism, PP): 将模型的层（layers）进行垂直切分，不同的GPU负责模型的一部分（例如，GPU-1负责1-16层，GPU-2负责17-32层）。这可以有效降低单卡显存，但会引入“流水线气泡”（pipeline bubbles），即部分GPU在等待上下游数据时会处于空闲状态。</li>
+<li>张量并行 (Tensor Parallelism, TP): 将模型中的单个大算子（如大的权重矩阵）进行水平切分，放到不同的GPU上协同计算。例如，将一个大的矩阵乘法分解到多张卡上。这也能降低单卡显存，但会引入非常高的通信开销。</li>
+<li>
+<p>ZeRO (Zero Redundancy Optimizer): 由微软DeepSpeed提出的显存优化技术。它在数据并行的基础上，将优化器状态、梯度、甚至模型参数也进行切分，分布到所有GPU上。每个GPU只保留自己需要计算的那一部分，极大地降低了单卡的显存冗余，是目前大规模训练的标配。</p>
+</li>
+<li>
+<p>通信挑战 (Communication Bottleneck):</p>
+</li>
+<li>
+<p>问题： 上述所有并行策略都引入了大量的GPU间通信。例如，DP需要同步梯度，PP需要传递激活值，TP需要在每次前向和后向传播中交换计算结果。当GPU数量巨大时，通信所需的时间可能超过计算本身，成为整个训练的瓶颈。</p>
+</li>
+<li>解决方案：</li>
+<li>硬件层面： 使用高速互联技术，如单机内的NVLink和跨节点的InfiniBand网络。</li>
+<li>
+<p>软件层面： 开发高效的通信算法（如Ring All-Reduce），并设计调度策略来将计算和通信操作重叠（overlap），以隐藏通信延迟。</p>
+</li>
+<li>
+<p>训练不稳定性挑战 (Training Instability):</p>
+</li>
+<li>
+<p>问题： 训练如此巨大的模型在数值上非常脆弱。由于计算层数极深、数据量极大，训练过程中很容易出现梯度爆炸或消失，导致损失（Loss）突然飙升为NaN（Not a Number），使得数小时甚至数天的训练成果毁于一旦。</p>
+</li>
+<li>解决方案：</li>
+<li>数值精度： 普遍采用 BF16 (BFloat16) 混合精度训练。BF16相比FP16有更大的动态范围，能有效避免梯度下溢，同时保持FP32的稳定性。同时，关键部分（如优化器的master weights）仍保留FP32以保证精度。</li>
+<li>稳定的模型架构： 采用更稳定的架构设计，如Pre-LayerNorm（在自注意力和FFN之前进行层归一化），以及使用更平滑的激活函数如GeLU/SwiGLU。</li>
+<li>梯度裁剪 (Gradient Clipping): 设定一个梯度的范数上限，如果计算出的梯度超过这个阈值，就将其缩放到阈值以内，这是防止梯度爆炸最直接有效的方法。</li>
+<li>学习率调度与预热 (Learning Rate Scheduling &amp; Warmup): 采用精心设计的学习率调度策略，如在训练初期使用一个较小的学习率并逐渐增大的“预热”阶段，有助于模型在训练早期稳定下来。</li>
+</ol>
+<p><img alt="大规模大语言模型训练的核心挑战与解决方案" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter1/fig_llm_training_challenges.png" /></p>
+</details>
+<p><strong>5. LLaMA 模型输入句子理论上可以无限长吗？为什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>理论上不能无限长</strong>，主要受以下限制：</p>
+<ol>
+<li><strong>位置编码的外推能力有限</strong>：当推理时的序列长度远超训练时见过的长度，模型对超出训练分布的位置编码组合仍会表现退化，除非配合长度外推技术。</li>
+<li><strong>自注意力的计算/显存复杂度为 O($n^2$)</strong>：序列长度 $n$ 增加时，注意力矩阵的计算量和显存占用按平方增长，KV cache 按线性增长，实际硬件资源会成为硬性瓶颈。</li>
+<li><strong>训练时上下文窗口是固定的</strong>：模型在训练阶段只见过特定最大长度的序列，超出该长度的位置组合是"分布外"的。</li>
+</ol>
+<p>实际可处理的长度受<strong>架构（位置编码外推性）、硬件资源（显存/计算）、训练时设定的上下文窗口</strong>三方面共同制约。</p>
+</details>
+<p><strong>6. 如何让大模型处理更长的文本？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>改进位置编码/外推方法</strong>：位置插值（Position Interpolation）/ NTK-aware scaling、YaRN、ALiBi 等。</li>
+<li><strong>继续训练/微调以适配长上下文</strong>：在更长的序列数据上做继续预训练或微调。</li>
+<li><strong>优化注意力计算</strong>：Flash Attention 降低显存占用；稀疏注意力/滑动窗口注意力将复杂度从 O($n^2$) 降到接近 O($n$)。</li>
+<li><strong>KV Cache 优化</strong>：使用 MQA/GQA/MLA 等结构减少 KV cache 的显存占用。</li>
+<li><strong>分块处理 + 检索/摘要</strong>：将超长文本切分，结合 RAG 或滚动摘要。</li>
+<li><strong>架构层面的创新</strong>：如状态空间模型（Mamba）、线性注意力等理论上具有线性复杂度的架构。</li>
+</ol>
+</details>
+<p><strong>7. 在LLM的推理阶段有哪些常见的解码策略？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在LLM的推理（或称解码）阶段，模型会生成一个词元概率分布，解码策略决定了如何从这个分布中选择下一个词元。常见的策略可以分为确定性和随机性两类。</p>
+<pre><code>extbf{1. Greedy Search}
+</code></pre>
+<ul>
+<li>原理： 在每个时间步，总是选择当前概率分布中概率最高的那个词元作为输出。</li>
+<li>优点：</li>
+<li>速度快： 计算开销最小，实现最简单。</li>
+<li>缺点：</li>
+<li>局部最优： 每一步的“贪心”选择可能导致整个序列不是全局最优的。一个高概率的词后面可能跟着一系列低概率的词，最终序列的总概率反而不高。</li>
+<li>
+<p>缺乏多样性： 输出是完全确定的，对于同一个输入，每次生成的结果都一样，内容往往比较呆板、重复。</p>
+<p>extbf{2. Beam Search}</p>
+</li>
+<li>
+<p>原理： 这是对贪心搜索的改进。它在每个时间步会保留 $k$ 个（ $k$ 称为 "beam width" 或 "beam size"）最有可能的候选序列。在下一步，它会从这 $k$ 个候选序列出发，生成所有可能的下一个词元，然后从所有这些扩展出的新序列中，再次选出累计概率最高的 $k$ 个。最后，从最终的 $k$ 个完整序列中选择最优的一个。</p>
+</li>
+<li>优点：</li>
+<li>质量更高： 通过探索更广的搜索空间，通常能找到比贪心搜索概率更高、质量更好的序列。</li>
+<li>缺点：</li>
+<li>计算成本高： 需要维护 $k$ 个候选序列，计算和内存开销是贪心搜索的 $k$ 倍。</li>
+<li>
+<p>仍然倾向于安全和高频： 优化目标是全局概率，这使得它还是倾向于生成常见、安全的句子，可能缺乏创造性，并且在长文本生成中容易出现重复。</p>
+<p>extbf{3. Top-K Sampling}</p>
+</li>
+<li>
+<p>原理： 这是一种随机采样策略。在每个时间步，不再是选择最优的，而是：</p>
+</li>
+<li>
+<p>从整个词汇表的概率分布中，筛选出概率最高的 $K$ 个词元。</p>
+</li>
+<li>将这 $K$ 个词元的概率进行归一化（使它们的和为1）。</li>
+<li>
+<p>在这 $K$ 个词元中，根据新的概率分布进行随机采样。</p>
+</li>
+<li>
+<p>优点：</p>
+</li>
+<li>增加多样性： 引入了随机性，使得生成内容更加丰富、有趣和不可预测。</li>
+<li>避免低概率词： 通过限制在Top-K范围内，过滤掉了那些概率极低、可能不通顺或奇怪的词元。</li>
+<li>缺点：</li>
+<li>
+<p>K值固定： $K$ 是一个固定的超参数。当概率分布很尖锐时（模型非常确定下一个词），一个大的K可能会引入不相关的词；当概率分布很平坦时（模型不确定），一个小的K可能会限制模型的选择。</p>
+<p>extbf{4. Nucleus Sampling / Top-P Sampling}</p>
+</li>
+<li>
+<p>原理： 这是对Top-K采样的改进，它使用一个动态的候选词元集。</p>
+</li>
+<li>
+<p>将所有词元按概率从高到低排序。</p>
+</li>
+<li>从概率最高的词元开始，逐个累加它们的概率，直到总概率之和超过一个预设的阈值 $p$（例如 $p=0.95$）。</li>
+<li>这个累加过程中包含的所有词元构成了“核心（Nucleus）”候选集。</li>
+<li>
+<p>然后，在这个动态大小的候选集中，根据它们的原始概率进行归一化和随机采样。</p>
+</li>
+<li>
+<p>优点：</p>
+</li>
+<li>自适应候选集： 候选集的大小会根据上下文动态变化。当模型对下一个词非常确定时，概率分布尖锐，可能只有一两个词的概率和就超过了 $p$，候选集就很小，生成更精确；当模型不确定时，概率分布平坦，需要包含更多词才能达到 $p$，候选集就变大，允许更多探索。</li>
+<li>兼顾质量与多样性： 相比Top-K，它是一种更原则性和鲁棒性的方法，是目前大多数LLM应用默认的采样策略。</li>
+</ul>
+<p><img alt="大语言模型推理阶段主流解码策略对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter1/fig_decoding_strategies.png" /></p>
+</details>
+<p><strong>8. 解释 LLM 文本生成中的温度概念</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>温度是一个参数，通过调整标记的概率分布来控制语言模型输出的随机性。
+- <strong>低温度（$<1$）</strong>：使输出更具确定性和专注性。模型优先选择高概率标记，减少多样性。
+- <strong>高温度（$>1$）</strong>：通过使标记概率更均匀来增加变异性。适用于创造性和多样化的输出。</p>
+</details>
+<p><strong>9. 简单说下 PPL 指标的计算逻辑？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>PPL（困惑度）</strong>是语言模型对测试数据预测能力的衡量指标，表示模型“对样本感到困惑的程度”。数值越低说明模型预测越准确。</p>
+<p>公式如下：</p>
+<p>$$
+    PPL = \exp\left(-\frac{1}{N}\sum_{i=1}^N \log P(w_i|w_{j})\right)
+$$</p>
+<p>其中：
+- $N$：测试集总 token 数
+- $P(w_i|w_j)$：其中 $j<i$，模型对第 $i$ 个 token 的预测概率</p>
+<p>计算过程如下：
+1. 对每个 token 计算预测概率的对数值</p>
+</details>
+<p><strong>10. 大模型训练中常用的并行策略有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<table>
+<thead>
+<tr>
+<th><strong>并行方式</strong></th>
+<th><strong>原理</strong></th>
+<th><strong>适用场景</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数据并行（DP）</strong></td>
+<td>每个 GPU 存完整模型，数据切分后各自前向/反向，梯度汇总同步</td>
+<td>模型能放入单卡显存</td>
+</tr>
+<tr>
+<td><strong>模型并行（张量并行，TP）</strong></td>
+<td>将模型的权重矩阵按行/列切分到多卡，每卡只存部分权重</td>
+<td>单层参数太大放不进单卡</td>
+</tr>
+<tr>
+<td><strong>流水线并行（PP）</strong></td>
+<td>将模型不同层分配到不同 GPU，形成流水线</td>
+<td>层数多、模型纵向太深</td>
+</tr>
+<tr>
+<td><strong>序列并行（SP）</strong></td>
+<td>将序列长度维度切分到多卡处理</td>
+<td>超长序列训练</td>
+</tr>
+<tr>
+<td><strong>ZeRO（零冗余优化）</strong></td>
+<td>将优化器状态、梯度、参数分别分片存储到不同卡</td>
+<td>数据并行时显存不足</td>
+</tr>
+</tbody>
+</table>
+<pre><code>实际训练通常组合使用，如 DP + TP + PP（3D 并行）。
+</code></pre>
+</details>
+<p><strong>11. 混合精度训练（FP16/BF16）是什么？它的优缺点是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>原理</strong>：将模型前向/反向计算中的大部分操作使用半精度（FP16 或 BF16）进行，同时在优化器中保留一份 FP32 的主权重（Master Weights）用于参数更新，兼顾速度和精度。
+    <strong>优点</strong>：
+    - 显存占用减少约一半
+    - GPU 半精度计算速度更快（Tensor Core 加速）
+    - 通信量减少，分布式训练更高效
+    <strong>缺点</strong>：
+    - FP16 数值范围小，容易出现梯度下溢/上溢，需配合损失缩放（Loss Scaling）
+    - BF16 数值范围大（与 FP32 相同），更稳定，但精度略低，现代大模型更倾向于使用 BF16</p>
+</details>
+<p><strong>12. 梯度累积和梯度检查点分别是什么，解决什么问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>梯度累积（Gradient Accumulation）</strong>：
+    - 问题：显存不足时无法使用大 batch size
+    - 方法：将 N 个小 batch 的梯度累加后再做一次参数更新，等效于更大的 batch size
+    - 代价：训练时间增加，但不增加显存
+    <strong>梯度检查点（Gradient Checkpointing / Activation Recomputation）</strong>：
+    - 问题：前向传播的中间激活值需要保存用于反向传播，层数多时占用大量显存
+    - 方法：只保存关键节点的激活值，反向传播时重新计算其余节点
+    - 代价：增加约 30%~40% 的计算量，但显存占用大幅降低</p>
+</details>
+<p><strong>13. 大模型推理时显存为什么会持续占用且增长？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>推理显存由以下几部分构成：
+    - <strong>模型权重</strong>：固定占用，加载后不释放
+    - <strong>KV Cache</strong>：随生成序列长度线性增长，是推理显存增长的主要原因。每生成一个新 token，所有层的 K、V 向量都要追加到 Cache 中
+    - <strong>激活值</strong>：当前 token 前向计算的中间结果，每步都会产生但相对较小
+    - <strong>批处理</strong>：batch size 越大，KV Cache 和激活值占用越多
+    因此，长序列推理时显存持续增长主要是 KV Cache 膨胀导致的。</p>
+</details>
+<p><strong>14. 大模型在 GPU 和 CPU 上的推理速度差异如何？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>GPU 推理</strong>：GPU 拥有数千个并行计算单元，擅长大规模矩阵乘法（Attention、FFN），推理速度快。7B 模型在 A100 上可达 50~100 tokens/s<ul>
+<li><strong>CPU 推理</strong>：CPU 核心数少，缺乏矩阵并行计算优势，推理速度慢数十倍。7B 模型量化后在现代 CPU 上约 5~20 tokens/s</li>
+<li><strong>适用场景</strong>：GPU 适合高并发在线推理；CPU 推理配合量化（如 llama.cpp）适合本地轻量部署，无 GPU 资源时的备选方案</li>
+</ul>
+</li>
+</ul>
+</details>
+<p><strong>15. 推理速度上，INT8 量化和 FP16 相比怎么样？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>INT8 量化</strong>：将权重和/或激活值从 FP16（2字节）量化为 INT8（1字节），显存减少约 50%，在支持 INT8 Tensor Core 的显卡（如 A100、RTX 3090）上速度提升 1.5~2 倍<ul>
+<li><strong>FP16</strong>：精度更高，数值稳定，是目前大模型推理的主流精度</li>
+<li><strong>精度损失</strong>：INT8 量化通常有轻微精度损失，需要校准（Calibration）；使用 SmoothQuant、GPTQ 等方法可将损失控制在可接受范围内</li>
+<li><strong>实践建议</strong>：吞吐量敏感场景选 INT8；精度敏感场景（如数学推理）选 FP16</li>
+</ul>
+</li>
+</ul>
+</details>
+<p><strong>16. 什么是模型量化？常见的量化方法有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>模型量化</strong>：将模型权重或激活值从高精度浮点数（FP32/FP16）转换为低比特整数（INT8、INT4 等），以减少显存占用和加速推理。
+    <strong>常见方法</strong>：</p>
+<table>
+<thead>
+<tr>
+<th><strong>方法</strong></th>
+<th><strong>量化对象</strong></th>
+<th><strong>特点</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GPTQ</strong></td>
+<td>权重（INT4）</td>
+<td>逐层量化，精度损失小，适合大模型</td>
+</tr>
+<tr>
+<td><strong>AWQ</strong></td>
+<td>权重（INT4）</td>
+<td>关注激活值大小保护重要权重，精度优于 GPTQ</td>
+</tr>
+<tr>
+<td><strong>SmoothQuant</strong></td>
+<td>权重+激活（INT8）</td>
+<td>将激活值的量化难度迁移到权重上</td>
+</tr>
+<tr>
+<td><strong>BitsAndBytes</strong></td>
+<td>权重（INT8/NF4）</td>
+<td>与 Transformers 深度集成，易用</td>
+</tr>
+<tr>
+<td><strong>GGUF/llama.cpp</strong></td>
+<td>权重（2~8bit）</td>
+<td>专为 CPU 推理设计，多种精度可选</td>
+</tr>
+</tbody>
+</table>
+</details>
+<p><strong>17. 有哪些省内存的大语言模型推理优化方法？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>KV Cache 优化</strong>：MQA、GQA 减少 KV 头数，PagedAttention（vLLM）动态管理 KV Cache 显存<ul>
+<li><strong>模型量化</strong>：INT8/INT4 量化，显存减少 50%~75%</li>
+<li><strong>Flash Attention</strong>：减少 Attention 计算的 HBM 读写</li>
+<li><strong>连续批处理（Continuous Batching）</strong>：动态调度不同长度请求，提高 GPU 利用率</li>
+<li><strong>投机采样（Speculative Decoding）</strong>：用小模型预测多个 token，大模型并行验证，减少串行生成步骤</li>
+<li><strong>模型并行推理</strong>：将模型分布在多卡上，突破单卡显存限制</li>
+</ul>
+</li>
+</ul>
+</details>
+<p><strong>18. 如何让大模型输出更合规、可控？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>Prompt 约束</strong>：在系统提示中明确输出格式、内容范围和禁止行为<ul>
+<li><strong>输出过滤</strong>：在模型输出后接入内容审核模块，过滤违规内容</li>
+<li><strong>RLHF / DPO 对齐</strong>：在训练阶段引导模型拒绝有害请求</li>
+<li><strong>格式控制</strong>：使用结构化输出（如 JSON Schema 约束）或 Logits 约束强制输出特定格式</li>
+<li><strong>温度和采样参数</strong>：降低 temperature 使输出更确定，Top-P 控制词汇多样性</li>
+<li><strong>RAG 事实约束</strong>：结合检索结果限制模型只能基于给定文档回答，减少幻觉</li>
+<li><strong>人工审核兜底</strong>：高风险场景引入人工审核环节</li>
+</ul>
+</li>
+</ul>
+</details>
+<p><strong>19. 如何使用提示工程（Prompt Engineering）来改善 LLM 的输出质量？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li>
+<p><strong>清晰明确的指令</strong>：描述具体任务、输出格式和约束条件，避免模糊表达</p>
+<ul>
+<li><strong>少样本示例（Few-Shot）</strong>：在 prompt 中提供 2~5 个输入-输出示例，引导模型理解任务模式</li>
+<li><strong>思维链（Chain-of-Thought）</strong>：要求模型"一步步思考"，提升复杂推理准确率</li>
+<li><strong>角色设定（Role Prompting）</strong>：给模型指定角色（如"你是一位资深医生"），提升专业领域回答质量</li>
+<li><strong>输出格式约束</strong>：指定输出为 JSON、Markdown 表格或特定结构</li>
+<li><strong>负向提示</strong>：明确告知"不要做什么"，减少不期望的输出</li>
+<li><strong>迭代优化</strong>：通过实验对比不同 prompt 的输出质量，持续调整</li>
+</ul>
+</li>
+<li>
+<p>对所有 token 取平均</p>
+</li>
+<li>对结果取指数运算</li>
+</ul>
+<p>直观理解如下：</p>
+<table>
+<thead>
+<tr>
+<th><strong>PPL 值</strong></th>
+<th><strong>模型表现</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>完美预测（概率 100%）</td>
+</tr>
+<tr>
+<td>10</td>
+<td>平均 10 个候选词中猜对 1 个</td>
+</tr>
+<tr>
+<td>100</td>
+<td>平均 100 个候选词中猜对 1 个</td>
+</tr>
+</tbody>
+</table>
+<pre><code>*PPL 值与模型表现的对应关系*
+</code></pre>
+<p>典型应用场景如下：
+- <strong>语言模型预训练</strong>：监控训练过程中 PPL 下降曲线
+- <strong>模型对比</strong>：比较不同架构/规模的模型效果
+- <strong>领域适配评估</strong>：测试模型在特定领域的 PPL 变化</p>
+<p><strong>优点</strong>：
+- 计算简单，可微分
+- 与人类对语言流畅度的感知高度相关
+- 适合评估生成任务的基础能力</p>
+<p><strong>缺点</strong>：
+- 无法直接反映生成内容的 factualness 或逻辑性
+- 对短文本评估波动较大
+- 可能受 tokenization 方式影响</p>
+<p>GPT-3 在不同测试集上的 PPL：</p>
+<table>
+<thead>
+<tr>
+<th><strong>测试集</strong></th>
+<th><strong>PPL</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WikiText-103</td>
+<td>18.4</td>
+</tr>
+<tr>
+<td>Penn Treebank</td>
+<td>35.6</td>
+</tr>
+</tbody>
+</table>
+<pre><code>*GPT-3 在不同测试集上的 PPL*
+</code></pre>
+<p><strong>关键要点说明</strong>：
+1. PPL 本质是<strong>交叉熵的指数形式</strong>，反映模型预测的不确定性
+2. 在自回归模型中，通常使用<strong>滑动窗口</strong>方式计算
+3. 现代大模型（175B+ 参数）在标准测试集上 PPL 通常 $<20$
+4. 与 Loss 的关系：$PPL = e^{Loss}$，但 Loss 更关注训练过程，PPL 侧重推理效果</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

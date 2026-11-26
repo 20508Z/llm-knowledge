@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.3 PPO算法细节 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter5_1.html">第5章</a><a class="sep"></a><a href="../#" class="active">5.3</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter5_1.html"><span>5.1 RLHF基础</span><span class="cnt">23</span></a></li><li><a href="chapter5_2.html"><span>5.2 奖励模型</span><span class="cnt">20</span></a></li><li><a href="chapter5_3.html" class="active"><span>5.3 PPO算法细节</span><span class="cnt">25</span></a></li><li><a href="chapter5_4.html"><span>5.4 DPO与偏好优化</span><span class="cnt">30</span></a></li><li><a href="chapter5_5.html"><span>5.5 GRPO与其他RL算法</span><span class="cnt">20</span></a></li><li><a href="chapter5_6.html"><span>5.6 对齐税与安全性</span><span class="cnt">15</span></a></li><li><a href="chapter5_7.html"><span>5.7 宪法AI与RLAIF</span><span class="cnt">22</span></a></li><li><a href="chapter5_8.html"><span>5.8 数据与反馈收集</span><span class="cnt">20</span></a></li><li><a href="chapter5_9.html"><span>5.9 对齐评估</span><span class="cnt">15</span></a></li><li><a href="chapter5_10.html"><span>5.10 综合与前沿</span><span class="cnt">26</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 5 章 · 强化学习与后训练对齐</div>
+      <h1>5.3&nbsp; PPO算法细节</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">25 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 为什么需要训练奖励模型？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>奖励模型（Reward Model, RM）是 RLHF 中连接"人类偏好"与"策略优化"的关键桥梁，其必要性体现在以下几个方面：</p>
+<p><strong>1. 人类无法实时提供反馈</strong></p>
+<p>RL 训练需要对<strong>每一条生成的回复</strong>（rollout）给出奖励信号。如果每次都要人工标注，仅一轮训练就需要对数十万条回复进行评分——这在时间和人力上完全不可行。奖励模型通过"一次训练、无限推理"，将人类偏好"固化"为可自动调用的评分函数。</p>
+<p><strong>2. 奖励需要可微分以用于梯度优化</strong></p>
+<p>PPO 等基于策略梯度的方法需要奖励信号来计算优势函数，间接影响参数更新。神经网络形式的奖励模型可以输出连续的标量分数，并与整体训练流程无缝集成。</p>
+<p><strong>3. 泛化偏好到未见过的回复</strong></p>
+<p>人类标注数据只覆盖了部分（prompt, response）对，而 RL 训练过程中模型会生成大量<strong>未在标注数据中出现过的新回复</strong>。奖励模型通过在标注数据上学习"偏好的规律"，能够对这些从未见过的回复给出合理评分，实现偏好的泛化。</p>
+<p><strong>4. 稳定奖励信号</strong></p>
+<p>直接用人类偏好投票作为奖励会引入大量噪声（标注者之间的不一致性）。经过训练的奖励模型对同一输入给出稳定的分数，降低了 RL 训练中的方差。</p>
+<p>简言之，奖励模型是<strong>人类偏好的可微分、可复用、可泛化的数字代理</strong>，使大规模 RL 训练成为可能。</p>
+</details>
+<p><strong>2. 奖励模型是怎么训练的？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>奖励模型（RM）的训练流程包括：
+1. <strong>收集偏好数据</strong>：使用初始模型生成多个回答，让人类标注者进行比较或打分。
+2. <strong>对偶对比训练</strong>：奖励模型输出一个标量评分，通过对比不同回答的评分来训练模型。
+3. <strong>模型结构</strong>：通常在预训练语言模型的基础上添加一个“Reward Head”。
+4. <strong>使用场景</strong>：在强化学习阶段，奖励模型为生成的回答打分，作为奖励信号优化策略模型。</p>
+</details>
+<p><strong>3. 奖励模型的架构选择</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>奖励模型通常<strong>直接复用与待优化 LLM 相同（或相近）的预训练 Transformer 架构</strong>，常见做法：</p>
+<ul>
+<li>用 SFT 后的模型（或同规模的预训练基座）作为初始化，<strong>替换/去掉语言模型头（LM head）</strong>，在最后一层接一个<strong>线性层输出标量</strong>，将"预测下一个 token"的任务改为"预测整体回复的标量得分"。</li>
+<li>通常取序列最后一个 token（或 EOS token）的隐藏状态经过线性投影得到奖励值。</li>
+</ul>
+<p><strong>与最终优化的 LLM 的关系</strong>：
+- 二者共享相似的语言理解能力基础（往往使用相同的 tokenizer 和架构），这样 RM 才能准确理解策略模型生成内容的语义。
+- RM 在 RL 阶段是<strong>冻结的</strong>，作为环境的一部分提供奖励信号，不参与梯度更新。
+- RM 的规模一般不小于策略模型（有时更大），因为判别（区分好坏）的难度有时不亚于生成本身。</p>
+</details>
+<p><strong>4. RLHF 中的奖励模型（Reward Model）是如何训练的？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>奖励模型基于人类偏好数据训练：
+1. 对同一 prompt，让模型生成两个或多个回答
+2. 由人工标注员对这些回答进行偏好排序（选出更好的那个）
+3. 将排序转化为偏好对 (chosen, rejected)，用 Bradley-Terry 模型建模偏好概率
+4. 训练目标：最大化 chosen 回答得分高于 rejected 回答得分的概率
+训练完成后，奖励模型可以对任意回答打分，为后续 PPO 训练提供奖励信号。</p>
+</details>
+<p><strong>5. RLHF 训练时，Reward Model 和 LLM 是同时训练还是先后训练，InstructGPT 论文里是如何训练 RM 的</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>Reward Model 和 LLM（策略模型）的训练顺序</strong>：</p>
+<p>整体上是<strong>先后训练</strong>，分为多个阶段：</p>
+<ol>
+<li><strong>第一阶段：SFT</strong>：在人工标注的高质量示范数据上对预训练模型进行监督微调，得到 SFT 模型；</li>
+<li><strong>第二阶段：训练奖励模型（RM）</strong>：使用人类对模型输出的偏好排序数据，训练一个独立的奖励模型；这一阶段的 RM 训练与策略模型的 RL 训练是<strong>分离</strong>的——RM 先单独训练完成并固定下来；</li>
+<li><strong>第三阶段：RL 微调（PPO）</strong>：以 SFT 模型为初始化（同时也作为参考模型），用<strong>已经训练好且参数冻结</strong>的 RM 为 PPO 训练提供奖励信号，对策略模型进行强化学习优化。</li>
+</ol>
+<p>在 PPO 训练过程中，<strong>RM 本身不再更新</strong>（保持冻结），只有策略模型（actor）和价值模型（critic）在被训练。因此严格来说，"RM 训练"和"策略模型的 RL 训练"是<strong>先后进行、不重叠</strong>的两个阶段，而不是"同时训练"。</p>
+<p><strong>InstructGPT 中 RM 的训练方式</strong>：</p>
+<ol>
+<li>
+<p><strong>数据收集</strong>：对于同一个 prompt，让模型（SFT 模型）生成<strong>多个（如 4~9 个）候选回复</strong>，由人类标注者对这些候选回复进行<strong>排序</strong>（从最好到最差）；</p>
+</li>
+<li>
+<p><strong>训练目标——成对比较（Pairwise Comparison）</strong>：将排序结果转换为成对的比较数据，即对于排序中的每一对 ($y_w$, $y_l$)（$y_w$ 排名优于 $y_l$），构造训练样本；</p>
+</li>
+<li>
+<p><strong>损失函数（基于 Bradley-Terry 模型）</strong>：</p>
+</li>
+</ol>
+<p>\[
+loss(\theta) = -E[log \sigma(r_\theta(x, y_w) - r_\theta(x, y_l))]
+\]</p>
+<p>其中 $r_\theta$(x,y) 是奖励模型对 (prompt x, response y) 输出的标量分数，$\sigma$ 是 sigmoid 函数。该损失鼓励模型给"更受偏好的回复"打出比"较差的回复"更高的分数，差值越大、$\sigma$ 输出越接近1，损失越小。</p>
+<ol>
+<li>
+<p><strong>模型架构</strong>：RM 通常基于与策略模型相同/相近的预训练模型架构，将最后一层的语言模型输出头替换为一个<strong>输出标量的线性层</strong>（在序列末尾的位置输出一个值），经过在偏好数据上的微调得到。</p>
+</li>
+<li>
+<p><strong>处理同一 prompt 下多个比较对的方式</strong>：由于一个 prompt 下的 K 个回复可以产生 C(K,2) 个比较对，InstructGPT 论文中<strong>将同一个 prompt 下的所有比较对视为一个 batch 中的一个"样本组"</strong>（而不是将每个比较对独立打散到不同 batch），这种做法在计算上更高效，也被发现有助于减轻过拟合。</p>
+</li>
+</ol>
+<p><strong>总结</strong>：RM 和策略模型是<strong>先后训练</strong>（RM 训练完成并冻结后，再用于 PPO 训练策略模型），不是同时优化；InstructGPT 中 RM 基于"人类对多个候选回复的排序"数据，通过<strong>成对比较的 Bradley-Terry 损失（log-sigmoid of reward difference）</strong>训练得到。</p>
+</details>
+<p><strong>6. 在RM训练阶段，我们通常收集的是成对比较数据，而不是让人类标注者直接给回复打一个绝对分数。你认为这样做的主要优势和潜在的劣势分别是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在训练奖励模型（RM）时，采用成对比较（Pairwise Comparison）而非绝对评分（Absolute Scoring）是业界的标准做法，这背后有深刻的认知科学和实践考量。</p>
+<p>主要优势：</p>
+<ol>
+<li>降低认知负荷，提升标注一致性： 让人在多个选项中选出“哪个更好”远比给一个选项打一个精确的绝对分数（如1到10分）要容易和直观。不同标注者对于“7分”的定义可能天差地别，但对于“A比B更好”的判断则更容易达成共识，这大大提升了数据的标注者间一致性（Inter-rater agreement）。</li>
+<li>提供更精细的信号： 比较数据能够捕捉到细微的偏好差异。两个回答可能在绝对分数上都是“好”的（比如都是8分），但比较数据可以明确指出其中一个比另一个“稍微好一点”，这种相对信号对于模型学习更精细的偏好至关重要。</li>
+<li>数据分布归一化： 绝对分数很容易受到标注者个人情绪、打分尺度、疲劳度等因素影响，导致分数分布不均或存在偏差。而比较数据天然地将问题转化为一个标准化的二元分类或排序任务，模型只需要学习相对关系，对绝对尺度不敏感。</li>
+</ol>
+<p>潜在的劣势：</p>
+<ol>
+<li>数据效率可能较低： 每次比较只产生1比特的信息（A&gt;B或B&gt;A）。如果要对K个回答进行完整排序，需要进行 $O(K^2)$ 次比较，而绝对评分只需要K次。这意味着要达到同等的信息量，可能需要更多的标注工作。</li>
+<li>可能出现不传递性（Intransitivity）： 人类偏好有时不满足传递性，即可能出现“A比B好，B比C好，但C比A好”的循环偏好。这会给奖励模型带来噪声和矛盾的训练信号。</li>
+<li>信息不完整： 比较数据只告诉我们相对好坏，但没有说明“好多少”或“差多少”。两个回答的差距可能微乎其微，也可能天差地别，但成对比较无法直接体现这种差异的幅度。</li>
+</ol>
+</details>
+<p><strong>7. 奖励模型的设计至关重要。它的模型架构通常如何选择？它与我们最终要优化的LLM是什么关系？在训练奖励模型时，常用的损失函数是什么？请解释其背后的数学原理（例如，可以结合Bradley-Terry模型来解释）。</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>模型架构选择： 奖励模型（RM）的架构通常选择与要优化的LLM相同或非常相似的架构，但有两点关键区别：</p>
+<ol>
+<li>RM的初始化权重通常来自于第一阶段训练好的SFT模型。这样做可以保证RM对指令和语言风格有很好的基础理解。</li>
+<li>RM的最后一层（通常是预测下一个token的softmax层）被替换为一个回归头（Regression Head），这个头通常是一个线性层，用于输出一个标量（scalar），即奖励分数。</li>
+</ol>
+<p>与最终LLM的关系： RM是最终LLM的效用函数代理（proxy for the utility function）。它在RLHF流程中扮演着人类偏好的模拟器的角色。最终的LLM（即策略）的目标就是生成能够让这个RM给出高分数的回答。因此，RM的质量直接决定了最终LLM对齐的天花板。如果RM有缺陷或偏见，LLM在优化过程中就会“奖励作弊”，利用这些缺陷来获得高分，而不是真正生成人类喜欢的回答。</p>
+<p>常用的损失函数： RM训练时最常用的损失函数是成对排序损失（Pairwise Ranking Loss）。其目标是，对于任意一个给定的prompt，RM赋予“胜出回答”（ $y_w$ ）的分数 $r(y_w)$ 应该高于赋予“落败回答”（ $y_l$ ）的分数 $r(y_l)$ 。</p>
+<p>数学原理解释（结合Bradley-Terry模型）： Bradley-Terry模型是一个用于描述成对比较结果概率的模型。它假设每个个体（在这里是每个回答）都有一个潜在的“实力”分数（即奖励分数 $r$ ）。回答 $y_w$ 优于 $y_l$ 的概率 $P(y_w > y_l)$ 可以用一个logistic函数（即sigmoid函数 $\sigma$ ）来建模：</p>
+<p>\[P(y_w > y_l | x) = \sigma(r(y_w | x) - r(y_l | x))\]</p>
+<p>其中 $x$ 是prompt， $r(y|x)$ 是RM给出的分数。这个公式的直观意义是，两个回答的奖励分数差距越大，我们越确信其中一个比另一个好。</p>
+<p>在训练时，我们的目标是最大化我们观察到的人类偏好数据的对数似然。对于一个偏好数据 $(y_w, y_l)$ ，我们希望最大化 $P(y_w > y_l)$ 的对数。因此，损失函数就是其负对数似然：</p>
+<p>\[Loss = -\log(P(y_w > y_l | x)) = -\log(\sigma(r(y_w | x) - r(y_l | x)))\]</p>
+<p>这个损失函数会惩罚那些RM给分错误（即 $r(y_l) > r(y_w)$ ）的情况，并驱动RM学习到一个能够准确反映人类偏好排序的打分函数。</p>
+<p><img alt="奖励模型（RM）成对偏好训练数据流" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_rm_preference_loss.png" /></p>
+</details>
+<p><strong>8. 训练 RM 时，无论是 InstructGPT 还是 DPO，为什么 loss 里有 log 和 sigmoid 函数？直接用 reward 相减不行吗？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>为什么使用 sigmoid 和 log（即 Bradley-Terry 模型）</strong>：</p>
+<ol>
+<li><strong>将"分数差异"转化为"偏好概率"——建模人类偏好的随机性</strong>：</li>
+</ol>
+<p>人类的偏好判断本身具有一定的随机性/不确定性——给定两个回复 A 和 B，即使 A 客观上略好于 B，标注者也不是 100% 一定会选择 A（可能 90% 的标注者选 A，10% 选 B，尤其当两者质量接近时）。Bradley-Terry 模型假设：</p>
+<p>\[
+P(A 优于 B) = \sigma(r(A) - r(B)) = 1 / (1 + exp(-(r(A) - r(B))))
+\]</p>
+<p>即"A 被偏好的概率"是两者奖励差值经过 sigmoid 映射后的结果——<strong>差值越大，A 被偏好的概率越接近 1；差值为 0 时，被偏好的概率为 0.5（完全不确定）；差值为负时，概率小于 0.5</strong>。这种建模方式自然地将"连续的奖励差异"转化为"[0,1] 区间内的概率"，与人类标注数据的本质（一个离散的、带有不确定性的选择）相匹配。</p>
+<ol>
+<li><strong>log 用于将"概率的最大化"转化为可优化的损失（最大似然估计）</strong>：</li>
+</ol>
+<p>给定标注数据"A 被偏好于 B"，我们希望模型给出的 P(A优于B) 尽可能接近 1（即模型应该"相信"标注者的选择），这是一个标准的<strong>最大似然估计</strong>问题：最大化 log P(A优于B) = log $\sigma$(r(A)-r(B))，对应的损失就是其负数 -log $\sigma$(r(A)-r(B))。这与逻辑回归（logistic regression）的损失函数形式完全一致——本质上是把"哪个回复更好"建模为一个<strong>二分类问题</strong>，分类的"logit"就是两个奖励的差值。</p>
+<p><strong>为什么不能直接用 reward 相减（如最小化 -（r(A)-r(B)) 或类似的 margin loss）</strong>：</p>
+<ol>
+<li>
+<p><strong>缺乏概率解释和合理的"饱和"机制</strong>：如果直接用 -(r(A)-r(B)) 作为损失（即希望差值尽可能大），这个损失<strong>没有上界/没有自然的"满足点"</strong>——模型会被驱使着让 r(A)-r(B) 无限增大，可能导致奖励值的尺度不受控制地增长，训练不稳定；而 sigmoid+log 形式的损失，当 r(A)-r(B) 已经足够大（$\sigma$(·)已经接近1）时，损失已经接近0，<strong>梯度会自然衰减（饱和）</strong>，不会继续无限制地拉大差值，这是更合理、更稳定的优化目标。</p>
+</li>
+<li>
+<p><strong>与人类标注的"概率性"本质相匹配</strong>：直接用奖励差值作为优化目标，相当于假设"标注者的选择是绝对确定、无噪声的"，但实际标注数据中存在大量"边界案例"（两个回复质量接近，标注存在一定随机性），Bradley-Terry 形式的损失通过 sigmoid 将这种不确定性纳入了模型，使得对于"难以区分"的样本对，模型不会被迫产生一个巨大的奖励差值（因为 sigmoid 在 0 附近的梯度是平滑的）。</p>
+</li>
+<li>
+<p><strong>数值稳定性与梯度性质</strong>：log-sigmoid 形式的损失（等价于 softplus 函数：-log $\sigma$(x) = log(1+exp(-x)) = softplus(-x)）具有良好的数值稳定性和平滑的梯度特性，是机器学习中广泛使用且经过充分验证的损失形式（与逻辑回归、二分类交叉熵一脉相承）。</p>
+</li>
+<li>
+<p><strong>理论基础（与 RL 中的最优策略推导一致）</strong>：Bradley-Terry 模型与 RLHF 的理论框架（奖励函数对应于某种"最优策略"下的对数概率比，这正是 DPO 推导的基础）有更紧密的数学联系，使得整个 RLHF/DPO 框架在理论上更加自洽。</p>
+</li>
+</ol>
+<p><strong>总结</strong>：使用 sigmoid+log（即 Bradley-Terry 损失）的核心原因是<strong>将"两个回复奖励值的差异"转化为符合人类标注数据本质（带有不确定性的概率性选择）的优化目标</strong>，这种形式具有自然的概率解释、良好的梯度饱和特性和数值稳定性；直接用奖励差值相减缺乏这些性质，会导致训练目标"无界"且与标注数据的概率性本质不匹配，是不合适的损失设计。</p>
+</details>
+<p><strong>9. 成对比较 vs 绝对打分</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>优势</strong>：
+- <strong>一致性更高</strong>：人类对"哪个更好"的相对判断比给绝对分数更稳定、可靠，不同标注者间的标准差更小。
+- <strong>标注成本和认知负担更低</strong>：比较两个选项比为单个回复打出一个精确的 1-10 分要容易得多。
+- <strong>天然适配 Bradley-Terry 模型</strong>：成对偏好数据可以直接套用经典的偏好建模框架，理论基础成熟。</p>
+<p><strong>潜在劣势</strong>：
+- <strong>信息密度较低</strong>：一次比较只能获得 1 bit 左右的信息（A 好还是 B 好），需要大量比较才能精确刻画偏好分布。
+- <strong>传递性假设可能不成立</strong>：人类偏好可能存在非传递性（A&gt;B, B&gt;C，但 C&gt;A），而 Bradley-Terry 假设的是一个全局一致的潜在分数。
+- <strong>难以表达"绝对质量"信息</strong>：例如两个回复都很差，比较结果只能告诉模型"A 比 B 稍好"，但无法告诉模型"两者都不及格"。</p>
+</details>
+<p><strong>10. 介绍下 DPO 中的 BT 算法模型？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Bradley-Terry（BT）模型是 DPO 和奖励模型训练的数学基础，是一种专门用于建模<strong>成对比较（pairwise comparison）</strong>中偏好概率的统计学框架。</p>
+<p><strong>核心假设</strong>：每个候选项（这里是每条回复 $y$）都拥有一个潜在的"实力分数"（即奖励 $r(x,y)$），两条回复 $y_w$（偏好）和 $y_l$（非偏好）相比，人类选择 $y_w$ 的概率由下式建模：
+\[P(y_w \succ y_l | x) = \sigma(r(x, y_w) - r(x, y_l)) = \frac{e^{r(x,y_w)}}{e^{r(x,y_w)} + e^{r(x,y_l)}}\]
+其中 $\sigma$ 是 sigmoid 函数。两个回复的奖励分数差越大，人类越确定地偏好奖励更高的那个。</p>
+<p><strong>在奖励模型训练中的应用</strong>：</p>
+<p>最大化观测到的偏好数据的对数似然，损失函数为：
+\[\mathcal{L}_{RM} = -\mathbb{E}_{(x,y_w,y_l)}[\log\sigma(r_\phi(x,y_w) - r_\phi(x,y_l))]\]
+训练奖励模型 $r_\phi$ 使得 chosen 回复总是比 rejected 回复得分更高。</p>
+<p><strong>在 DPO 中的应用</strong>：</p>
+<p>DPO 进一步推导出，RLHF 最优策略可以用 $\pi_\theta$ 和 $\pi_{ref}$ 的对数概率比来表达奖励：$r(x,y) = \beta \log(\pi_\theta(y|x)/\pi_{ref}(y|x)) + const$。将此代入 BT 模型，得到 DPO 的直接损失函数，完全绕开了显式奖励模型。</p>
+<p>BT 模型的核心贡献是提供了一个<strong>简洁、可训练的偏好概率模型</strong>，使得"人类偏好哪条回复"这一主观判断被转化为可优化的数学目标。</p>
+</details>
+<p><strong>11. BT 模型的优缺点？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>Bradley-Terry 模型的优点</strong>：
+- <strong>数学简洁优雅</strong>：通过一个实值"实力分数"完整建模成对比较概率，形式简单，有闭合的对数似然损失，易于用标准梯度下降优化；
+- <strong>结果一致性保证（Transitivity）</strong>：BT 模型满足传递性——若 $A > B$ 且 $B > C$，则 $A > C$（由底层分数大小关系保证），与人类偏好逻辑一致；
+- <strong>成对数据高效利用</strong>：每对比较数据（chosen, rejected）提供清晰的训练信号，无需绝对分数，降低了标注难度；
+- <strong>与 LLM 训练框架自然兼容</strong>：奖励模型直接在预训练语言模型基础上添加线性头，BT 损失梯度可高效反传。</p>
+<p><strong>Bradley-Terry 模型的缺点</strong>：
+- <strong>假设偏好是可传递的（Transitivity Assumption）</strong>：实际的人类偏好有时不满足传递性（如循环偏好 A &gt; B，B &gt; C，但 C &gt; A），在这种场景下 BT 模型的假设被违反，产生矛盾训练信号；
+- <strong>无法建模偏好幅度</strong>：BT 模型只建模"哪个更好"，而不建模"好多少"；细微差别和天壤之别的回复对，在数据格式上一致，信息量却差异巨大；
+- <strong>对噪声标注敏感</strong>：当标注者偏好判断本身含有噪声或不一致时，BT 损失会强制拟合这些噪声；
+- <strong>Reward Hacking 的根源之一</strong>：作为神经网络，RM 在分布外的样本上评分不可靠，PPO 训练会找到奖励模型的"漏洞"。</p>
+</details>
+<p><strong>12. BT model（DPO，RM 的训练形式）的问题在哪？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>偏好不可传递性</strong>：BT 模型假设偏好具有传递性，但人类偏好判断往往不满足这一特性。</li>
+<li><strong>独立性假设的局限性</strong>：BT 模型默认每对比较独立，但实际上人类偏好判断通常依赖上下文。</li>
+<li><strong>评分尺度问题</strong>：模型将偏好简化为二元比较，难以捕捉程度差异。</li>
+<li><strong>模型坍缩</strong>：模型倾向于仅生成正例，负例概率归零。</li>
+</ol>
+</details>
+<p><strong>13. Pair RM 相比于原 RM 形式有什么好处？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Pair RM 的核心改进在于其训练目标和数据组织形式。与传统 RM 不同，它不直接预测单个文本的绝对得分，而是学习比较两个文本的相对优劣（pair-wise 评估）。</p>
+<p><strong>优势</strong>：
+1. 标注效率高：人类对文本对的相对评判比绝对打分更直观。
+2. 抗噪声能力强：仅依赖排序一致性，避免标注者评分标准不统一的问题。
+3. 偏好对齐更直接：直接优化文本间的优劣关系。
+4. 避免评分偏差：无需预设主观的分数尺度。</p>
+</details>
+<p><strong>14. 为什么 RLHF 中，PPO 需要 Critic 模型而不是直接使用 Reward Model？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Reward Model 和 Critic 的职责完全不同，不可相互替代，理解两者的区别是理解 PPO 架构的关键。</p>
+<p><strong>Reward Model 的职责</strong>：评估<strong>完成整条回复后</strong>的最终质量。它接收 (prompt, 完整回复) 作为输入，输出一个标量分数，只在序列生成结束时调用一次，给出"这条回复整体有多好"的信号。</p>
+<p><strong>Critic 的职责</strong>：在<strong>每个 token 生成时</strong>估计"从当前状态出发，按当前策略继续生成，期望获得的未来累积奖励是多少"——即状态价值函数 $V(s_t)$。Critic 需要在序列的每个中间位置给出估计，而不仅仅是序列末尾。</p>
+<p><strong>为什么不能用 Reward Model 替代 Critic</strong>：
+- <strong>时序问题</strong>：Reward Model 在序列未完成时无法给出有意义的评分；而 PPO 的 GAE 优势估计需要每个 token 位置 $t$ 的价值 $V(s_t)$，以便计算 TD 误差 $\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)$；
+- <strong>信用分配</strong>：Reward Model 只给出序列末尾的总奖励，无法区分序列中哪些 token 的生成是"关键的好步骤"；Critic 通过逐步估计价值，帮助将最终奖励合理地分配回每个中间时刻；
+- <strong>训练目标不同</strong>：Reward Model 用偏好对数据训练，拟合"回复整体好坏"；Critic 用 TD 学习训练，拟合"当前状态的期望未来回报"，两者的输入、输出和训练信号完全不同。</p>
+<p>GRPO 通过引入组内归一化来获得优势估计，完全规避了对 Critic 的需求，是 PPO 的一大工程简化。</p>
+<p><img alt="PPO 中 Critic 模型与 Reward Model 的职责分工" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_ppo_critic_rm_role.png" /></p>
+</details>
+<p><strong>15. Critic Model 和 Reward Model 的区别是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Critic Model 和 Reward Model 是 PPO 训练中两个经常被混淆的组件，但它们的功能、训练方式和使用时机完全不同。</p>
+<p><strong>Reward Model（奖励模型）</strong>：
+- <strong>功能</strong>：评估一条<strong>完整 response</strong> 相对于 prompt 的整体质量（有多"好"），给出一个标量分数；
+- <strong>调用时机</strong>：在整条 response 生成<strong>结束后</strong>调用一次，给出序列级奖励；
+- <strong>训练方式</strong>：用人类偏好数据（chosen/rejected 对）通过 Bradley-Terry 损失训练；
+- <strong>训练期间状态</strong>：通常在 PPO 阶段<strong>冻结</strong>，不参与梯度更新；
+- <strong>角色</strong>：代表"人类偏好的代理"，是 RLHF 对齐目标的来源。</p>
+<p><strong>Critic Model（评论家模型）</strong>：
+- <strong>功能</strong>：在<strong>每个 token 生成时刻</strong>，估计从当前状态出发按当前策略继续生成的期望累积未来奖励（即状态价值函数 $V(s_t)$）；
+- <strong>调用时机</strong>：在每个 token 生成<strong>过程中</strong>调用，给出密集的中间价值估计；
+- <strong>训练方式</strong>：用 TD 学习（基于 GAE 计算的目标值）进行训练，在 PPO 阶段随 Actor 一起更新；
+- <strong>训练期间状态</strong>：在 PPO 阶段持续<strong>更新</strong>，与 Actor 同步训练；
+- <strong>角色</strong>：提供每个 token 的"优势信号"，帮助 Actor 判断每个动作（token）对最终奖励的贡献，解决信用分配问题。</p>
+<p><strong>简单类比</strong>：Reward Model 是"最终考官"（只在作文写完后打分），Critic 是"实时辅导老师"（在写作过程中每句话都给出指导）。GRPO 通过去除 Critic，用组内奖励归一化来替代逐步的价值估计，是对这一设计的简化。</p>
+</details>
+<p><strong>16. PPO 算法中的 critic 和 reward 的区别是啥？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>来源不同</strong>：reward 是由环境直接给的；critic 则是由模型自己学习到的。</li>
+<li><strong>时间范围不同</strong>：reward 是瞬时的、局部的；critic（即 V(s)）是对未来所有 reward 的加权期望。</li>
+<li><strong>数学关系</strong>：reward 是 critic 学习的监督信号。critic 学习的目标是让 $V(s) \approx$ 未来奖励的期望值。</li>
+<li><strong>在算法中的角色不同</strong>：reward 由环境提供，是原始信号；critic 由模型生成，是估计器。</li>
+</ul>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

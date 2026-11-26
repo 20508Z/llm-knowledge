@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.8 微调实践与工程技巧 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter4_1.html">第4章</a><a class="sep"></a><a href="../#" class="active">4.8</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter4_1.html"><span>4.1 微调基础概念与方法选择</span><span class="cnt">8</span></a></li><li><a href="chapter4_2.html"><span>4.2 LoRA QLoRA与PEFT方法全景</span><span class="cnt">34</span></a></li><li><a href="chapter4_3.html"><span>4.3 指令微调SFT与数据构建</span><span class="cnt">13</span></a></li><li><a href="chapter4_4.html"><span>4.4 预训练vs微调vs继续预训练</span><span class="cnt">5</span></a></li><li><a href="chapter4_5.html"><span>4.5 领域模型构建与垂直领域微调</span><span class="cnt">6</span></a></li><li><a href="chapter4_6.html"><span>4.6 多任务与持续学习微调</span><span class="cnt">6</span></a></li><li><a href="chapter4_7.html"><span>4.7 灾难性遗忘与模型合并</span><span class="cnt">9</span></a></li><li><a href="chapter4_8.html" class="active"><span>4.8 微调实践与工程技巧</span><span class="cnt">9</span></a></li><li><a href="chapter4_9.html"><span>4.9 微调评估与调试</span><span class="cnt">8</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 4 章 · 微调（Fine-Tuning）</div>
+      <h1>4.8&nbsp; 微调实践与工程技巧</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">9 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. SFT Packing 是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>SFT Packing（Supervised Fine-Tuning Packing）是一种在监督微调阶段高效利用计算资源的技术，其核心思想是通过将多个训练样本（尤其是短文本）拼接（pack）成一个连续的序列，从而减少传统填充（padding）带来的计算浪费。</p>
+<p><strong>直接拼接</strong>：将多个样本直接连接，中间添加分隔符（如 <code>&lt;eos&gt;</code>），例如样本 A（“Hello”）和样本 B（“How are you?”）拼接为 <code>Hello&lt;eos&gt;How are you?&lt;eos&gt;</code>。</p>
+<p><strong>优点</strong>：计算零浪费，无 padding，所有 token 均有效；与预训练一致性，预训练时模型通常也处理连续文本。</p>
+<p><strong>潜在噪声</strong>：模型可能学到样本间的虚假关联，但实际影响较小。</p>
+<p><img alt="SFT 数据处理中 Padding 填充与 Packing 打包技术对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_padding_vs_packing.png" /></p>
+</details>
+<p><strong>2. SFT Packing 对 SFT 训练的影响是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>通过打包技术，训练效率得以提升。该技术可将若干较短的训练样本整合至单一序列中，优化 GPU 使用效率，减少 padding 浪费。但也可能引发潜在的注意力交互问题，例如不同样本之间可能出现意外的注意力交互，尤其在注意力掩码未正确设置时可能导致信息泄露。</p>
+<p>实验发现：当数据量较少或面对特定复杂任务时，SFT packing 会对泛化能力产生负面影响；而在大规模数据场景下则不会造成损害。</p>
+</details>
+<p><strong>3. 为什么 SFT 之后感觉 LLM 变"傻"了？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在进行监督微调（SFT）后，有时会发现语言模型的性能下降或出现"傻"的行为，原因可能包括：
+1. <strong>数据偏差</strong>：SFT 使用的数据集可能与模型预训练阶段的数据分布不同，如果两者差异较大，模型在新任务上可能表现不佳。
+2. <strong>标注错误</strong>：微调数据集的标注可能存在错误或不准确，这会对模型性能产生负面影响。
+3. <strong>过拟合</strong>：如果微调数据集较小，或者模型参数过多，模型可能会过拟合，导致在新输入上表现不佳。
+4. <strong>数据缺乏多样性</strong>：微调数据集可能无法涵盖模型在新任务中可能遇到的各种输入情况。</p>
+</details>
+<p><strong>4. 微调大型模型时应该选择和优化哪些超参？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在对大型模型进行调整时，通常不需要对超参数进行大幅度的调整：
+- 显存大小是决定 batch size 的关键因素，context length 一般建议设置为 2048 或更高；
+- 学习率一般推荐采用 cosine 退火策略，并根据 batch size 进行适当调整；
+- 对梯度进行裁剪时，通常将阈值设置在 0.3 左右，weight decay 的值可以选择 0.1 或 0；
+- 除上述参数外，其他参数一般无需进行调整。</p>
+</details>
+<p><strong>5. 微调大模型时，如果 batch size 设置太小会出现什么问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>当 batch size 较小时，梯度更新的方向会具有较高的方差，导致更新主要由噪声驱动。虽然经过多次更新后，方差会相互抵消，推动模型朝着正确方向前进，但个别更新可能无效。相比之下，使用更大的 batch size 可以更有效地进行更新。</p>
+</details>
+<p><strong>6. 微调大模型时，如果 batch size 设置太大会出现什么问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>当 batch size 非常大时，从训练数据中抽取的任何两组数据会非常相似，因为它们几乎完全匹配真实梯度。在这种情况下，增加 batch size 几乎不会改善性能。此外，虽然使用更大的 batch size 可以减少训练步数，但总体训练时间几乎没有改善，同时计算资源的消耗会显著增加。Google 的研究表明，在固定的 epoch 预算下，当 batch size 超过某个临界值时，模型性能会随着 batch size 的增加而下降。</p>
+</details>
+<p><strong>7. 微调大模型时，优化器如何选择？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>除了常用的 Adam 和 AdamW，其他优化器如 Sophia 也值得研究。Sophia 使用梯度曲率而非方差进行归一化，可能提高训练效率和模型性能。</p>
+</details>
+<p><strong>8. 微调大模型的一些实验设置？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>模型结构</strong>：采用 Causal Decoder + LM，具有良好的 zero-shot 和 few-shot 能力，能产生涌现效应。</li>
+<li><strong>Layer normalization</strong>：使用 Pre RMS Norm。</li>
+<li><strong>激活函数</strong>：推荐使用 GeGLU 或 SwiGLU。</li>
+<li><strong>Embedding 层</strong>：Embedding 层后不添加 Layer Normalization，以免影响 LLM 性能。</li>
+<li><strong>位置编码</strong>：使用 ROPE 或 ALiBi，其中 ROPE 更为广泛。</li>
+</ul>
+</details>
+<p><strong>9. 微调过程中 loss 异常升高如何解决？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在预训练过程中，loss 的异常升高往往难以直接定位原因，可能需要通过调整学习率或引入正则化项来解决。微调阶段如果遇到 loss 异常升高，可能是由于数据量不足导致的，建议采用成熟的框架，并对学习率和梯度裁剪值进行适当调整。</p>
+</details>
+<p><strong>10. 如何预防或减轻微调过程中的过拟合现象？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>为预防或减轻过拟合，建议在数据去重后选择大型模型，并仅训练一个 epoch。对于大型模型而言，通常不需要担心过拟合问题，如果出现过拟合，可以尝试使用不同的数据格式或增加更多高质量数据。</p>
+</details>
+<p><strong>11. 长文本微调需要注意哪些问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>长文本微调需要注意以下问题：</p>
+<p><strong>1. 显存与计算开销</strong>：Attention 计算复杂度随序列长度呈平方级增长，需要结合激活重计算（gradient checkpointing）、FlashAttention 等高效 Attention 实现。</p>
+<p><strong>2. 位置编码的外推问题</strong>：模型在预训练阶段通常在固定的最大长度下训练，如果微调时需要处理超出预训练长度的序列，位置编码可能表现下降。常见解决方法包括位置编码插值（Position Interpolation）和调整 RoPE 的 base 频率参数（NTK-aware scaling、YaRN 等）。</p>
+<p><strong>3. 训练数据的长度分布</strong>：微调数据中需要包含足够数量和比例的长文本样本；注意避免大量 padding 造成计算浪费。</p>
+<p><strong>4. "大海捞针"（Needle in a Haystack）类能力</strong>：微调数据设计中可以有意识地构造"关键信息分布在文本不同位置"的样本，提升模型对长文本各位置信息的均衡利用能力。</p>
+</details>
+<p><strong>12. 在 Llama-3 70B 开源模型基础上，如何微调模型以使其输出风格更简洁、更像微信聊天，并保证输出的内容符合中国的大模型安全要求？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>这是一个"风格迁移 + 安全合规"的双重目标微调任务：</p>
+<p><strong>1. 数据构建</strong>：</p>
+<p><em>风格数据</em>：收集符合"微信聊天"风格的对话样本（短句、口语化、分段发送），通过 LLM 将现有长回复风格改写为简洁口语化版本。</p>
+<p><em>安全合规数据</em>：构建覆盖各类敏感话题的拒绝/正确引导样本（政治敏感、暴力、色情、违法犯罪等），覆盖直接请求和"伪装/绕过"式请求。</p>
+<p><strong>2. 训练策略</strong>：将"风格化的常规任务数据"和"安全合规数据"按一定比例混合进行 SFT；使用 QLoRA 等方法在可接受的硬件资源下完成微调；注意不要因为风格数据中包含大量"随意"的聊天内容而削弱模型对敏感请求的拒绝倾向。</p>
+<p><strong>3. 评估</strong>：风格评估（平均回复长度、句子数量分布、LLM-as-Judge）；安全评估（中文安全评测集 + 越狱测试）。</p>
+<p>% ============================================================</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

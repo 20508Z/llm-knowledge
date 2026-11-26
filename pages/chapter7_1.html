@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.1 RAG基础 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter7_1.html">第7章</a><a class="sep"></a><a href="../#" class="active">7.1</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter7_1.html" class="active"><span>7.1 RAG基础</span><span class="cnt">15</span></a></li><li><a href="chapter7_2.html"><span>7.2 文档处理与分块</span><span class="cnt">18</span></a></li><li><a href="chapter7_3.html"><span>7.3 嵌入与向量数据库</span><span class="cnt">20</span></a></li><li><a href="chapter7_4.html"><span>7.4 检索策略</span><span class="cnt">22</span></a></li><li><a href="chapter7_5.html"><span>7.5 上下文压缩与重排</span><span class="cnt">15</span></a></li><li><a href="chapter7_6.html"><span>7.6 高级RAG架构</span><span class="cnt">25</span></a></li><li><a href="chapter7_7.html"><span>7.7 RAG评估</span><span class="cnt">18</span></a></li><li><a href="chapter7_8.html"><span>7.8 RAG与微调的权衡</span><span class="cnt">12</span></a></li><li><a href="chapter7_9.html"><span>7.9 生产部署</span><span class="cnt">15</span></a></li><li><a href="chapter7_10.html"><span>7.10 Graph RAG</span><span class="cnt">12</span></a></li><li><a href="chapter7_11.html"><span>7.11 综合设计</span><span class="cnt">11</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 7 章 · RAG（检索增强生成）</div>
+      <h1>7.1&nbsp; RAG基础</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">15 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 什么是检索增强生成（RAG）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>RAG 是一种结合了检索系统和生成式语言模型的混合方法。它分为两个步骤：
+- <strong>检索组件</strong>：根据输入的查询，在大型外部语料库或数据集中搜索相关信息。
+- <strong>生成模型</strong>：利用检索到的信息生成响应。</p>
+<p>这种方法通过访问外部知识来增强传统的自然语言处理模型，使其能够提供更精确、更具上下文感知能力和信息丰富的响应。</p>
+</details>
+<p><strong>2. RAG 与传统语言模型有何不同？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>传统模型（例如 GPT-3）仅根据训练期间学到的内容生成文本，依赖于数据中的统计模式，无法访问外部知识源。RAG 的不同之处在于引入了一个检索步骤，先从外部源检索相关数据，然后再生成文本。</p>
+<p>核心差异对比：</p>
+<div class="tex-center">
+<table>
+<thead>
+<tr>
+<th><strong>特征</strong></th>
+<th><strong>传统语言模型</strong></th>
+<th><strong>RAG</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知识来源</td>
+<td>仅训练数据（参数化知识）</td>
+<td>训练数据 + 外部知识库（非参数化知识）</td>
+</tr>
+<tr>
+<td>知识时效性</td>
+<td>受训练截止日期限制</td>
+<td>可接入实时更新的知识库</td>
+</tr>
+<tr>
+<td>幻觉倾向</td>
+<td>较高（对不确定内容易编造）</td>
+<td>较低（答案锚定于检索文档）</td>
+</tr>
+<tr>
+<td>私有知识支持</td>
+<td>不支持</td>
+<td>支持（接入私有知识库）</td>
+</tr>
+<tr>
+<td>答案可溯源性</td>
+<td>不可溯源</td>
+<td>可引用来源文档</td>
+</tr>
+<tr>
+<td>知识更新成本</td>
+<td>高（需要重新训练）</td>
+<td>低（只需更新知识库）</td>
+</tr>
+<tr>
+<td>推理延迟</td>
+<td>较低（直接生成）</td>
+<td>较高（检索 + 生成两步）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>关键区别的本质</strong>：传统 LLM 的"知识"存储在模型权重（参数）中，是"参数化知识"，固化在训练时刻；RAG 的核心创新是引入"非参数化知识"——外部知识库，使知识可以独立于模型参数动态更新和扩展，从根本上解决了 LLM 知识静态化的核心局限。</p>
+<p><strong>RAG 是对 LLM 的扩展而非替代</strong>：RAG 仍然依赖 LLM 的语言理解和生成能力（理解 query、整合多文档信息、生成流畅回答），只是在此基础上通过外部检索弥补了 LLM 在知识覆盖和时效性上的不足。</p>
+</details>
+<p><strong>3. 请解释 RAG 的工作原理。与直接对 LLM 进行微调相比，RAG 主要解决了什么问题？有哪些优势？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>RAG（Retrieval-Augmented Generation）的工作原理是一种"先检索，后生成"的模式，它将信息检索（Information Retrieval）与文本生成（Text Generation）相结合，来增强大型语言模型（LLM）的能力。</p>
+<p>工作流程如下：
+1. <strong>检索（Retrieve）</strong>：当用户提出一个问题时，RAG 系统首先不会直接将问题发送给 LLM。相反，它会把用户的问题作为一个查询（Query），在一个外部的知识库（通常是向量数据库）中进行搜索，找出与问题最相关的几段信息（documents/chunks）。
+2. <strong>增强（Augment）</strong>：系统会将检索到的这些相关信息与用户的原始问题拼接在一起，形成一个内容更丰富、信息量更大的增强提示（Augmented Prompt）。
+3. <strong>生成（Generate）</strong>：最后，将这个增强后的提示喂给 LLM。LLM 会基于其自身的知识和我们提供的上下文信息，生成一个更准确、更具事实性的回答。</p>
+<p><img alt="RAG 核心工作流程图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_rag_pipeline.png" /></p>
+<p>RAG 主要解决了 LLM 的以下核心问题：
+1. <strong>知识的静态性与过时性</strong>：LLM 的知识被"冻结"在其训练数据截止的那个时间点。RAG 通过连接一个可以随时更新的外部知识库，使得 LLM 能够获取和利用最新的信息。
+2. <strong>幻觉（Hallucination）</strong>：LLM 在回答其知识范围外或不确定的问题时，倾向于捏造事实。RAG 通过提供具体的、相关的上下文，将 LLM 的回答"锚定"在这些事实依据上，显著降低了幻觉的产生。
+3. <strong>缺乏专业领域知识与私有知识</strong>：对 LLM 进行微调来注入特定领域的知识成本高昂且效果有限。RAG 可以轻松地将模型与任何私有数据集（如公司内部文档）连接起来，使其成为领域专家。</p>
+<p>与微调（Fine-tuning）相比，RAG 的优势：
+- <strong>知识更新成本低</strong>：更新知识只需在数据库中添加或修改文档，无需重新训练昂贵的 LLM。
+- <strong>可追溯性与可解释性</strong>：RAG 可以清晰地展示出答案是基于哪些源文档生成的，用户可以点击查看来源进行事实核查。
+- <strong>降低幻觉</strong>：RAG 通过提供事实依据，让回答有据可循。
+- <strong>高效费比</strong>：对于注入事实性知识的场景，RAG 的开发和维护成本远低于微调。
+- <strong>个性化</strong>：可以为每个用户或每个请求动态地接入不同的知识源。</p>
+<p><img alt="RAG 与微调 (Fine-Tuning) 多维度对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_rag_vs_ft.png" /></p>
+</details>
+<p><strong>4. 什么是 RAG？它解决了 LLM 的哪些核心问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>RAG（Retrieval-Augmented Generation，检索增强生成）是将信息检索与语言生成结合的框架：推理时从外部知识库检索相关文档，将其拼入 prompt，由 LLM 基于检索内容生成答案。解决的核心问题：
+1. <strong>知识截止日期</strong>：LLM 训练数据有时效性，RAG 可接入实时更新的知识库；
+2. <strong>幻觉问题</strong>：将生成锚定在真实文档上，减少无中生有；
+3. <strong>私有知识访问</strong>：企业内部文档、专有数据库不在训练数据中，RAG 可桥接；
+4. <strong>可溯源性</strong>：可以标注答案来源于哪份文档，增强可信度；
+5. <strong>成本效益</strong>：比全量微调更便宜，知识更新时只需更新知识库。</p>
+</details>
+<p><strong>5. RAG 的标准流程分为哪两个阶段？各阶段做什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>离线阶段（索引构建）</strong>：
+1. 加载文档；
+2. 文本清洗和预处理；
+3. 按策略切分为 chunk；
+4. 调用 Embedding 模型将每个 chunk 向量化；
+5. 将向量和原始文本写入向量数据库。</p>
+<p><strong>在线阶段（检索+生成）</strong>：
+1. 接收用户 query；
+2. 将 query 向量化；
+3. 在向量数据库中做相似度检索，召回 top-k chunk；
+4. 可选：reranking 精排；
+5. 将检索到的 chunk 拼入 prompt；
+6. LLM 基于 prompt 生成最终答案；
+7. 可选：引用来源标注。</p>
+</details>
+<p><strong>6. 一个完整的 RAG 流水线包含哪些关键步骤？请从数据准备到最终生成，详细描述整个过程。</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>一个完整的 RAG 流水线可以分为两个主要阶段：离线的数据准备（索引）阶段和在线的查询（推理）阶段。</p>
+<p><strong>阶段一：数据准备 / 索引流水线（Offline / Indexing Pipeline）</strong>，这个阶段的目标是构建一个可供检索的知识库，它通常是一次性或周期性执行的：
+1. <strong>数据加载（Load）</strong>：从各种数据源加载原始文档，数据源可以是 PDF 文件、Word 文档、网页、Notion 数据库、Confluence 页面、数据库表格等。
+2. <strong>文本切块（Split / Chunk）</strong>：将加载进来的长文档切割成更小的、语义完整的文本块（chunks）。这一步至关重要，因为后续的检索和生成都是以这些小块为单位的。
+3. <strong>嵌入（Embed）</strong>：使用一个预训练的文本嵌入模型（如 BERT、BGE、M3E 等），将每一个文本块转换成一个高维的数字向量（vector）。这个向量捕捉了文本块的语义信息。
+4. <strong>存储（Store）</strong>：将每个文本块的内容及其对应的嵌入向量存储到向量数据库（如 FAISS、ChromaDB、Pinecone 等）。数据库会为这些向量建立索引，以便进行高效的相似度搜索。</p>
+<p><strong>阶段二：查询 / 推理流水线（Online / Inference Pipeline）</strong>，这个阶段是当用户提出问题时实时执行的：
+1. <strong>用户提问（User Query）</strong>：系统接收用户输入的自然语言问题。
+2. <strong>查询嵌入（Embed Query）</strong>：使用与索引阶段完全相同的嵌入模型，将用户的提问也转换成一个查询向量。
+3. <strong>向量检索（Retrieve）</strong>：将这个查询向量与向量数据库中存储的所有文本块向量进行相似度计算（通常是余弦相似度或点积），找出与查询向量最相似的 Top-K 个文本块。
+4. <strong>（可选）重排序（Re-rank）</strong>：为了进一步提升检索质量，使用重排序模型对初步检索出的 Top-K 个文本块进行更精细的打分和排序，选出最终的 Top-N 个（N &lt; K）。
+5. <strong>增强与生成（Augment &amp; Generate）</strong>：将重排序后最优的 N 个文本块内容与用户的原始问题组合成增强提示，发送给 LLM，由 LLM 基于提供的上下文生成最终的、有根据的回答。</p>
+</details>
+<p><strong>7. RAG 的主要应用场景是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>RAG 的常见用例包括：</p>
+<ol>
+<li><strong>企业知识库问答</strong>：企业员工通过自然语言查询内部文档、HR 政策、技术规范等，RAG 从企业知识库检索相关内容并生成准确答案，替代低效的关键词搜索和人工翻阅。这是目前 RAG 最大的商业落地场景。</li>
+<li><strong>智能客服</strong>：接入产品手册、FAQ、售后政策等知识库，自动回答用户常见问题，减少人工客服工作量，同时确保答案准确性（相比纯 LLM 减少幻觉）。</li>
+<li><strong>专业领域问答系统</strong>：法律（合同审查、法规查询）、医疗（临床指南、药物信息）、金融（研报分析、监管合规）等专业领域，RAG 接入专业知识库，提供有据可查的专业建议。</li>
+<li><strong>代码与技术文档助手</strong>：接入代码库和技术文档，帮助开发者快速找到 API 用法、排查 Bug、理解代码逻辑，GitHub Copilot Chat 等产品使用了类似技术。</li>
+<li><strong>内容摘要与报告生成</strong>：从多份文档中检索相关内容，综合生成摘要、研究报告或简报，适用于需要处理大量文本的分析师和研究人员。</li>
+<li><strong>对话式搜索引擎</strong>：替代传统"搜索 → 点击 → 阅读"的模式，直接给出综合性的自然语言答案，Perplexity AI 是这一场景的典型产品。</li>
+<li><strong>个性化推荐辅助</strong>：根据用户的历史行为和当前 query，从内容库中检索最相关的推荐内容并生成个性化的推荐理由，提升推荐的可解释性。</li>
+</ol>
+</details>
+<p><strong>8. 在 NLP 任务中使用 RAG 的主要目标是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>RAG 在 NLP 任务中的主要目标是将检索相关外部知识与生成能力相结合，以增强 NLP 任务的准确性、相关性和上下文感知能力。具体来说，RAG 针对以下核心目标而设计：</p>
+<ol>
+<li><strong>提升事实准确性（Factual Accuracy）</strong>：纯生成模型容易产生幻觉，通过检索真实文档作为答案依据，将答案锚定于事实，降低错误信息的生成概率。</li>
+<li><strong>突破知识静态性限制（Knowledge Currency）</strong>：LLM 的知识截止于训练时刻，RAG 通过连接动态知识库使 NLP 系统能够获取和利用最新知识，回答训练数据截止后发生的事件和更新的信息。</li>
+<li><strong>支持领域专业知识注入（Domain Knowledge Integration）</strong>：使通用 NLP 模型能够获取专业领域（医疗、法律、金融）或企业私有的知识，而无需对每个领域分别进行昂贵的微调。</li>
+<li><strong>增强答案可溯源性（Traceability）</strong>：RAG 使 NLP 系统能够为其输出提供具体的来源引用，支持用户和监管机构对答案进行核实，这在高度监管的行业（如医疗诊断、法律建议）中至关重要。</li>
+<li><strong>降低模型部署和维护成本（Cost Efficiency）</strong>：通过外部知识库承载大部分事实性知识，使 NLP 系统可以使用较小的基础模型，知识更新时只需更新知识库而非重新训练模型，显著降低整体拥有成本。</li>
+<li><strong>提升上下文相关性（Contextual Relevance）</strong>：RAG 使 NLP 系统能够根据每次查询动态检索最相关的上下文信息，而不是依赖固定的参数化知识，确保每个回答都针对当前查询的具体情境进行定制。</li>
+</ol>
+</details>
+<p><strong>9. RAG 如何平衡检索和生成？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>RAG 通过首先通过检索器收集相关数据，然后让生成模型处理这些数据来平衡检索和生成。检索器确保事实准确性，而生成器提供自然、类似人类的文本。具体的平衡机制和工程实践：</p>
+<ol>
+<li><strong>检索质量决定生成上限</strong>：检索阶段的职责是"提供正确且充分的事实信息"，生成阶段的职责是"基于这些事实生成流畅且准确的回答"。两者是串联依赖关系，检索失败则生成必然失败，因此检索质量是系统质量的前提条件。</li>
+<li><strong>检索数量的权衡</strong>：传给生成器的 chunk 数量（k 值）需要在"覆盖完整信息（大 k）"和"减少噪声干扰（小 k）"之间平衡。实践中通过 Reranking 后取 top-3 到 top-10，在质量和数量之间取得平衡。</li>
+<li><strong>上下文压缩</strong>：当检索到的文档过长时，使用 Contextual Compression 提取每个 chunk 中与 query 最相关的句子，减少传给生成器的内容量，在不损失关键信息的前提下降低生成的干扰。</li>
+<li><strong>生成约束 Prompt</strong>：通过 Prompt 设计约束生成器"忠于检索内容"，防止生成器过度发挥自身知识，打破检索与生成之间的平衡（生成器凌驾于检索之上）。</li>
+<li><strong>自适应检索</strong>（高级）：FLARE、Self-RAG 等框架让生成器主动判断何时需要补充检索，实现检索与生成的动态交织，而不是固定的"先检索后生成"串行流程，更好地适应复杂问题的需求。</li>
+</ol>
+</details>
+<p><strong>10. RAG 如何集成到机器学习管道中？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>检索组件的集成</strong>：RAG 的检索组件（向量数据库 + Embedding 模型）作为独立的微服务部署，通过 REST API 或 gRPC 与机器学习管道中的其他组件通信。检索组件接收向量化的 query，返回相关文档及其元数据，与管道中的模型推理服务解耦。</li>
+<li><strong>生成组件的集成</strong>：生成模型（LLM）同样作为独立服务部署，接收构建好的 Prompt（包含检索结果和用户 query），返回生成的文本响应。可以通过负载均衡器管理多个 LLM 实例，支持高并发。</li>
+<li><strong>数据流水线集成</strong>：离线的文档处理和索引构建流水线（ETL Pipeline）集成到现有的数据工程基础设施中（Airflow、Prefect 等），定时或事件触发地将新文档处理并写入向量库，与在线推理管道完全解耦。</li>
+<li><strong>特征工程管道集成</strong>：RAG 检索到的文档可以作为结构化特征（如检索到文档的相关性分数、文档类型分布）传入下游机器学习模型（如对答案质量进行分类的分类器），实现 RAG 与传统 ML 模型的结合。</li>
+<li><strong>监控与反馈闭环</strong>：将 RAG 系统的输出质量指标（Faithfulness、用户反馈）回传到机器学习监控平台，监控模型性能漂移，触发重新训练或参数调优的流程，形成完整的 MLOps 闭环。</li>
+<li><strong>A/B 测试框架集成</strong>：RAG 系统通过特征标记（Feature Flag）或流量分割与 A/B 测试平台集成，支持对不同 RAG 配置（分块策略、Embedding 模型、k 值）进行对照实验，数据汇入统一的实验管理平台分析。</li>
+</ol>
+</details>
+<p><strong>11. 了解搜索系统吗？和 RAG 有什么区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>搜索系统和 RAG 系统关系紧密，但它们的目标和最终产出有本质的区别。可以说，RAG 系统是构建在搜索系统之上的一个更高级的应用。</p>
+<p><strong>搜索系统（如 Google Search、Elasticsearch）</strong>：
+- <strong>核心目标</strong>：信息检索（Information Retrieval）。根据用户的查询，从大规模的文档集合中，找到并返回一个排序好的文档列表。
+- <strong>最终产出</strong>："源"。它提供的是"可能包含答案的原材料"，用户需要自己去点击链接、阅读文档并从中总结出答案。
+- <strong>核心技术</strong>：索引技术（如倒排索引）、排序算法（如 BM25、PageRank、TF-IDF）、查询理解和扩展。</p>
+<p><strong>RAG 系统（Retrieval-Augmented Generation System）</strong>：
+- <strong>核心目标</strong>：问题回答（Question Answering）。直接提供一个精准的、对话式的、综合性的自然语言答案。
+- <strong>最终产出</strong>："答案"。它利用检索到的"源"作为事实依据，最终交付的是一个经过综合、提炼和总结后的成品。
+- <strong>核心技术</strong>：它包含了一个搜索系统作为其"检索"模块，更关键的是增加了一个大型语言模型（LLM）作为其"生成/合成"模块。</p>
+<p>最关键的区别：</p>
+<div class="tex-center">
+<table>
+<thead>
+<tr>
+<th><strong>特征</strong></th>
+<th><strong>搜索系统</strong></th>
+<th><strong>RAG 系统</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>找文档</td>
+<td>给答案</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>文档列表</td>
+<td>自然语言答案</td>
+</tr>
+<tr>
+<td>用户角色</td>
+<td>用户需要自己阅读和总结</td>
+<td>直接获得成品答案</td>
+</tr>
+<tr>
+<td>核心组件</td>
+<td>索引器 + 排序器</td>
+<td>[索引器+排序器] + 生成器(LLM)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>一个简单的比喻：搜索系统就像一个图书馆的图书管理员——你问他"新加坡的历史"，他会告诉你哪几本书有用，让你自己去看；RAG 系统就像一个历史学专家——他会去图书馆查阅那些书籍，然后直接告诉你答案并注明参考来源。</p>
+</details>
+<p><strong>12. RAG 系统是否可以在没有微调的情况下工作？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>是的，RAG 系统可以使用预训练的生成模型和检索组件，但对特定数据集进行微调通常可以增强特定应用的性能。具体分析如下：</p>
+<p><strong>无微调 RAG 的工作原理</strong>：RAG 的核心价值在于"将外部知识注入 prompt"，这一机制与模型是否微调无关。使用 GPT-4 或 Claude 等预训练模型配合高质量知识库，无需任何微调即可构建实用的 RAG 系统，且能快速上线。</p>
+<p><strong>无微调的局限性</strong>：
+1. <strong>领域术语理解不足</strong>：预训练模型可能对高度专业的领域术语（医疗、法律、特定行业黑话）理解不准确，即使检索到了正确文档也可能误读；
+2. <strong>输出格式不一致</strong>：没有微调，模型输出格式可能不符合业务要求（如需要固定的 JSON 格式、特定的引用格式）；
+3. <strong>指令遵循能力参差不齐</strong>：不同场景对"只基于文档回答、不编造"的遵循能力依赖模型的 RLHF 训练质量，弱模型可能无法严格遵循。</p>
+<p><strong>何时需要微调</strong>：有大量高质量领域数据；需要模型掌握特定的输出风格和格式；通用模型在评估集上的忠实度或相关性明显不足；对推理延迟敏感且可以使用更小的微调模型替代大型通用模型。</p>
+<p><strong>最佳实践</strong>：先用预训练模型 + 工程优化（Prompt、Reranking、分块策略）快速验证，在收益足够大时再考虑微调，而不是从一开始就微调。</p>
+</details>
+<p><strong>13. 什么是 Naive RAG？它有哪些主要局限？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>Naive RAG</strong>：最基础的 RAG 实现，固定流程：query → 向量检索 → 拼接 top-k chunk → LLM 生成，无任何优化。主要局限：
+1. <strong>检索质量差</strong>：单一向量检索精度有限，存在语义鸿沟；
+2. <strong>分块粗糙</strong>：固定大小分块可能截断关键信息；
+3. <strong>多跳推理失败</strong>：单次检索无法获取需要多步关联的信息；
+4. <strong>噪声干扰</strong>：召回的 chunk 中包含不相关内容，影响生成质量；
+5. <strong>忠实度差</strong>：LLM 可能在检索内容之外"添加"幻觉内容；
+6. <strong>无查询优化</strong>：用户原始 query 可能措辞不佳，导致检索效果差。</p>
+<p>%% ============================================================
+%% 2. 文档处理与分块策略
+%% ============================================================</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

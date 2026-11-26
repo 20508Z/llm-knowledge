@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.1 代码生成基础 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter9_1.html">第9章</a><a class="sep"></a><a href="../#" class="active">9.1</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter9_1.html" class="active"><span>9.1 代码生成基础</span><span class="cnt">25</span></a></li><li><a href="chapter9_2.html"><span>9.2 代码理解与分析</span><span class="cnt">20</span></a></li><li><a href="chapter9_3.html"><span>9.3 测试生成</span><span class="cnt">20</span></a></li><li><a href="chapter9_4.html"><span>9.4 代码补全与IDE集成</span><span class="cnt">25</span></a></li><li><a href="chapter9_5.html"><span>9.5 安全与可靠性</span><span class="cnt">24</span></a></li><li><a href="chapter9_6.html"><span>9.6 工程实践</span><span class="cnt">25</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 9 章 · AI Coding</div>
+      <h1>9.1&nbsp; 代码生成基础</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">25 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 为什么 Cursor 这类 AI 编程工具能受到广泛欢迎？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>它将 AI 能力深度集成到了开发者已有的工作流（编辑器）中，减少了上下文切换成本，同时支持基于整个代码库上下文的代码理解和生成，体验上比独立的对话式工具更贴近实际开发场景。</p>
+</details>
+<p><strong>2. Cursor 最大的优势体现在哪里？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>深度集成于编辑器内的交互体验，结合对整个项目上下文的理解能力，使开发者在日常编码流程中可以低摩擦地获得 AI 辅助。</p>
+</details>
+<p><strong>3. Cursor 的 Tab 自动补全和 Chat 模式分别解决什么问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Tab 补全面向"顺手完成当前这一段代码"的高频小粒度任务，强调低延迟和光标处上下文的精准预测；Chat 模式面向需要跨文件、跨模块推理的复杂任务，强调对话式的意图澄清和多步骤规划，两者互补覆盖了从"写一行"到"改一个功能"的不同粒度需求。</p>
+</details>
+<p><strong>4. Cursor 的 Composer/多文件编辑功能解决了什么痛点？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>解决了传统 Chat 模式下开发者需要手动把 AI 建议逐个复制粘贴到多个文件的问题，Composer 能够一次性规划并应用跨多个文件的修改，同时保持文件间的一致性，更接近真实的多文件协同开发场景。</p>
+</details>
+<p><strong>5. Claude Code 这类工具的体验为什么受到好评？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>体现在对代码库结构的理解能力、多文件协同修改的连贯性，以及作为命令行 Agent 能够自主执行编译、测试等操作并根据反馈迭代，减少了开发者手动来回粘贴代码的负担。</p>
+</details>
+<p><strong>6. Claude Code 最大的优势体现在哪里？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>作为命令行 Agent，能够自主执行多步操作（运行命令、读写文件、执行测试）并根据真实反馈迭代，适合处理需要探索和验证的复杂编码任务。</p>
+</details>
+<p><strong>7. Claude Code 的"计划模式"（Plan Mode）解决了什么问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在执行有风险或范围较大的修改前，先让模型输出一份可供人工审阅的执行计划而不直接改动代码，避免了 Agent 在理解偏差的情况下"一头扎进"错误的修改方向，把纠错成本从"改完再回滚"提前到了"改之前确认"。</p>
+</details>
+<p><strong>8. GitHub Copilot 与 Cursor 相比，核心差异是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Copilot 更偏向"轻量级、嵌入式"的补全增强，作为插件依附于已有 IDE（如 VS Code、JetBrains），改动主流编辑器工作流的幅度较小；Cursor 本身是一个独立的编辑器产品，可以对整个交互界面和上下文管理机制做更深度的定制，天花板更高但迁移成本也更高。</p>
+</details>
+<p><strong>9. Windsurf（Codeium）这类产品的定位是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>同样走"AI 原生编辑器"路线，与 Cursor 类似强调对项目整体上下文的理解和自动化的多步骤执行（如其 Cascade 功能），差异化点更多在细节交互设计和执行自主程度上的取舍，整体属于同一赛道内的竞品关系。</p>
+</details>
+<p><strong>10. Devin 这类"全自主 Agent"和 Cursor 有什么本质区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Cursor 的核心假设是"人始终在环内"，每一步修改都便于开发者实时查看和干预；Devin 的核心假设是尽可能让 Agent 独立完成从任务理解到验收的完整闭环，人只在任务开始和结束时介入，对模型的规划能力和自我纠错能力要求更高，出错的容错空间也更小。</p>
+</details>
+<p><strong>11. Aider 这类命令行开源工具的特点是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>轻量、开源、可自由更换底层模型，专注于"代码修改+Git 集成"这一核心闭环，没有复杂的图形界面和生态绑定，适合追求灵活性、希望自建工作流或对成本敏感的开发者和团队。</p>
+</details>
+<p><strong>12. Amazon Q Developer / 云厂商自研工具的优势在哪？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>优势主要体现在与云厂商自身生态（云服务 API、内部权限体系、企业级安全合规）的深度打通，对已经深度使用该云生态的企业客户而言，集成成本和信任成本更低，但通用编程体验上不一定领先独立创业公司的产品。</p>
+</details>
+<p><strong>13. 为什么有些团队更倾向于开源工具而非商业产品？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>主要考虑数据隐私（代码不出内网、可私有化部署）、成本可控（不受制于订阅定价变化）、以及可定制性（可以自由更换或微调底层模型、按团队习惯二次开发），代价是需要自行承担运维和迭代成本。</p>
+</details>
+<p><strong>14. 全自主 Agent 路线与人机协作路线，哪种更适合当前阶段？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>从当前模型能力看，人机协作路线（关键节点保留人工确认）在实际生产环境中风险更可控、落地更快；全自主路线更适合边界清晰、可验证性强的任务（如有完善测试覆盖的场景），随着模型规划和自我验证能力提升，全自主的适用范围会逐步扩大。</p>
+</details>
+<p><strong>15. IDE 插件式产品和独立编辑器式产品各自的优劣势？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>插件式产品迁移成本低、可以复用开发者已有的编辑器配置和插件生态，但受限于宿主 IDE 的扩展接口，深度交互设计的自由度较低；独立编辑器产品可以对整个界面和上下文管理机制做深度定制，体验上限更高，但需要开发者迁移工作环境，存在一定采用门槛。</p>
+</details>
+<p><strong>16. AI Coding 工具与传统 IDE 智能提示（如 IntelliSense）的本质区别是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>传统智能提示基于静态类型推断和符号表，覆盖的是语法层面"合法"的补全；AI Coding 工具基于大模型对语义和意图的理解，能够生成整段逻辑、跨文件的修改甚至理解自然语言描述的需求，覆盖范围从"语法正确"扩展到了"语义合理"。</p>
+</details>
+<p><strong>17. 评测 AI Coding 工具应该看哪些维度？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>主要包括代码生成的正确性和可维护性、对项目上下文的理解深度、多文件协同修改的连贯性、执行反馈闭环（能否自主运行测试并迭代）、以及响应速度、易用性和定价等工程与体验维度。</p>
+</details>
+<p><strong>18. 上下文窗口大小对产品体验的影响有多大？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>上下文窗口决定了单次交互能纳入多少代码库信息，窗口过小容易导致模型"看不到"关键的依赖代码而生成局部正确但整体不一致的结果；但窗口并非越大越好，还需要配合检索和上下文筛选机制，否则大窗口下无关信息过多同样会稀释模型的注意力、拉低生成质量。</p>
+</details>
+<p><strong>19. 响应速度和生成质量之间如何权衡？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>高频、低粒度的场景（如行内补全）需要优先保证响应速度，即使牺牲一定质量也要维持交互的流畅性；低频、高价值的场景（如跨文件重构）用户对等待时间的容忍度更高，此时应优先保证生成质量和正确性，两类场景通常需要用不同规模的模型分别支撑。</p>
+</details>
+<p><strong>20. 多语言/多框架支持能力如何评估？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以通过在不同语言和框架的真实项目上构建统一的任务集（同类任务、不同技术栈）进行横向对比，同时关注工具是否针对小众语言/框架专门做了适配，而不是仅在主流语言（如 Python、JavaScript）上表现良好。</p>
+</details>
+<p><strong>21. 产品定价模式（订阅制 vs 按量计费）对用户选择的影响？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>订阅制对使用量大、用量可预期的用户更友好，成本可控性强；按量计费更适合用量波动大或轻度使用的用户，避免为不常用的能力付费，企业采购时还需要额外考虑团队规模下批量授权和用量审计的便利性。</p>
+</details>
+<p><strong>22. 企业选型 AI Coding 工具时最看重什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>除了生成质量本身，企业通常更看重数据安全与合规（代码是否会被用于训练、能否私有化部署）、与现有研发流程（CI/CD、代码审查规范）的集成成本、以及团队层面的可管理性（权限控制、使用审计），单纯的模型能力往往不是决定性因素。</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

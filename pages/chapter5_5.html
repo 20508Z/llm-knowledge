@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.5 GRPO与其他RL算法 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter5_1.html">第5章</a><a class="sep"></a><a href="../#" class="active">5.5</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter5_1.html"><span>5.1 RLHF基础</span><span class="cnt">23</span></a></li><li><a href="chapter5_2.html"><span>5.2 奖励模型</span><span class="cnt">20</span></a></li><li><a href="chapter5_3.html"><span>5.3 PPO算法细节</span><span class="cnt">25</span></a></li><li><a href="chapter5_4.html"><span>5.4 DPO与偏好优化</span><span class="cnt">30</span></a></li><li><a href="chapter5_5.html" class="active"><span>5.5 GRPO与其他RL算法</span><span class="cnt">20</span></a></li><li><a href="chapter5_6.html"><span>5.6 对齐税与安全性</span><span class="cnt">15</span></a></li><li><a href="chapter5_7.html"><span>5.7 宪法AI与RLAIF</span><span class="cnt">22</span></a></li><li><a href="chapter5_8.html"><span>5.8 数据与反馈收集</span><span class="cnt">20</span></a></li><li><a href="chapter5_9.html"><span>5.9 对齐评估</span><span class="cnt">15</span></a></li><li><a href="chapter5_10.html"><span>5.10 综合与前沿</span><span class="cnt">26</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 5 章 · 强化学习与后训练对齐</div>
+      <h1>5.5&nbsp; GRPO与其他RL算法</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">20 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 为什么用 PPO 而非 REINFORCE / Q-learning</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>相比 REINFORCE</strong>：
+- REINFORCE 是纯 on-policy、无 baseline 或简单 baseline 的策略梯度，<strong>方差极大</strong>，尤其在 LLM 这种高维离散动作空间中训练极不稳定。
+- PPO 引入了<strong>价值函数（critic）做 baseline</strong>，大幅降低方差；同时通过<strong>clip 机制</strong>限制每次更新的步长，训练更稳定。</p>
+<p><strong>相比 Q-learning 系算法（如 DQN）</strong>：
+- LLM 的动作空间是整个词表（极大且离散），且每个 step 的状态几乎不会重复，Q 函数难以泛化和收敛。
+- Q-learning 依赖 off-policy 的经验回放和 max 操作，在如此巨大的动作空间下代价高且估计偏差大。
+- PPO 是 on-policy 算法，直接对策略本身进行优化，配合 KL 约束，更适合在"语言模型已经是一个很强先验"的设定下做小幅度策略改进。</p>
+<p>总结：PPO 在<strong>稳定性（clip + KL）</strong>、<strong>样本效率（actor-critic 降低方差）</strong>和<strong>对大规模离散动作空间的适应性</strong>之间取得了较好平衡。</p>
+</details>
+<p><strong>2. REINFORCE 和 PPO 的区别和联系是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>更新机制</strong>：<ul>
+<li>REINFORCE：在整个轨迹完成后，使用这次采样得到的数据进行一次性更新。</li>
+<li>PPO：可以重复利用同一批采样数据进行多次更新，通过截断或 KL 散度惩罚来限制每次更新的幅度。</li>
+</ul>
+</li>
+<li><strong>稳定性与效率</strong>：<ul>
+<li>REINFORCE：算法实现简单，但存在高方差和低效率的问题。</li>
+<li>PPO：通过限制策略更新的幅度，显著提高了算法的稳定性和收敛速度。</li>
+</ul>
+</li>
+<li><strong>应用场景</strong>：<ul>
+<li>REINFORCE：常被视为最基础的策略梯度方法，适合用于讲解强化学习的原理。</li>
+<li>PPO：在实践中更常见，因为它在保持收敛性和稳定性的同时，能够更高效地利用数据。</li>
+</ul>
+</li>
+</ol>
+</details>
+<p><strong>3. 在RLHF的第三阶段，PPO是最主流的强化学习算法。为什么选择PPO，而不是其他更简单的策略梯度算法（如REINFORCE）或者Q-learning系算法？PPO中的KL散度惩罚项起到了什么关键作用？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在RLHF的第三阶段选择PPO（近端策略优化）作为主流算法是基于其在大型语言模型这种复杂环境下，对训练稳定性、样本效率和实现简易性之间做出的良好权衡。</p>
+<p>为什么不选择其他算法？</p>
+<ol>
+<li>
+<p>vs. REINFORCE (简单策略梯度):</p>
+</li>
+<li>
+<p>REINFORCE算法以其 高方差（high variance） 而闻名。它直接使用蒙特卡洛采样得到的整个序列的奖励来更新策略，这会导致梯度估计非常不稳定，尤其是在LLM这种动作空间巨大、奖励信号稀疏的环境中。训练过程会非常震荡，难以收敛。PPO通过引入价值函数作为基线（baseline）和使用优势函数（advantage function），显著降低了方差，使得训练更稳定。</p>
+</li>
+<li>
+<p>vs. Q-learning系算法 (如DQN):</p>
+</li>
+<li>
+<p>DQN等基于价值的算法主要是为离散（discrete）且低维的动作空间设计的。它们需要为每个状态下的每个可能动作计算一个Q值。对于LLM来说，动作空间是整个词汇表在每个时间步的组合，这是一个极其巨大的、组合性的空间。直接应用Q-learning来计算每个词的Q值是不可行的。而PPO作为一种策略梯度方法，直接在策略空间进行优化，天然地适用于这种连续或巨大的动作空间。</p>
+</li>
+</ol>
+<p>PPO中KL散度惩罚项的关键作用：</p>
+<p>PPO的目标函数中包含一个非常关键的KL散度惩罚项：</p>
+<p>\[Objective( \pi_{RL} ) = \mathbb{E} [ Reward ] - \beta \cdot \mathbb{KL}(\pi_{RL} || \pi_{SFT})\]</p>
+<p>其中 $\pi_{RL}$ 是当前正在优化的策略， $\pi_{SFT}$ 是第一阶段训练好的初始SFT策略， $\beta$ 是一个超参数。这个KL散度项起到了 “信任区域” 或 “正则化” 的作用，其关键目的有两个：</p>
+<ol>
+<li>防止策略崩溃（Policy Collapse）： 奖励模型（RM）是不完美的，总会存在一些漏洞。如果没有KL惩罚项，RL策略会不顾一切地寻找RM的漏洞来“作弊”以获得最高分，这常常导致生成的文本毫无意义、充满重复或攻击性内容，即所谓的“模式崩溃”。KL惩罚项通过约束新策略不能与初始的、表现尚可的SFT策略偏离太远，从而将优化限制在一个“安全”的区域内，保留了SFT模型良好的语言特性。</li>
+<li>保证探索效率和多样性： 保持与SFT模型的相近度，意味着模型不会过早地收敛到某个奖励高但质量差的局部最优解。它鼓励模型在已经学会的、有意义的语言分布附近进行探索，而不是跳到一个完全陌生的、可能导致奖励模型失效的区域。这有助于维持生成文本的多样性和可读性。</li>
+</ol>
+</details>
+<p><strong>4. 请简述下 PPO 算法流程，它跟 TRPO 的区别是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>PPO（Proximal Policy Optimization，近端策略优化）算法流程</strong>：</p>
+<ol>
+<li><strong>采样（Rollout）</strong>：当前策略 $\pi_\theta$（actor）与环境交互（在 RLHF 场景中，"环境"即给定 prompt，"动作"是生成的 token 序列），收集一批轨迹（prompt, response, reward）；</li>
+<li><strong>计算优势函数（Advantage）</strong>：使用价值函数（critic）估计每个状态的价值 $V(s)$，结合实际获得的奖励，计算优势 $A(s,a)$（衡量该动作相对于"平均水平"好多少），常用 GAE（广义优势估计）方法计算；</li>
+<li><strong>构造 PPO 目标函数</strong>：计算新旧策略在该动作上概率的比值 $ratio = \pi_\theta(a|s) / \pi_{\theta_{old}}(a|s)$，目标函数为：</li>
+</ol>
+<p>\[
+L = \mathbb{E}[\min(ratio \cdot A, clip(ratio, 1-\varepsilon, 1+\varepsilon) \cdot A)]
+\]</p>
+<p>即对"概率比值×优势"和"裁剪后的概率比值×优势"取较小值，限制单步更新幅度；</p>
+<ol>
+<li><strong>更新策略和价值网络</strong>：通过梯度上升最大化上述目标函数（同时通常包含价值函数的回归损失和熵正则项），对 actor 和 critic 的参数进行多个 epoch 的小批量梯度更新；</li>
+<li><strong>重复</strong>：用更新后的策略重新采样，进入下一轮迭代。</li>
+</ol>
+<p><strong>与 TRPO 的区别</strong>：</p>
+<p>TRPO（Trust Region Policy Optimization，置信域策略优化）是 PPO 的前身，两者的核心目标一致——<strong>限制每次策略更新的幅度，避免新旧策略差异过大导致训练不稳定</strong>，但实现方式不同：</p>
+<ol>
+<li><strong>约束实现方式</strong>：</li>
+<li><strong>TRPO</strong> 通过显式的<strong>约束优化</strong>实现："最大化目标函数，约束新旧策略之间的 KL 散度不超过某个阈值 $\delta$"，这是一个带约束的优化问题，求解时需要计算二阶信息（如 Fisher 信息矩阵）并使用共轭梯度法等方法近似求解，<strong>实现复杂、计算开销大</strong>。</li>
+<li>
+<p><strong>PPO</strong> 通过<strong>裁剪（clipping）目标函数</strong>这一简单的一阶方法近似实现同样的效果："将概率比值 ratio 裁剪到 $[1-\varepsilon, 1+\varepsilon]$ 范围内"，避免单步更新中某些动作的概率变化过大，从而<strong>用一个简单的目标函数替代了 TRPO 复杂的约束优化求解过程</strong>，可以直接用标准的随机梯度下降（SGD/Adam）优化，<strong>实现简单得多</strong>。</p>
+</li>
+<li>
+<p><strong>计算效率</strong>：</p>
+</li>
+<li>TRPO 需要计算二阶导数信息（Hessian 矩阵或其近似），计算成本高；</li>
+<li>
+<p>PPO 只需要一阶梯度信息，可以高效地利用现代深度学习框架的自动微分，支持小批量、多 epoch 的更新，计算效率远高于 TRPO。</p>
+</li>
+<li>
+<p><strong>效果</strong>：</p>
+</li>
+<li>PPO 在保持与 TRPO 相近（甚至更好）的稳定性和样本效率的同时，实现更简单、计算更高效，因此在实践中（包括 RLHF）<strong>PPO 几乎完全取代了 TRPO</strong>，成为事实上的标准选择。</li>
+</ol>
+<p><strong>总结</strong>：两者的目标相同（限制策略更新幅度以保证训练稳定），但 TRPO 通过复杂的约束优化和二阶方法实现这一目标，PPO 则通过简单的目标函数裁剪（一阶方法）近似达到同样效果，PPO 因实现简单、计算高效而成为更实用的选择。</p>
+</details>
+<p><strong>5. PPO 的流程是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>PPO 的实施流程包括：
+1. <strong>环境采样</strong>：策略模型生成一系列输出，奖励模型对这些输出进行打分。
+2. <strong>优势估计</strong>：利用评论模型预测生成输出的未来累积奖励，并通过广义优势估计（GAE）算法估计优势函数。
+3. <strong>优化调整</strong>：根据优势函数优化策略模型，同时利用参考模型保持策略更新的稳定性。</p>
+</details>
+<p><strong>6. PPO 中的四个模型及其作用是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>PPO 涉及四个模型的协同训练和推理：
+1. <strong>策略模型（Policy Model）</strong>：生成模型的输出，是 RLHF 训练的最终目标模型。在 PPO 训练中更新梯度。
+2. <strong>奖励模型（Reward Model）</strong>：输出奖励分数，评估生成内容的质量。在 PPO 训练中不更新梯度。
+3. <strong>评论模型（Critic Model）</strong>：预测生成内容的价值，帮助选择最优行为。在 PPO 训练中更新梯度。
+4. <strong>参考模型（Reference Model）</strong>：提供一个备份模型，防止策略更新过于激进。在 PPO 训练中不更新梯度。</p>
+<p><img alt="PPO 训练四模型架构与数据交互流" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_ppo_four_models.png" /></p>
+</details>
+<p><strong>7. 了解 RLHF-PPO 吗，里面需要训练几个模型，加载几个模型</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>需要训练的模型</strong>：<strong>2 个</strong>——</p>
+<ol>
+<li><strong>Actor（策略模型）</strong>：参数在训练过程中被更新，是最终要得到的产物；</li>
+<li><strong>Critic（价值模型）</strong>：参数在训练过程中被更新，用于估计价值函数辅助计算优势。</li>
+</ol>
+<p><strong>需要加载（但不训练，参数冻结）的模型</strong>：<strong>2 个</strong>——</p>
+<ol>
+<li><strong>Reward Model（奖励模型）</strong>：参数冻结，对生成的 (prompt, response) 打分；</li>
+<li><strong>Reference Model（参考模型）</strong>：参数冻结，用于计算 KL 惩罚。</li>
+</ol>
+<p><strong>总计加载到显存中的模型数量：4 个</strong>（2 个需要训练+维护梯度和优化器状态，2 个只需要前向推理）。</p>
+<p><strong>补充说明</strong>：
+- 实践中为了节省显存，Critic 有时与 Reward Model 共享底层架构（甚至初始化自同一个模型），Reference Model 有时与 Actor 的初始模型相同（即 RL 训练开始前 Actor=Reference，训练过程中 Actor 逐渐与 Reference 产生差异）；
+- 一些工程实现中还会考虑 Actor 和 Reference Model 共享同一份基座权重，通过 LoRA 等方式只为 Actor 增加少量可训练参数，进一步降低显存占用（Reference 模型即为"不加 LoRA"的基座）；
+- Critic 和 Reward Model 有时也可以共享主干网络（只是输出头不同），但在标准实现中通常仍视为独立的两个模型实例。</p>
+<p><strong>总结</strong>：RLHF-PPO 中<strong>需要训练的模型有 2 个（Actor、Critic）</strong>，<strong>需要额外加载（冻结）的模型也有 2 个（Reward Model、Reference Model）</strong>，总共 <strong>4 个模型</strong> 同时存在于显存中，这也是 PPO 相比 DPO 显存开销大得多的核心原因之一。</p>
+</details>
+<p><strong>8. PPO 中演员模型、评论家模型、奖励模型、参考模型的作用分别是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>PPO 用于 RLHF 时通常涉及四个模型：</p>
+<p><strong>1. 演员模型（Actor / Policy Model）</strong></p>
+<ul>
+<li>即正在被优化的策略模型，根据输入的 prompt 生成回复（response）；</li>
+<li>训练过程中，actor 的参数会被不断更新，目标是让其生成的回复获得更高的奖励（同时受 KL 惩罚约束不偏离参考模型太远）；</li>
+<li>训练完成后，actor 就是最终部署使用的模型。</li>
+</ul>
+<p><strong>2. 评论家模型（Critic / Value Model）</strong></p>
+<ul>
+<li>估计给定状态（通常是某个生成位置的上下文）的<strong>价值函数 V(s)</strong>，即"在当前状态下，预期能获得的累积奖励"；</li>
+<li>用于计算<strong>优势函数 A(s,a) = R - V(s)</strong>（或通过 GAE 更精细地计算），优势函数衡量"实际采取的动作比平均水平好多少"，是 PPO 目标函数中的关键量，用于降低梯度估计的方差、提升训练效率；</li>
+<li>Critic 通常与 Actor 共享部分底层结构（如共享 Transformer 主干，分别接不同的输出头），但也可以是独立的模型；critic 本身也需要通过回归损失（预测值与实际回报的差异）进行训练。</li>
+</ul>
+<p><strong>3. 奖励模型（Reward Model, RM）</strong></p>
+<ul>
+<li>一个<strong>预先训练好的、在 RLHF 过程中通常保持冻结</strong>的模型，输入 (prompt, response)，输出一个标量奖励值，表示该回复的质量/人类偏好程度；</li>
+<li>奖励模型本身通常基于人类标注的偏好数据（pairwise 比较）通过类似 Bradley-Terry 模型的方式训练得到；</li>
+<li>在 PPO 训练中，奖励模型为 actor 生成的每个回复打分，这个分数（经过 KL 惩罚调整后）就是 actor 优化的目标信号。</li>
+</ul>
+<p><strong>4. 参考模型（Reference Model）</strong></p>
+<ul>
+<li>通常是 RLHF 之前的 SFT 模型（参数<strong>冻结，不参与训练</strong>）；</li>
+<li>用于计算 actor（策略模型）与参考模型之间的 <strong>KL 散度</strong>，作为对 actor 的"正则化约束"，防止 actor 在优化奖励的过程中偏离原始 SFT 模型的行为分布太远（避免灾难性遗忘和 reward hacking，参考第398题）；</li>
+<li>参考模型的输出概率分布是计算 KL 惩罚项所必需的。</li>
+</ul>
+<p><strong>四者的协同关系</strong>：</p>
+<p>一次典型的 PPO 训练迭代中：</p>
+<ol>
+<li>Actor 根据 prompt 生成 response；</li>
+<li>Reward Model 对 (prompt, response) 打分，得到原始奖励 R；</li>
+<li>Reference Model 计算该 response 在参考模型下的概率，与 Actor 计算的概率比较，得到 KL 惩罚项，从 R 中减去（得到调整后的奖励 R'）；</li>
+<li>Critic 估计各个生成位置的价值 V(s)，结合调整后的奖励 R' 计算优势函数 A；</li>
+<li>用 PPO 的裁剪目标函数，结合优势函数 A，更新 Actor 和 Critic 的参数。</li>
+</ol>
+<p><strong>总结</strong>：Actor 是被优化的策略（最终产物）；Critic 辅助估计价值以降低训练方差、提升效率；Reward Model 提供"质量评分"这一核心优化信号；Reference Model 提供 KL 约束以保持训练稳定性和泛化能力，四者分工明确、协同构成完整的 PPO-RLHF 训练循环。</p>
+</details>
+<p><strong>9. PPO 算法中 Critic 的作用是啥？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Critic model（评论家模型、价值网络）的作用是为 actor（策略网络）提供价值评估信号，从而稳定和加速策略更新。</p>
+<ul>
+<li><strong>计算 Advantage</strong>：$A_t = R_t - V_\phi(s_t)$，Critic 输出的 $V_\phi(s)$ 就是估计状态价值的部分。</li>
+<li><strong>降低方差，稳定训练</strong>：使用 $V_\phi(s_t)$ 来做 baseline，能显著减小策略梯度的方差。</li>
+<li><strong>辅助优化目标（Value Loss）</strong>：$L_{value} = (V_\phi(s_t) - R_t)^2$</li>
+</ul>
+<p>PPO 的总损失包含三项：</p>
+<p>$$
+	L = L_{clip}^{policy} + c_1 L_{value} - c_2 H[\pi_\theta]
+$$</p>
+</details>
+<p><strong>10. PPO 算法中的 actor 和 critic 学习率为啥不一样？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Actor 和 Critic 在 PPO 中扮演不同角色，学习率设置不同反映了两者训练目标和稳定性需求的差异。</p>
+<p><strong>Actor 使用更小的学习率（通常 1e-6 到 1e-5）</strong>：
+- <strong>风险更高</strong>：Actor 的每次更新直接改变策略的行为分布，一旦更新过大，策略可能跳到奖励很低的区域（策略崩溃），且由于新策略产生的 rollout 数据是后续训练的基础，错误更新会引发连锁反应；
+- <strong>PPO 已有 Clip 机制保障</strong>：Clip 机制从算法层面限制了单步策略变化幅度，但如果学习率过大，在 clip 范围内的更新也可能导致过大的参数变化；
+- <strong>与 SFT 的差别</strong>：SFT 阶段学习率通常在 1e-5 到 1e-4，RL 阶段需要更小的学习率，因为 RL 的更新是在已经对齐的基础上进一步微调，任何大的偏移都可能破坏已学到的语言能力。</p>
+<p><strong>Critic 可以使用相对更大的学习率</strong>：
+- <strong>任务更简单</strong>：Critic 的目标是拟合一个回归函数（价值函数），类似于监督学习，梯度更稳定；
+- <strong>不直接影响行为</strong>：Critic 的更新不改变策略的行为，即使 Critic 偶尔出现较大波动，也不会立即导致策略崩溃；
+- <strong>需要快速追赶策略变化</strong>：每次 Actor 更新后，价值函数的真实值也随之改变，Critic 需要更快速地重新拟合新策略下的价值分布，相对大的学习率有助于快速适应。</p>
+<p>在实践中，Actor 学习率约为 Critic 的 1/3 到 1/10，具体比例需要根据训练稳定性调整。</p>
+</details>
+<p><strong>11. PPO 算法到底是 on-policy 还是 off-policy？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>PPO <strong>本质上是 on-policy 算法</strong>，但通过一些技巧（如重要性采样和经验回放）<strong>部分借鉴了 off-policy 的思想</strong>。</p>
+<ul>
+<li><strong>PPO 的原始设计是 on-policy</strong>：因为它要求使用当前策略与环境交互收集的数据进行更新。</li>
+<li><strong>通过重要性采样引入了 off-policy 的特性</strong>：允许用旧策略的数据进行多次梯度更新，但会通过裁剪或 KL 惩罚限制更新幅度。</li>
+</ul>
+<p>因此，PPO 可以看作<strong>“大部分 on-policy，小部分 off-policy”</strong>的混合方法。</p>
+</details>
+<p><strong>12. PPO 算法中新旧策略的关系是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在 PPO 中，新策略和旧策略的关系是通过交替执行数据收集与策略更新来实现的：</p>
+<ol>
+<li><strong>数据收集阶段</strong>：旧策略（$\pi_{old}$）与环境交互，收集一批轨迹，并记录动作概率。</li>
+<li><strong>策略更新阶段</strong>：在收集的数据上，通过优化目标函数更新策略参数，得到 $\pi_{new}$。使用重要性采样权重调整。</li>
+<li><strong>策略替换</strong>：更新完成后，将 $\pi_{new}$ 的参数复制到 $\pi_{old}$。</li>
+</ol>
+</details>
+<p><strong>13. PPO 中完全重用旧数据会有哪些问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>完全重用旧数据会导致训练不稳定甚至失败，核心原因在于策略分布偏移和重要性权重方差爆炸：
+1. <strong>策略分布偏移</strong>：当策略从 $\pi_{old}$ 更新到 $\pi_{new}$ 时，动作选择概率可能差异极大。
+2. <strong>重要性权重的数学风险</strong>：权重 $w_t = \frac{\pi_{new}(a_t|s_t)}{\pi_{old}(a_t|s_t)}$ 可能出现极端值。
+3. <strong>方差爆炸的后果</strong>：梯度更新不稳定，策略崩溃。</p>
+</details>
+<p><strong>14. 如何解决 PPO 算法中方差大和训练策略不稳定的现象？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>PPO 训练不稳定的主要来源包括：梯度方差大、策略更新过激、奖励信号噪声大。对应的解决方案：</p>
+<p><strong>1. 使用 GAE 降低优势估计的方差</strong></p>
+<p>用广义优势估计（GAE，$\lambda=0.95$）替代纯 MC 回报，在偏差和方差之间取得平衡。合理的 $\lambda$ 值可将梯度估计方差降低数倍。</p>
+<p><strong>2. 重要性权重裁剪（Clip Ratio）</strong></p>
+<p>PPO 的核心设计：将 $\pi_\theta/\pi_{\theta_old}$ 裁剪到 $[1-\varepsilon, 1+\varepsilon]$，防止单次更新使策略变化过大，使训练在"信任区域"内进行。通常 $\varepsilon=0.2$。</p>
+<p><strong>3. 奖励归一化与裁剪</strong>
+- 对一个 batch 内所有回复的奖励做 z-score 归一化，消除绝对奖励尺度的影响；
+- 对奖励值做裁剪（如限制在 $[-5, 5]$），防止极端奖励值主导梯度更新方向。</p>
+<p><strong>4. KL 散度惩罚</strong></p>
+<p>在奖励中减去策略与参考模型之间的 KL 散度 $\beta \cdot KL(\pi_\theta || \pi_ref)$，防止策略过度偏离 SFT 初始点，保留语言模型的基础能力。</p>
+<p><strong>5. 熵正则化</strong></p>
+<p>在损失函数中加入策略熵奖励项，防止策略过早坍缩为确定性策略，保持探索能力，缓解 entropy collapse。</p>
+<p><strong>6. 优势函数归一化</strong></p>
+<p>将一个 mini-batch 内的优势值做 z-score 归一化（均值为 0，标准差为 1），使不同 prompt 之间的梯度尺度可比，稳定更新幅度。</p>
+<p><strong>7. 减小学习率 + Early Stopping</strong></p>
+<p>RL 阶段的学习率应远小于 SFT（通常 1e-6 量级）。配合 Early Stopping（若 KL 散度超过阈值则提前结束本轮更新）来防止过度复用旧数据，综合控制训练稳定性。</p>
+</details>
+<p><strong>15. PPO 中的 Proximal（近端）是什么意思？如何防止模型在微调数据集以外的问题上泛化能力下降？如何防止模型收敛到单一类型高奖励回答？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>"Proximal（近端）"的含义</strong>：</p>
+<p>PPO 中的"近端"指的是<strong>限制每次策略更新后，新策略与旧策略之间的差异保持在一个"邻近"（小幅度）的范围内</strong>，即每一步参数更新不应让策略发生剧烈变化。这通过目标函数中的裁剪机制 $clip(ratio, 1-\varepsilon, 1+\varepsilon)$ 实现——将新旧策略概率比值限制在一个接近 1 的区间内，超出该区间的更新不会带来额外的目标函数收益，从而抑制了过大的策略更新。"近端"的核心动机是：策略梯度方法对"步长"非常敏感，过大的更新步长可能导致策略性能急剧下降且难以恢复（因为后续的采样数据来自这个"变差"的新策略，可能进一步恶化），保持更新在"近端"范围内能保证训练过程的稳定性和单调改进（或至少不剧烈退化）。</p>
+<p><strong>如何防止模型在微调数据集以外的问题上泛化能力下降</strong>：</p>
+<ol>
+<li><strong>KL 散度惩罚项</strong>：在 PPO 的奖励函数中加入策略模型与参考模型（通常是 SFT 模型）之间的 KL 散度惩罚，即实际优化的奖励为：</li>
+</ol>
+<p>\[
+R'(s,a) = R(s,a) - \beta \cdot KL(\pi_\theta(\cdot|s) || \pi_{ref}(\cdot|s))
+\]</p>
+<p>这一惩罚项约束策略模型不要偏离参考模型太远，<strong>保留参考模型（在更广泛的预训练/SFT数据上学到）的通用能力</strong>，避免模型为了在 RLHF 训练数据分布上获得高奖励而过度专化、丧失在其他类型问题上的表现。</p>
+<ol>
+<li>
+<p><strong>训练数据的覆盖面</strong>：确保 RLHF 训练所用的 prompt 集合本身具有较好的多样性和覆盖面，减少"训练分布"与"实际应用分布"之间的差距。</p>
+</li>
+<li>
+<p><strong>持续在通用评测集上监控</strong>：训练过程中定期评估模型在通用能力评测集（与 RLHF 训练数据无关的任务）上的表现，及时发现泛化能力的下降趋势，调整 KL 系数 $\beta$ 或提前停止训练。</p>
+</li>
+</ol>
+<p><strong>如何防止模型收敛到单一类型的高奖励回答（即"奖励模型欺骗"/"模式崩塌"）</strong>：</p>
+<p>模型可能发现某种特定的回答模式（如某种固定的开头语、过度谄媚的语气、特定的格式）能够稳定获得奖励模型的高分，进而对所有输入都倾向于生成这种"高奖励但单一/低质量"的回答，这是 reward hacking 的一种表现，应对方法包括：</p>
+<ol>
+<li>
+<p><strong>熵正则化（Entropy Regularization）</strong>：在 PPO 的目标函数中加入策略分布的熵作为正则项，鼓励策略保持一定的输出多样性/随机性，避免策略过快收缩到某个单一的、确定性的输出模式。</p>
+</li>
+<li>
+<p><strong>KL 惩罚（同上）</strong>：限制策略偏离参考模型太远，也间接限制了策略坍缩到"奇异"输出模式的程度，因为参考模型的输出分布本身是多样的。</p>
+</li>
+<li>
+<p><strong>改进奖励模型的鲁棒性</strong>：</p>
+</li>
+<li>使用<strong>集成（ensemble）多个奖励模型</strong>，对同一输出取多个奖励模型评分的综合（如最小值/平均值），降低单一奖励模型的"漏洞"被利用的风险；</li>
+<li>在奖励模型训练数据中包含针对已知"奖励 hacking 模式"的负例，提升奖励模型对这类"表面讨好但内容空洞"输出的辨别能力；</li>
+<li>
+<p>定期用新采样的（策略模型生成的）数据更新/重新训练奖励模型，使奖励模型能够跟上策略模型的"进化"，识别新出现的 hacking 模式。</p>
+</li>
+<li>
+<p><strong>限制训练步数/早停</strong>：reward hacking 往往随着训练步数增加而逐渐显现（策略逐渐找到并利用奖励模型的漏洞），适当控制训练的总步数、密切监控生成内容的多样性和质量，在出现模式崩塌迹象时及时停止。</p>
+</li>
+<li>
+<p><strong>人工抽样审查</strong>：定期对策略模型生成的样本进行人工审查，检查是否出现明显的"模式化/单一化"输出倾向，作为自动化指标的补充。</p>
+</li>
+</ol>
+<p><strong>总结</strong>：PPO 中的"近端"指限制策略更新幅度以保证训练稳定；防止泛化能力下降的核心是<strong>KL 散度惩罚约束策略不偏离参考模型太远</strong>；防止收敛到单一高奖励模式的核心是<strong>熵正则化保持探索性 + KL 惩罚 + 提升奖励模型的鲁棒性（集成、针对性负例、持续更新）+ 训练步数控制与人工审查</strong>，多种机制共同作用以平衡"优化奖励"和"保持多样性/泛化性"之间的关系。</p>
+</details>
+<p><strong>16. RLHF（指 OpenAI InstructGPT 论文中），训练 LLM 的损失函数是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>InstructGPT 论文中，PPO 阶段优化的目标函数（即"奖励"，作为 PPO 中要最大化的量）为：</p>
+<p>\[
+objective(\phi) = E_{(x,y)~\pi_{\phi}^RL}[r_\theta(x,y) - \beta·log(\pi_{\phi}^RL(y|x) / \pi^SFT(y|x))] + \gamma·E_{x~D_pretrain}[log(\pi_{\phi}^RL(x))]
+\]</p>
+<p>逐项解释：</p>
+<ol>
+<li>
+<p><strong>$r_\theta$(x,y)</strong>：奖励模型对 (prompt x, response y) 给出的标量奖励，是核心的优化信号；</p>
+</li>
+<li>
+<p><strong>-$\beta$·log($\pi_{\phi}^{RL}$(y|x) / $\pi^{SFT}$(y|x))</strong>：即 <strong>KL 惩罚项</strong>（取负，因为是要最大化整个目标，KL 散度越大说明偏离 SFT 模型越远，对目标的贡献越负）。这一项约束策略模型 $\pi_{\phi}^{RL}$ 不要偏离 SFT 模型（$\pi^{SFT}$，即参考模型）太远，$\beta$ 是 KL 惩罚的系数（参考第398、402题）；</p>
+</li>
+<li>
+<p><strong>$\gamma$·$E_{x \sim D_{pretrain}}$[log($\pi_{\phi}^{RL}$(x))]</strong>：这是 InstructGPT 论文中特有的一项——<strong>预训练损失的混合（pretraining loss mixing）</strong>，即在 RL 训练的同时，额外在原始预训练数据分布 $D_{pretrain}$ 上计算语言建模的对数似然（这一项实际上是预训练损失的负数，所以这里要"最大化"它，等价于在 RL 训练过程中也最小化标准的语言建模损失）。这一项的作用是<strong>进一步缓解 RLHF 过程中模型在通用 NLP 任务上的能力退化（"对齐税"，alignment tax）</strong>，$\gamma$ 是这一混合项的系数。</p>
+</li>
+</ol>
+<p>整个目标函数通过 <strong>PPO 算法</strong>进行优化（即实际的"损失函数"是 PPO 的裁剪目标函数，参考第395题，其中的"奖励"信号就是上述 objective 中的 $r_\theta$(x,y) - $\beta$·KL 项，价值函数和优势估计都基于这个调整后的奖励计算）。</p>
+<p><strong>总结</strong>：InstructGPT 中 RL 阶段优化的目标 = <strong>奖励模型给出的奖励 - $\beta$×（策略模型与SFT模型的KL散度） + $\gamma$×（在预训练数据分布上的语言建模对数似然）</strong>，通过 PPO 算法进行优化；其中 KL 惩罚项约束模型不偏离 SFT 太远，预训练损失混合项缓解通用能力的退化（这是 InstructGPT 论文中一个相对独特的设计，并非所有后续 RLHF 实现都会包含这一项）。</p>
+</details>
+<p><strong>17. RLHF-PPO 里，reward 的设计是什么，绝对优势估计是什么</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>Reward 的设计</strong>：</p>
+<p>RLHF-PPO 中实际用于 PPO 更新的"奖励"信号，并非奖励模型的原始输出，而是经过调整的：</p>
+<ul>
+<li><strong>token 级别的奖励分配</strong>：对于生成的回复序列 $y_1$, ..., $y_T$，通常将<strong>奖励模型给出的标量分数 $r_\theta$(x,y) 只赋予最后一个 token（序列结束位置）</strong>，前面所有 token 的"环境奖励"为 0；</li>
+<li><strong>KL 惩罚作为逐 token 的奖励项</strong>：在每一个 token 位置 t，额外加入一个惩罚项 -$\beta$·(log $\pi_{\theta}$($y_t$|$s_t$) - log $\pi_{ref}$($y_t$|$s_t$))，即当前策略与参考模型在该 token 上对数概率的差值乘以系数 $\beta$；这一项是<strong>逐 token</strong>都存在的（不像奖励模型分数只在末尾出现）；</li>
+<li><strong>最终用于计算优势函数的奖励</strong> = 该 token 位置的 KL 惩罚 + （如果是最后一个 token）奖励模型分数。</li>
+</ul>
+<p>这种设计使得：奖励模型提供的"整体质量评分"作用于序列末尾（稀疏），KL 惩罚则提供了"逐 token"的、与"是否偏离参考模型"相关的密集信号，两者共同构成 PPO 优化所依赖的奖励序列。</p>
+<p><strong>"绝对优势估计"（这里应理解为"广义优势估计"，GAE，Generalized Advantage Estimation）</strong>：</p>
+<p>题目中的"绝对优势估计"应是对 <strong>GAE（广义优势估计）</strong> 的另一种表述/翻译。GAE 用于估计优势函数 A($s_t$, $a_t$)，定义为：</p>
+<p>\[
+A_t^GAE = \Sigma_{l=0}^{\infty} (\gamma\lambda)^l · \delta_{t+l}
+\]</p>
+<p>其中 $\delta_{t}$ = $r_t$ + $\gamma$·V($s_{t+1}$) - V($s_t$) 是 TD 误差（时序差分误差），$\gamma$ 是折扣因子，$\lambda$ 是 GAE 的平滑系数（在 0 和 1 之间，控制偏差-方差权衡）：
+- 当 $\lambda$=0 时，$A_t$ = $\delta_{t}$（即只用一步 TD 误差，方差小但偏差大）；
+- 当 $\lambda$=1 时，$A_t$ 退化为蒙特卡洛估计（$\sum \gamma^l r_{t+l} - V(s_t)$，偏差小但方差大）；
+- $\lambda$ 取中间值时，在偏差和方差之间取得平衡，是实践中常用的设置。</p>
+<p>GAE 的核心价值是<strong>利用价值函数 V(s) 的估计，将"最终的稀疏奖励"逐步"传播"并分配到序列中的每个位置</strong>，为 PPO 的每一步更新提供有效的、方差较低的优势估计信号（参考第400题关于稀疏奖励的讨论）。</p>
+<p><strong>总结</strong>：RLHF-PPO 中的奖励 = "序列末尾的奖励模型分数（稀疏）+ 逐 token 的 KL 惩罚（密集）"；"绝对/广义优势估计（GAE）"是一种结合价值函数估计和多步 TD 误差的方法，用于将这种（部分稀疏的）奖励信号转化为序列中每个位置上方差较低、偏差可控的优势估计值，供 PPO 的策略更新使用。</p>
+</details>
+<p><strong>18. RLHF-PPO 训练的损失函数公式</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>RLHF-PPO 的总损失函数通常是以下三部分的组合：</p>
+<p><strong>1. PPO 裁剪策略损失（Clipped Surrogate Objective）</strong></p>
+<p>\[
+L^CLIP(\theta) = -E_t[min(ratio_t · A_t, clip(ratio_t, 1-\varepsilon, 1+\varepsilon) · A_t)]
+\]</p>
+<p>其中 $ratio_t$ = $\pi_{\theta}$($a_t$|$s_t$) / $\pi_{\theta_{old}}$($a_t$|$s_t$)，$A_t$ 是优势函数估计（GAE）。注意这里前面加了负号，因为原始 PPO 目标是要"最大化"，转化为"损失"（最小化）需要取负。</p>
+<p><strong>2. 价值函数损失（Value Function Loss）</strong></p>
+<p>\[
+L^VF(\theta) = E_t[(V_\theta(s_t) - V_t^target)^2]
+\]</p>
+<p>或采用裁剪版本（参考第401题的值函数裁剪）：</p>
+<p>\[
+L^VF_clip(\theta) = E_t[max((V_\theta(s_t) - V_t^target)^2, (clip(V_\theta(s_t), V_old(s_t)-\varepsilon, V_old(s_t)+\varepsilon) - V_t^target)^2)]
+\]</p>
+<p>其中 $V_t^{target}$ 通常是 GAE 计算中用到的回报估计（$A_t$ + $V_{old}(s_t)$）。</p>
+<p><strong>3. 熵正则项（Entropy Bonus）</strong></p>
+<p>\[
+S(\pi_{\theta})(s_t) = -\Sigma_{a} \pi_{\theta}(a|s_t)·log \pi_{\theta}(a|s_t)
+\]</p>
+<p><strong>总损失（要最小化的目标）</strong>：</p>
+<p>\[
+L^total(\theta) = L^CLIP(\theta) + c1·L^VF(\theta) - c2·S(\pi_{\theta})
+\]</p>
+<p>其中 c1、c2 是价值损失和熵奖励的权重系数（c2 前面取负号，因为熵越大越好，等价于损失中要"减去"熵）。</p>
+<p><strong>补充——KL 惩罚的体现位置</strong>：在大多数 LLM-PPO 实现中，KL 惩罚并不是作为损失函数中的一个独立项直接加在 $L^{total}$ 上，而是<strong>已经被融入到了奖励信号 $r_t$ 中（即第413题所述，逐 token 的 KL 惩罚作为奖励的一部分）</strong>，进而影响 $A_t$ 的计算——因此 KL 惩罚是"隐式地"通过修改优势函数 $A_t$ 的计算来影响 $L^{CLIP}$，而不是损失函数公式中额外出现的一项（不过也存在一些实现选择将 KL 惩罚作为损失函数中的显式额外项，两种实现思路都存在）。</p>
+<p><strong>总结</strong>：RLHF-PPO 的损失函数 = <strong>裁剪策略损失（$基于优势函数A_t与新旧策略概率比值ratio_t$）+ c1×价值函数回归损失 − c2×策略熵</strong>，其中优势函数 $A_t$ 的计算（通过 GAE）已经隐含了对 KL 惩罚的考量（KL惩罚作为逐token的奖励信号参与GAE计算）。</p>
+</details>
+<p><strong>19. PPO 里，绝对优势估计是什么</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>（此题与第413题后半部分内容重合，"绝对优势估计"指 GAE，广义优势估计，在此从优势函数的"作用"角度补充说明）</p>
+<p><strong>优势函数 A(s,a) 的核心作用</strong>：</p>
+<p>优势函数衡量"在状态 s 下采取动作 a，相比于该状态下的'平均水平'（即价值函数 V(s)）能多获得多少回报"：</p>
+<p>\[
+A(s,a) = Q(s,a) - V(s)
+\]</p>
+<p>其中 Q(s,a) 是状态-动作值函数（采取动作 a 后能获得的期望回报），V(s) 是状态值函数（该状态下所有可能动作的期望回报，即"基准线/baseline"）。</p>
+<p><strong>为什么需要优势函数而不是直接用回报 Q(s,a) 或奖励 r</strong>：</p>
+<ul>
+<li>直接用原始回报作为策略梯度的"权重"，方差很大（不同状态下的回报数值范围可能差异巨大）；</li>
+<li>减去一个基准线 V(s) 后，A(s,a) 表示的是"相对"于该状态平均水平的"额外收益"——如果 A&gt;0，说明这个动作"好于平均"，应该提高其概率；A&lt;0 则降低其概率；这种"相对"的度量<strong>显著降低了策略梯度估计的方差</strong>，同时不引入偏差（baseline的减法在期望意义上不改变梯度方向）。</li>
+</ul>
+<p><strong>GAE（广义优势估计）的计算</strong>：</p>
+<p>\[
+A_t^GAE(\gamma,\lambda) = \Sigma_{l=0}^{T-t-1} (\gamma\lambda)^l · \delta_{t+l}，其中 \delta_{t} = r_t + \gamma V(s_{t+1}) - V(s_t)
+\]</p>
+<p>通过参数 $\lambda$ 在"单步 TD 误差（低方差高偏差）"和"完整蒙特卡洛回报（高方差低偏差）"之间进行插值，是目前 PPO 实现中估计优势函数的标准方法。</p>
+<p><strong>总结</strong>：优势函数 A(s,a) = Q(s,a) - V(s)，衡量某个动作相对于该状态"平均水平"的好坏程度，是策略梯度方法中降低方差的核心工具；GAE 是一种利用价值函数和多步 TD 误差、通过参数 $\lambda$ 平衡偏差与方差的优势函数估计方法，是 PPO 中计算 $A_t$ 的标准做法。</p>
+</details>
+<p><strong>20. PPO 的 critic model 的损失函数是什么</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Critic（价值模型）的损失函数是一个<strong>回归损失（均方误差，MSE）</strong>，目标是让 Critic 预测的价值 $V_\theta$($s_t$) 尽量接近"真实的"（估计的）回报 $V_t^target$：</p>
+<p>\[
+L^VF(\theta) = E_t[(V_\theta(s_t) - V_t^target)^2]
+\]</p>
+<p>其中 <strong>$V_t^target$</strong> 通常通过以下方式计算：</p>
+<p>\[
+V_t^target = A_t^GAE + V_old(s_t)
+\]</p>
+<p>即"用旧的价值函数估计的 $V_{old}(s_t)$，加上 GAE 计算出的优势 $A_t$"，这个和近似于"对该状态实际获得的（多步折扣）回报"的估计（这是一种 bootstrap 形式的目标，结合了 TD 思想）。</p>
+<p><strong>裁剪版本（Value Clipping，参考第401题）</strong>：</p>
+<p>为了防止 Critic 的更新幅度过大（与策略裁剪的motivation一致），实践中常采用裁剪版本：</p>
+<p>\[
+V_clip(s_t) = clip(V_\theta(s_t), V_old(s_t) - \varepsilon, V_old(s_t) + \varepsilon)
+\]</p>
+<p>\[
+L^VF_clip(\theta) = E_t[max((V_\theta(s_t) - V_t^target)^2, (V_clip(s_t) - V_t^target)^2)]
+\]</p>
+<p>即取"未裁剪的MSE"和"裁剪后的MSE"中较大的一个作为损失，确保 Critic 的预测不会在单次更新中偏离旧预测太远，同时仍然朝着目标值的方向更新。</p>
+<p><strong>总结</strong>：Critic 的损失函数本质是<strong>价值预测值与目标回报值（通过GAE+旧价值估计计算得到）之间的均方误差（MSE）</strong>，实践中常配合裁剪机制（限制单步更新幅度）以提升训练稳定性，与策略网络的裁剪目标在设计理念上是一致的。</p>
+</details>
+<p><strong>21. PPO 中的归一化优势函数、值函数剪裁、熵正则化等关键技巧有什么作用？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>1. 优势函数归一化（Advantage Normalization）</strong></p>
+<ul>
+<li>对一个 batch 内计算出的优势函数值 A，减去其均值并除以标准差，进行标准化（使其均值为 0、方差为 1）；</li>
+<li>作用：</li>
+<li><strong>降低梯度方差，稳定训练</strong>：未归一化的优势函数可能在不同 batch、不同训练阶段的数值范围差异很大（取决于奖励的尺度），这会导致梯度更新幅度不稳定；归一化后，优势函数的数值范围相对一致，使得梯度更新的幅度更加可控；</li>
+<li><strong>使学习率等超参数在不同任务/阶段之间更具可迁移性</strong>：由于优势函数被标准化到统一的尺度，相同的学习率在不同情况下产生的更新幅度更一致。</li>
+</ul>
+<p><strong>2. 值函数剪裁（Value Function Clipping）</strong></p>
+<ul>
+<li>在更新价值函数（Critic）时，类似于策略目标的裁剪，对价值函数的更新也施加裁剪：将新的价值预测 $V_{new}(s)$ 限制在旧的价值预测 $V_{old}(s)$ 的某个邻域内（如 $[V_{old} - \varepsilon, V_{old} + \varepsilon]$），价值函数的损失取"未裁剪的损失"和"裁剪后的损失"中的较大值（取较大值是为了仍然惩罚过大的偏离）；</li>
+<li>作用：</li>
+<li>与策略裁剪的motivation类似，<strong>防止价值函数在单次更新中发生过大变化</strong>，价值函数的剧烈波动会导致优势函数估计不稳定，进而影响策略更新的质量，形成不稳定的反馈循环；裁剪价值函数有助于使整个训练过程（策略和价值函数的联合更新）更加平稳。</li>
+</ul>
+<p><strong>3. 熵正则化（Entropy Regularization / Bonus）</strong></p>
+<ul>
+<li>在 PPO 的总损失函数中加入策略分布熵的负数作为一项额外的损失（即鼓励熵增大），熵越大表示策略的输出分布越"分散"（不确定性越高，倾向于探索）；</li>
+<li>作用：</li>
+<li><strong>鼓励探索，防止策略过早收敛到确定性的、单一的输出模式</strong>（避免第398题所述的"模式崩塌"问题）；</li>
+<li>在 RLHF 场景中，适度的熵有助于保持生成内容的多样性，避免模型对所有输入都给出高度相似、模板化的回复；</li>
+<li>熵正则化的系数通常需要仔细调整——过大会导致策略过于随机、难以收敛到高质量输出；过小则起不到防止模式崩塌的作用。</li>
+</ul>
+<p><strong>4. 其他常见技巧（拓展）</strong></p>
+<ul>
+<li><strong>奖励归一化/裁剪</strong>：对奖励模型输出的原始奖励值进行归一化（如减去均值、除以标准差）或裁剪到一定范围内，避免异常大的奖励值导致训练不稳定（参考第400题）；</li>
+<li><strong>梯度裁剪（Gradient Clipping）</strong>：对策略和价值网络的梯度范数进行裁剪，是通用的训练稳定性技巧；</li>
+<li><strong>学习率调度</strong>：通常采用较小的学习率并配合 warmup/decay。</li>
+</ul>
+<p><strong>总结</strong>：这些技巧的共同目标是<strong>提升 PPO 训练过程的稳定性，减少各种数值波动（优势函数尺度、价值函数估计、奖励尺度等）对训练造成的不良影响，并通过熵正则化在"优化奖励"和"保持探索/多样性"之间取得平衡</strong>——优势归一化和值函数裁剪主要服务于"稳定性"，熵正则化主要服务于"探索性/防止模式崩塌"，三者结合是 PPO 能够在 RLHF 等复杂场景下稳定训练的重要工程基础。</p>
+<p><img alt="PPO 目标函数剪裁 (Clip) 机制原理" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_ppo_clip_objective.png" /></p>
+</details>
+<p><strong>22. PPO 是如何解决 RL 中经典的稀疏奖励和奖励黑客（reward hacking）问题的？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>稀疏奖励问题及 PPO 的应对</strong>：</p>
+<p>在 RLHF 场景中，"稀疏奖励"体现为：奖励模型通常只对<strong>完整的生成序列</strong>（整个 response）给出一个标量奖励，而不是对序列中的每个 token 给出独立的奖励信号——也就是说，奖励信号只在"序列结束"时出现一次，中间的每一步（每个 token 的生成）都没有直接的奖励反馈，这是典型的稀疏奖励/延迟奖励问题。</p>
+<p>PPO（结合 RLHF 的具体实现，如 InstructGPT）通过以下方式缓解这一问题：</p>
+<ol>
+<li>
+<p><strong>价值函数（Critic）的引入与时序差分（TD）/GAE</strong>：Critic 学习估计每个中间状态（即生成到某个 token 时）的价值 V(s)，即"在这个位置往后，预期还能获得多少（折扣后的）奖励"；通过 GAE（广义优势估计），即使最终奖励只在序列末尾出现，价值函数的训练（基于 TD 误差的回归）可以将这个"延迟的奖励信号"逐步"传播"到序列中更早的位置，使得每个位置都能获得一个有意义的优势估计 A(s,a)，从而为每一步的策略更新提供有效的梯度信号，缓解了"只有最后一步有信号"的稀疏性问题。</p>
+</li>
+<li>
+<p><strong>奖励的折扣与分配机制</strong>：虽然原始奖励只在序列末尾给出，但在实现上通常会将该奖励视为"在最后一个 token 处获得"，前面所有 token 的"即时奖励"为 0（部分实现中还会在每一步加入 KL 惩罚作为一种"逐 token"的信号，使得每一步至少有 KL 惩罚带来的、与参考模型偏离程度相关的信号）；结合价值函数的 bootstrap 估计，整体上使得序列中每个位置都能得到一个非零的训练信号。</p>
+</li>
+</ol>
+<p><strong>奖励黑客（Reward Hacking）问题及 PPO 的应对</strong>：</p>
+<p>奖励黑客指策略模型找到了能让（不完美的）奖励模型给出高分，但实际上并不符合人类真实偏好的"漏洞"输出模式。PPO 本身的训练机制（裁剪目标函数）主要解决的是"训练稳定性"问题，并不能直接"解决"奖励模型本身不准确导致的 reward hacking，但 RLHF 的整体框架（包括 PPO 训练中常用的辅助机制）从多个层面缓解这一问题：</p>
+<ol>
+<li>
+<p><strong>KL 散度惩罚</strong>：限制策略偏离参考模型太远，奖励黑客往往体现为策略偏离正常分布、走向某种"极端"模式，KL 惩罚从机制上抑制了这种大幅偏离；</p>
+</li>
+<li>
+<p><strong>熵正则化</strong>：保持输出的多样性，防止策略过早坍缩到某个能"欺骗"奖励模型的固定模式；</p>
+</li>
+<li>
+<p><strong>奖励归一化与裁剪（参考第401题）</strong>：对奖励值进行归一化处理，避免某些异常高的奖励值（可能正是"被 hack"的信号）对训练产生过大的影响；</p>
+</li>
+<li>
+<p><strong>早停与持续监控</strong>：reward hacking 通常是一个随训练进行逐渐"恶化"的过程，通过持续的人工抽样审查和在独立评测集上的监控，及时发现并停止训练；</p>
+</li>
+<li>
+<p><strong>改进奖励模型本身</strong>：这是更根本的解决途径（如集成奖励模型、对抗性数据增强等，参考第398题）——PPO 算法本身只是"忠实地"优化给定的奖励信号，奖励信号本身的质量决定了"hacking"的可能空间。</p>
+</li>
+</ol>
+<p><strong>总结</strong>：PPO 主要通过<strong>引入价值函数+GAE，将序列末尾的稀疏奖励信号"传播"到序列中的每个位置</strong>，缓解稀疏奖励问题，为每一步更新提供有效梯度；对于奖励黑客问题，PPO 算法本身并不能从根本上"解决"（这取决于奖励模型的质量），但 RLHF 训练框架中常用的<strong>KL 惩罚、熵正则化、奖励归一化、持续监控与早停</strong>等机制可以在一定程度上抑制和延缓奖励黑客的发生，根本的解决仍需要提升奖励模型本身的准确性和鲁棒性。</p>
+<p><img alt="Reward Hacking 的产生与 KL 散度约束的解决效果" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_reward_hacking.png" /></p>
+</details>
+<p><strong>23. PPO 是 MC 还是 TD，GRPO 呢</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>PPO</strong>：PPO 中价值函数的更新（以及优势函数 GAE 的计算）本质上是<strong>TD（时序差分）方法与 MC（蒙特卡洛）方法的结合（通过 GAE 的 $\lambda$ 参数插值）</strong>：
+- 当 GAE 的 $\lambda$=0 时，退化为纯粹的 <strong>TD(0)</strong>（单步 TD 误差）；
+- 当 $\lambda$=1 时，退化为纯粹的 <strong>蒙特卡洛</strong>（使用完整轨迹的累积回报）；
+- 实践中常用 $\lambda$ 取中间值（如0.95），是<strong>TD($\lambda$)</strong>的形式，即TD与MC的混合。</p>
+<p>由于 PPO 显式地训练了一个价值函数 V(s) 并用 bootstrap（即用 V($s_{t+1}$) 估计后续回报）的方式计算 TD 误差，<strong>PPO 本质上属于 TD 方法（更准确地说是 TD($\lambda$) 框架下的方法）</strong>，但其行为可以在 MC 和 TD(0) 之间根据 $\lambda$ 调节。</p>
+<p><strong>GRPO</strong>：GRPO <strong>去除了价值函数（Critic）</strong>，其"优势"是通过<strong>对同一个 prompt 采样的一组完整回复，直接用这些完整轨迹的（最终）奖励进行组内归一化</strong>得到的——即 $A_i$ = ($r_i$ - mean($group_rewards$)) / std($group_rewards$)，这里的 $r_i$ 是<strong>完整回复（整条轨迹）的最终奖励</strong>，没有用到任何价值函数的 bootstrap 估计。</p>
+<p>因此，<strong>GRPO 本质上更接近 MC（蒙特卡洛）方法</strong>——它依赖于完整轨迹的实际回报（奖励），而不是基于价值函数对未来回报的"估计/bootstrap"。</p>
+<p><strong>总结</strong>：<strong>PPO 是 TD（更准确地说是 TD($\lambda$)，结合了 TD 和 MC 的特点，可通过 GAE 的 $\lambda$ 参数调节）</strong>；<strong>GRPO 由于没有价值函数、直接使用完整轨迹的最终奖励进行组内相对归一化，更接近 MC 方法</strong>。</p>
+</details>
+<p><strong>24. PPO 的痛点是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>PPO 在 LLM 对齐中虽然效果优秀，但存在显著的工程和算法痛点：</p>
+<p><strong>算法层面的痛点</strong>：
+- <strong>超参数敏感</strong>：KL 系数 $\beta$、clip 范围 $\varepsilon$、GAE 的 $\lambda$、熵系数等多个关键超参数相互耦合，调参困难，在不同任务上需要重新调整；
+- <strong>训练不稳定</strong>：PPO 是在线 RL 方法，策略的微小变化会影响后续 rollout 分布，错误更新可能引发链式不稳定；奖励模型本身的不完善会被策略"利用"（reward hacking）；
+- <strong>信用分配困难</strong>：奖励只在序列结束时给出，如何合理地将序列级奖励分配给每个 token，是理论和实践都未完全解决的问题。</p>
+<p><strong>工程实现层面的痛点</strong>：
+- <strong>四模型架构</strong>：同时需要 Actor、Critic、Reward Model、Reference Model 四个模型，显存需求是 SFT 的 4 倍以上；
+- <strong>Rollout 是瓶颈</strong>：LLM 的自回归生成（rollout）是纯串行操作，无法高度并行化，且每轮 rollout 后数据很快"过期"，整体 GPU 利用率低（30-50%）；
+- <strong>训练-推理分离的复杂性</strong>：Actor 训练时和推理时（rollout）的并行策略不同，两套框架之间的权重同步、精度对齐（训推不一致问题）增加了系统复杂度；
+- <strong>多进程协调</strong>：四个模型可能运行在不同的 GPU 上，需要复杂的多机多卡通信和调度机制；
+- <strong>调试困难</strong>：训练过程中需要同时监控奖励、KL 散度、熵、clip 比例等多个指标，任何异常都可能有多种原因。</p>
+<p>正是这些痛点推动了 GRPO（去 Critic）、DPO（去 RM 和在线采样）等简化方案的涌现。</p>
+</details>
+<p><strong>25. Rollout 是什么意思？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Rollout 是强化学习中的核心操作，在 LLM 场景下具有特定含义，理解它对理解 PPO/GRPO 至关重要。</p>
+<p><strong>通用 RL 定义</strong>：</p>
+<p>Rollout 指从某个初始状态 $s_0$ 出发，智能体按照当前策略 $\pi$ 与环境持续交互，逐步生成一条完整的状态-动作-奖励轨迹：$s_0 \xrightarrow{a_0} s_1 \xrightarrow{a_1} s_2 \xrightarrow{a_2} \cdots \xrightarrow{a_{T-1}} s_T$。</p>
+<p><strong>在 LLM RL 中的对应</strong>：
+- <strong>初始状态 $s_0$</strong>：给定的 prompt（输入指令）；
+- <strong>动作 $a_t$</strong>：每个时间步生成一个 token；
+- <strong>状态转移</strong>：新状态 $s_{t+1}$ = 前缀 + 新生成的 token；
+- <strong>轨迹结束</strong>：生成 EOS token 或达到最大长度；
+- <strong>奖励</strong>：通常在整条 response 生成结束后，由奖励模型一次性给出序列级奖励（稀疏奖励）。</p>
+<p><strong>Rollout 在训练流程中的位置</strong>：</p>
+<p>每轮 PPO/GRPO 迭代都从 Rollout 开始——使用当前策略模型对一批 prompts 进行推理（自回归采样），生成回复，收集（prompt, response, reward, 每步 log-prob）数据，再进入训练阶段。GRPO 的每个 prompt 需要采样 G 条回复，rollout 计算量是 PPO 的 G 倍。</p>
+<p><strong>Rollout 是训练的瓶颈</strong>：</p>
+<p>LLM 自回归生成是串行操作（每步依赖前步结果），rollout 阶段的计算效率远低于并行的训练阶段，通常占整个训练循环的 60-80% 时间。这也是异步 RL 框架（AReaL）和高效推理引擎（vLLM、SGLang）被引入 RL 训练的核心原因。</p>
+</details>
+<p><strong>26. 解释一下 rollout–generation gap 是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>所谓 rollout–generation gap，本质上指的是：用来生成轨迹（rollout）的策略，与真正被优化、被更新的策略之间存在系统性偏差。一旦这个偏差不可忽略，名义上的 on-policy 算法在训练动力学上就已经悄然退化成 off-policy。</p>
+<p>性能损失并不是来自 PPO 更新公式本身，而是来自 rollout 分布与优化分布的脱钩。解决方法包括：显式建模行为策略、控制 rollout 的陈旧度、在目标函数中引入策略漂移的抑制项。</p>
+</details>
+<p><strong>27. PPO 中使用 reward 存在哪些问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>奖励模型的偏差</strong>：训练数据分布与实际策略生成的数据分布不一致。</li>
+<li><strong>奖励稀疏性与信用分配问题</strong>：奖励信号稀疏或延迟。</li>
+<li><strong>奖励欺骗（Reward Hacking）</strong>：策略通过“欺骗”奖励模型获得高奖励。</li>
+<li><strong>奖励模型的非平稳性</strong>：策略分布不断变化，导致奖励模型的评估标准失效。</li>
+<li><strong>奖励尺度问题</strong>：奖励模型的输出范围不稳定。</li>
+<li><strong>多目标冲突</strong>：当奖励模型需要平衡多个目标时，可能难以合理分配权重。</li>
+</ol>
+</details>
+<p><strong>28. 大模型 RL 时的 clip ratio=1 代表什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在 PPO/GRPO 里，每一步都会计算一个 importance ratio：</p>
+<p>$$
+	r_t(\theta) = \frac{\pi_\theta(a_t|s_t)}{\pi_{\theta_{old}}(a_t|s_t)}
+$$</p>
+<p>当 clipped_ratio=1.0，说明所有 token 的 $r_t$ 都超出了 $[1-\epsilon, 1+\epsilon]$，被强行 clip 了。也就是说模型更新方向完全不可信，训练几乎无效。</p>
+</details>
+<p><strong>29. RL 中导致 clip ratio=1 的原因以及具体做法？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>当 clip ratio（被裁剪的 token 比例）接近 1，即几乎所有 token 的重要性权重都超出 clip 范围，说明新旧策略差异过大，训练出现严重问题。</p>
+<p><strong>常见原因</strong>：
+- <strong>学习率过大</strong>：每步更新幅度过大，导致策略在少数步内就大幅偏离旧策略；
+- <strong>更新 epoch 数过多</strong>：每批 rollout 数据用于过多 epoch 的更新，积累偏移；
+- <strong>梯度爆炸</strong>：损失函数出现数值问题（如 NaN/Inf），导致异常大的参数更新；
+- <strong>奖励尺度过大</strong>：未进行奖励归一化，极端奖励值产生极端梯度；
+- <strong>优势值估计不稳定</strong>：GAE 或组内归一化出现数值问题（如全零方差导致除以 0）；
+- <strong>权重未正确同步</strong>：rollout 时使用的是旧版本权重，而训练框架里已经完成了更新。</p>
+<p><strong>具体处理做法</strong>：
+1. <strong>降低学习率</strong>：将 Actor 学习率从 1e-5 降低到 5e-6 或 1e-6，减小单步更新幅度；
+2. <strong>减少 PPO epoch 数</strong>：从 4 epoch 减少到 2 甚至 1 epoch；
+3. <strong>设置梯度裁剪</strong>：通过 <code>max_grad_norm</code>（如 1.0）防止梯度爆炸；
+4. <strong>奖励归一化</strong>：对 batch 内所有奖励做 z-score 归一化，消除异常大的奖励值；
+5. <strong>增强 KL 约束</strong>：增大 $\beta$，从算法层面限制策略的偏移速度；
+6. <strong>检查权重同步逻辑</strong>：确认 rollout 框架（vLLM 等）的权重已正确同步最新训练参数；
+7. <strong>加入 early stopping</strong>：若某轮更新中 KL 散度超过阈值（如 0.3），立即停止本轮更新并开始新的 rollout。</p>
+</details>
+<p><strong>30. PPO 训练发现新旧策略重要性比一直为1，是什么原因？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>如果你观测到它集中在 1 附近甚至数值上等于 1，唯一的数学含义就是新策略在这些状态-动作对上的概率分布，和旧策略几乎完全一致。原因包括：
+1. 更新幅度几乎为 0（advantage 接近 0、学习率过小）
+2. KL/clip 约束过强，直接“锁死”了策略
+3. 新旧策略其实是“同一个模型”
+4. 数据利用次数设置为 1</p>
+</details>
+<p><strong>31. 为何 RLHF 在算 log_prob 的时候需要将 prompt 和 response 拼接在一起算？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>生成过程 vs 训练目标是两回事</strong>：生成阶段是前向采样，不会反传梯度；训练阶段要基于 log-prob 来计算 loss 并反向传播。</li>
+<li><strong>不能“边解码边算 Loss”</strong>：解码时模型是在采样下一个 token，采样是不可微分的操作。</li>
+<li><strong>从数学角度看</strong>：训练需要在完整的 response 序列上计算 log-prob 并反向传播，所以必须在解码后再重新 forward 一次完整的 prompt + response。</li>
+</ol>
+</details>
+<p><strong>32. 如果现有人类偏好数据集质量高但数量有限，应该用 PPO 还是 DPO？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在"偏好数据质量高但数量有限"的场景下，<strong>通常更推荐使用 DPO</strong>，原因如下：</p>
+<p><strong>1. PPO 依赖于训练一个泛化能力良好的奖励模型，而奖励模型的质量高度依赖偏好数据的数量</strong></p>
+<ul>
+<li>PPO 流程中，偏好数据首先用于训练<strong>奖励模型</strong>，奖励模型需要对策略模型在训练过程中生成的<strong>各种新的、未见过的输出</strong>给出准确的评分（即奖励模型需要有较好的泛化能力，能够对分布外的样本也给出合理评分）；</li>
+<li>如果偏好数据数量有限，训练出的奖励模型可能<strong>泛化能力不足</strong>，对策略模型在 PPO 迭代过程中产生的新样本评分不准确，进而导致<strong>奖励 hacking</strong>（策略模型找到奖励模型的"漏洞"，生成奖励模型误判为高分但实际质量不高的内容）——这一问题在数据量有限时会被放大。</li>
+</ul>
+<p><strong>2. DPO 直接在给定的偏好数据上进行训练，不需要训练额外的奖励模型，也不需要在线生成新样本来"考验"奖励模型的泛化能力</strong></p>
+<ul>
+<li>DPO 的训练目标直接基于(prompt, chosen, rejected)三元组进行优化，模型学习"提高 chosen 相对于 rejected 的相对概率"；</li>
+<li>这种方式更直接地利用了现有偏好数据中的信息，<strong>不存在"奖励模型在分布外样本上是否准确"这一额外的不确定性来源</strong>，因此在数据量有限的情况下相对更可靠。</li>
+</ul>
+<p><strong>3. PPO 的在线采样+多模型训练流程对资源和工程要求更高，在数据量不足以支撑充分训练奖励模型的情况下，这部分额外的复杂度和不稳定性的"性价比"较低</strong></p>
+<ul>
+<li>数据量有限时，与其将有限的数据用于训练一个可能不够准确的奖励模型，再通过复杂且不稳定的 PPO 流程进行优化，不如<strong>直接、高效地利用 DPO 从这些高质量数据中学习</strong>。</li>
+</ul>
+<p><strong>4. 高质量但数量有限的数据更适合"离线"方法</strong></p>
+<ul>
+<li>DPO 等离线偏好优化方法（包括其变体如 IPO、KTO 等）正是为了在"无法进行大规模在线采样/无法训练高质量奖励模型"的场景下设计的，能够更充分地"压榨"有限的高质量数据中的信息。</li>
+</ul>
+<p><strong>例外情况</strong>：</p>
+<ul>
+<li>如果除了这部分高质量偏好数据外，还有充足的<strong>额外资源</strong>（如大量未标注的 prompt 可用于在线采样、可以承受较高的训练和工程成本），可以考虑用这部分高质量数据先训练一个相对可靠的奖励模型（高质量数据训练出的奖励模型在其覆盖的分布范围内可能仍然较准），再结合 PPO 进行进一步优化，但这种情况下通常会同时关注奖励模型在 OOD 样本上的行为（如增加 KL 惩罚约束防止策略偏离过远）。</li>
+</ul>
+<p><strong>总结</strong>：在偏好数据"质量高但数量有限"的典型场景下，<strong>DPO 由于不需要训练独立的奖励模型、不依赖奖励模型的分布外泛化能力、训练更稳定高效，是更合适的选择</strong>；PPO 更适合在拥有大量偏好数据（足以训练出泛化能力较好的奖励模型）以及充足的在线采样资源的场景下使用。</p>
+</details>
+<p><strong>33. KL 惩罚系数 $\beta$ 过大/过小</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>KL 惩罚项 $\beta \cdot KL(\pi_{RL} || \pi_{SFT})$ 用来约束 RL 策略不要离 SFT 初始策略太远。</p>
+<p><strong>$\beta$ 过大</strong>：
+- 策略更新被严重抑制，模型几乎无法从 RM 的奖励信号中学到新行为，RL 阶段"名存实亡"，最终模型与 SFT 模型差异很小，<strong>对齐效果差</strong>。</p>
+<p><strong>$\beta$ 过小</strong>：
+- 策略可以自由远离 SFT 分布，容易导致：
+- <strong>Reward Hacking</strong>：模型找到 RM 的漏洞，生成 RM 打高分但实际质量差/不自然的内容。
+- <strong>语言能力退化/模式崩塌</strong>：偏离原始语言分布太远，导致生成的文本语法怪异、多样性骤降。
+- <strong>灾难性遗忘</strong>：预训练阶段学到的知识和能力被破坏。</p>
+<p>实践中 $\beta$ 通常需要<strong>自适应调整</strong>（如根据当前 KL 大小动态调节），在"学到新偏好"和"保持基础能力"之间取得平衡。</p>
+</details>
+<p><strong>34. PPO 和 DPO 在计算效率上、实现复杂度上、训练稳定程度上有什么区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>计算效率</strong>：</p>
+<ul>
+<li><strong>PPO</strong>：训练过程中需要同时维护和运行 <strong>4 个模型</strong>（actor/策略模型、critic/价值模型、reward model/奖励模型、reference model/参考模型），每一步训练都涉及：(1) 用 actor 生成回复（采样，推理开销大）；(2) 用 reward model 对生成内容打分；(3) 用 reference model 计算 KL 惩罚；(4) 用 critic 估计价值。整体计算开销和显存占用都很大，训练速度相对较慢。</li>
+<li><strong>DPO</strong>：直接基于"偏好对"（chosen, rejected）数据进行训练，不需要在线采样、不需要单独的奖励模型和价值模型，<strong>只需要策略模型和一个参考模型（通常是 SFT 后的初始模型，且可以预先缓存其输出概率，进一步减少在线计算）</strong>，本质上是一个类似 SFT 的、基于成对数据的监督学习过程，计算效率远高于 PPO。</li>
+</ul>
+<p><strong>实现复杂度</strong>：</p>
+<ul>
+<li><strong>PPO</strong>：实现复杂，涉及多个模型的协调、在线采样与生成（需要处理生成过程中的各种工程细节，如 KV cache、批处理变长序列等）、优势估计（GAE）、价值函数训练、奖励归一化、超参数（clip 范围、KL 系数、熵系数等）调优，整体工程复杂度和调试难度都较高，对分布式训练系统的要求也更复杂。</li>
+<li><strong>DPO</strong>：实现相对简单，本质上是一个<strong>对比式的损失函数</strong>（基于 Bradley-Terry 偏好模型推导），训练流程与标准的监督微调（在偏好数据集上）非常相似，不涉及在线生成、不需要训练奖励模型和价值模型，工程实现和调试的复杂度大幅降低。</li>
+</ul>
+<p><strong>训练稳定程度</strong>：</p>
+<ul>
+<li><strong>PPO</strong>：由于涉及在线强化学习（策略不断变化导致采样分布也在变化）、多个模型的相互作用，以及奖励模型本身可能存在的不准确性（reward hacking 风险），训练过程<strong>相对不稳定</strong>，容易出现奖励 hacking、KL 发散、训练崩溃等问题，需要精细的超参数调优和大量的训练技巧（如第401题所述的归一化、裁剪、熵正则化等）才能稳定训练。</li>
+<li><strong>DPO</strong>：由于是离线（offline）的对比学习方式，训练动态更接近标准的监督学习，<strong>通常更稳定</strong>，对超参数的敏感度相对较低，训练曲线更平滑，不容易出现 PPO 中常见的训练崩溃问题。但 DPO 也有自身的稳定性考量（如 beta 参数的选择，过小可能导致模型对偏好数据过拟合/偏离参考模型过远）。</li>
+</ul>
+<p><strong>总结</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>PPO</th>
+<th>DPO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计算效率</td>
+<td>低（4个模型，在线采样）</td>
+<td>高（2个模型，离线训练）</td>
+</tr>
+<tr>
+<td>实现复杂度</td>
+<td>高（强化学习全流程）</td>
+<td>低（类似对比式监督学习）</td>
+</tr>
+<tr>
+<td>训练稳定性</td>
+<td>较低（多种不稳定因素）</td>
+<td>较高（更接近监督学习）</td>
+</tr>
+</tbody>
+</table>
+<p>总体而言，<strong>DPO 在计算效率、实现复杂度和训练稳定性上都明显优于 PPO</strong>，这也是 DPO 自提出以来被广泛采用的重要原因；但 PPO 作为在线强化学习方法，理论上具有"持续探索、利用奖励模型对任意生成内容打分"的能力，在某些场景下（尤其奖励模型质量较高、且希望模型探索训练数据分布之外的更优策略时）仍有其独特优势，两者的选择需要结合具体场景权衡（参考第397题）。</p>
+<p><img alt="PPO 与 DPO 的计算框架对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_ppo_vs_dpo_framework.png" /></p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

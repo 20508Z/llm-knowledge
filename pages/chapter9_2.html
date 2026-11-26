@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.2 代码理解与分析 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter9_1.html">第9章</a><a class="sep"></a><a href="../#" class="active">9.2</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter9_1.html"><span>9.1 代码生成基础</span><span class="cnt">25</span></a></li><li><a href="chapter9_2.html" class="active"><span>9.2 代码理解与分析</span><span class="cnt">20</span></a></li><li><a href="chapter9_3.html"><span>9.3 测试生成</span><span class="cnt">20</span></a></li><li><a href="chapter9_4.html"><span>9.4 代码补全与IDE集成</span><span class="cnt">25</span></a></li><li><a href="chapter9_5.html"><span>9.5 安全与可靠性</span><span class="cnt">24</span></a></li><li><a href="chapter9_6.html"><span>9.6 工程实践</span><span class="cnt">25</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 9 章 · AI Coding</div>
+      <h1>9.2&nbsp; 代码理解与分析</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">20 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. AI 如何理解一段代码的含义和作用？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>通过分析代码本身的语法结构、命名、注释、所在文件的上下文，以及该代码在整个调用图中的位置（被谁调用、调用了谁）来综合推断其功能和作用。</p>
+</details>
+<p><strong>2. AST/CST 在代码理解中起什么作用？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>抽象语法树（AST）和具体语法树（CST）能够把代码从"文本"转换为结构化的语法表示，使得符号定义、作用域、调用关系等信息可以被精确提取，相比纯文本匹配更能准确定位代码的结构边界，是构建索引和检索系统的重要基础设施。</p>
+</details>
+<p><strong>3. 调用图（Call Graph）如何构建并用于代码理解？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>通过静态分析扫描代码库中所有函数/方法的定义与调用点，建立"谁调用了谁"的有向图，AI 在理解某段代码时可以沿着调用图向上追溯调用方的使用场景、向下追溯被调用函数的具体行为，从而获得超出单文件视角的完整语境。</p>
+</details>
+<p><strong>4. 静态分析和动态分析在代码理解中各自的作用是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>静态分析不需要运行代码即可提取结构信息（类型、依赖关系、控制流），成本低、覆盖面广，但难以捕捉运行时才能确定的行为（如反射、动态类型）；动态分析通过实际执行获得真实的运行时数据（调用栈、变量取值），更准确但成本高、覆盖场景有限，二者通常结合使用。</p>
+</details>
+<p><strong>5. 代码注释和文档质量差时，AI 如何弥补理解上的缺失？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以通过分析代码的实际调用方式和测试用例反推其真实语义、参考同一代码库中命名和结构相似的模块做类比推断，或者结合提交历史中的说明文字（Commit Message、PR 描述）补充缺失的上下文，但整体上文档质量差仍会显著拉低理解的准确率。</p>
+</details>
+<p><strong>6. 代码库的历史提交记录（Git Blame/Log）能为理解提供哪些信息？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以还原一段代码的演变过程和每次修改背后的原因（结合 Commit Message）、识别哪些代码是近期高频变更的"热点区域"（可能意味着不稳定或正在迭代）、以及通过 Blame 定位某段逻辑最初的设计意图和负责人，这些是仅看当前代码快照无法获取的信息。</p>
+</details>
+<p><strong>7. 如何识别代码中的设计模式并用于辅助理解？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以基于代码结构特征（类的组织方式、调用关系模式）匹配常见设计模式（如工厂、观察者、策略模式）的典型结构，识别出设计模式后能够帮助 AI 更快建立对模块整体职责划分的预期，减少逐行分析的成本。</p>
+</details>
+<p><strong>8. AI Coding 中代码检索应该如何做？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>结合关键词检索（精确匹配函数名/变量名）、语义检索（理解功能意图）以及基于代码结构的检索（调用关系、继承关系），多种方式互补。</p>
+</details>
+<p><strong>9. 代码检索中如何处理同名函数/变量的歧义问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>需要结合作用域信息（文件、模块、类的归属）和调用上下文进行消歧，而不能仅凭名称匹配；对于确实存在歧义的情况，可以将多个候选结果连同各自的上下文一并提供给模型，由模型结合具体任务场景做进一步判断。</p>
+</details>
+<p><strong>10. 代码检索的召回率和精确率如何权衡？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>召回率过低会导致关键上下文遗漏，使生成结果出现明显错误；精确率过低则会引入大量无关信息，稀释模型注意力并增加成本。实践中通常先保证较高召回（宽召回），再通过重排序（Rerank）阶段提升精确率，把最相关的片段放在最终上下文的前列。</p>
+</details>
+<p><strong>11. 如何检索到"隐式依赖"（如配置文件、环境变量决定的行为）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>需要专门建立面向配置文件、环境变量定义、部署脚本的独立索引，并在检索时识别代码中读取配置/环境变量的位置，主动关联到对应的配置来源，否则仅索引代码文本很容易遗漏这类不在函数调用链上的隐式依赖。</p>
+</details>
+<p><strong>12. 检索到的上下文过多时如何做相关性排序和裁剪？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以按照与当前任务的语义相关度、代码在调用图中与目标位置的"距离"、以及最近修改时间等信号做综合打分排序，再结合上下文窗口预算做截断，优先保留高相关度片段的完整性而非平均分配给所有候选片段。</p>
+</details>
+<p><strong>13. AI Coding 场景下 RAG 应该如何应用？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>对代码库建立面向函数/类/模块的索引，结合代码语义检索找到与当前任务相关的代码片段、文档和历史 Issue/PR，作为上下文提供给模型。</p>
+</details>
+<p><strong>14. 面向代码的 Embedding 模型与通用文本 Embedding 模型有什么不同？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>代码 Embedding 模型需要专门在代码语料上训练，以捕捉代码特有的语义相似性（如功能等价但写法不同的代码应该被判定为相似），通用文本模型缺乏对编程语言语法结构和调用语义的针对性训练，直接用于代码检索时召回质量通常明显更差。</p>
+</details>
+<p><strong>15. 向量数据库在代码检索中扮演什么角色？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>作为存储和检索代码片段/文档 Embedding 向量的基础设施，支持在大规模代码库中做近似最近邻搜索，快速找出语义上与当前查询最相关的候选片段，是实现语义检索（而非仅关键词匹配）的关键组件。</p>
+</details>
+<p><strong>16. AI 如何实现仓库级（Repo-Level）的代码理解？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>通常需要对整个代码库建立索引（文件结构、符号定义与引用关系、文档），结合检索增强让模型在处理具体任务时能获取到仓库范围内的相关上下文，而非仅依赖单文件视角。</p>
+</details>
+<p><strong>17. 代码库发生变更后，索引应该如何增量更新？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>需要监听文件变更事件，仅对发生改动的文件及其直接相关的符号/引用关系做局部重新索引，而不是每次改动都全量重建，否则在大型代码库上索引更新的延迟会严重影响实时性和使用体验。</p>
+</details>
+<p><strong>18. 超大单体仓库（Monorepo）场景下检索效率如何保证？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>需要按模块/包对索引做分层组织，检索时先通过粗粒度的模块级过滤缩小候选范围，再在缩小后的范围内做细粒度检索，避免每次查询都要在整个超大仓库的全量索引上做搜索。</p>
+</details>
+<p><strong>19. 跨语言、多模块代码库的理解难点是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>不同语言的语法结构、依赖管理方式差异很大，跨语言调用（如前端调用后端 API、通过 FFI 调用底层库）往往缺乏统一的静态分析工具链来追踪，需要额外建立跨语言的接口契约映射（如 API 定义、Schema）才能把不同语言的代码关联起来理解。</p>
+</details>
+<p><strong>20. 如何处理跨仓库（多个微服务）的代码理解？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>需要建立服务间的接口契约索引（如 API 文档、Protobuf/OpenAPI 定义），把分散在不同仓库中但通过网络调用关联的服务串联起来，同时结合服务注册信息和调用链路追踪数据，弥补静态代码分析无法覆盖跨仓库调用关系的局限。</p>
+</details>
+<p><strong>21. 大模型的上下文窗口有限时，仓库级理解如何取舍？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>优先保证与当前任务直接相关的代码及其一跳依赖的完整性，对于间接相关的部分则只保留摘要或接口签名而非完整实现，本质上是用检索和摘要机制把"全量仓库"压缩为"任务相关的最小充分上下文"。</p>
+</details>
+<p><strong>22. 如何评估一个代码检索系统的效果好坏？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以构建标注好"标准答案相关片段"的评测集，衡量检索结果的召回率、精确率等指标；更贴近实际效果的方式是端到端评估——用检索到的上下文喂给模型完成具体编码任务，看最终任务完成质量是否提升，而不仅仅看检索指标本身。</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

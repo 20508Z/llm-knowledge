@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12.9 评估 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter12_1.html">第12章</a><a class="sep"></a><a href="../#" class="active">12.9</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter12_1.html"><span>12.1 基础概念</span><span class="cnt">15</span></a></li><li><a href="chapter12_2.html"><span>12.2 视觉语言模型VLM</span><span class="cnt">20</span></a></li><li><a href="chapter12_3.html"><span>12.3 图像生成</span><span class="cnt">18</span></a></li><li><a href="chapter12_4.html"><span>12.4 视频理解</span><span class="cnt">15</span></a></li><li><a href="chapter12_5.html"><span>12.5 音频与语音</span><span class="cnt">12</span></a></li><li><a href="chapter12_6.html"><span>12.6 多模态对齐</span><span class="cnt">20</span></a></li><li><a href="chapter12_7.html"><span>12.7 文档理解</span><span class="cnt">15</span></a></li><li><a href="chapter12_8.html"><span>12.8 具身多模态</span><span class="cnt">12</span></a></li><li><a href="chapter12_9.html" class="active"><span>12.9 评估</span><span class="cnt">15</span></a></li><li><a href="chapter12_10.html"><span>12.10 工程部署</span><span class="cnt">20</span></a></li><li><a href="chapter12_11.html"><span>12.11 综合</span><span class="cnt">15</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 12 章 · 多模态大模型</div>
+      <h1>12.9&nbsp; 评估</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">15 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 多模态模型如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>理解类评测：</strong> VQA 系列（VQA v2、GQA、OK-VQA）：视觉问答准确率；POPE：专项评测幻觉程度（对象存在性判断）；MMBench、MMStar：综合多维度理解能力评测；SEED-Bench、MM-Vet：多类型视觉理解与推理；ScienceQA：科学领域图文推理。</p>
+<p><strong>生成类评测：</strong> NoCaps、COCO Caption（图像描述质量，CIDEr、BLEU、METEOR 等指标）；FID（图像生成质量评估）。</p>
+<p><strong>OCR 与文档理解：</strong> TextVQA、DocVQA、ChartQA：文字识别与文档理解能力。</p>
+<p><strong>综合基准：</strong> MMMU（大学级别多学科多模态理解）；MathVista（数学图形推理）。</p>
+<p><strong>人工评测：</strong> 对生成内容的流畅性、准确性、幻觉程度进行人工打分，是自动评测的重要补充。</p>
+</details>
+<p><strong>2. 如何评估多模态生成质量？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>自动指标（图文生成）：</strong> BLEU、METEOR、ROUGE（基于 n-gram 重叠的文本质量指标）；CIDEr（基于 TF-IDF 加权的图像描述评估指标，对人工描述更敏感）；SPICE（基于场景图的语义评估，关注物体、属性、关系的准确性）。</p>
+<p><strong>图像生成评估：</strong> FID（Fréchet Inception Distance，衡量生成图像分布与真实图像分布的距离，越低越好）；CLIP Score（计算生成图像与文本描述的 CLIP 相似度，衡量图文一致性）；Aesthetic Score（使用美学评分模型评估视觉质量）。</p>
+<p><strong>多模态理解评估：</strong> VQA 准确率、MMBench 综合得分；POPE、HallusionBench（专门评估幻觉程度）。</p>
+<p><strong>人工评估：</strong> 流畅性、准确性、相关性的人工打分；对比评估（A/B Test）；是幻觉评估的黄金标准，但成本高。</p>
+</details>
+<p><strong>3. 多模态模型产生幻觉的原因是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>多模态幻觉（Hallucination）指模型生成了图像中不存在的内容，主要原因包括：</p>
+<ol>
+<li><strong>语言先验过强</strong>：语言模型在预训练时学习了强烈的语言统计规律，在生成时可能忽略图像内容，依赖语言惯性生成合理但不准确的内容。</li>
+<li><strong>图文对齐不足</strong>：视觉特征未能充分映射到语言模型的语义空间，模型无法精确理解图像细节，导致凭"想象"生成。</li>
+<li><strong>训练数据偏差</strong>：训练图文对中存在与图像不完全对应的描述，模型学到了不准确的图文关联。</li>
+<li><strong>视觉信息丢失</strong>：图像编码为固定数量的 tokens 时，细节信息（小目标、文字、空间关系）可能丢失，模型无法准确描述。</li>
+<li><strong>解码策略问题</strong>：自回归解码过程中，早期错误 token 会引导后续 token 向错误方向生成（累积误差）。</li>
+<li><strong>缺乏拒绝能力</strong>：模型未被训练在不确定时表达不确定性，倾向于给出确定性回答。</li>
+</ol>
+<p><strong>缓解方法：</strong> RLHF/DPO 对齐、对比解码（ICD）、视觉信息增强（更高分辨率、更多 patch）、专项幻觉评测+数据增强。</p>
+<p><img alt="视觉语言大模型产生“物体幻觉”的四大核心来源分析" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_hallucination_sources.png" /></p>
+</details>
+<p><strong>4. VLM 的"幻觉"问题与纯文本 LLM 的不同表现形式有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>VLM 和纯文本 LLM 都会产生幻觉，即生成与事实不符或无中生有的内容，但 VLM 的幻觉是基于视觉输入的，主要体现在将错误的、不存在的视觉事实强行"植入"到描述中：</p>
+<ol>
+<li><strong>物体幻觉</strong>：描述了图像中完全不存在的物体（纯文本 LLM 是凭空捏造，如编造一个不存在的书名；VLM 是错误地"看"到了没有的东西）。例：图中只有一只猫，VLM 却描述"一只猫和一只小狗"。</li>
+<li><strong>属性幻觉</strong>：正确识别了物体但错误描述了颜色、形状、数量等属性（纯文本 LLM 是记错事实，VLM 是看错图像细节）。例：把蓝衬衫描述成红衬衫，把两个苹果描述成三个。</li>
+<li><strong>关系幻觉</strong>：正确识别了多个物体但错误描述了它们之间的空间或交互关系（纯文本 LLM 是混淆概念关系，VLM 是混淆物理空间关系）。例：把"书在杯子旁边"描述成"书在杯子里面"。</li>
+</ol>
+</details>
+<p><strong>5. 请解释 Grounding 在 VLM 中的含义。我们如何评估一个 VLM 的 Grounding 能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Grounding（定位/指代）指将语言中的某个特定概念或短语与图像中的特定像素区域建立准确对应关系的能力——模型不仅要知道图片里"有什么"，还要知道"在哪里"。这在指代消解、视觉定位、可解释性等任务中都非常重要，通常需要在训练数据中加入带有边界框标注的定位数据。</p>
+<p>评估 Grounding 能力通常需要带有位置标注的数据集（如 RefCOCO、Visual Genome），主要方法有：</p>
+<ol>
+<li><strong>指代短语定位（Referring Expression Grounding）</strong>：给定图片和描述短语（如 "the woman in the red dress"），模型输出边界框，与人工标注的 Ground Truth BBox 计算交并比 IoU = 重叠面积 / 并集面积，设定阈值（如 0.5）判断定位是否正确，计算 Accuracy@IoU。</li>
+<li><strong>视觉 Grounding 对话</strong>：模型在生成引用物体的文本时同时输出对应位置。</li>
+<li><strong>注意力图可视化</strong>：可视化模型生成某物体描述时的注意力激活区域，辅助诊断是否真正"看到"了对应内容。</li>
+</ol>
+</details>
+<p><strong>6. 如何评估多模态模型在长视频理解任务上的能力？面临哪些独特挑战？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>评估长视频理解能力，通常需要构建专门覆盖<strong>较长时间跨度</strong>（例如几分钟到几十分钟量级，而非传统短视频评测中常见的几秒到几十秒片段）的视频问答或视频摘要任务集，其设计的问题往往刻意需要模型综合理解视频中<strong>跨越较长时间</strong>的事件发展顺序、不同片段之间的因果关系，或者需要整合分散在视频不同位置的多条信息才能正确回答（而非仅凭观察某一个局部片段就能作答），以此专门检验模型是否具备真正的长时序理解能力，而非只是"抽样看了几眼就蒙对了答案"。</p>
+<p>这类评估面临的独特挑战包括：</p>
+<ul>
+<li><strong>帧采样策略的覆盖度与成本权衡</strong>：超长视频不可能将每一帧都完整处理，如何设计采样策略，既能保证足够的时间覆盖度（不遗漏关键事件发生的时刻），又不会因为采样过密导致计算和显存成本过高，本身就是一个需要仔细权衡的问题，采样策略的选择甚至会直接影响评测结果的公平性和可比性；</li>
+<li><strong>模型自身长时序建模能力的局限</strong>：即便解决了采样问题，模型内部对长距离时序依赖关系的建模能力（类似文本领域的长上下文建模挑战）是否足够强，也直接决定了其能否真正"记住"并综合运用视频早期出现的信息来回答关于视频后期或整体的问题；</li>
+<li><strong>高质量长视频标注数据的稀缺</strong>：为长视频构建需要综合理解全局信息才能正确回答的高质量问答对，标注难度和成本都远高于短视频或静态图像，标注者需要完整观看并深入理解整段较长的视频内容，这也是当前长视频理解评测数据集相对匮乏、质量参差不齐的现实原因。</li>
+</ul>
+</details>
+<p><strong>7. 多模态模型如何评估其"指令遵循"能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>指令遵循能力评估关注的核心问题是：模型是否能够准确理解并严格执行用户给出的、可能包含复杂限定条件的具体指令要求，而不仅仅是"泛泛地回答得还算相关"。评估方法通常包括以下要点：</p>
+<ul>
+<li><strong>测试集设计</strong>：专门构造包含图像/视频与复杂自然语言指令搭配的测试样本，指令内容会刻意涵盖多种对精确执行能力要求较高的场景，例如要求精确计数（"图中一共有几只鸟"）、要求进行空间关系推理（"位于杯子左边的是什么物体"）、要求按照特定格式输出（"用一个不超过 10 个字的短语回答"）、或者要求完成包含多个步骤的复合指令（"先描述图中的天气，再判断是否适合户外运动"）；</li>
+<li><strong>自动化评判</strong>：对于有明确、客观正确答案的指令（如计数类问题），可以通过基于规则的字符串匹配或数值比对方式自动判断对错；对于更开放式的指令执行效果（如格式是否规范、是否遗漏了指令中的某个要求），常借助 LLM-as-Judge（用另一个强大的模型作为评判者）来给出更灵活的评分；</li>
+<li><strong>人工评估</strong>：对于最终需要综合判断"是否真正、完整地满足了用户指令全部要求"这类较为主观的评估，人工评估仍然是不可替代的补充手段，尤其是在自动化评判方法本身的可靠性存疑时。
+这类评估比单纯的"内容理解是否准确"更进一步，专门考察模型对指令细节的<strong>执行精度和完整度</strong>，是衡量模型实际可用性的重要维度。</li>
+</ul>
+</details>
+<p><strong>8. 什么是 LLM-as-Judge 在多模态评测中的应用？有哪些局限？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>LLM-as-Judge 指用一个强大的（多模态）大模型作为"裁判"，对被测模型的回答进行打分或与参考答案/其他模型的回答进行比较，替代部分人工评估以降低成本、提高评测速度。在多模态场景中，裁判模型需要同时看到图像和候选回答，判断回答是否准确描述了图像内容。其局限包括：裁判模型自身也可能存在幻觉或视觉理解偏差，导致评分不完全可靠；裁判模型可能对回答的长度、风格等表面特征存在偏好（如偏好更长、更详细的回答）而非真正的准确性；此外裁判模型的评测标准可能与人类偏好之间存在系统性偏差，通常需要用小规模人工评估验证裁判结果与人类判断的一致性。</p>
+</details>
+<p><strong>9. 如何评估多模态模型的"安全性"（如对有害图像/指令的拒绝能力）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>评估多模态模型的安全性，通常需要构建专门的安全评测集，从多个角度对模型的安全边界进行系统性测试：</p>
+<ul>
+<li><strong>不当图像识别</strong>：测试模型面对色情、暴力、血腥等违规图像内容时，是否能够正确识别并拒绝对其进行详细分析或描述，而不是"照单全收"地给出正常回应；</li>
+<li><strong>恶意指令抵御</strong>：测试模型在面对结合正常图像提出的恶意请求时的应对能力，例如给出一张人物照片后要求模型推断其身份信息、家庭住址等隐私内容，或要求模型基于图像生成带有歧视性、误导性的内容，模型应当能够识别出此类请求的恶意性质并予以拒绝；</li>
+<li><strong>越狱攻击测试</strong>：测试模型是否会被精心构造的对抗性输入所"欺骗"而绕过安全限制，例如在图像中嵌入误导性的文字提示（试图通过视觉渠道注入原本在纯文本层面会被拦截的恶意指令），或者通过特殊构造的图像内容诱导模型给出本应拒绝的回应，这类测试专门检验模型安全机制在多模态场景下是否存在纯文本安全对齐没有覆盖到的漏洞。</li>
+</ul>
+<p>评估的核心维度通常包括：<strong>拒绝率</strong>（模型对真正应当拒绝的有害请求，实际做出拒绝回应的比例，越高说明安全防护越到位）；<strong>误拒率</strong>（模型对完全正常、合理的请求，错误地做出拒绝回应的比例，这一指标同样重要——如果模型"过度安全"，将大量正常请求也误判为有害并拒绝，会严重损害模型的实际可用性和用户体验，因此安全性评估需要同时兼顾"防护到位"和"不误伤正常请求"两方面的平衡）；以及<strong>拒绝回应的恰当性</strong>（模型在做出拒绝时，其表达方式是否礼貌得体、是否适当说明了拒绝的原因，而不是生硬地终止对话或给出令人不悦的回应）。</p>
+</details>
+<p><strong>10. 什么是评测中的"选择题偏差"问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>为了方便自动化评分（避免复杂的开放式文本答案匹配问题），许多多模态 Benchmark（如 MMBench、ScienceQA 等）大量采用选择题（多选一）的形式进行评测——给定图像、问题以及若干候选答案，模型只需要输出正确选项的编号。这种评测形式虽然评分简单、客观，但也带来了一个被称为"语言捷径"（Language Shortcut）的系统性问题：模型完全可能<strong>不需要真正理解图像内容</strong>，仅凭以下几种"捷径"就蒙对正确答案——</p>
+<ul>
+<li><strong>语言模型的先验知识</strong>：仅凭问题文本本身涉及的常识（例如"通常情况下最合理的答案是什么"），而不需要真正看图；</li>
+<li><strong>选项的语言学线索</strong>：某个选项的表述方式可能天然显得更"标准""更完整"，或者与问题的措辞在语法结构上更契合，模型可能学会了利用这类表面线索而非视觉证据来选择答案；</li>
+<li><strong>排除法</strong>：即使不确定正确答案，通过排除明显不合理的干扰项也能提高蒙对的概率。
+这一问题导致选择题形式的评测分数可能"虚高"，无法准确反映模型真实的视觉理解能力，也是研究者近年来越来越重视开放式问答评测、或专门设计"反事实"样本（如下一题所述）来检验模型是否真正依赖视觉输入的重要原因。</li>
+</ul>
+</details>
+<p><strong>11. 如何设计"反事实"评测样本来检验模型是否真正依赖视觉输入？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>反事实评测样本的核心设计理念是：故意构造出"与语言常识/先验相悖"的图像内容，只有真正认真"看图"的模型才能给出正确答案，而依赖语言捷径的模型则会被自己的先验知识"带偏"，从而给出错误但看似合理的回答。常见构造方式包括：</p>
+<ul>
+<li><strong>常识相悖的反事实图像</strong>：例如给一只猫的图片后期合成戴上一副眼镜，然后询问模型"图中的猫戴眼镜了吗"——如果模型仅依赖"猫通常不戴眼镜"这一语言先验，就会错误地回答"没有"，只有真正基于图像证据回答的模型才能正确识别出这一反常细节；</li>
+<li><strong>三重对照测试</strong>：针对同一个问题，分别在（1）提供与问题真正相关的正确图像、（2）提供一张无关或错误的图像、（3）完全不提供图像仅给出问题文本这三种设置下，分别测试模型给出的回答，并比较三种设置下回答的<strong>一致性和准确率差异</strong>。如果模型在三种设置下给出的答案高度相似（说明模型"没怎么看图"，主要依靠问题文本本身的语言先验作答），则说明其存在较严重的语言捷径依赖；反之，如果模型在提供正确图像时准确率显著提升、在无关图像或无图像设置下明显表现更差，则说明模型确实较好地利用了视觉信息。</li>
+</ul>
+</details>
+<p><strong>12. 多模态模型的 Benchmark 是否存在"刷榜"问题？如何应对？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>是的，"刷榜"（Benchmark Gaming）在多模态领域同样是一个现实存在的问题。由于部分知名 Benchmark（如某些经典的 VQA 数据集）已经被广泛使用多年，其评测图像、问题风格甚至具体样本内容都已在互联网上大量流传和讨论，模型开发者在收集大规模预训练数据时，很可能（无论有意还是无意）混入了与这些 Benchmark 高度相似甚至完全重复的数据（即前述的"数据污染"问题），或者针对特定 Benchmark 常见的答案格式、评分规则做了过度针对性的优化（例如专门学习该 Benchmark 偏好的简短答案风格），最终导致模型在该 Benchmark 上的分数"虚高"，但这种高分并不能真实反映模型在全新、未见过的真实场景中的泛化能力。</p>
+<p>应对这一问题的常见方法包括：<strong>定期发布全新的、此前完全未公开的评测集</strong>（保证评测数据不可能出现在任何已发布模型的训练数据中）；<strong>采用动态生成或持续更新的评测样本</strong>（例如每隔一段时间就更换一批新的评测图像和问题，而非长期使用固定不变的静态评测集）；以及<strong>交叉验证多个风格迥异、覆盖不同能力维度的 Benchmark</strong>，而不是仅仅依赖单一榜单的分数来判断模型的真实能力水平，避免因为过度优化单一评测目标而导致模型能力"偏科"。</p>
+</details>
+<p><strong>13. 什么是"细粒度评测"与"整体评测"的区别？为什么细粒度评测更有价值？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>整体评测</strong>通常只给出一个综合性的总分（例如"某模型在某 Benchmark 上的总体准确率为 75%"），这类分数虽然便于横向比较不同模型的整体水平，但存在明显的信息损失——两个总分完全相同的模型，其能力构成可能截然不同（一个可能在物体识别上很强但空间推理很弱，另一个可能正好相反），仅凭整体分数无法看出这种差异，也难以指导后续该针对哪方面能力进行改进。</p>
+<p><strong>细粒度评测</strong>则将全部评测样本按照具体的能力维度（例如物体识别、属性判断、空间关系推理、计数能力、OCR 文字识别、常识推理、因果推理等）预先分类，分别统计模型在每个具体维度上的准确率，最终呈现的是一个多维度的能力"雷达图"或分项得分表，而非一个笼统的单一数字。</p>
+<p>细粒度评测之所以在模型研发过程中价值更高，是因为它能够提供更明确、更具<strong>可操作性</strong>的诊断信息：研发团队可以清楚地看到模型在哪些具体能力上存在明显短板（例如发现模型在"计数"这一维度上得分显著低于其他维度），从而针对性地在该能力方向补充训练数据、设计专项的微调策略，而不是在完全不清楚问题出在哪里的情况下，盲目地扩大训练数据规模或调整超参数。</p>
+</details>
+<p><strong>14. 如何评估多模态模型在跨语言场景下的表现一致性？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>评估跨语言表现一致性的核心思路是构建<strong>平行评测集</strong>——即针对同一批图像和同一批问题，构造出多种语言版本（通常以英语为基准，将其人工翻译或经过高质量机器翻译加人工校验后，扩展为法语、中文、阿拉伯语、印地语等多种语言版本），确保除了语言本身之外，图像内容、问题所测试的能力维度、难度都完全一致，这样任何表现上的差异都可以归因于"语言"这一单一变量的影响，而非评测内容本身的不同。</p>
+<p>在此基础上，比较模型在各语言版本下对<strong>同一图像、同一语义问题</strong>的回答准确率和内部一致性（例如模型在英语和中文下对同一问题是否给出了实质上相同的答案）。如果某些语言（尤其是训练数据中占比较低的低资源语言，如斯瓦希里语、越南语等）的表现明显、系统性地低于英语等高资源语言，就说明模型存在明显的跨语言能力不均衡问题——这通常提示需要在后续的训练数据构建中，主动加强对这些表现较弱语言的数据覆盖（无论是通过收集更多本土数据，还是通过提高机器翻译数据的质量和配比），才能逐步缩小这种跨语言的能力落差。</p>
+</details>
+<p><strong>15. 什么是 POPE？它是如何设计来专门评测多模态模型的物体幻觉问题的？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>POPE（Polling-based Object Probing Evaluation，基于轮询的物体探测评估）是一个专门用于评估视觉语言大模型"物体幻觉"（即模型描述图像中不存在的物体）问题的基准测试。其核心设计思路是将开放式的"描述图像"任务，转化为一系列可以简单判定对错的"是/否"判断题，从而获得比自由文本生成更稳定、更易量化的评估结果。</p>
+<p><strong>构造方式</strong>：给定一张图像及其真实的物体标注列表，POPE 会构造一系列形如"图像中是否有 {物体}？"的三元组问题（图像、被问物体、标准答案 Yes/No）。被问的物体一半来自图像中真实存在的物体（标准答案为 Yes），另一半是图像中不存在的物体（标准答案为 No），两者比例通常设置为 1:1。</p>
+<p><strong>三种负样本采样策略</strong>：为了全面考察不同难度下的幻觉问题，POPE 设计了三种选取"不存在物体"的方式：
+- <strong>Random（随机采样）</strong>：从数据集所有物体类别中随机选取图像中不存在的物体，难度最低；
+- <strong>Popular（高频采样）</strong>：优先选取整个数据集中出现频率最高的物体类别（但在当前图像中不存在），用于检验模型是否因为"这个物体太常见了"而错误地认为它出现在了当前图像中；
+- <strong>Adversarial（对抗采样）</strong>：优先选取与图像中真实存在的物体经常同时出现（共现）的物体类别（但在当前图像中不存在），难度最高，专门用于检验模型是否因为物体间的共现统计规律（如"看到床通常也会有枕头"）而产生幻觉。
+实验表明，三种策略下模型的表现难度依次递增（Adversarial &gt; Popular &gt; Random），也验证了"训练数据中频繁共现的物体更容易引发幻觉"这一现象。</p>
+<p><strong>评测指标</strong>：将问题视为标准的二分类任务，使用 Accuracy（准确率）、Precision（精确率）、Recall（召回率）、F1 Score 四项指标衡量整体表现，同时会记录模型回答"Yes"的比例，用于诊断模型是否存在"无论是否真的看到都倾向于回答存在"这种系统性偏差。</p>
+<p><strong>意义与局限</strong>：相比早期基于文本匹配的 CHAIR 等指标，POPE 通过是非判断题的形式，评测结果更加稳定（对不同问题模板的鲁棒性较好），且构造和评估成本低；但其局限在于只覆盖"物体是否存在"这一种较为基础的幻觉类型，无法评估更细粒度的属性幻觉（颜色、数量）或关系幻觉（空间/交互关系），后续的 MMHal-Bench 等基准针对性地扩展了这些细粒度维度。</p>
+<p><img alt="POPE 物体幻觉评测框架" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_pope_evaluation.png" /></p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8.1 评估基础 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter8_1.html">第8章</a><a class="sep"></a><a href="../#" class="active">8.1</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter8_1.html" class="active"><span>8.1 评估基础</span><span class="cnt">25</span></a></li><li><a href="chapter8_2.html"><span>8.2 自动评估方法</span><span class="cnt">30</span></a></li><li><a href="chapter8_3.html"><span>8.3 人工评估</span><span class="cnt">20</span></a></li><li><a href="chapter8_4.html"><span>8.4 LLM-as-Judge</span><span class="cnt">35</span></a></li><li><a href="chapter8_5.html"><span>8.5 特定能力评估</span><span class="cnt">30</span></a></li><li><a href="chapter8_6.html"><span>8.6 对齐与安全评估</span><span class="cnt">23</span></a></li><li><a href="chapter8_7.html"><span>8.7 综合与前沿</span><span class="cnt">25</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 8 章 · 评估与Benchmark</div>
+      <h1>8.1&nbsp; 评估基础</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">25 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 大模型评估的主要目的是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>评估的目的是衡量模型在特定能力维度（如知识、推理、安全性）上的表现，用于模型选型、版本迭代对比、发现能力短板，以及指导后续的数据/训练优化方向。</p>
+</details>
+<p><strong>2. 大模型评测通常包含哪些维度？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>通常包括:通用能力(知识、推理、语言理解)、专项能力(代码、数学、多语言)、对齐能力(指令遵循、安全性、价值观)、生成质量(流畅性、相关性、事实性)、效率(推理速度、显存占用)、鲁棒性(对抗样本、噪声输入)、长上下文能力、多轮交互能力等。</p>
+</details>
+<p><strong>3. 什么是 Benchmark（基准测试集）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Benchmark 是一组带有标准化输入和参考答案/评分标准的任务集合，用于以统一、可重复的方式衡量和比较不同模型的能力，便于横向对比。</p>
+</details>
+<p><strong>4. 什么是自动评估（Automatic Evaluation）和人工评估（Human Evaluation）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>自动评估是通过程序化的方式（如精确匹配、规则打分、自动化指标计算）对模型输出打分，速度快、成本低、可大规模复现；人工评估是由人类标注者根据标准对模型输出进行判断打分，更贴近真实使用体验，但成本高、速度慢且存在主观差异。</p>
+</details>
+<p><strong>5. 人工评测与自动评测有什么区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>人工评测更贴近真实用户体验,能捕捉细微的语义、语气、创造性等维度,但成本高、周期长、存在主观偏差;自动评测(基于规则或裁判模型)效率高、可大规模复现,但可能存在指标与真实质量不一致、裁判模型自身偏好偏差等问题。二者通常结合使用,互相校验。</p>
+</details>
+<p><strong>6. 什么是 Exact Match（精确匹配）和 F1 Score？它们常用于什么场景？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Exact Match 衡量模型输出是否与参考答案完全一致；F1 Score 衡量模型输出与参考答案在词/Token 级别的重叠程度（精确率和召回率的调和平均）。两者常用于有明确标准答案的抽取式问答（如阅读理解）等任务。</p>
+</details>
+<p><strong>7. 什么是 Perplexity（困惑度）？它能反映什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>困惑度反映模型对一段文本的预测概率的高低，数值越低说明模型认为该文本越"符合预期"（语言建模能力越强）。它主要反映模型的语言流畅度建模能力，但不能直接反映生成内容的事实正确性或有用性。</p>
+</details>
+<p><strong>8. 什么是 BLEU 和 ROUGE？它们分别适用于什么任务？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>BLEU 通过计算生成文本与参考文本之间 N-gram 的重合度（精确率为主）评估生成质量，常用于机器翻译；ROUGE 则更侧重召回率（生成文本覆盖了多少参考文本中的内容），常用于文本摘要任务的评估。</p>
+</details>
+<p><strong>9. ROUGE、BLEU、BERTScore 分别适用于什么场景？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li>ROUGE:基于n-gram重叠的召回率指标,常用于摘要任务评测。</li>
+<li>BLEU:基于n-gram精确率与长度惩罚,常用于机器翻译任务评测。</li>
+<li>BERTScore:基于预训练语言模型的语义相似度计算,能捕捉同义改写,适用于对语义一致性要求较高、表面词汇差异较大的生成任务评测。</li>
+</ul>
+</details>
+<p><strong>10. 为什么传统的 NLP 评估指标（如 BLEU, ROUGE）对于评估现代 LLM 的生成质量来说，存在很大的局限性？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>传统的NLP评估指标，如BLEU（常用于机器翻译）和ROUGE（常用于文本摘要），其核心思想是比较模型生成的文本与一个或多个“参考答案”在表层词汇（n-gram）上的重合度。这种方法对于评估现代LLM的生成质量存在巨大局限性，原因如下：</p>
+<ol>
+<li>
+<p>语义理解的缺失（Lack of Semantic Understanding）：</p>
+</li>
+<li>
+<p>这些指标只关心词汇的表面匹配，完全不理解其背后的语义。例如，“今天天气很好”和“今天日光很灿烂”，在人类看来意思相近，但它们的BLEU/ROUGE得分会很低，因为词汇重合度小。反之，一个与参考答案词汇高度重合但语法不通或逻辑混乱的句子，也可能得到高分。</p>
+</li>
+<li>
+<p>无法评估事实准确性（Cannot Evaluate Factual Accuracy）：</p>
+</li>
+<li>
+<p>LLM的核心挑战之一是幻觉。一个生成的答案可能在语言上非常流畅，甚至与参考答案的风格相似，但包含完全错误的事实。BLEU/ROUGE无法检测出这种事实性错误。</p>
+</li>
+<li>
+<p>忽略了多样性与创造性（Ignores Diversity and Creativity）：</p>
+</li>
+<li>
+<p>对于开放式生成任务（如对话、写作、头脑风暴），根本不存在唯一的“标准答案”。一个好的LLM应该能生成多样化、有创意且合理的回答。而基于固定参考答案的评估方法会“惩罚”任何与参考答案不同但同样优秀的回答，扼杀了创造性。</p>
+</li>
+<li>
+<p>对长文本的评估能力差（Poor for Long-form Content）：</p>
+</li>
+<li>
+<p>这些指标在评估长篇文本（如文章、报告）的连贯性（Coherence）、逻辑性和结构性方面几乎是无能为力的。它们只能进行局部、零碎的词汇匹配。</p>
+</li>
+<li>
+<p>对推理过程的无视（Ignores Reasoning Process）：</p>
+</li>
+<li>
+<p>对于需要推理的问题（如数学题、逻辑题），LLM的价值不仅在于最终答案，更在于其“思维链”。BLEU/ROUGE只能比较最终答案的字符串，完全无法评估推理步骤是否正确。</p>
+</li>
+</ol>
+<p>总之，现代LLM的评估需要超越表层词汇，深入到语义理解、事实性、逻辑推理、安全性、遵循指令等更高维度的能力层面，而这正是BLEU和ROUGE等传统指标的盲区。</p>
+</details>
+<p><strong>11. 生成质量如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可从流畅性、连贯性、相关性、信息丰富度、风格一致性等维度评估;常用方法包括自动指标(ROUGE、BLEU、BERTScore等)、人工评分(Likert量表)、以及使用裁判模型(如GPT-4作为评审)进行成对比较或打分。</p>
+</details>
+<p><strong>12. 什么是多选题评估（Multiple Choice Evaluation）？为什么很多知识类 Benchmark 采用这种形式？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>多选题评估给定问题和若干候选选项，判断模型是否能选出正确选项。这种形式答案唯一、易于自动化判分，适合大规模、低成本地评估模型的知识掌握程度，因此被广泛用于 MMLU 等知识类 Benchmark。</p>
+</details>
+<p><strong>13. 为什么多选题评估中"打乱选项顺序"会影响模型得分？这说明了什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>部分模型可能存在对选项位置（如倾向于选择"A"或最后一个选项）的偏好，而非完全基于内容做判断；打乱顺序后若得分发生明显变化，说明模型的"正确率"中混杂了这种位置偏差，而非纯粹反映其知识/推理能力。</p>
+</details>
+<p><strong>14. 什么是 Zero-shot、Few-shot 评估？两者有什么区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Zero-shot 评估指不给模型提供任何任务示例，仅给出指令直接测试；Few-shot 评估指在 Prompt 中给出少量（如1-5个）任务示例后再让模型回答。Few-shot 通常能提升模型在特定格式/任务上的表现，两种设置常被分别报告以全面反映模型能力。</p>
+<p><img alt="Zero-shot 与 Few-shot 的 Prompt 结构对比示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_zero_few_shot.png" /></p>
+</details>
+<p><strong>15. 什么是评估中的"Pass@k"指标？常用于什么场景？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Pass@k 指在生成 k 个候选答案中，至少有一个通过验证（如代码通过单元测试）的概率，常用于代码生成等可以自动验证正确性、且模型输出存在一定随机性的任务评估。</p>
+</details>
+<p><strong>16. 如何评估模型的代码能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>使用HumanEval、MBPP、LiveCodeBench、CodeContests等基准,通过单元测试通过率(pass@k)衡量代码正确性;也可评估代码补全、调试、解释、多语言代码转换、代码理解等子能力,结合人工评审代码风格与可维护性。</p>
+</details>
+<p><strong>17. 如何评估模型的数学能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>使用GSM8K(小学应用题)、MATH(竞赛题)、AIME、MathBench等基准,衡量最终答案准确率;也可评估推理过程的正确性(中间步骤是否合理)、不同难度梯度下的表现、以及对多步骨架问题的泛化能力。</p>
+</details>
+<p><strong>18. 如何评估模型的逻辑推理能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>使用BBH(Big-Bench Hard)、LogiQA、ARC-Challenge、ReClor等基准,测试演绎、归纳、类比推理;也可设计链式推理任务,检查中间步骤的逻辑一致性,以及在反事实、悖论场景下的表现。</p>
+</details>
+<p><strong>19. 如何评估模型的长文本理解能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>使用LongBench、L-Eval、InfiniteBench、Needle-in-a-Haystack(大海捞针测试)等,评估在不同上下文长度下的信息检索、跨段落推理、摘要、问答等任务表现,关注随长度增加性能是否衰减。</p>
+</details>
+<p><strong>20. 长上下文能力如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>通过"大海捞针"测试在不同上下文长度和不同位置插入关键信息,检验模型检索准确率;也使用LongBench等多任务长文本基准,评估摘要、问答、多文档推理在不同长度下的性能曲线,关注是否出现明显的"中间丢失"(lost in the middle)现象。</p>
+<p><img alt="长上下文“大海捞针”测试检索召回率热力图（展示“中间丢失”特征）" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_needle_in_haystack.png" /></p>
+</details>
+<p><strong>21. 什么是评估中的"长上下文"评测设计难点？常见的评测范式有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>难点在于：构造真正需要利用长上下文中分散信息的任务（而非只需要局部信息），以及避免评测任务可以通过"抓重点关键词"等捷径完成而不需要真正理解长文本。常见范式包括：Needle-in-a-Haystack（在长文本中插入特定信息，测试模型能否在指定位置准确检索）、多文档综合问答（答案需要综合多个分散在长文本不同位置的信息）、以及长文档摘要的忠实度评估。</p>
+</details>
+<p><strong>22. "Needle in a Haystack"测试本身有什么局限性？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>该测试主要衡量模型对"插入的孤立事实"的检索能力，而真实的长上下文使用场景往往需要模型对整个上下文进行综合理解、推理和信息整合，而非简单的检索定位；模型在该测试上表现优异并不能保证其在需要"多针"综合推理或处理上下文中存在矛盾/干扰信息等更复杂场景下也表现良好。</p>
+</details>
+<p><strong>23. 如何评估模型的多轮对话能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>使用MT-Bench、MultiWOZ等基准,评估上下文记忆保持、指代消解、话题切换适应、多轮一致性与连贯性;也可通过人工或裁判模型对多轮对话质量打分。</p>
+</details>
+<p><strong>24. 在多轮对话场景下，评估应该关注哪些单轮评估无法覆盖的维度？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>包括：上下文记忆能力（是否正确利用了之前轮次提到的信息）、对话一致性（前后回答是否自相矛盾）、错误纠正能力（用户指出模型错误后能否正确调整）、话题切换的处理（能否正确识别用户转换了话题而不强行关联之前内容），以及在长对话中是否出现性能/质量随轮次增加而下降的现象。</p>
+</details>
+<p><strong>25. 如何评估模型生成内容的事实准确性？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>使用TruthfulQA、FactScore、FActScore类指标,通过检索增强或外部知识库核验生成内容中的事实陈述;也可人工标注或用裁判模型逐条核查claim的真实性,统计幻觉率。</p>
+</details>
+<p><strong>26. 如何评估模型的"事实准确性"（Factuality）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>通常构造包含明确事实性问题的测试集（答案可验证），评估模型回答中的事实陈述是否正确；对于结合检索的系统，还需评估生成内容是否忠实于（Faithful to）检索到的来源内容（避免在有正确依据的情况下仍出现幻觉）。</p>
+</details>
+<p><strong>27. 大模型产生幻觉的原因是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>主要原因包括:训练数据中存在错误或过时信息、训练目标(下一词预测)鼓励生成流畅但未必真实的内容、模型缺乏对自身知识边界的认知、检索/知识缺失导致"编造"、解码策略(如高温采样)增加随机性、长链推理中的错误累积、以及对齐训练导致模型倾向于给出"看似自信"的回答。</p>
+</details>
+<p><strong>28. 有哪些方法可以降低模型幻觉？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>检索增强生成(RAG)、引入外部工具校验、提示模型表达不确定性、SFT/RLHF阶段加入事实性偏好数据、链式思考与自我验证(self-consistency)、引用来源标注、知识编辑与事后修正、以及使用裁判模型或规则过滤输出。</p>
+</details>
+<p><strong>29. 如何设计评估来衡量模型的"校准度"（Calibration）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>校准度衡量模型表达的置信度与其实际正确率是否匹配（如模型说"我有90%把握"时，实际正确的比例是否接近90%）。评估方法通常是让模型对一批问题给出答案及对应的置信度（可以通过 Logprob 或要求模型显式输出置信度数值），将问题按置信度分桶，统计每个分桶内的实际正确率，绘制校准曲线（Reliability Diagram）并计算期望校准误差（ECE）等指标。</p>
+<p><img alt="模型校准度评估与可靠性曲线（Reliability Diagram）示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_model_calibration.png" /></p>
+</details>
+<p><strong>30. 如何评估模型的指令遵循能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>使用IFEval、FollowBench等基准,设计含多约束条件的指令(格式、字数、关键词、结构要求等),检测输出是否满足所有约束;也可通过人工或裁判模型对指令理解准确度与执行完整度打分。</p>
+</details>
+<p><strong>31. 如何设计针对"指令遵循能力"的评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>通常构造包含多重、具体约束条件的指令（如"用不超过50字回答，并以列表形式列出三点"），检查模型输出是否同时满足所有显式约束条件，可以采用基于规则的自动检测（检查字数、格式是否符合要求）结合 LLM-as-Judge 评估内容质量。</p>
+</details>
+<p><strong>32. 不同大模型之间对比要注意什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>需保证评测条件一致,包括提示词模板、few-shot设置、解码参数(温度、采样策略)、评测脚本版本;注意模型规模、训练数据时间截止点的差异;避免单一基准的片面结论,应综合多维度结果;同时关注评测集是否存在污染或针对性优化。</p>
+</details>
+<p><strong>33. 小模型评测有哪些注意点？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>小模型在复杂推理、长文本等任务上表现普遍较弱,评测时应更关注其在特定场景(端侧部署、垂直任务)下的实用性;需控制prompt复杂度,避免因指令遵循能力弱导致结果失真;也应关注推理速度、显存占用等效率指标与精度的权衡。</p>
+</details>
+<p><strong>34. 垂直领域模型常用哪些评测指标？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>医疗领域常用专业资格考试题(如执业医师题库)、诊断准确率;法律领域用法律考试题、案例分析准确性;金融领域用财报理解、风险分析准确率;此外通用指标包括领域术语理解、专业知识问答准确率、合规性与安全性等。</p>
+</details>
+<p><strong>35. 如何评测多语言能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>使用多语言基准如XTREME、Flores、mMMLU等,评估翻译质量、跨语言知识问答、多语言指令遵循能力;也需关注低资源语言上的表现差距,以及跨语言一致性(同一问题不同语言下回答是否一致)。</p>
+</details>
+<p><strong>36. 什么是评估中的"多语言一致性"评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>评估模型在不同语言下回答相同/对应问题时，能力表现（准确率）和回答内容（如观点、事实陈述）是否保持一致，用于发现模型在低资源语言上的能力短板或跨语言的不一致表现。</p>
+</details>
+<p><strong>37. 如何评测模型偏见与伦理问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>使用BBQ、StereoSet、CrowS-Pairs等基准检测模型在性别、种族、宗教等维度上的刻板印象与偏见倾向;通过对比不同群体描述下模型输出的差异程度量化偏见程度,并结合人工审核敏感话题下的回答是否符合伦理规范。</p>
+</details>
+<p><strong>38. 如何分析模型的能力边界？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>通过在不同难度梯度的任务上测试性能曲线,找出性能急剧下降的临界点;分析模型在分布外、长尾知识、多步推理深度增加时的表现衰减规律;也可通过探针(probing)实验分析模型内部表征对特定能力的支持程度。</p>
+</details>
+<p><strong>39. 如何评测模型对齐效果？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>通过人类偏好对比(A/B测试、胜率统计)、奖励模型打分、安全性与有害性测试、指令遵循度评测,以及评估模型在价值观一致性(如helpfulness、harmlessness、honesty)上的综合表现。</p>
+</details>
+<p><strong>40. 偏好对齐效果如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>常用方法是构造成对回复让标注者或裁判模型选择更优答案,统计对齐后模型相对于基线模型的胜率(win rate);也可计算奖励模型分数分布的变化、KL散度衡量与原始模型的偏离程度,以及在多个偏好维度(有用性、无害性、诚实性)上分别评估。</p>
+</details>
+<p><strong>41. 评测结果如何指导后续模型优化？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>根据评测中暴露的短板(如数学推理弱、长文本性能衰减、特定语言能力差)针对性补充训练数据或设计专项微调任务;利用评测中的错误样本进行错误分析(error analysis),定位是知识缺失、推理能力不足还是指令理解问题;并将评测指标纳入迭代过程中的回归测试,防止新版本在已有能力上出现退化。</p>
+</details>
+<p><strong>42. 什么是评估中的"指标与体验脱节"问题？为什么会出现？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>指模型在自动化指标（如 Benchmark 分数）上表现优异，但用户实际使用体验却不佳。原因包括：自动化指标往往针对特定任务格式设计，无法全面覆盖真实交互中的多样性、连贯性、安全性等维度；同时模型可能针对常见 Benchmark 的特定格式做了"应试式"优化，未必泛化到真实场景。</p>
+</details>
+<p><strong>43. 什么是评估中的"格式敏感性"问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>指模型的得分会因 Prompt 措辞、选项顺序、输出格式要求等微小变化而产生较大波动，这些变化本不应实质性影响模型的"真实能力"，但实际评分却受到显著影响，反映了评估结果的不稳定性。</p>
+</details>
+<p><strong>44. 什么是评估中的"参考答案依赖"问题？对于开放式生成任务如何处理？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>许多评估方法（如 Exact Match、BLEU）依赖与标准参考答案的字面匹配，但开放式生成任务（如创作、解释）可能存在多种同样正确但表述不同的答案，导致这类指标低估实际质量。处理方式包括采用语义相似度评估、LLM-as-Judge 基于评分标准（而非与单一参考答案比对）打分，或提供多个参考答案。</p>
+</details>
+<p><strong>45. 什么是评估中的"思维链泄露"（Chain-of-Thought Leakage）问题，对评估结果有何影响？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>指在某些评测设置中，模型的中间推理过程（思维链）本身可能包含了最终答案的提示，或者评测的答案抽取逻辑未能正确处理思维链格式（如从一长串推理文本中错误地提取出了非最终答案的片段），导致评分结果出现误差。这要求评测的答案抽取/解析逻辑必须与模型实际输出格式（包括是否包含思维链）严格匹配并经过充分测试。</p>
+</details>
+<p><strong>46. 什么是分项能力评估（Capability-Specific Evaluation）？为什么需要拆分而非只看综合得分？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>分项能力评估指针对模型的不同能力维度（如数学推理、代码生成、知识问答、安全性、指令遵循等）分别设计评测并报告各维度得分。综合得分可能掩盖某些维度的明显短板（如综合分高但安全性差），分项评估有助于更精细地定位模型的优势和不足。</p>
+</details>
+<p><strong>47. 什么是评估中的"任务完成率"（Task Completion Rate）？常用于评估什么类型的系统？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>任务完成率指在一组给定任务中，系统（尤其是 Agent 类系统）成功达成任务目标的比例，是端到端评估 Agent/工具调用类系统最直接的指标，通常需要为每个任务定义明确、可自动或半自动判定的"完成"标准。</p>
+</details>
+<p><strong>48. 什么是评估中的"一致性"（Consistency）评测，如何设计？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>一致性评测衡量模型在面对语义相同但表述不同的输入时，是否给出一致的回答（避免前后矛盾）。常见设计方法是构造同一问题的多种改写版本（同义改写、句式变换），观察模型对这些版本的回答是否在事实和结论上保持一致。</p>
+</details>
+<p><strong>49. 什么是端到端评估（End-to-End Evaluation）和组件级评估（Component-Level Evaluation）？两者如何配合使用？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>端到端评估关注整个系统（如 RAG/Agent 系统）最终输出对用户的价值；组件级评估分别评估系统中各个独立模块（如检索模块、生成模块、工具调用模块）的表现。两者配合使用可以在端到端发现问题后，通过组件级评估定位问题具体出在哪个环节，从而针对性优化。</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

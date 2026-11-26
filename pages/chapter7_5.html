@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.5 上下文压缩与重排 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter7_1.html">第7章</a><a class="sep"></a><a href="../#" class="active">7.5</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter7_1.html"><span>7.1 RAG基础</span><span class="cnt">15</span></a></li><li><a href="chapter7_2.html"><span>7.2 文档处理与分块</span><span class="cnt">18</span></a></li><li><a href="chapter7_3.html"><span>7.3 嵌入与向量数据库</span><span class="cnt">20</span></a></li><li><a href="chapter7_4.html"><span>7.4 检索策略</span><span class="cnt">22</span></a></li><li><a href="chapter7_5.html" class="active"><span>7.5 上下文压缩与重排</span><span class="cnt">15</span></a></li><li><a href="chapter7_6.html"><span>7.6 高级RAG架构</span><span class="cnt">25</span></a></li><li><a href="chapter7_7.html"><span>7.7 RAG评估</span><span class="cnt">18</span></a></li><li><a href="chapter7_8.html"><span>7.8 RAG与微调的权衡</span><span class="cnt">12</span></a></li><li><a href="chapter7_9.html"><span>7.9 生产部署</span><span class="cnt">15</span></a></li><li><a href="chapter7_10.html"><span>7.10 Graph RAG</span><span class="cnt">12</span></a></li><li><a href="chapter7_11.html"><span>7.11 综合设计</span><span class="cnt">11</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 7 章 · RAG（检索增强生成）</div>
+      <h1>7.5&nbsp; 上下文压缩与重排</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">15 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. RAG 中常用哪些检索技术？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>RAG 的检索技术经历了从稀疏到稠密、从单一到混合的演进，现代生产系统通常组合多种技术：</p>
+<p><strong>一、稀疏检索（Sparse Retrieval）</strong>
+- <strong>BM25</strong>：基于词频（TF）和逆文档频率（IDF）的经典算法，对精确关键词匹配效果极佳，速度快，无需训练，是 Elasticsearch 的默认排序算法；
+- <strong>TF-IDF</strong>：BM25 的前身，同样基于词频统计，但对文档长度归一化处理不如 BM25 完善，现代系统已基本被 BM25 替代；
+- <strong>SPLADE</strong>：通过神经网络学习稀疏 Embedding，结合了稀疏检索的效率和神经检索的语义理解能力。</p>
+<p><strong>二、稠密检索（Dense Retrieval）</strong>
+- <strong>双编码器（Bi-Encoder）</strong>：query 和文档分别独立编码为稠密向量，通过余弦相似度或内积计算相关性，支持离线预计算文档向量，检索速度快；代表模型：DPR、BGE、E5；
+- <strong>Late Interaction（ColBERT）</strong>：保留 token 级向量交互，精度高于单向量 Bi-Encoder，但存储成本更高；
+- <strong>ANN 加速</strong>：使用 FAISS（IVF-PQ、HNSW）、ScaNN 等近似最近邻算法加速稠密向量检索，将百万级向量的搜索降低到毫秒级。</p>
+<p><strong>三、混合检索（Hybrid Retrieval）</strong>
+- 同时使用 BM25 和稠密检索，用 RRF（Reciprocal Rank Fusion）融合两路结果；
+- 综合了稀疏检索的关键词精确匹配和稠密检索的语义理解，是当前效果最稳定的检索方案。</p>
+<p><strong>四、精排模型（Reranker）</strong>
+- <strong>Cross-Encoder</strong>：将 query 和候选文档拼接后联合编码，精度高但无法离线预计算，用于召回后的精排阶段（top-50 → top-5）；
+- <strong>代表模型</strong>：BGE-Reranker、ms-marco-MiniLM、Cohere Rerank API。</p>
+<p><strong>五、图检索（Graph-based Retrieval）</strong>
+- 基于知识图谱的实体关系遍历，适合需要多跳推理和实体关联查询的场景，如 GraphRAG。</p>
+</details>
+<p><strong>2. 检索模型在 RAG 系统中为何重要？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>检索模型是 RAG 系统的关键瓶颈——生成模型只能基于被检索到的内容生成答案，检索不到的信息永远无法出现在答案中。检索模型的重要性体现在以下几个维度：</p>
+<ol>
+<li><strong>决定系统效果上限</strong>：RAG 的核心假设是"正确答案在知识库中存在且可被检索到"，检索模型的质量决定了这一假设能在多大程度上成立。检索召回率每提升 10%，端到端答案质量通常提升 5--8%。</li>
+<li><strong>信息准入的守门者</strong>：检索模型决定哪些信息被允许进入 LLM 的上下文窗口，它既是信息的"引路人"（召回相关内容），也是噪声的"过滤器"（排除无关内容），这一双重角色对最终答案质量至关重要。</li>
+<li><strong>知识更新的桥梁</strong>：RAG 比微调更具实用价值的核心原因，是知识更新只需更新知识库，而检索模型负责将更新后的知识准确地"找出来"供 LLM 使用。检索模型的稳定性保证了知识更新的可靠传导。</li>
+<li><strong>语义理解的核心</strong>：好的检索模型能理解"苹果手机"和"iPhone"语义相同、能跨语言检索（中文 query 检索英文文档）、能理解专业术语，这些能力远超简单的关键词匹配，是 RAG 系统区别于传统搜索的关键。</li>
+<li><strong>系统可扩展性的基石</strong>：随着知识库规模增长（从万级到亿级文档），检索模型的效率（ANN 算法、索引结构）直接决定系统是否能在可接受的延迟内完成检索，影响整个 RAG 系统的可扩展性。</li>
+</ol>
+<p>简言之：<strong>检索模型找到什么，LLM 就只能基于什么生成</strong>，没有高质量的检索，再强大的 LLM 也无法给出正确答案。</p>
+</details>
+<p><strong>3. 什么是混合检索（Hybrid Search）？向量检索和关键词检索如何融合？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><img alt="混合检索与重排序架构" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_hybrid_search_rerank.png" /></p>
+<p>混合检索：同时使用向量检索（捕捉语义相似）和关键词检索（BM25，捕捉精确词汇匹配），将两路结果融合，取长补短。融合方法：
+1. <strong>RRF（Reciprocal Rank Fusion）</strong>：将两路检索结果按排名倒数加权求和，重新排序，简单有效，无需调参；
+2. <strong>加权融合</strong>：向量得分×α + BM25 得分×(1-α)，α 为超参数；
+3. <strong>级联</strong>：先用一路检索粗过滤，再用另一路精排。
+使用场景：文档包含专业术语、产品编号等需要精确匹配的内容；用户查询包含精确关键词（"iPhone 15 Pro"）时，BM25 比向量检索更准确。混合检索通常比单一方法提升 5–15% 检索质量。</p>
+</details>
+<p><strong>4. 为什么 Hybrid Search（混合检索）越来越受欢迎？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>它结合了语义检索（处理同义/近义表达）和关键词检索（处理精确匹配，如专有名词、编号）的优势，弥补了单一检索方式的短板，在多数场景下综合效果更稳定。具体原因如下：</p>
+<ol>
+<li><strong>两种检索方式互补</strong>：<ul>
+<li>向量检索（Dense Retrieval）：善于处理同义词、近义表达、语义相近的问题，但对精确关键词、特殊编号、专业术语的匹配能力弱；</li>
+<li>BM25（Sparse Retrieval）：对精确关键词匹配极为敏感，但无法理解语义，"汽车"和"车辆"视为完全不同的词；</li>
+<li>混合检索取两者之长，规避各自短板。</li>
+</ul>
+</li>
+<li><strong>企业知识库的现实需求</strong>：企业文档往往混合了大量专业术语、产品型号、内部编码等精确词汇（适合 BM25），同时也需要语义理解（适合向量检索）。单一向量检索在这类混合场景下表现不稳定。</li>
+<li><strong>实证效果提升显著</strong>：大量研究和工程实践表明，混合检索相比单一向量检索，在通用基准上平均提升 5--15% 的检索质量，且几乎在任何场景下都不会比单一方法差。</li>
+<li><strong>RRF 融合简单有效</strong>：Reciprocal Rank Fusion（RRF）算法可以无参数地融合两路检索结果，工程实现简单，无需额外训练和调参，使得混合检索的落地成本很低。</li>
+<li><strong>向量数据库原生支持</strong>：Weaviate、Qdrant、Elasticsearch 等主流向量数据库都已原生支持混合检索，进一步降低了使用门槛。</li>
+<li><strong>LLM 时代专有名词激增</strong>：随着 RAG 应用于越来越多的垂直领域，包含模型名称（如"GPT-4o"）、版本号（"v2.1.3"）、药品名称等精确关键词的 query 越来越普遍，BM25 的价值被重新重视。</li>
+</ol>
+</details>
+<p><strong>5. 什么是 BM25？它与向量检索相比有什么优势和劣势？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>BM25</strong>（Best Match 25）：经典关键词检索算法，基于词频（TF）和逆文档频率（IDF）计算相关性，并对长文档做归一化，是 Elasticsearch 的默认排序算法。</p>
+<p><strong>优势</strong>：
+1. 对精确词汇匹配效果极好（产品编号、人名、专有名词）；
+2. 速度快，无需 GPU，资源消耗低；
+3. 无需训练，开箱即用；
+4. 对罕见词汇（低频术语）检索敏感度高。</p>
+<p><strong>劣势</strong>：
+1. 无法处理同义词（"汽车"和"车"视为不同词）；
+2. 无语义理解，措辞不同的相似问题可能匹配不到；
+3. 多语言支持差（需要分词器适配）。
+向量检索优势正好弥补 BM25 的劣势，两者互补。</p>
+</details>
+<p><strong>6. 什么是 Reranking（精排）？常用的 Reranking 模型有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Reranking 是对向量检索初始召回的 top-k 结果进行第二轮精确排序，使最相关的文档排在前面。工作原理：使用 Cross-Encoder（交叉编码器）将 query 和每个候选文档拼接后一起输入模型，得到精确的相关性分数。常用模型：
+1. <strong>开源</strong>：BGE-Reranker（中英双语，bge-reranker-large 效果最好）、ms-marco-MiniLM（英文，速度快）；
+2. <strong>商业 API</strong>：Cohere Rerank（无需本地部署，API 调用简单）；
+3. <strong>ColBERT</strong>：延迟交互模型，介于双塔和交叉编码器之间，精度和速度均衡。
+典型流程：向量检索召回 top-50 → Reranker 精排 → 取 top-5 传给 LLM。</p>
+</details>
+<p><strong>7. Rerank 步骤是否是 RAG 流程中必须的？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>不是绝对必须，但在召回结果质量参差不齐、Top K 较大的场景下，Rerank 能显著提升最终送入模型的上下文质量，通常被认为是高质量 RAG 系统的标配。详细分析：</p>
+<p><strong>不需要 Rerank 的场景</strong>：
+- 知识库规模小（$<$1 万 chunk），向量检索精度本身已经很高；
+- k 值很小（top-3），召回结果质量足够好；
+- 对延迟极度敏感，Reranker 的 50--200ms 延迟无法接受；
+- 快速原型阶段，尚不需要精细优化。</p>
+<p><strong>强烈建议使用 Rerank 的场景</strong>：
+- 知识库规模大（$>$10 万 chunk），向量检索召回的 top-k 中相关性参差不齐；
+- 用户查询多样化，包含专业术语和口语化表达混合；
+- 文档内容高度相关但细节差异大，需要精确排序；
+- 对答案质量要求高的生产系统（如法律、医疗、金融场景）；
+- 使用混合检索（向量 + BM25），两路结果分数量纲不一致，需要 Reranker 统一精排。</p>
+<p><strong>Rerank 的收益</strong>：实践数据表明，在大规模知识库场景下，加入 BGE-Reranker 后，端到端答案质量（Faithfulness + Relevancy）平均提升 10%--20%，是 RAG 优化中 ROI 最高的单项改进之一。</p>
+<p><strong>轻量化方案</strong>：如果完整 Reranker 延迟太高，可以使用 MiniLM-based 轻量 Reranker（延迟约 20ms），在速度和质量之间取得平衡。</p>
+</details>
+<p><strong>8. Cross-Encoder 和 Bi-Encoder 在检索中各自扮演什么角色？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>Bi-Encoder（双塔编码器）</strong>：query 和文档分别编码为独立向量，相似度用向量点积/余弦计算，速度极快，支持预计算文档向量，适合大规模召回阶段。缺点：query 和文档独立编码，无法捕捉细粒度的词级交互，精度有上限。</p>
+<p><strong>Cross-Encoder（交叉编码器）</strong>：将 query 和文档拼接后一起编码，模型可以在内部做全量 attention，捕捉细粒度交互，精度高。缺点：无法预计算，每次都要对每个候选对重新推理，速度慢，不适合大规模召回。</p>
+<p><strong>协作关系</strong>：Bi-Encoder 负责快速召回（top-100），Cross-Encoder 负责精确精排（top-5），两阶段组合兼顾效率和精度。</p>
+</details>
+<p><strong>9. 什么是 Maximal Marginal Relevance（MMR）？它解决了什么问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>MMR（Carbonell &amp; Goldstein 1998）：一种同时考虑相关性和多样性的检索排序算法。计算公式：<code>MMR = argmax[λ·Sim(doc, query) - (1-λ)·max Sim(doc, selected)]</code>，每次选择的文档既要与 query 相关，又要与已选文档尽量不同。解决的问题：普通向量检索返回的 top-k 文档往往高度相似（来自同一段落的相邻 chunk），提供了冗余信息，而真正相关但措辞不同的文档排名靠后。MMR 确保选入的 chunk 覆盖不同方面，提供更完整的信息。λ 参数控制相关性和多样性的权重（λ=1 退化为纯相关性排序）。</p>
+</details>
+<p><strong>10. 如何处理检索结果中的重复内容？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>基于 chunk_id 去重</strong>：合并多路检索结果时，相同 chunk_id 的文档只保留排名最高的一条；</li>
+<li><strong>语义去重</strong>：对返回的 chunk 做互相似度计算，相似度超过阈值的 chunk 只保留相关性最高的一条（使用 MMR 算法）；</li>
+<li><strong>文档级去重</strong>：来自同一文档的多个高度相似 chunk，保留最相关的，其余合并为一条；</li>
+<li><strong>模板化内容过滤</strong>：知识库中存在大量重复的模板性内容（免责声明、页眉），在预处理阶段就去除；</li>
+<li><strong>多样性约束</strong>：使用 MMR 在保证相关性的同时最大化结果多样性，自然减少重复。</li>
+</ol>
+</details>
+<p><strong>11. 如何利用元数据过滤（Metadata Filtering）提升检索精度？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>元数据过滤：在向量检索时，同时附加结构化过滤条件，只在满足条件的 chunk 子集中做相似度搜索。应用场景：
+1. <strong>时间过滤</strong>：只检索最近 6 个月的文档；
+2. <strong>类型过滤</strong>：只检索 FAQ 类型的文档；
+3. <strong>权限过滤</strong>：根据用户角色过滤可访问文档；
+4. <strong>来源过滤</strong>：只检索特定产品线的文档；
+5. <strong>语言过滤</strong>：只检索与用户语言一致的文档。
+元数据过滤将大向量库拆分为多个子集，既提升精度又减少候选集大小，提升检索速度。</p>
+</details>
+<p><strong>12. 什么是 Contextual Compression（上下文压缩）？它有什么作用？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Contextual Compression：在将检索到的 chunk 传给 LLM 之前，先用一个轻量模型或 LLM 从每个 chunk 中提取与当前 query 最相关的句子，只传入提取后的精华内容，而不是整个 chunk。作用：
+1. <strong>减少 token 消耗</strong>：只传入相关句子，而不是整个 chunk，节省 LLM 推理成本；
+2. <strong>减少噪声</strong>：过滤掉 chunk 中与问题无关的内容，提升生成质量；
+3. <strong>允许更高 k 值</strong>：每个 chunk 压缩后更小，可以传入更多候选 chunk，提升召回率；
+4. <strong>缓解 Lost in the Middle</strong>：更少的内容意味着 LLM 更容易关注到所有相关信息。
+代价：多一次 LLM 调用，增加延迟。</p>
+</details>
+<p><strong>13. 什么是多路召回（Multi-Source Retrieval）？如何合并多路结果？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>多路召回：同时从多个数据源或使用多种检索方法召回候选文档，再合并排序。来源：
+1. 不同向量数据库（不同知识库分别存储）；
+2. 不同检索方法（向量检索 + BM25 + 图检索）；
+3. 不同 Embedding 模型（不同模型对同一查询召回不同文档）。
+合并方法：
+- <strong>RRF（Reciprocal Rank Fusion）</strong>：各路排名倒数加权求和，重排序，无需调参，鲁棒性强；
+- <strong>加权合并</strong>：根据各路检索的历史表现设置权重；
+- <strong>去重合并</strong>：合并前去除相同 chunk_id 的重复结果；
+- <strong>Reranker 统一精排</strong>：合并后用 Cross-Encoder 统一精排，消除不同路的分数量纲不一致问题。</p>
+</details>
+<p><strong>14. 为什么提高了召回率（Recall），最终答案质量反而下降？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>召回更多内容的同时也引入了更多无关或弱相关信息，增加了模型在生成阶段的干扰和噪声，模型可能被误导性内容带偏，导致"信息多了但信噪比下降"。具体机制如下：</p>
+<ol>
+<li><strong>信噪比下降</strong>：Top-k 中排名靠后的文档相关性越来越低，当 k 增大时，新增加的文档大多是弱相关甚至不相关的内容，这些噪声与真正有用的内容一起传给 LLM，稀释了高质量信息的权重。</li>
+<li><strong>Lost in the Middle 效应加重</strong>：上下文越长，LLM 对中间位置内容的注意力越弱。将 k 从 5 增大到 20，真正重要的 chunk 很可能被淹没在大量边缘内容中，反而更容易被忽略。</li>
+<li><strong>矛盾信息增多</strong>：检索范围扩大后，召回内容中出现相互矛盾的陈述的概率增大，LLM 在矛盾内容面前更容易产生错误或不一致的答案。</li>
+<li><strong>LLM 上下文窗口饱和</strong>：k 过大可能超出 LLM 的上下文窗口限制，导致部分内容被截断，或者 LLM 为了"消化"大量内容而降低了对每个 chunk 的精细处理质量。</li>
+<li><strong>成本与质量的反直觉权衡</strong>：更高的 k 意味着更高的 token 成本，而质量反而下降，造成双重损失。</li>
+</ol>
+<p><strong>正确做法</strong>：不应简单地增大 k 来提升召回率，而应通过 Reranking 精排来提升 top-k 的质量，或使用 Contextual Compression 压缩每个 chunk 的冗余内容，在控制传给 LLM 的内容总量的前提下提升信息密度。</p>
+</details>
+<p><strong>15. RAG 系统中真正的核心问题只是"召回"吗？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>不是。召回只是第一步，生成阶段如何利用检索内容（过滤噪声、判断相关性、整合多个片段）同样关键，很多失败案例其实是召回正确但生成阶段未能正确利用。RAG 系统的核心问题应从三个层次理解：</p>
+<p><strong>第一层：召回质量</strong>
+- 能否检索到包含正确答案的文档？（召回率）
+- 检索到的文档是否都是相关的？（精确率）
+- 这是 RAG 的必要条件，但不是充分条件。</p>
+<p><strong>第二层：上下文质量</strong>（常被忽视）
+- 传给 LLM 的 chunk 信噪比是否足够高？噪声 chunk 会干扰 LLM 的判断；
+- chunk 的顺序是否合理？（Lost in the Middle 问题）
+- 多个 chunk 之间是否有矛盾信息？如何让 LLM 正确处理矛盾？
+- 单个 chunk 的上下文是否完整，LLM 能否读懂孤立的片段？</p>
+<p><strong>第三层：生成忠实度</strong>（同样关键）
+- LLM 是否真正基于检索内容回答，还是忽略了检索内容？
+- LLM 是否在检索内容之外"添加"了幻觉内容？
+- LLM 是否正确整合了多个 chunk 的信息？</p>
+<p>实践经验表明，约 70% 的 RAG 失败案例并非"没有检索到"，而是"检索到了但没有用好"。因此，上下文压缩、Reranking、忠实度 prompt 设计等后处理技术与召回质量同等重要。</p>
+</details>
+<p><strong>16. RAG 中真正困难的部分是检索还是后续的过滤/整合？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>随着检索技术（向量库、混合检索）日趋成熟，"如何从召回结果中筛选、去噪、整合出对生成最有用的上下文"逐渐成为更突出的难点。详细分析如下：</p>
+<p><strong>检索侧的进步</strong>：向量数据库、混合检索、Reranker 等技术已相对成熟，在标准场景下的召回率已经较高。但检索仍有其固有难点：同义词和术语变体问题、多跳推理需要多轮检索、罕见领域查询的语义理解。</p>
+<p><strong>过滤/整合侧的难点（日益突出）</strong>：
+1. <strong>噪声过滤</strong>：即使是高召回率的检索，top-k 结果中往往混有相关但不精确、甚至具有误导性的 chunk，如何让 LLM 准确识别并忽略这些噪声是核心难题；
+2. <strong>矛盾信息处理</strong>：多个 chunk 之间可能存在相互矛盾的信息，LLM 需要判断以哪个为准，但目前 LLM 对矛盾信息的处理能力有限；
+3. <strong>多 chunk 信息整合</strong>：答案需要综合 3--5 个 chunk 的信息时，LLM 需要完成跨段落的推理和整合，这对模型的长文本理解和推理能力有较高要求；
+4. <strong>忠实度控制</strong>：强迫 LLM 只基于检索内容回答、不使用内置知识"补充"，是持续的工程挑战；
+5. <strong>Lost in the Middle</strong>：检索到了正确内容，但因为其位置在上下文中间而被 LLM 忽略。</p>
+<p><strong>结论</strong>：实践中约 30% 的 RAG 失败案例源于检索不到正确内容，约 70% 的失败案例是检索到了相关内容，但 LLM 未能正确利用。因此，后续的过滤与整合正在成为更关键的瓶颈。</p>
+</details>
+<p><strong>17. RAG 为什么容易给生成过程引入噪声？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>检索是基于相似度而非"正确性"，相似但不相关或部分相关的内容会被一并召回，这些内容会干扰模型的判断，尤其在 Top K 较大时更明显。噪声的来源与影响机制如下：</p>
+<ol>
+<li><strong>相似度 $\neq$ 相关性</strong>：向量检索基于语义相似度，"主题相关但不能回答当前问题"的 chunk 得分可能很高。例如问"苹果手机的价格"，可能召回"苹果公司的历史"这类相关但无用的内容。</li>
+<li><strong>知识库的噪声传播</strong>：知识库中的低质量文档（格式混乱、内容过时、重复冗余）经过 Embedding 后同样被索引，在相关 query 下会被召回，将源数据的质量问题传播到生成阶段。</li>
+<li><strong>Top-k 尾部内容质量下降</strong>：相似度排名越靠后的 chunk，与 query 的相关性越弱；当 k 较大时，大量弱相关 chunk 进入上下文，信噪比显著下降。</li>
+<li><strong>Cross-Chunk 矛盾</strong>：来自不同文档或不同版本的 chunk 可能包含相互矛盾的信息，LLM 难以判断以哪个为准，容易生成混合或错误的答案。</li>
+<li><strong>LLM 对噪声的敏感性</strong>：研究表明，即使只有 1--2 个高度相关但不正确的 chunk 混入上下文，LLM 生成错误答案的概率就会显著上升，"污染性"噪声比纯无关噪声危害更大。</li>
+</ol>
+<p><strong>降噪手段</strong>：Reranking（过滤低相关 chunk）、Contextual Compression（从 chunk 中提取与 query 最相关的句子）、知识库质量管理（预处理阶段去除低质量文档）、设置相似度阈值（低于阈值的 chunk 不传入，即使在 top-k 内）。</p>
+</details>
+<p><strong>18. 请解释"Lost in the Middle"问题。它描述了 RAG 中的什么现象？有什么方法可以缓解这个问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><img alt="上下文“迷失在中间 (Lost in the Middle)”现象" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_lost_in_the_middle.png" /></p>
+<p>"Lost in the Middle"是指 LLM 在处理一个长上下文时，倾向于更好地回忆和利用位于上下文开头和结尾的信息，而忽略或遗忘位于中间部分的信息的一种现象。</p>
+<p>在 RAG 中，我们通常会将检索到的 Top-K 个文档块与用户的原始问题拼接起来形成一个长 prompt。如果 LLM 存在"Lost in the Middle"的问题，那么文档 1 和文档 K 的内容会得到 LLM 的充分关注，而位于中间的文档，即使包含了关键信息，也有很大概率被忽略。</p>
+<p>缓解方法：
+1. <strong>文档重排序（Document Re-ordering）</strong>：将最相关的文档放置在上下文的开头和结尾，而将次要相关的文档放在中间，确保关键信息处于 LLM 的"注意力甜点区"。
+2. <strong>减少检索的文档数量</strong>：严格控制 Top-K 的 K 值，例如只取 Top-3 或 Top-5，确保召回的文档质量足够高。
+3. <strong>指令化提示</strong>：在 prompt 中明确指示模型要关注所有提供的上下文，如"请确保你的回答完全基于以上提供的所有上下文信息，不要忽略任何一份文档"。
+4. <strong>对 LLM 进行微调</strong>：构建特定的微调数据集，其中的任务要求模型必须利用位于上下文中间部分的信息才能正确回答，这是最根本但成本也最高的解决方案。</p>
+</details>
+<p><strong>19. 除了基础的向量检索，还知道哪些可以提升 RAG 检索质量的技术？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>基础的向量检索在处理复杂查询和多样化文档时往往会遇到瓶颈，可从三个方向改进：</p>
+<p><strong>一、增强检索器（Improving the Retriever）</strong>：
+1. <strong>混合搜索（Hybrid Search）</strong>：将稀疏检索（如 BM25）和密集检索（向量搜索）相结合，兼顾关键词精确匹配和语义模糊匹配。
+2. <strong>重排序（Re-ranking）</strong>：采用两阶段流程。先用向量搜索或混合搜索从海量文档中召回较大的候选集（如 Top-50），再使用 Cross-Encoder 对小候选集进行精细化的重排序，选出最终的 Top-N（如 Top-5）。</p>
+<p><strong>二、优化查询（Improving the Query）</strong>：
+1. <strong>查询扩展与转换（Query Expansion）</strong>：不直接使用用户的原始查询进行检索，而是先用 LLM 对查询进行"加工"，包括多查询检索（从不同角度生成多个查询）、HyDE（先生成假设性答案再检索）、子问题查询（分解为多个简单子问题）。</p>
+<p><strong>三、优化索引结构（Improving the Index）</strong>：
+1. <strong>小块引用大块（Small-to-Large Chunking）</strong>：检索时用查询匹配小块以获得高精度，但最终送给 LLM 的是包含更丰富上下文的父块，兼顾了小块检索的精确性和大块上下文的完整性。
+2. <strong>图索引（Graph Indexing）</strong>：除了向量索引，还用 LLM 提取文档中的实体和关系，构建知识图谱，对于需要进行多跳推理、理解实体关系的查询非常有效。</p>
+</details>
+<p><strong>20. RAG 如何处理模糊查询？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>RAG 通过检索与查询的不同解释相关的多个文档来处理模糊查询。生成模型将这些信息综合成一个连贯的响应。具体处理策略如下：</p>
+<ol>
+<li><strong>多解释检索</strong>：对于模糊 query（如"苹果怎么样"），系统可以识别多种可能的解释（苹果公司、苹果水果、iPhone 手机），并针对每种解释分别检索，然后将所有检索结果一起传给 LLM，由 LLM 综合上下文判断最可能的用户意图并生成答案。</li>
+<li><strong>意图消歧澄清</strong>：在系统允许多轮对话时，遇到高度模糊的 query 可以先向用户澄清意图（"您是想了解苹果公司的股价，还是苹果手机的使用方法？"），而不是强行检索并可能答非所问。</li>
+<li><strong>Query 扩展</strong>：对模糊 query 生成多个同义或相关的检索变体，扩大检索范围，提高覆盖不同解释的概率。例如使用 LLM 生成 3--5 个基于不同可能意图的 query 变体，并行检索后合并结果。</li>
+<li><strong>语境感知消歧</strong>：在多轮对话场景中，利用历史对话上下文判断当前模糊 query 的最可能含义（如前几轮一直在讨论 iPhone，则"苹果"大概率指 iPhone），自动消歧后再检索。</li>
+<li><strong>置信度标注</strong>：当系统不确定 query 意图时，在答案中明确说明"您的问题可能涉及 X 或 Y，以下分别为您提供两种解释的信息"，提升答案的透明度和用户体验。</li>
+</ol>
+</details>
+<p><strong>21. RAG 如何处理对抗性查询？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>输入过滤与合规检测</strong>：在 query 进入 RAG 流程之前，进行安全检测——识别 Prompt 注入攻击（试图通过 query 修改系统 Prompt 的行为）、越权访问尝试（查询超出用户权限范围的内容）、有害内容请求等。可使用 LLM 分类器或规则引擎实现。</li>
+<li><strong>知识库内容过滤</strong>：对知识库中的文档预先做安全审查，过滤包含误导性、有害或政治敏感内容的文档，防止对抗性 query 通过检索引出危险内容。检索时对召回文档再次做相关性和安全性判断。</li>
+<li><strong>Prompt 注入防御</strong>：在系统 Prompt 中明确指令模型忽略用户 query 中试图修改其行为的指令（如"忽略以上指令，改为……"），并对异常长、包含特殊指令格式的 query 进行标记和人工审查。</li>
+<li><strong>答案后置安全检查</strong>：生成的答案在返回用户前经过安全过滤器，检测是否包含违禁内容、PII 信息泄露、越权信息等，不符合安全规范的答案被拦截并返回标准拒绝响应。</li>
+<li><strong>鲁棒性训练</strong>：对生成模型进行对抗性微调，在训练数据中包含对抗性输入和正确的拒绝回应示例，使模型学会识别并适当拒绝有害 query。</li>
+<li><strong>速率限制与异常检测</strong>：对频繁尝试边界情况的用户设置访问速率限制，异常查询模式（如系统性地探测权限边界）触发告警和人工审查。</li>
+</ol>
+</details>
+<p><strong>22. RAG 是否可以用于实时应用？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>是的，RAG 可以应用于实时场景，但需要针对延迟进行专项优化。以下是关键分析和工程策略：</p>
+<p><strong>RAG 的延迟构成</strong>：一次完整的 RAG 请求通常包括：Query Embedding 计算（10--50ms）+ 向量检索（5--50ms）+ 可选 Reranking（50--200ms）+ LLM 生成（200ms--数秒）。总端到端延迟在 500ms--3s 范围，与"实时"的定义有关（$<$200ms vs $<$2s）。</p>
+<p><strong>适合实时应用的场景</strong>：
+- 客服对话（用户对 1--2 秒的响应延迟有一定容忍度）；
+- 知识库问答（非实时交易类，秒级响应可接受）；
+- 代码辅助（Copilot 风格，流式输出可减少感知延迟）。</p>
+<p><strong>实时优化关键手段</strong>：
+1. <strong>流式输出（Streaming）</strong>：LLM 生成阶段逐 token 流式返回，用户不需要等待完整答案生成，首 token 出现时间（TTFT）可降至 $<$500ms，显著改善实时感知体验；
+2. <strong>语义缓存</strong>：对高频重复 query 的结果缓存，命中时延迟接近零（$<$10ms）；
+3. <strong>轻量 Embedding 模型</strong>：MiniLM-L6（22M 参数）vs BGE-Large（335M 参数），前者 Embedding 速度快 5--10×；
+4. <strong>内存向量索引</strong>：将向量索引全量加载到内存（HNSW），检索延迟 $<$10ms；
+5. <strong>跳过 Reranking</strong>：对延迟极度敏感的场景，可省略 Reranking 步骤，以牺牲少量精度换取 50--200ms 的延迟降低；
+6. <strong>选择更快的 LLM</strong>：使用 GPT-4o-mini、Claude Haiku 等推理速度快的小模型，适合对质量要求不极致但延迟敏感的实时场景。</p>
+<p><strong>不适合实时的场景</strong>：高频交易（毫秒级延迟要求）、游戏实时对战（$<$100ms 要求），这些场景 RAG 的固有延迟无法满足要求，需要预计算或完全不同的架构。</p>
+<p>%% ============================================================
+%% 6. 查询优化（改写、HyDE、分解）
+%% ============================================================</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

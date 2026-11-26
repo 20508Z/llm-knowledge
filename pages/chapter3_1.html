@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.1 数学基础 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter3_1.html">第3章</a><a class="sep"></a><a href="../#" class="active">3.1</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter3_1.html" class="active"><span>3.1 数学基础</span><span class="cnt">14</span></a></li><li><a href="chapter3_2.html"><span>3.2 预训练基础</span><span class="cnt">33</span></a></li><li><a href="chapter3_3.html"><span>3.3 数据工程</span><span class="cnt">63</span></a></li><li><a href="chapter3_4.html"><span>3.4 预训练工程</span><span class="cnt">47</span></a></li><li><a href="chapter3_5.html"><span>3.5 分布式训练并行策略与显存优化</span><span class="cnt">58</span></a></li><li><a href="chapter3_6.html"><span>3.6 模型压缩</span><span class="cnt">12</span></a></li><li><a href="chapter3_7.html"><span>3.7 推理过程</span><span class="cnt">13</span></a></li><li><a href="chapter3_8.html"><span>3.8 推理优化与加速</span><span class="cnt">39</span></a></li><li><a href="chapter3_9.html"><span>3.9 推理框架与部署vLLM TensorRT</span><span class="cnt">7</span></a></li><li><a href="chapter3_10.html"><span>3.10 其他</span><span class="cnt">1</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 3 章 · 预训练、推理与工程优化</div>
+      <h1>3.1&nbsp; 数学基础</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">14 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 请解释一下 KL 散度是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>KL 散度（Kullback-Leibler Divergence）是一种衡量两个概率分布差异的非对称性度量工具，由 Solomon Kullback 和 Richard Leibler 于 1951 年提出。其定义如下：</p>
+<p>$$
+	D_{KL}(P \| Q) = \sum_{x} P(x) \log \frac{P(x)}{Q(x)}
+$$</p>
+<p>对于连续型随机变量，KL 散度的积分形式为：</p>
+<p>$$
+	D_{KL}(P \| Q) = \int_{-\infty}^{+\infty} p(x) \log \frac{p(x)}{q(x)} \, dx
+$$</p>
+<p>其中 $P$ 表示目标分布（真实分布），$Q$ 表示参考分布（近似分布）。KL 散度反映了从 $Q$ 转换到 $P$ 时的信息损失程度，可以理解为：若用分布 $Q$ 来近似描述实际服从分布 $P$ 的数据时，所额外需要的平均编码位数。</p>
+<p><strong>重要性质：</strong>
+- <strong>非负性</strong>：$D_{KL}(P \| Q) \geq 0$，当且仅当 $P = Q$ 时等号成立（由 Gibbs 不等式保证）。
+- <strong>非对称性</strong>：一般而言 $D_{KL}(P \| Q) \neq D_{KL}(Q \| P)$，因此 KL 散度不是严格意义上的距离度量。
+- <strong>不满足三角不等式</strong>：这也是它不构成度量空间中"距离"的原因。
+- <strong>信息论解释</strong>：KL 散度等于在真实分布 $P$ 下，使用最优编码方案编码 $P$ 和使用针对 $Q$ 设计的最优编码方案编码 $P$ 之间的平均比特数之差。</p>
+<p><strong>与信息熵的关系：</strong></p>
+<p>设 $H(P)$ 为分布 $P$ 的信息熵，$H(P, Q)$ 为 $P$ 关于 $Q$ 的交叉熵，则：</p>
+<p>$$
+	D_{KL}(P \| Q) = H(P, Q) - H(P)
+$$</p>
+<p>即 KL 散度等于交叉熵减去信息熵，体现了用 $Q$ 替代 $P$ 带来的额外信息代价。</p>
+</details>
+<p><strong>2. KL 散度与交叉熵的区别是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>KL 散度与交叉熵都是信息论中衡量概率分布差异的工具，但二者有本质区别。</p>
+<p><strong>数学关系：</strong></p>
+<p>设真实分布为 $P$，预测分布为 $Q$，则：</p>
+<p>$$
+	信息熵： & \quad H(P) = -\sum_{x} P(x) \log P(x) \\
+	交叉熵： & \quad H(P, Q) = -\sum_{x} P(x) \log Q(x) \\
+	KL 散度： & \quad D_{KL}(P \| Q) = \sum_{x} P(x) \log \frac{P(x)}{Q(x)} = H(P, Q) - H(P)
+$$</p>
+<p>因此，KL 散度与交叉熵相差一个常数项 $H(P)$（真实分布的熵），在优化过程中最小化交叉熵等价于最小化 KL 散度。</p>
+<p><strong>主要区别对比：</strong></p>
+<table>
+<thead>
+<tr>
+<th><strong>特性</strong></th>
+<th><strong>KL 散度</strong></th>
+<th><strong>交叉熵</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>非对称性</td>
+<td>是（$D_{KL}(P\|Q) \neq D_{KL}(Q\|P)$）</td>
+<td>是</td>
+</tr>
+<tr>
+<td>最小值</td>
+<td>0（当 $P = Q$ 时）</td>
+<td>$H(P)$（当 $P = Q$ 时）</td>
+</tr>
+<tr>
+<td>包含真实分布熵</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>机器学习中应用</td>
+<td>变分推断、知识蒸馏等</td>
+<td>分类损失函数</td>
+</tr>
+<tr>
+<td>可作为距离度量</td>
+<td>否</td>
+<td>否</td>
+</tr>
+</tbody>
+</table>
+<pre><code>*KL 散度与交叉熵的对比*
+</code></pre>
+<p><strong>在机器学习中的应用差异：</strong>
+- <strong>交叉熵</strong>：更常用于分类任务的损失函数，计算简洁，当真实分布 $P$ 固定时，$H(P)$ 为常数，最小化交叉熵即最小化 KL 散度。
+- <strong>KL 散度</strong>：常用于变分自编码器（VAE）的正则项、知识蒸馏（Knowledge Distillation）、强化学习中策略更新约束（如 PPO、TRPO）等场景，需要显式衡量两个可变分布之间的差异。</p>
+<p><img alt="信息熵、交叉熵与 KL 散度的数学关系示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_entropy_relation.png" /></p>
+</details>
+<p><strong>3. 交叉熵损失函数是什么？它的物理意义是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>交叉熵损失函数（Cross-Entropy Loss）来源于信息论，用于衡量两个概率分布之间的差异：</p>
+<p>$$
+	H(p, q) = -\sum_{i} p_i \log q_i
+$$</p>
+<p>其中 $p_i$ 是真实标签分布，$q_i$ 是模型预测的概率分布。</p>
+<p><strong>二分类交叉熵（Binary Cross-Entropy）：</strong></p>
+<p>当问题为二分类时（$y \in \{0, 1\}$），交叉熵退化为：</p>
+<p>$$
+	L = -\left[ y \log \hat{y} + (1 - y) \log (1 - \hat{y}) \right]
+$$</p>
+<p>其中 $\hat{y}$ 为模型输出的正类概率。</p>
+<p><strong>物理与信息论意义：</strong></p>
+<ul>
+<li>交叉熵 $H(p, q)$ 表示：在真实分布 $p$ 下，使用基于 $q$ 设计的最优编码方案所需的<strong>平均编码位数</strong>。</li>
+<li>当预测分布 $q$ 与真实分布 $p$ 完全一致时，$H(p, q) = H(p)$（即真实分布的熵），损失取得最小值。</li>
+<li>当两个分布差异越大，交叉熵越大，表示模型需要更多的"额外信息"来描述真实标签。</li>
+<li>
+<p>在监督学习中，真实标签通常是 one-hot 编码，即 $p_i = 1$ 对于正确类别，$p_j = 0$ 对于其他类别，此时交叉熵退化为：</p>
+<p>$$
+    L = -\log q_{y}
+    $$</p>
+<p>其中 $y$ 是真实类别索引，即仅惩罚模型对正确类别分配的概率的对数。</p>
+</li>
+</ul>
+<p><strong>梯度性质：</strong></p>
+<p>交叉熵损失配合 Sigmoid/Softmax 激活函数时，梯度形式简洁：</p>
+<p>$$
+	\frac{\partial L}{\partial z} = \hat{y} - y
+$$</p>
+<p>其中 $z$ 为 logit（激活函数前的输出），该梯度不存在梯度消失问题，这也是交叉熵优于 MSE 用于分类的重要原因之一。</p>
+</details>
+<p><strong>4. 分类问题中，为什么使用交叉熵损失函数而不是均方误差（MSE）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在分类问题中，交叉熵损失函数相较于均方误差（MSE）具有显著优势，原因如下：</p>
+<p><strong>1. 概率分布的适配性</strong></p>
+<p>分类问题的输出通过 Softmax/Sigmoid 映射为概率值，交叉熵天然衡量两个概率分布之间的差异，与任务目标一致；而 MSE 衡量数值差异，与概率的语义不匹配。</p>
+<p><strong>2. 梯度消失问题</strong></p>
+<p>以二分类为例，使用 Sigmoid 激活函数 $\sigma(z) = \frac{1}{1+e^{-z}}$ 时：</p>
+<ul>
+<li>
+<p>使用 <strong>MSE</strong> 的梯度为：</p>
+<p>$$
+    \frac{\partial L_{MSE}}{\partial z} = (\hat{y} - y) \cdot \sigma(z)(1 - \sigma(z))
+    $$</p>
+<p>当预测值 $\hat{y}$ 接近 0 或 1 时，$\sigma(z)(1 - \sigma(z)) \approx 0$，导致梯度几乎为零，训练极慢。
+- 使用<strong>交叉熵</strong>的梯度为：</p>
+<p>$$
+    \frac{\partial L_{CE}}{\partial z} = \hat{y} - y
+    $$</p>
+<p>梯度仅与预测误差相关，不存在梯度消失问题，训练更稳定高效。</p>
+</li>
+</ul>
+<p><strong>3. 对错误预测的惩罚力度</strong></p>
+<p>交叉熵含有对数函数，当模型对错误类别给出极高置信度时（如预测概率接近 1 但实际为 0），$-\log(\epsilon) \to +\infty$，惩罚极大；而 MSE 的最大惩罚有界（$(1-0)^2 = 1$），无法有效纠正高置信度的错误预测。</p>
+<p><strong>4. 统计视角：最大似然估计</strong></p>
+<p>对于分类问题，假设标签服从类别分布，交叉熵损失等价于对模型参数做<strong>最大似然估计（MLE）</strong>，具有良好的统计理论支撑；而 MSE 对应的是高斯噪声假设，与分类任务的数据生成过程不符。</p>
+<p><strong>总结对比：</strong></p>
+<table>
+<thead>
+<tr>
+<th><strong>特性</strong></th>
+<th><strong>交叉熵</strong></th>
+<th><strong>MSE</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>适用任务</td>
+<td>分类</td>
+<td>回归</td>
+</tr>
+<tr>
+<td>梯度消失</td>
+<td>无（配合 Softmax/Sigmoid）</td>
+<td>有（在饱和区域）</td>
+</tr>
+<tr>
+<td>对高置信度错误的惩罚</td>
+<td>极大（对数惩罚）</td>
+<td>有界（最大为 1）</td>
+</tr>
+<tr>
+<td>统计理论支撑</td>
+<td>最大似然估计</td>
+<td>高斯噪声假设</td>
+</tr>
+</tbody>
+</table>
+<pre><code>*交叉熵与 MSE 的对比*
+</code></pre>
+<p><img alt="交叉熵与 MSE 在二分类任务中的损失函数与梯度对比图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_loss_comparison.png" /></p>
+</details>
+<p><strong>5. 多分类问题中的分类损失函数（Softmax）是什么样的？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在多分类问题中，通常将神经网络最后一层的输出 $\mathbf{z} = (z_1, z_2, \ldots, z_n)$（称为 logits）通过 Softmax 函数转化为概率分布：</p>
+<p>$$
+	p_i = softmax(z_i) = \frac{e^{z_i}}{\sum_{j=1}^{n} e^{z_j}}, \quad i = 1, 2, \ldots, n
+$$</p>
+<p>随后，使用交叉熵计算损失（称为 Softmax 交叉熵损失）：</p>
+<p>$$
+	L = -\sum_{i=1}^{n} y_i \log p_i
+$$</p>
+<p>其中 $n$ 是类别数，$y_i$ 是第 $i$ 类的真实标签（通常为 one-hot 编码），$p_i$ 是第 $i$ 类的预测概率。</p>
+<p><strong>One-hot 标签下的简化形式：</strong></p>
+<p>由于 $y$ 为 one-hot 向量，设正确类别为 $c$（即 $y_c = 1$，其余为 0），损失简化为：</p>
+<p>$$
+	L = -\log p_c = -\log \frac{e^{z_c}}{\sum_{j=1}^{n} e^{z_j}}
+$$</p>
+<p><strong>对 logits 的梯度：</strong></p>
+<p>Softmax 交叉熵损失对 logit $z_i$ 的梯度具有非常简洁的形式：</p>
+<p>$$
+	\frac{\partial L}{\partial z_i} = p_i - y_i
+$$</p>
+<p>即预测概率与真实标签之差，这使得反向传播计算非常高效。</p>
+<p><strong>标签平滑（Label Smoothing）：</strong></p>
+<p>在实际应用中，为防止模型对训练集过拟合、输出过于极端的概率，常对 one-hot 标签进行平滑处理：</p>
+<p>$$
+	y_i^{smooth} = (1 - \varepsilon) \cdot y_i + \frac{\varepsilon}{n}
+$$</p>
+<p>其中 $\varepsilon$ 为平滑系数（通常取 0.1），从而使模型输出更具有校准性（calibration）。</p>
+</details>
+<p><strong>6. 如果 Softmax 的 $e$ 次方超过浮点数范围怎么办？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>当 logit 向量中存在较大数值时，直接计算 $e^{z_i}$ 可能导致浮点数上溢（overflow）；当数值较小时可能导致下溢（underflow），进而出现除以零的情况。</p>
+<p><strong>数值稳定的 Softmax：</strong></p>
+<p>利用 Softmax 的平移不变性，将分子分母同时乘以 $e^{-\max(\mathbf{z})}$：</p>
+<p>$$
+	softmax(z_i) = \frac{e^{z_i}}{\sum_j e^{z_j}} = \frac{e^{z_i - M}}{\sum_j e^{z_j - M}}, \quad M = \max_j(z_j)
+$$</p>
+<p>减去最大值后，所有指数项满足 $z_i - M \leq 0$，从而 $e^{z_i - M} \in (0, 1]$，彻底避免上溢，同时最大项为 1，避免所有项同时下溢至 0。</p>
+<p><strong>数值稳定的 Log-Softmax：</strong></p>
+<p>在实际训练中，通常需要计算 $\log p_i$（用于交叉熵损失）。若先计算 Softmax 再取对数，可能引入额外的数值误差。更稳定的做法是直接计算 Log-Softmax：</p>
+<p>$$
+	\log softmax(z_i) = z_i - M - \log \sum_j e^{z_j - M}
+$$</p>
+<p>其中 $\log \sum_j e^{z_j - M}$ 即 log-sum-exp 操作，可以高效且稳定地计算。</p>
+<p><strong>代码示例（NumPy 实现）：</strong></p>
+<pre><code>import numpy as np
+
+def stable_softmax(z):
+# 减去最大值以保证数值稳定性
+z_shifted = z - np.max(z)
+exp_z = np.exp(z_shifted)
+return exp_z / np.sum(exp_z)
+
+def stable_log_softmax(z):
+# 数值稳定的 log-softmax
+M = np.max(z)
+log_sum_exp = M + np.log(np.sum(np.exp(z - M)))
+return z - log_sum_exp
+
+# 示例
+z = np.array([1000.0, 1001.0, 1002.0])  # 大数值场景
+print(stable_softmax(z))       # [0.0900, 0.2447, 0.6652]
+print(stable_log_softmax(z))   # [-2.4076, -1.4076, -0.4076]
+</code></pre>
+<p><strong>为什么平移不变性成立？</strong></p>
+<p>设 $M$ 为任意常数：</p>
+<p>$$
+	\frac{e^{z_i - M}}{\sum_j e^{z_j - M}} = \frac{e^{z_i} \cdot e^{-M}}{\sum_j e^{z_j} \cdot e^{-M}} = \frac{e^{z_i}}{\sum_j e^{z_j}}
+$$</p>
+<p>公分母 $e^{-M}$ 可以消去，因此平移操作不改变 Softmax 的输出值，仅改善数值稳定性。</p>
+<p><strong>深度学习框架的实现：</strong></p>
+<p>主流框架（如 PyTorch、TensorFlow）在实现 <code>nn.CrossEntropyLoss</code> 或 <code>tf.nn.softmax_cross_entropy_with_logits</code> 时，均内置了上述数值稳定处理，直接接受 logits 作为输入，无需用户手动计算 Softmax，从而同时保证数值稳定性与计算效率。A</p>
+</details>
+<p><strong>7. 矩阵乘法的计算复杂度是多少？在 Transformer 中哪里最耗时？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>两个矩阵 $A \in \mathbb{R}^{m \times k}$ 与 $B \in \mathbb{R}^{k \times n}$ 相乘，标准算法的计算复杂度为 $O(mkn)$。</p>
+<p>在 Transformer 中，主要的矩阵乘法开销集中在以下几处：</p>
+<ol>
+<li><strong>Self-Attention 的 QK$^\top$ 计算</strong>：形状为 $(B, H, L, d_k) \times (B, H, d_k, L)$，复杂度为 $O(L^2 d_k)$，随序列长度 $L$ 平方增长，是长序列场景的主要瓶颈。</li>
+<li><strong>Attention Score 与 V 的加权求和</strong>：复杂度同为 $O(L^2 d_k)$。</li>
+<li><strong>FFN 层的线性变换</strong>：形状通常为 $(B, L, d) \times (d, 4d)$，复杂度为 $O(L \cdot d \cdot 4d)$。对于长序列，FFN 的总计算量往往超过 Attention。</li>
+<li><strong>输入/输出投影（QKV Projection、Output Projection）</strong>：复杂度为 $O(L \cdot d^2)$。</li>
+</ol>
+<p><strong>总结</strong>：短序列时 FFN 是主要开销；长序列时 $O(L^2)$ 的 Attention 计算成为瓶颈，这也是 FlashAttention、线性 Attention 等优化方案的核心动机。</p>
+</details>
+<p><strong>8. 什么是 SVD 分解？它在大模型中有哪些应用？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>奇异值分解（SVD）</strong> 将任意矩阵 $W \in \mathbb{R}^{m \times n}$ 分解为：</p>
+<p>$$W = U \Sigma V^\top$$</p>
+<p>其中 $U \in \mathbb{R}^{m \times m}$、$V \in \mathbb{R}^{n \times n}$ 为正交矩阵，$\Sigma \in \mathbb{R}^{m \times n}$ 为对角矩阵，对角元素 $\sigma_1 \geq \sigma_2 \geq \cdots \geq 0$ 称为奇异值。</p>
+<p><strong>低秩近似</strong>：取前 $r$ 个最大奇异值，得到 $\hat{W} = U_r \Sigma_r V_r^\top$，是秩为 $r$ 的最优近似（Eckart–Young 定理）。</p>
+<p><strong>在大模型中的应用</strong>：</p>
+<ol>
+<li><strong>LoRA</strong>：冻结预训练权重 $W_0$，用低秩矩阵 $\Delta W = BA$（$B \in \mathbb{R}^{m \times r}$，$A \in \mathbb{R}^{r \times n}$，$r \ll \min(m,n)$）近似权重更新，其理论基础正是低秩假设——模型微调时的参数变化量本质上是低秩的。</li>
+<li><strong>模型压缩</strong>：对权重矩阵做 SVD 后截断小奇异值，减少参数量。</li>
+<li><strong>分析模型内部结构</strong>：用奇异值分布诊断权重矩阵的"有效秩"，判断是否存在冗余。</li>
+</ol>
+</details>
+<p><strong>9. 什么是最大似然估计（MLE）？语言模型训练与它的关系是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>最大似然估计（Maximum Likelihood Estimation, MLE）</strong> 是一种参数估计方法：给定观测数据 $\mathcal{D} = \{x_1, x_2, \ldots, x_N\}$，寻找参数 $\theta$ 使数据的联合概率（似然）最大：</p>
+<p>$$\hat{\theta}_{MLE} = \arg\max_\theta \prod_{i=1}^N p_\theta(x_i) = \arg\max_\theta \sum_{i=1}^N \log p_\theta(x_i)$$</p>
+<p>取对数后转化为对数似然求和，便于计算且数值稳定。</p>
+<p><strong>与语言模型训练的关系</strong>：</p>
+<p>自回归语言模型的训练目标是最小化交叉熵损失：</p>
+<p>$$\mathcal{L} = -\frac{1}{T} \sum_{t=1}^T \log p_\theta(x_t \mid x_{<t})$$</p>
+<p>这等价于对训练语料做最大似然估计——最大化模型对真实 token 序列的对数概率。因此，<strong>语言模型的预训练本质上就是在做 MLE</strong>，交叉熵损失就是负对数似然。</p>
+</details>
+<p><strong>10. 什么是链式法则？反向传播的数学本质是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>链式法则</strong>是微积分中复合函数求导的基本规则：若 $y = f(g(x))$，则：</p>
+<p>$$\frac{dy}{dx} = \frac{dy}{dg} \cdot \frac{dg}{dx}$$</p>
+<p>推广到多层复合（如神经网络）：设 $L = f_n \circ f_{n-1} \circ \cdots \circ f_1(x)$，则损失对第 $k$ 层参数 $\theta_k$ 的梯度为：</p>
+<p>$$\frac{\partial L}{\partial \theta_k} = \frac{\partial L}{\partial f_n} \cdot \frac{\partial f_n}{\partial f_{n-1}} \cdots \frac{\partial f_{k+1}}{\partial f_k} \cdot \frac{\partial f_k}{\partial \theta_k}$$</p>
+<p><strong>反向传播（Backpropagation）的本质</strong>：就是对上述链式法则的高效实现，通过<strong>从输出层向输入层逐层传递梯度</strong>，复用中间计算结果，避免重复计算，将复杂度从指数级降为线性。</p>
+<ul>
+<li><strong>前向传播</strong>：计算并缓存各层的激活值。</li>
+<li><strong>反向传播</strong>：利用缓存的激活值，按链式法则逐层计算梯度。</li>
+</ul>
+<p>梯度消失问题（深层网络中靠近输入层的梯度趋近于零）本质上是链式法则中大量小于 1 的梯度连乘导致的指数衰减。</p>
+</details>
+<p><strong>11. 什么是梯度消失和梯度爆炸？从数学角度如何理解？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在深度网络中，损失 $L$ 对第 $l$ 层参数的梯度需要经过 $(n-l)$ 层的链式相乘：</p>
+<p>$$\frac{\partial L}{\partial \theta_l} = \frac{\partial L}{\partial h_n} \cdot \prod_{k=l+1}^{n} \frac{\partial h_k}{\partial h_{k-1}} \cdot \frac{\partial h_l}{\partial \theta_l}$$</p>
+<p>其中 $\frac{\partial h_k}{\partial h_{k-1}} = W_k^\top \cdot diag(\sigma'(h_{k-1}))$。</p>
+<ul>
+<li><strong>梯度消失</strong>：若每层的 Jacobian 矩阵的谱范数（最大奇异值）$< 1$，连乘后梯度指数衰减趋于 0，深层参数几乎无法更新。Sigmoid/Tanh 激活函数在饱和区导数接近 0，是经典原因。</li>
+<li><strong>梯度爆炸</strong>：若谱范数 $> 1$，连乘后梯度指数增大，导致训练不稳定（loss spike、NaN）。</li>
+</ul>
+<p><strong>大模型中的应对措施</strong>：</p>
+<ol>
+<li><strong>残差连接</strong>：$h_l = f(h_{l-1}) + h_{l-1}$，梯度可直接通过恒等路径回流，缓解消失。</li>
+<li><strong>Layer Normalization</strong>：稳定各层激活分布，避免饱和。</li>
+<li><strong>梯度裁剪（Gradient Clipping）</strong>：限制梯度范数上界，防止爆炸。</li>
+<li><strong>合理的权重初始化</strong>（如 Xavier、He 初始化）：使初始状态下各层 Jacobian 谱范数接近 1。</li>
+</ol>
+</details>
+<p><strong>12. 什么是熵？语言模型的 Perplexity 与熵有什么关系？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>熵（Entropy）</strong> 衡量随机变量的不确定性，对于离散分布 $p$：</p>
+<p>$$H(p) = -\sum_{x} p(x) \log p(x)$$</p>
+<p>熵越大，分布越均匀，不确定性越高；熵越小，分布越集中，越容易预测。</p>
+<p><strong>Perplexity（困惑度）</strong> 是语言模型的标准评估指标，定义为测试集上每个 token 平均负对数似然的指数：</p>
+<p>$$PPL = \exp\left(-\frac{1}{T} \sum_{t=1}^T \log p_\theta(x_t \mid x_{<t})\right)$$</p>
+<p><strong>两者关系</strong>：</p>
+<ul>
+<li>$-\frac{1}{T} \sum_t \log p_\theta(x_t \mid x_{<t})$ 正是模型分布相对于真实数据分布的<strong>交叉熵</strong>的经验估计。</li>
+<li>因此 $PPL = 2^{H(p, q)}$（以 2 为底）或 $e^{H(p,q)}$（以 $e$ 为底），即<strong>困惑度是交叉熵的指数</strong>。</li>
+<li>当模型完美拟合真实分布时，交叉熵等于数据的真实熵，PPL 取得理论下界。</li>
+<li>直觉上，PPL 可理解为模型在每个位置平均需要从多少个等可能选项中猜测下一个 token。PPL = 10 意味着模型平均在 10 个选项中选择。</li>
+</ul>
+</details>
+<p><strong>13. Adam 优化器的核心思想是什么？为什么比 SGD 更适合大模型训练？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>Adam（Adaptive Moment Estimation）</strong> 结合了动量（Momentum）和自适应学习率（RMSProp）两种思想：</p>
+<ol>
+<li><strong>一阶矩估计</strong>（动量）：对梯度做指数移动平均，平滑更新方向：
+    $$m_t = \beta_1 m_{t-1} + (1 - \beta_1) g_t$$</li>
+<li><strong>二阶矩估计</strong>（自适应学习率）：对梯度平方做指数移动平均，估计梯度的方差：
+    $$v_t = \beta_2 v_{t-1} + (1 - \beta_2) g_t^2$$</li>
+<li><strong>偏差校正</strong>：修正初始阶段的偏差：$\hat{m}_t = m_t / (1-\beta_1^t)$，$\hat{v}_t = v_t / (1-\beta_2^t)$</li>
+<li><strong>参数更新</strong>：
+    $$\theta_t = \theta_{t-1} - \alpha \cdot \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}$$</li>
+</ol>
+<p><strong>为什么比 SGD 更适合大模型</strong>：</p>
+<ul>
+<li><strong>自适应学习率</strong>：不同参数的梯度尺度差异巨大（如 Embedding 层 vs FFN 层），Adam 为每个参数独立调整有效学习率，SGD 用统一学习率难以兼顾。</li>
+<li><strong>对超参数不敏感</strong>：Adam 对学习率的初始设置更宽容，调参成本低。</li>
+<li><strong>稀疏梯度友好</strong>：在 Embedding 等参数更新稀疏的场景，自适应学习率能为更新频率低的参数保持较大步长。</li>
+<li><strong>训练稳定性</strong>：动量的平滑效果减少梯度噪声，在大 batch 训练中尤为重要。</li>
+</ul>
+<p>实际使用中通常采用 <strong>AdamW</strong>（将权重衰减从梯度更新中解耦），是当前 LLM 训练的事实标准。</p>
+</details>
+<p><strong>14. 什么是贝叶斯定理？在语言模型中有哪些体现？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>贝叶斯定理</strong>描述了在获得新证据后如何更新对事件概率的信念：</p>
+<p>$$P(\theta \mid \mathcal{D}) = \frac{P(\mathcal{D} \mid \theta) \cdot P(\theta)}{P(\mathcal{D})}$$</p>
+<p>其中：
+- $P(\theta)$：先验概率（Prior），对参数的初始信念。
+- $P(\mathcal{D} \mid \theta)$：似然（Likelihood），给定参数时观测数据的概率。
+- $P(\theta \mid \mathcal{D})$：后验概率（Posterior），观测数据后对参数的更新信念。
+- $P(\mathcal{D})$：证据（Evidence），归一化常数。</p>
+<p><strong>在语言模型中的体现</strong>：</p>
+<ol>
+<li><strong>MLE vs MAP</strong>：标准预训练做的是 MLE（最大化似然），等价于无先验的贝叶斯估计；加入 L2 正则（Weight Decay）等价于对参数加高斯先验的 MAP（最大后验估计）。</li>
+<li><strong>In-Context Learning 的贝叶斯解释</strong>：Few-shot 示例可理解为给模型提供"证据"，更新模型对任务的"后验理解"，本质是隐式的贝叶斯推断。</li>
+<li><strong>RAG 的贝叶斯视角</strong>：检索到的文档作为先验知识，结合用户 query（似然），生成更准确的后验回答。</li>
+<li><strong>RLHF 中的奖励建模</strong>：对人类偏好数据建模，本质是在估计人类偏好分布的后验。</li>
+</ol>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

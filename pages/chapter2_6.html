@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.6 链式思考CoT与推理增强 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter2_1.html">第2章</a><a class="sep"></a><a href="../#" class="active">2.6</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter2_1.html"><span>2.1 高质量提示设计基础</span><span class="cnt">16</span></a></li><li><a href="chapter2_2.html"><span>2.2 上下文窗口管理与预算分配</span><span class="cnt">23</span></a></li><li><a href="chapter2_3.html"><span>2.3 少样本提示与ICL基础</span><span class="cnt">16</span></a></li><li><a href="chapter2_4.html"><span>2.4 ICL示例选择、顺序与格式</span><span class="cnt">24</span></a></li><li><a href="chapter2_5.html"><span>2.5 ICL机理、理论与优化策略</span><span class="cnt">33</span></a></li><li><a href="chapter2_6.html" class="active"><span>2.6 链式思考CoT与推理增强</span><span class="cnt">18</span></a></li><li><a href="chapter2_7.html"><span>2.7 滚动摘要与结构化状态</span><span class="cnt">20</span></a></li><li><a href="chapter2_8.html"><span>2.8 上下文加载与去重</span><span class="cnt">20</span></a></li><li><a href="chapter2_9.html"><span>2.9 Prompt Caching与上下文工程</span><span class="cnt">20</span></a></li><li><a href="chapter2_10.html"><span>2.10 Prompt Injection与安全防护</span><span class="cnt">22</span></a></li><li><a href="chapter2_11.html"><span>2.11 Prompt评估与AB测试</span><span class="cnt">37</span></a></li><li><a href="chapter2_12.html"><span>2.12 自动Prompt优化APE DSPy</span><span class="cnt">20</span></a></li><li><a href="chapter2_13.html"><span>2.13 各场景Prompt设计</span><span class="cnt">59</span></a></li><li><a href="chapter2_14.html"><span>2.14 Prompt Engineering进阶技巧</span><span class="cnt">22</span></a></li><li><a href="chapter2_15.html"><span>2.15 Prompt Engineering安全与鲁棒性</span><span class="cnt">15</span></a></li><li><a href="chapter2_16.html"><span>2.16 上下文工程多组件集成与Agent应用</span><span class="cnt">36</span></a></li><li><a href="chapter2_17.html"><span>2.17 评估监控MLOps与持续优化</span><span class="cnt">8</span></a></li><li><a href="chapter2_18.html"><span>2.18 综合开放题系统设计与工程权衡</span><span class="cnt">17</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 2 章 · Prompt & Context Engineering</div>
+      <h1>2.6&nbsp; 链式思考CoT与推理增强</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">18 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 链式思考（CoT）提示如何提高 LLM 的推理能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>链式思考（Chain-of-Thought，CoT）提示是一种通过引导大型语言模型（LLM）在输出最终答案之前，逐步生成中间推理步骤的技术。其核心思想是模拟人类解决复杂问题时的思维过程——将问题分解为一系列有序的子步骤，从而降低每一步的认知难度。</p>
+<h4>基本原理</h4>
+<p>传统提示方式直接要求模型给出答案，而 CoT 提示则在示例中明确展示推理链条，引导模型在推断阶段同样生成类似的中间步骤。其典型形式如下：</p>
+<pre><code>问题：小明有 5 个苹果，他给了小红 2 个，又买了 3 个，现在他有几个？
+让我们一步步思考：
+1. 小明最初有 5 个苹果。
+2. 他给了小红 2 个，剩下 5 - 2 = 3 个。
+3. 他又买了 3 个，共有 3 + 3 = 6 个。
+答案：小明现在有 6 个苹果。
+</code></pre>
+<h4>提升推理能力的机制</h4>
+<p>CoT 提示从以下几个维度提升 LLM 的推理能力：</p>
+<ul>
+<li><strong>分解复杂问题</strong>：将多步骤问题拆解为若干子问题，使模型在每一步只需处理局部逻辑，降低出错概率。</li>
+<li><strong>激活隐式知识</strong>：显式的推理链迫使模型调用并组织其预训练中习得的知识，而非仅依赖表面的模式匹配。</li>
+<li><strong>提高可解释性</strong>：中间步骤使推理过程透明，便于人工检查和定位错误。</li>
+<li><strong>泛化至新任务</strong>：通过少量示例（few-shot CoT）或零样本指令（zero-shot CoT，如"Let's think step by step"），模型可将推理模式迁移至未见过的任务类型。</li>
+</ul>
+<h4>适用场景</h4>
+<p>CoT 在以下任务中效果尤为显著：数学文字题、逻辑推理、常识问答、多步骤规划以及代码调试等需要系统性逻辑推导的场景。研究表明，CoT 的收益在模型参数量足够大（通常超过 100B）时更为明显，小模型受益相对有限。</p>
+</details>
+<p><strong>2. 如果 CoT 提示失败了，你怎么改进 LLM 的推理能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>当初始的 CoT 提示未能达到预期效果时，可以从提示设计、技术手段和数据层面进行系统性改进。</p>
+<h4>细化提示设计</h4>
+<ul>
+<li><strong>消除歧义</strong>：审查提示中是否存在模糊表达，明确问题的边界条件与预期输出格式。</li>
+<li><strong>补充缺失步骤</strong>：若模型跳过了某些关键推理步骤，在 few-shot 示例中显式补全这些步骤。</li>
+<li><strong>增加示例多样性</strong>：提供覆盖不同难度和结构的示例，帮助模型更好地理解推理模式的泛化方式。</li>
+</ul>
+<h4>探索进阶提示技术</h4>
+<ul>
+<li><strong>自洽性（Self-Consistency）</strong>：对同一问题采样多条推理路径，通过多数投票选取最一致的答案，有效降低单次推理的随机误差。</li>
+<li><strong>思维树（Tree of Thoughts, ToT）</strong>：将推理过程建模为树状结构，允许模型在多个候选分支中进行搜索与回溯，适合需要探索式推理的任务。</li>
+<li><strong>提供背景知识与假设</strong>：在提示中注入相关领域知识或明确列出前提假设，减少模型因知识缺失导致的推理偏差。</li>
+<li><strong>鼓励多角度分析</strong>：指示模型从不同视角或反例出发审视问题，增强推理的鲁棒性。</li>
+<li><strong>分步验证</strong>：要求模型在给出最终答案后，对每个推理步骤进行自我检验，主动识别并纠正错误。</li>
+</ul>
+<p>一个结合上述策略的改进提示示例：</p>
+<pre><code>请解答以下问题。在作答时：
+1. 列出所有已知条件和假设。
+2. 将问题分解为若干子步骤，逐一求解。
+3. 完成后，回顾每个步骤，检查是否存在逻辑漏洞。
+4. 给出最终答案，并说明你的置信度。
+
+问题：[问题内容]
+</code></pre>
+<h4>引入人类反馈</h4>
+<p>通过人类对模型推理过程的逐步标注与反馈（如基于人类反馈的强化学习，RLHF），可以系统性地纠正模型的推理偏好，使其更符合人类的逻辑期望。</p>
+<h4>改善训练数据</h4>
+<p>确保微调数据集中包含多样化、高质量的推理示例，覆盖目标任务的各类推理模式。必要时可构造专门针对失败案例的对比数据（正确推理 vs. 错误推理），通过对比学习强化模型对正确推理路径的偏好。</p>
+</details>
+<p><strong>3. 如何在 LLM 中使用停止序列？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>停止序列（Stop Sequence）是用户预先指定的一个或多个特定字符串，当 LLM 在生成过程中遇到这些字符串时，将立即停止文本生成。这一机制为模型输出提供了精确可控的终止边界。</p>
+<h4>工作原理</h4>
+<p>在推理阶段，LLM 以自回归方式逐 token 生成文本。当生成的 token 序列与预设的停止序列完全匹配时，生成过程终止，停止序列本身通常不包含在最终输出中。大多数主流 API（如 OpenAI、Anthropic）均通过参数直接支持此功能：</p>
+<pre><code># 示例：使用 Anthropic Python SDK 设置停止序列
+import anthropic
+
+client = anthropic.Anthropic()
+
+response = client.messages.create(
+model=&quot;claude-sonnet-4-6&quot;,
+max_tokens=1024,
+stop_sequences=[&quot;Human:&quot;, &quot;###&quot;, &quot;\n\n&quot;],
+messages=[
+{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请列举三种水果，每行一个。&quot;}
+]
+)
+
+print(response.content)
+print(&quot;停止原因:&quot;, response.stop_reason)  # 输出: stop_sequence 或 end_turn
+</code></pre>
+<h4>常见使用场景</h4>
+<ul>
+<li><strong>多轮对话控制</strong>：在对话系统中，使用 <code>"Human:"</code> 或 <code>"User:"</code> 作为停止序列，防止模型自行续写用户输入，确保对话轮次的正确切分。</li>
+</ul>
+<pre><code>    stop_sequences=[&quot;Human:&quot;, &quot;User:&quot;]
+</code></pre>
+<ul>
+<li><strong>结构化输出截断</strong>：当要求模型生成 JSON、代码块或列表时，使用特定定界符（如 \verb|"“<code>"| 或</code>"</output>"`）标记输出结束，避免模型生成多余内容。</li>
+</ul>
+<pre><code>    提示：请将以下内容总结为 JSON 格式，输出后写 &lt;/output&gt;。
+    stop_sequences=[&quot;&lt;/output&gt;&quot;]
+</code></pre>
+<ul>
+<li>
+<p><strong>分步推理控制</strong>：在需要逐步审核推理过程的场景中，使用 <code>"[STEP END]"</code> 等标记让模型每完成一步即暂停，由外部程序决定是否继续。</p>
+</li>
+<li>
+<p><strong>防止内容溢出</strong>：在生成特定数量的列表项后停止，例如以空行作为停止序列来限制输出段落数。</p>
+</li>
+</ul>
+<h4>注意事项</h4>
+<ul>
+<li>停止序列应与正常输出内容有明显区别，避免误触发导致输出提前截断。</li>
+<li>可同时设置多个停止序列，任意一个被匹配即触发停止。</li>
+<li>停止序列与 <code>max_tokens</code> 参数相互独立，两者均可作为生成终止条件，实际输出以先触发者为准。</li>
+<li>通过 API 返回的 <code>stop_reason</code> 字段可区分生成是由停止序列终止还是达到 token 上限终止，便于下游逻辑处理。</li>
+</ul>
+</details>
+<p><strong>4. 什么是 Chain-of-Thought（CoT）Prompting？它如何提升推理能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>CoT 是在 prompt 中提供包含逐步推理过程的示例（或直接加"Let's think step by step"），引导模型在给出答案前显式输出中间推理步骤。提升推理能力的原因：</p>
+<ol>
+<li>**子问题分解**：将复杂问题拆解为更小的步骤，每步难度降低；</li>
+<li>**工作记忆扩展**：中间推理 token 充当"工作记忆"，让模型可以在多步骤中传递信息；</li>
+<li>**错误可见化**：错误的推理步骤在中间 token 中暴露，有助于后续步骤修正；</li>
+<li>**测试时计算增加**：生成更多 token = 更多计算，对推理类任务有直接帮助（Test-Time Compute Scaling）。</li>
+</ol>
+</details>
+<p><strong>5. Zero-shot CoT 和 Few-shot CoT 有什么区别？各自适合什么场景？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>Zero-shot CoT</strong>：只添加"Let's think step by step"（或类似触发词），不提供带推理步骤的示例。适合：</p>
+<ol>
+<li>没有高质量标注推理步骤的示例；</li>
+<li>快速尝试，成本低；</li>
+<li>任务类型多样，难以为每种任务单独设计 CoT 示例。**Few-shot CoT**：提供 3–8 个包含完整推理链的示例（输入→推理步骤→答案）。适合：</li>
+<li>有人工标注的推理步骤；</li>
+<li>任务有特定的推理结构（如数学解题格式）；</li>
+<li>效果要求高，愿意付出示例设计成本。效果对比：Few-shot CoT &gt; Zero-shot CoT，但 Zero-shot CoT 使用更便捷，在大模型上效果也接近。</li>
+</ol>
+</details>
+<p><strong>6. CoT 对哪些类型的任务提升最明显？对哪些任务提升有限？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>提升最明显的任务</strong>：</p>
+<ol>
+<li>数学推理（算术、代数、几何）；</li>
+<li>逻辑推理（命题逻辑、因果推断）；</li>
+<li>常识推理（需要多步骤思考）；</li>
+<li>代码生成和调试；</li>
+<li>复杂规划（需要顺序步骤的任务）。**提升有限的任务**：
+- 简单的事实性问答（单步查找即可回答）；</li>
+<li>文本分类（模式匹配类，不需要推理链）；</li>
+<li>翻译（通常不需要中间步骤）；</li>
+<li>参数很小的模型（&lt;7B）：CoT 不改变底层能力，只是激活能力，模型没有推理能力时 CoT 无法帮助；</li>
+<li>纯记忆性任务。</li>
+</ol>
+</details>
+<p><strong>7. 什么是 Auto-CoT？它如何自动生成 CoT 示例？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Auto-CoT（Zhang et al. 2022）：自动为 few-shot CoT 生成推理步骤，减少人工标注。工作流程：</p>
+<ol>
+<li>用 K-Means 将测试问题聚类，每个聚类选一个代表性问题；</li>
+<li>对每个代表性问题，用 Zero-shot CoT（"Let's think step by step"）让模型自动生成推理步骤；</li>
+<li>将生成的"问题+推理步骤+答案"三元组作为 few-shot 示例；</li>
+<li>用这些自动生成的示例在测试集上做 few-shot CoT 推理。效果：在多数数学推理基准上与人工标注 CoT 效果相当，显著减少人工成本。局限：自动生成的推理步骤可能包含错误，影响整体效果。</li>
+</ol>
+</details>
+<p><strong>8. 什么是 Self-Consistency？它如何与 CoT 配合提升推理质量？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Self-Consistency（Wang et al. 2022）：对同一问题用 CoT 采样多条不同的推理路径（使用高 Temperature），对最终答案进行多数投票，取出现频率最高的答案作为最终输出。与 CoT 配合的机制：</p>
+<ol>
+<li>CoT 生成推理路径（中间步骤）；</li>
+<li>Self-Consistency 解决了单条 CoT 可能走错路径的问题；</li>
+<li>正确的推理路径在不同表达方式下趋向相同答案；</li>
+<li>错误路径的答案更分散，被多数投票排除。效果：在 GSM8K 等数学推理基准上，Self-Consistency + CoT 比单次 CoT 提升 5–15%，在困难题目上提升更明显。代价：需要采样 20–40 次，推理成本增加 20–40 倍。</li>
+</ol>
+</details>
+<p><strong>9. Self-Consistency 的采样次数如何影响效果和成本？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>采样次数与效果关系</strong>：</p>
+<ol>
+<li>1次（单次 CoT）：baseline，无 Self-Consistency；</li>
+<li>5次：显著提升，覆盖主要的正确推理路径；</li>
+<li>20次：效果大幅提升，大多数任务在此收益明显；</li>
+<li>40次：接近效果上限，边际收益递减；</li>
+<li>&gt;40次：几乎不再提升，成本持续增加。**成本-效果权衡**：
+- 低成本场景（简单任务）：5次采样；</li>
+<li>一般场景：10–20次；</li>
+<li>高精度要求（数学竞赛题）：40次；</li>
+<li>实时性要求高：不适合大量采样，考虑 Beam Search 等替代方案。实践建议：从 10次开始，根据效果-成本曲线确定最优采样数。</li>
+</ol>
+</details>
+<p><strong>10. 什么是 Tree-of-Thoughts（ToT）？它与 CoT 有什么区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><img alt="CoT、ToT 与 GoT 推理拓扑结构对比图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_cot_tot_got_comparison.png" /></p>
+<p>ToT（Yao et al. 2023）：将推理过程组织为树状结构，在每个决策点生成多个候选思维（thoughts），通过评估函数（LLM 自我评估）对候选思维打分，只保留有前途的路径继续扩展，支持回溯。与 CoT 的区别：</p>
+<ol>
+<li>**结构**：CoT 是单条线性推理链；ToT 是多路径树状搜索；</li>
+<li>**回溯**：CoT 一旦走错无法纠正；ToT 可以回溯到更好的分叉点；</li>
+<li>**评估机制**：ToT 引入了对中间状态的显式评估；CoT 没有；</li>
+<li>**适用任务**：ToT 适合需要探索多种可能性的规划和搜索问题（24点游戏、迷宫）；CoT 适合有明确推理步骤的任务；</li>
+<li>**成本**：ToT 需要多次 LLM 调用，成本远高于 CoT。</li>
+</ol>
+</details>
+<p><strong>11. 什么是 Program-of-Thoughts（PoT）？它在什么场景下优于 CoT？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>PoT（Chen et al. 2022）：将推理步骤写成可执行代码（Python），而不是自然语言，通过实际执行代码获得答案。与 CoT 的区别：CoT 让 LLM 用自然语言"计算"，容易出现数值错误；PoT 让 LLM 生成代码，计算由 Python 精确执行。优于 CoT 的场景：</p>
+<ol>
+<li>**数值计算**：加减乘除、统计、数学公式，CoT 容易算错，代码执行不出错；</li>
+<li>**数据操作**：对列表、字典等数据结构的操作；</li>
+<li>**逐步算法**：排序、搜索等需要精确步骤的算法；</li>
+<li>**复杂数学**：微积分、矩阵运算等 LLM 难以精确推理的内容。局限：需要安全的代码执行环境；对自然语言推理（逻辑关系判断）没有优势。</li>
+</ol>
+</details>
+<p><strong>12. 什么是 Least-to-Most Prompting？它如何拆解复杂推理问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Least-to-Most Prompting（Zhou et al. 2022）：将复杂问题先分解为一系列更简单的子问题，按从简单到复杂的顺序依次解答，每个子问题的答案作为解答下一个子问题的上下文。两个阶段：</p>
+<ol>
+<li>**分解阶段**：提示 LLM "要解决这个问题，我需要先解决哪些子问题？"，生成子问题列表；</li>
+<li>**逐步解答**：从最简单的子问题开始，每步将已有答案拼入 prompt，逐步解决更复杂的子问题。优势：特别适合需要"先学基础再解难题"的推理任务；相比标准 CoT，在组合泛化（compositional generalization）任务上提升明显。适合场景：数学应用题、编程任务分解、多步骤问答。</li>
+</ol>
+</details>
+<p><strong>13. 什么是 Analogical Reasoning Prompting？它的核心思路是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Analogical Reasoning Prompting（PS+，Wang et al. 2023）：让 LLM 在回答问题之前，先自主回忆类似问题的解题方法，再将这些类比方法应用于当前问题。核心思路：人类在面对新问题时，会自然联想到之前解决过的类似问题，借鉴已有经验。实现方式：</p>
+<ol>
+<li>在 prompt 中加入指令"回忆一个与当前问题类似的问题及其解法"；</li>
+<li>LLM 生成一个类比示例及推理过程；</li>
+<li>基于类比推理解决当前问题。优势：不需要手工设计 CoT 示例，LLM 自主生成相关示例；在数学推理任务上效果接近手工设计的 CoT，且更灵活。</li>
+</ol>
+</details>
+<p><strong>14. CoT 的推理步骤是否越长越好？有哪些研究发现？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>不是越长越好。研究发现：</p>
+<ol>
+<li>**适当长度有益**：推理步骤太短（&lt;3步）效果差，适当展开（5–10步）效果最好；</li>
+<li>**过长反而有害**：步骤过多时，模型容易在中间引入错误，错误会传播到最终答案；</li>
+<li>**"误导性CoT"现象**：如果推理步骤本身包含错误，这些错误会引导模型得出错误结论，比没有 CoT 更差；</li>
+<li>**任务依赖**：复杂数学题需要更多步骤；简单推理题过多步骤是噪声；</li>
+<li>**质量 &gt; 长度**：精确、简洁的推理步骤优于冗长但模糊的步骤；</li>
+<li>实践建议：推理步骤覆盖所有必要的逻辑跳跃即可，不需要填充冗余步骤。</li>
+</ol>
+</details>
+<p><strong>15. 如何评估 CoT 推理链的质量（不只看最终答案）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>步骤正确率</strong>：对推理链的每个中间步骤单独打分（正确/错误），统计各步骤的错误分布；</li>
+<li><strong>逻辑连贯性</strong>：评估相邻步骤之间的逻辑关系是否有效（LLM-as-judge 打分）；</li>
+<li><strong>推理链与答案一致性</strong>：推理链支持的结论与最终答案是否一致（推理链对但答案错 → 答案提取问题）；</li>
+<li><strong>错误传播分析</strong>：第一个错误步骤出现在哪一步，后续步骤的准确率如何（分析错误传播）；</li>
+<li><strong>忠实度（Faithfulness）</strong>：最终答案是否真正来源于推理链，还是模型"抛开"推理链给出了与推理无关的答案（Turpin et al. 2023 发现 CoT 有时是事后合理化）；</li>
+<li>工具：Process Reward Model（PRM），为每个推理步骤打分。</li>
+</ol>
+</details>
+<p><strong>16. CoT 能力为什么是一种"涌现能力"？它在小模型上为什么失效？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>CoT 作为涌现能力的原因：在模型规模超过约 100B 参数时，CoT 能力突然显现（小模型上 CoT 几乎没有帮助甚至有害），体现了能力的非线性涌现。小模型失效的原因：</p>
+<ol>
+<li>**容量不足**：小模型同时维护多步推理的能力有限，中间步骤会"混淆"而非"帮助"；</li>
+<li>**推理能力基础薄弱**：CoT 只是激活已有推理能力，小模型本身推理能力不足，CoT 无法创造没有的能力；</li>
+<li>**指令跟随能力弱**：小模型可能无法理解"逐步推理"的指令本身；</li>
+<li>**注意力不足**：维护长推理链需要模型对多个中间步骤保持精确注意力，小模型的注意力质量不足；</li>
+<li>验证：同样的 CoT prompt 在 7B 模型上几乎没有提升，在 70B 上有明显提升，在 175B+ 上提升最显著。</li>
+</ol>
+</details>
+<p><strong>17. 什么是 Process Reward Model（PRM）？它如何改进 CoT 的质量？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>PRM（Lightman et al. 2023，OpenAI Let's Verify Step by Step）：对 CoT 推理链的每个中间步骤打分（而不是只对最终答案打分），用于评估和筛选高质量推理路径。改进 CoT 的方式：</p>
+<ol>
+<li>**Best-of-N 采样**：对同一问题生成 N 条 CoT 推理链，PRM 对每条链的步骤质量打分，选择总分最高的链作为最终答案；</li>
+<li>**Beam Search 引导**：在逐步生成推理步骤时，用 PRM 分数指导搜索方向，剪枝质量差的步骤；</li>
+<li>**数据过滤**：用 PRM 对训练数据的推理链打分，只保留高质量推理链用于 Fine-tuning；</li>
+<li>相比 Outcome Reward Model（只看最终答案对错），PRM 提供更精细的监督信号，特别有助于减少"侥幸正确"（推理错误但答案碰对）的问题。</li>
+</ol>
+</details>
+<p><strong>18. 什么是 Verification-guided CoT？它如何让模型自我验证推理步骤？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Verification-guided CoT（或 Self-Verification CoT）：在生成 CoT 推理步骤后，让模型对自己的推理过程进行验证，发现错误后修正再输出最终答案。实现方式：</p>
+<ol>
+<li>**Backward Verification**：生成答案后，让模型从答案反向推导回问题条件，验证一致性；</li>
+<li>**Step-level Verification**：在每个推理步骤后插入"检查这一步是否正确"，发现错误时回退；</li>
+<li>**Dual Prompt**：一个 prompt 生成答案，另一个 prompt 扮演"批评者"检查推理，两者对话直到达成共识；</li>
+<li>**Self-Refine**：完成初稿后，让模型给自己的推理提供改进建议，再基于建议重写。效果：在数学和逻辑推理任务上，自我验证可减少约 10–20% 的错误，特别是简单计算错误。</li>
+</ol>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

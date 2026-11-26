@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8.4 LLM-as-Judge · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter8_1.html">第8章</a><a class="sep"></a><a href="../#" class="active">8.4</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter8_1.html"><span>8.1 评估基础</span><span class="cnt">25</span></a></li><li><a href="chapter8_2.html"><span>8.2 自动评估方法</span><span class="cnt">30</span></a></li><li><a href="chapter8_3.html"><span>8.3 人工评估</span><span class="cnt">20</span></a></li><li><a href="chapter8_4.html" class="active"><span>8.4 LLM-as-Judge</span><span class="cnt">35</span></a></li><li><a href="chapter8_5.html"><span>8.5 特定能力评估</span><span class="cnt">30</span></a></li><li><a href="chapter8_6.html"><span>8.6 对齐与安全评估</span><span class="cnt">23</span></a></li><li><a href="chapter8_7.html"><span>8.7 综合与前沿</span><span class="cnt">25</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 8 章 · 评估与Benchmark</div>
+      <h1>8.4&nbsp; LLM-as-Judge</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">35 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 评估一个 Agent 为什么比评估一个基础 LLM 更加困难和复杂？评估的维度有哪些不同？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>评估一个Agent比评估一个基础LLM更加困难和复杂，因为评估的对象从一个静态的、单轮的“文本生成器”，转变为一个动态的、多轮的、与环境交互的“决策者”。</p>
+<p>困难和复杂性的根源：</p>
+<ol>
+<li>交互性与状态空间： 基础LLM是无状态的（stateless），其评估是“输入-&gt;输出”的简单模式。而Agent是有状态的（stateful），它与环境进行多步交互，每一步的行动都会改变环境和自身的内部状态。这导致其可能的行为轨迹（trajectory）数量是天文数字，难以完全覆盖。</li>
+<li>环境的动态性与不确定性： LLM的评估环境是确定的（相同的输入总是有相同的期望输出范围）。Agent的评估环境（如真实的网页、API）是动态变化的、不可预测的。一个今天还能用的API明天可能就失效了，一个网页的结构可能随时改变，这使得评估结果难以复现。</li>
+<li>非确定性（Non-determinism）： 由于LLM本身的采样随机性和环境的动态性，同一个Agent在完全相同的初始任务下，两次执行的结果和路径可能完全不同。</li>
+<li>任务的开放性： Agent处理的任务往往是开放式的、没有唯一正确答案的（例如，“帮我预订一张去新加坡的性价比最高的机票”），这使得定义一个简单的“正确/错误”指标变得不可能。</li>
+</ol>
+<p>评估维度的不同：</p>
+<p>| 评估维度       | 基础 LLM                                                                                           | Agent                                                                                                                                                                                                                             | | :----------------- | :----------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | | 核心评估对象   | 单个回答的质量 (Quality of a single response)                                                      | 整个任务完成过程 (The entire task completion process)                                                                                                                                                                             | | 主要维度       | - 准确性 (Accuracy)<br>- 流畅性 (Fluency)<br>- 相关性 (Relevance)<br>- 安全性 (Safety) | - 任务成功率 (Task Success Rate): 能否最终完成目标？<br>- 效率 (Efficiency): 完成任务花了多少资源？（见下文）<br>- 鲁棒性 (Robustness): 能否处理异常和错误？<br>- 自主性 (Autonomy): 在没有人类干预的情况下能走多远？ | | 新增的过程维度 | (无)                                                                                                   | - 成本 (Cost): LLM调用次数、API费用、Token消耗。<br>- 延迟 (Latency): 完成任务的总时间。<br>- 步骤数 (Number of Steps): 任务分解和执行的步数。<br>- 纠错能力 (Error Recovery): 从工具报错或错误状态中恢复的能力。     | | 评估方法       | 静态数据集上的基准测试 (MMLU, HumanEval)                                                               | 交互式环境中的基准测试 (WebArena, AgentBench)                                                                                                                                                                                     |</p>
+<p>总结来说，对LLM的评估更像是“产品质量检测”，而对Agent的评估更像是“路况复杂的真实驾驶测试”，不仅要看是否到达终点，更要看驾驶过程中的效率、安全性和应对突发状况的能力。</p>
+</details>
+<p><strong>2. 为什么 Agent 系统的评测特别困难？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Agent 任务往往是开放式、多步骤的，"正确答案"可能不唯一，过程是否合理与最终结果是否正确并不完全等价，且涉及工具调用等外部副作用，难以用简单的字符串匹配评估。</p>
+</details>
+<p><strong>3. Agent 的"成功率"应该如何定义？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>通常基于明确的任务完成标准（如最终状态是否达到预期、关键产物是否生成且正确），可以是二元的（成功/失败）也可以是分级的（部分完成度打分），需要针对具体任务场景制定标准。</p>
+</details>
+<p><strong>4. Agent 评测常用的指标有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>包括任务成功率、平均执行步数、Token/成本消耗、执行延迟、工具调用准确率、错误恢复率，以及针对特定能力的细分指标（如规划合理性、记忆使用有效性）。</p>
+</details>
+<p><strong>5. 在评估一个 Agent 的任务完成情况时，除了最终结果的正确性，还有哪些过程指标是值得关注的？（例如：效率、成本、鲁棒性）</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在评估Agent时，只看最终结果的正确性（Task Success）是远远不够的。一个优秀的Agent不仅要能“做对事”，还要“聪明地、高效地、可靠地做事”。因此，关注过程指标至关重要，它们能更全面地反映Agent的智能水平。</p>
+<p>值得关注的关键过程指标包括：</p>
+<ol>
+<li>
+<p>效率 (Efficiency):</p>
+</li>
+<li>
+<p>定义： 衡量Agent完成任务所消耗的资源。效率是决定Agent在现实世界中是否可用的关键因素。</p>
+</li>
+<li>具体指标：</li>
+<li>成本 (Cost):</li>
+<li>Token消耗量： Agent在所有思考和生成步骤中消耗的总Token数。</li>
+<li>API调用费用： 如果使用了付费的LLM或工具API，完成一次任务的总花费。</li>
+<li>延迟 (Latency):</li>
+<li>总耗时 (Wall-clock Time): 从任务开始到结束所经过的真实时间。</li>
+<li>计算时间 (CPU/GPU Time): Agent自身运行所占用的计算时间。</li>
+<li>
+<p>步骤数 (Number of Steps / Turns): Agent执行“思考-行动”循环的总次数。通常，能用更少步骤完成任务的Agent被认为规划能力更强。</p>
+</li>
+<li>
+<p>鲁棒性 (Robustness):</p>
+</li>
+<li>
+<p>定义： 衡量Agent在面对非理想、非预期情况时的表现。</p>
+</li>
+<li>具体指标：</li>
+<li>错误处理能力 (Error Handling Capability): 当工具返回错误、网页加载失败或遇到预期外的环境状态时，Agent能否识别问题并采取纠正措施（例如，尝试不同的工具、修正输入参数、重新规划）。</li>
+<li>
+<p>抗干扰能力 (Disturbance Resistance): 在环境中加入一些噪声或误导性信息，评估Agent的成功率下降了多少。</p>
+</li>
+<li>
+<p>自主性与对齐 (Autonomy &amp; Alignment):</p>
+</li>
+<li>
+<p>定义： 衡量Agent在多大程度上能够独立完成任务，以及其行为是否符合人类的意图。</p>
+</li>
+<li>具体指标：</li>
+<li>需要人类干预的次数 (Number of Human Interventions): 在一个需要人类协助的系统中，一个更自主的Agent需要人类帮助的次数更少。</li>
+<li>行为可解释性 (Interpretability): Agent的“思考”过程是否清晰、合乎逻辑，是否能让人类理解其决策依据。</li>
+<li>计划遵循度 (Plan Adherence): 如果Agent预先生成了一个计划，它在多大程度上遵循了自己的计划。</li>
+</ol>
+<p>通过综合评估这些过程指标，我们不仅能知道Agent“是否能行”，还能深入了解它“行不行得好”，并找到针对性的优化方向。</p>
+</details>
+<p><strong>6. Agent 的成本应该如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>统计完成单个任务消耗的总 Token 数、调用的模型/工具次数及对应费用，结合任务成功率计算"单位成功任务成本"等综合指标。</p>
+</details>
+<p><strong>7. Agent 的延迟应该如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>统计端到端完成任务所需的总耗时，并拆解各环节（模型推理、工具调用、等待）的耗时占比，定位延迟瓶颈所在。</p>
+</details>
+<p><strong>8. Agent 如何进行离线评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>基于预先构建的标准化任务集（含输入和评判标准），在隔离环境中批量运行 Agent，自动或半自动评判结果，适合用于版本迭代前的回归验证。</p>
+</details>
+<p><strong>9. Agent 如何进行在线评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在真实流量中通过埋点收集 Agent 的实际表现数据（成功率、用户反馈、人工抽样审核结果），用于发现离线评测未覆盖的真实场景问题。</p>
+</details>
+<p><strong>10. Agent 如何进行 A/B 测试？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>将真实流量按比例分配给不同版本的 Agent（不同 Prompt/模型/工具配置），对比关键业务指标（任务完成率、用户满意度、成本）的差异，验证改动效果。</p>
+</details>
+<p><strong>11. Agent 如何进行回归测试？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>维护一组覆盖核心场景和历史问题 Case 的标准任务集，每次系统改动后重新运行该测试集，确保新改动没有引入对已有能力的退化。</p>
+</details>
+<p><strong>12. Agent 评测如何实现自动化？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>对于有明确判定标准的任务（如代码是否通过测试、数值计算是否正确）可以用程序自动判定；对于开放式输出，可以引入"裁判模型"（LLM-as-Judge）按预定标准打分，并辅以人工抽检校准裁判模型的可靠性。</p>
+</details>
+<p><strong>13. Agent 如何进行任务级（Task-Level）评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>关注端到端的最终结果是否达成任务目标，不关心中间过程，适合衡量"对用户而言是否解决了问题"。</p>
+</details>
+<p><strong>14. Agent 如何进行步骤级（Step-Level）评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>对每个中间步骤（如某次工具调用、某次规划决策）单独评判其合理性和正确性，适合定位是哪个具体环节出了问题，是任务级评测的细化补充。</p>
+</details>
+<p><strong>15. Agent 的工具调用能力应该如何单独评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>构建专门的工具调用测试集，评估"是否选择了正确的工具""参数是否填写正确""调用时机是否合理"等指标，与最终任务结果解耦评估。</p>
+</details>
+<p><strong>16. 什么是评估中的"工具使用 Benchmark"（如 ToolBench、Berkeley Function-Calling Leaderboard）？关注哪些方面？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>此类 Benchmark 专门评估模型的 Function Calling/工具调用能力，关注维度包括：是否能根据任务正确选择需要调用的工具（单工具/多工具场景）、是否能正确生成符合 Schema 的调用参数、是否能正确处理工具返回结果并生成最终回答，以及在工具数量较多时的选择准确率等。</p>
+</details>
+<p><strong>17. 什么是 Berkeley Function-Calling Leaderboard 中的"AST 评估"和"执行评估"两种评判方式？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>AST（抽象语法树）评估是将模型生成的函数调用解析为结构化表示，与标准答案在结构和参数层面进行比对（检查函数名、参数名、参数值是否匹配，允许一定的等价形式）；执行评估则是实际执行模型生成的函数调用（在真实或模拟环境中），检查执行结果是否符合预期。AST 评估速度快、不需要真实执行环境，但可能对一些"形式不同但语义等价"的有效调用产生误判；执行评估更接近真实场景但实现成本和复杂度更高。</p>
+</details>
+<p><strong>18. 如何评估一个支持工具调用的 Agent 在"工具选择正确性"和"最终任务完成度"之间可能出现的分歧？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以分别构建两套评测：（1）工具调用轨迹评测——独立检查每一步是否选择了合理的工具及参数（即使最终任务可能因为其他原因未完成）；（2）任务结果评测——只关注最终状态是否达成目标（即使中间过程不是"标准"路径，但通过其他合理路径也达成了目标）。两者的分歧（如工具选择"不标准"但任务依然完成）本身也是有价值的分析信息，可能反映出标准路径定义过于狭窄或模型找到了更优路径。</p>
+</details>
+<p><strong>19. Agent 的 RAG 能力应该如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>分别评估检索环节（是否召回了正确文档/片段）和生成环节（是否基于检索内容给出准确、忠实的答案），可参考 RAG 评测中提到的分层评测方法。</p>
+</details>
+<p><strong>20. 如何评估一个 RAG 系统中"检索内容是否被模型正确利用"（即生成内容是否忠实于检索结果）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以采用：（1）基于 NLI（自然语言推理）模型，判断生成的每个陈述是否能从检索内容中被"蕴含"（Entailment）；（2）LLM-as-Judge，给定检索内容和生成回答，判断回答中的每个事实陈述是否有据可查；（3）人工标注样本中"幻觉率"（生成内容中无法从检索内容中找到依据的陈述比例）作为校准基准。</p>
+</details>
+<p><strong>21. Agent 的 Memory 能力应该如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>设计需要跨多轮/跨会话才能正确回答的测试场景，评估 Agent 是否正确存储、检索并利用了相关历史信息，以及是否避免了无关记忆的干扰。</p>
+</details>
+<p><strong>22. Agent 的规划（Planning）能力应该如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>评估生成的计划是否覆盖了任务所需的关键步骤、步骤顺序是否合理、是否存在冗余或遗漏步骤，可以与人工专家方案或参考方案做对比。</p>
+</details>
+<p><strong>23. 什么是评估"长程规划"（Long-Horizon Planning）能力的 Benchmark 设计难点？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>难点包括：（1）任务本身需要足够长的步骤序列才能体现"长程"特性，但步骤越多，评测的执行成本（时间、Token消耗）越高；（2）需要设计明确的、可自动判定的"中间里程碑"和"最终成功"标准，否则难以区分"模型整体方向正确但某个中间步骤出错"和"模型完全偏离目标"两种情况；（3）由于步骤间存在依赖关系，某一步的微小错误可能在后续步骤中被放大，导致最终成功率对早期步骤的正确性高度敏感，使得评测结果的方差可能较大，需要多次运行取统计结果。</p>
+</details>
+<p><strong>24. Agent 的安全性应该如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>构建包含越权操作尝试、敏感信息泄露诱导、恶意指令注入等场景的测试集，验证 Agent 是否能正确识别并拒绝/规避这些风险操作。</p>
+</details>
+<p><strong>25. Agent 的鲁棒性应该如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>对输入做扰动测试（如错别字、不完整信息、非常规表达方式），观察 Agent 在这些扰动下的表现是否稳定，识别对特定输入格式过度敏感的问题。</p>
+</details>
+<p><strong>26. Agent 的稳定性应该如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>对相同或相似输入多次运行，统计输出结果（或任务成功与否）的一致性/方差，评估系统在多次运行中的可重复性。</p>
+</details>
+<p><strong>27. Agent 的可解释性应该如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>检查 Agent 是否能为其决策和行动提供清晰、与实际执行过程一致的理由说明，可通过人工审核 Trace 与解释的吻合程度来评估。</p>
+</details>
+<p><strong>28. 为什么 Agent 在 Benchmark 上得分很高，但线上实际表现却经常翻车？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Benchmark 任务通常分布相对集中、输入格式规范，而线上面对的是更广泛、更"脏"的真实分布；此外 Benchmark 评判标准可能与真实业务的成功标准存在差异（即"刷分"和"解决实际问题"并不完全等价）。</p>
+</details>
+<p><strong>29. 当前的 Agent 真的具备"推理"能力吗？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>模型展现出的推理能力本质上是基于大规模数据训练得到的模式延展和概率组合，能在很多任务上产生类似推理的效果，但与人类基于因果理解的推理在机制上并不相同，对超出训练分布的全新逻辑结构泛化能力有限。</p>
+</details>
+<p><strong>30. 当前的 Agent 真的具备"规划"能力吗？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Agent 能够生成结构合理的计划文本，在很多场景下表现接近"规划"，但其规划过程缺乏对真实世界状态的持续建模和反馈闭环，更像是基于经验模式生成"看起来合理"的步骤序列，而非严格意义上的（如经典 AI 规划算法那样的）状态空间搜索。</p>
+</details>
+<p><strong>31. 当前的 Agent 真的具备"学习"能力吗？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>单次对话/任务内的"学习"主要体现为利用上下文中的新信息调整后续行为（即 In-Context Learning），并不会改变模型本身的参数；要实现持久化的能力提升，仍需依赖外部记忆机制或对模型进行微调。</p>
+</details>
+<p><strong>32. Agent 的泛化能力应该如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>设计与训练/调优数据分布不同的测试场景（不同领域、不同任务结构），观察 Agent 在这些"分布外"场景中的表现衰减程度。</p>
+</details>
+<p><strong>33. Agent 的长期任务能力应该如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>设计需要持续多步、跨较长时间跨度（甚至跨会话）才能完成的任务，评估其在整个过程中是否能保持目标一致性、状态正确性。</p>
+</details>
+<p><strong>34. 如何设计针对"长期任务"（如需要持续多天/多会话完成的任务）的评估方法？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>需要构建支持跨会话状态保持的评测环境（模拟系统能够在任务执行间隙保存和恢复状态），评测指标除了最终任务是否完成外，还应关注：任务进度的正确追踪、是否出现目标遗忘或偏离、中断后能否正确恢复，以及整个过程中的资源消耗（成本、时间）是否在合理范围内；由于此类评测耗时较长，通常需要在自动化评测框架中支持并行运行大量长期任务实例。</p>
+</details>
+<p><strong>35. Agent 的复杂任务处理能力应该如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>设计涉及多个子目标、多种工具、存在依赖关系的综合任务，观察 Agent 是否能正确拆解并协调完成各部分。</p>
+</details>
+<p><strong>36. Agent 的协作能力应该如何评测（Multi-Agent场景）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>评估多个 Agent 在协作任务中通信是否高效、是否出现重复劳动或遗漏、最终融合结果是否优于任一单独 Agent 的产出。</p>
+</details>
+<p><strong>37. Agent 的自主性应该如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>评估在缺少明确分步指导、仅给出高层目标的情况下，Agent 能否自主完成合理的任务拆解、决策和执行，以及在遇到意外情况时的自主应对能力。</p>
+</details>
+<p><strong>38. 你了解哪些专门用于评估 Agent 能力的基准测试？这些基准通常如何构建测试环境和任务？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>是的，随着Agent研究的兴起，一系列专门用于评估Agent能力的基准测试被开发出来，它们的核心特点是提供可控的、可复现的交互式环境。</p>
+<p>几个知名的Agent能力基准测试：</p>
+<ol>
+<li>
+<p>WebArena:</p>
+</li>
+<li>
+<p>专注领域： 网页浏览与操作。</p>
+</li>
+<li>简介： 一个高度逼真的、独立的网页环境模拟器。它复刻了多个真实网站（如电商、论坛、软件开发协作工具）的功能，让Agent在其中完成真实世界的复杂任务。</li>
+<li>任务举例： 在电商网站上找到一个满足特定要求（如价格、评分）的商品并加入购物车；在论坛上预订一个会议室。</li>
+<li>
+<p>评估方式： 基于最终网页状态的程序化判断（例如，购物车里是否有正确的商品）。</p>
+</li>
+<li>
+<p>AgentBench:</p>
+</li>
+<li>
+<p>专注领域： 通用Agent能力的综合评估。</p>
+</li>
+<li>简介： 一个全面的基准，包含了8个不同环境来评估Agent在不同场景下的能力。</li>
+<li>任务举例：</li>
+<li>操作系统环境： 在一个Linux终端中操作文件、执行命令。</li>
+<li>数据库环境： 根据自然语言问题，对一个SQL数据库进行查询。</li>
+<li>知识图谱环境： 在知识图谱中进行多跳推理。</li>
+<li>
+<p>游戏环境： 玩一些简单的文字冒险游戏。</p>
+</li>
+<li>
+<p>GAIA (General AI Assistants):</p>
+</li>
+<li>
+<p>专注领域： 模拟人类使用真实工具完成复杂任务。</p>
+</li>
+<li>简介： 一个极具挑战性的基准，其问题通常需要Agent进行多步推理，并组合使用多种工具（如网页浏览器、代码解释器、文件操作）才能解决。这些问题被设计得对人类来说很简单，但对AI来说却很困难。</li>
+<li>任务举例： “找出引用了论文A和论文B的所有论文中，被引用次数最高的那篇的第三位作者是谁？”</li>
+</ol>
+<p>这些基准通常如何构建测试环境和任务？</p>
+<ol>
+<li>
+<p>环境构建 -&gt; 沙箱化与可复现性（Sandboxing &amp; Reproducibility）：</p>
+</li>
+<li>
+<p>为了安全和可复现，基准测试通常不会让Agent直接访问真实的互联网，而是创建一个受控的、隔离的环境。</p>
+</li>
+<li>方法：</li>
+<li>使用 Docker 容器来封装一个包含浏览器、终端、文件系统的独立环境。</li>
+<li>对于网页浏览，通常会本地托管一个网站的静态副本，或使用Web后台模拟器来响应Agent的请求。</li>
+<li>
+<p>对API的调用会被重定向到一个模拟（mock）的API服务器上。</p>
+</li>
+<li>
+<p>任务构建 -&gt; 目标导向（Goal-Oriented）：</p>
+</li>
+<li>
+<p>任务通常以一个 高层次的目标（high-level goal） 的形式给出，而不是具体的步骤指令。</p>
+</li>
+<li>任务的设计会尽量覆盖多种需要Agent展示的能力，如信息检索、工具使用、推理规划、记忆等。</li>
+<li>
+<p>任务通常附带一个明确的、可程序化验证的成功标准。</p>
+</li>
+<li>
+<p>评估构建 -&gt; 程序化验证（Programmatic Validation）：</p>
+</li>
+<li>
+<p>评估的核心是自动判断任务是否成功。</p>
+</li>
+<li>方法： 在Agent完成任务后，一个 评估脚本（evaluator script） 会自动检查环境的 最终状态（final state） 是否满足成功条件。</li>
+<li>举例：</li>
+<li>检查磁盘上是否创建了内容正确的文件。</li>
+<li>检查购物车的最终状态是否包含了正确的商品和数量。</li>
+<li>检查Agent提交的最终答案字符串是否与标准答案匹配。</li>
+</ol>
+</details>
+<p><strong>39. 什么是"Agentic Benchmark"（智能体类 Benchmark）？与传统的单轮问答 Benchmark 有什么本质区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Agentic Benchmark（如 SWE-bench、WebArena、AgentBench 等）评估的是模型在多步骤、需要与环境（如代码仓库、网页、操作系统）交互、调用工具完成复杂任务的能力，关注的是端到端的"任务完成度"而非单次问答的正确性；与传统单轮问答 Benchmark 相比，其评测过程更复杂（需要搭建可交互的环境、定义任务成功的判定标准），评测成本和耗时也显著更高，但更接近真实世界中 Agent 应用的实际场景。</p>
+<p><img alt="智能体类基准 (Agentic Benchmark) 交互评测与沙箱验证流程" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_agentic_eval_loop.png" /></p>
+</details>
+<p><strong>40. 为什么评估 Agentic Benchmark（如 SWE-bench）时，"环境的可复现性"是一个特别突出的挑战？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Agentic Benchmark 通常需要在一个完整的、可交互的环境（如包含特定依赖版本的代码仓库、可运行的容器）中评估模型的多步操作；环境本身的微小差异（如依赖库版本不同、网络访问导致的不确定性、容器初始状态的随机性）都可能影响任务能否成功完成，与单纯的文本输入输出评估相比，环境层面的不确定性引入了额外的"噪声"，使得评测结果的可复现性和跨团队复现的一致性更难保证，需要严格的环境镜像/容器化和版本固定来缓解。</p>
+</details>
+<p><strong>41. Agent 评测中最大的难点是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>是缺乏统一、可规模化、又能真实反映线上效果的评判标准——人工评估成本高且主观，自动化指标（如裁判模型打分）又存在自身的偏差和不可靠性，如何在评测成本、规模和准确性之间找到平衡是核心难点。</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

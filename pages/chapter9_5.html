@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.5 安全与可靠性 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter9_1.html">第9章</a><a class="sep"></a><a href="../#" class="active">9.5</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter9_1.html"><span>9.1 代码生成基础</span><span class="cnt">25</span></a></li><li><a href="chapter9_2.html"><span>9.2 代码理解与分析</span><span class="cnt">20</span></a></li><li><a href="chapter9_3.html"><span>9.3 测试生成</span><span class="cnt">20</span></a></li><li><a href="chapter9_4.html"><span>9.4 代码补全与IDE集成</span><span class="cnt">25</span></a></li><li><a href="chapter9_5.html" class="active"><span>9.5 安全与可靠性</span><span class="cnt">24</span></a></li><li><a href="chapter9_6.html"><span>9.6 工程实践</span><span class="cnt">25</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 9 章 · AI Coding</div>
+      <h1>9.5&nbsp; 安全与可靠性</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">24 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. AI 写代码当前面临的最大瓶颈是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>对大型代码库的全局上下文理解仍然有限（即便有检索增强），导致生成的代码可能在局部正确但与整体架构/隐含约定不一致；同时多步骤修改的连贯性和正确性保证仍是难题。</p>
+</details>
+<p><strong>2. 为什么 AI 在修改代码时经常"改坏"原有功能？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>AI 对修改范围之外的代码行为缺乏完整的理解，可能在满足当前需求的同时无意中破坏了其他依赖该代码的功能（隐式契约/副作用未被识别）。</p>
+</details>
+<p><strong>3. 为什么 AI 修复 Bug 时经常"修不干净"？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>AI 可能只针对报错信息做表面修复（如绕过异常而非解决根因），或者对 Bug 的触发条件理解不全面，导致修复后在其他场景下问题依然存在。</p>
+</details>
+<p><strong>4. AI Coding 工具在处理遗留代码（Legacy Code）时面临哪些特殊挑战？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>遗留代码往往缺乏文档、测试覆盖率低、存在大量历史遗留的隐式约定和"不能动"的怪异写法，AI 既难以通过测试验证修改的正确性，也难以从代码本身推断出背后不成文的业务规则，风险和不确定性明显高于测试完善的新项目。</p>
+</details>
+<p><strong>5. 不同编程语言/技术栈上，AI Coding 效果差异为什么这么大？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>差异主要来自训练语料的丰富程度（主流语言如 Python、JavaScript 的公开代码和讨论远多于小众语言）、语言本身的表达确定性（动态类型语言的隐式行为更难被模型准确推断）、以及配套工具链的成熟度（静态分析、测试框架是否完善直接影响验证反馈的质量）。</p>
+</details>
+<p><strong>6. AI Coding 工具应该如何评测？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以基于真实代码库构建任务集（如"实现某个 Issue""修复某个 Bug"），通过自动化测试（单元测试是否通过）、代码质量静态分析以及人工代码评审综合评估完成质量。</p>
+</details>
+<p><strong>7. 如何设计一个公平、可复现的 AI Coding 基准测试（Benchmark）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>任务应来自真实代码库而非人为构造的简化题目，需要明确、自动化的验收标准（如测试是否通过）以保证结果可复现且不依赖主观评判，同时要控制任务难度分布的合理性，避免基准被少数极端简单或极端困难的任务主导评分结果。</p>
+</details>
+<p><strong>8. SWE-bench 这类基准测试存在哪些局限性？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>任务大多来自公开开源仓库，存在训练数据泄露（模型可能"见过"解法）的风险；同时任务类型集中在 Bug 修复，难以全面反映代码生成、架构设计等其他维度的能力，分数高低不完全等同于真实生产环境下的可用性。</p>
+</details>
+<p><strong>9. 如何评估 AI 生成代码的长期可维护性（而非仅通过测试）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以引入静态代码质量指标（如圈复杂度、重复代码率、命名规范一致性）作为辅助评估维度，也可以观察该代码在后续迭代中被修改的频率和难度（是否容易引发连锁修改），单纯"测试通过"只能说明当下功能正确，不能反映代码是否易于长期维护。</p>
+</details>
+<p><strong>10. AI 辅助编码是否会降低团队整体的代码质量意识？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>如果团队过度依赖 AI 生成结果而放松了代码审查标准，确实存在质量意识弱化的风险；但如果团队将 AI 定位为"加速工具"而非"替代审查"，并保持原有的代码审查和质量把关流程不变，AI 辅助本身不必然导致质量意识下降，关键在于团队的使用方式和流程设计。</p>
+</details>
+<p><strong>11. 如何评估一个团队是否"过度依赖" AI Coding 工具？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以观察团队成员是否仍然理解并能独立解释 AI 生成代码的核心逻辑、是否仍保留对关键模块的人工设计与把关能力，以及在 AI 工具不可用时团队的交付能力是否会出现断崖式下降，这些都是判断依赖程度是否健康的信号。</p>
+</details>
+<p><strong>12. 落地过程中，如何避免过度依赖导致团队技术能力退化？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以通过保持代码审查环节的实质性投入（而非形式化通过）、鼓励开发者理解而非直接采纳 AI 建议、以及在团队培养和考核中依然重视基础工程能力，将 AI 定位为效率工具而非思考的替代品。</p>
+</details>
+<p><strong>13. 企业落地 AI Coding 工具时，私有代码库的数据隐私与安全问题如何解决？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以选择支持私有化部署或明确承诺不将代码用于模型训练的产品，结合企业内部的网络隔离和访问审计机制，对高度敏感的代码库还可以考虑仅开放非核心模块给 AI 工具使用，在效率和安全之间做分级管理。</p>
+</details>
+<p><strong>14. 企业引入 AI Coding 工具时，如何做好合规与知识产权风险控制？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>需要明确 AI 生成代码的版权归属和第三方代码许可协议（License）合规问题，避免生成内容无意中复制了受限制协议的开源代码；同时应建立内部审核流程，对涉及核心知识产权或合规敏感领域的代码保持更严格的人工把关。</p>
+</details>
+<p><strong>15. 企业落地 AI Coding 工具最大的组织/流程阻力是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>往往不是技术本身，而是既有研发流程、绩效考核方式与 AI 辅助工作方式的不匹配（如按代码行数考核的惯性），以及团队对工具可靠性和数据安全的信任建立需要时间，组织层面的流程和文化调整通常比技术接入更耗时。</p>
+</details>
+<p><strong>16. AI Coding 落地过程中，如何做好开发者培训与工作流迁移？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>应该从小范围试点、非核心场景入手积累经验和信任，配合针对性的使用培训（如如何写出高质量的任务描述、如何高效审查 AI 产出），并建立内部的最佳实践分享机制，而不是期望一次性全员切换工作流。</p>
+</details>
+<p><strong>17. 团队协作场景下，多个开发者同时使用 AI 工具修改同一代码库会带来什么冲突？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>除了常规的合并冲突外，还可能出现多个开发者的 AI Agent 各自独立规划修改方案、彼此之间不感知对方正在进行的改动，导致同一模块被从不同方向重复或矛盾地修改，需要结合分支管理规范和及时的沟通同步来降低这类冲突概率。</p>
+</details>
+<p><strong>18. AI Coding 工具的误报/漏报如何影响开发者信任度？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>误报过多会导致开发者逐渐忽略工具提示（"狼来了"效应），漏报则可能让开发者对工具能力产生过高的信任而放松警惕，两种情况都会削弱工具的实际价值，因此工具需要在准确率和召回率之间找到让开发者愿意持续依赖的平衡点。</p>
+</details>
+<p><strong>19. 如何应对 AI 生成代码带来的"技术债"积累问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>需要将 AI 生成代码纳入与人工代码同等严格的质量门禁（Code Review、静态检查、测试覆盖率要求），避免因为"生成速度快"而放松验收标准，同时定期对 AI 生成内容占比较高的模块做专项质量回顾，及时发现和清理潜在的技术债。</p>
+</details>
+<p><strong>20. 企业内部如何建立 AI 辅助编码的效果度量指标（如生产力提升比例）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可以从任务交付周期、代码缺陷密度、开发者主观效率感受等多个维度综合衡量，并尽量选取引入 AI 工具前后的同类任务做对比，避免仅用"代码生成行数"这类容易被误导的表面指标衡量真实的生产力提升。</p>
+</details>
+<p><strong>21. 如何量化 AI Coding 工具带来的实际 ROI（投入产出比）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>需要综合工具订阅/使用成本、开发者时间节省折算的人力成本、以及因质量问题导致的返工成本变化，进行整体核算，而不能只看订阅费用或表面的效率提升数字，尤其要警惕短期效率提升是否以长期维护成本增加为代价。</p>
+</details>
+<p><strong>22. AI Coding 的评测应该更侧重"效率"还是"质量"，如何权衡？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>效率和质量不应割裂评估——单纯追求生成速度而忽视质量会导致返工成本抵消效率收益，理想的评测体系应该将两者结合（如"单位时间内交付的、通过质量门禁的有效代码量"），而不是分别用两套互不关联的指标衡量。</p>
+</details>
+<p><strong>23. AI Coding 领域未来最大的机会是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在于将 AI 深度嵌入完整的软件开发生命周期（需求、设计、编码、测试、部署、运维），形成端到端的效率提升，而不仅仅是代码片段生成这一单一环节。</p>
+</details>
+<p><strong>24. AI Coding 领域未来最大的风险是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>过度依赖 AI 生成的代码而缺乏足够的审核机制，可能导致代码质量、安全性问题被大规模引入且难以追溯；同时开发者对代码库的深层理解可能因依赖 AI 而弱化。</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

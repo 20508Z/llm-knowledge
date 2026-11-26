@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.6 工程实践 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter9_1.html">第9章</a><a class="sep"></a><a href="../#" class="active">9.6</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter9_1.html"><span>9.1 代码生成基础</span><span class="cnt">25</span></a></li><li><a href="chapter9_2.html"><span>9.2 代码理解与分析</span><span class="cnt">20</span></a></li><li><a href="chapter9_3.html"><span>9.3 测试生成</span><span class="cnt">20</span></a></li><li><a href="chapter9_4.html"><span>9.4 代码补全与IDE集成</span><span class="cnt">25</span></a></li><li><a href="chapter9_5.html"><span>9.5 安全与可靠性</span><span class="cnt">24</span></a></li><li><a href="chapter9_6.html" class="active"><span>9.6 工程实践</span><span class="cnt">25</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 9 章 · AI Coding</div>
+      <h1>9.6&nbsp; 工程实践</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">25 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. AI Coding 会取代程序员这一职业吗？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>短期内更可能是改变程序员的工作方式（承担更多重复性、模式化的编码工作），而非完全取代——架构设计、需求理解、复杂问题的判断和把关仍需要人类参与，但具体工作内容的占比会发生变化。</p>
+</details>
+<p><strong>2. AI Coding 会首先取代初级程序员吗？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>初级程序员承担的很多基础性、模式化任务确实更容易被 AI 工具加速或替代，这可能会影响初级岗位的需求结构和招聘规模，但同时也可能改变初级岗位的能力要求（更侧重审核、调试 AI 产出而非从零编写）。</p>
+</details>
+<p><strong>3. 长期来看，AI Coding 会如何重塑"程序员"这一岗位的核心能力要求？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>代码编写本身的重要性可能相对下降，而需求理解、系统架构设计、对 AI 产出的审核判断能力、以及跨团队沟通协作能力的重要性会相对上升，程序员的角色可能从"代码的生产者"更多转向"代码质量和系统设计的把关者"。</p>
+</details>
+<p><strong>4. AI Coding 是否会加剧还是缓解全球软件人才的供需失衡？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>短期内可能通过提升单个开发者的产出效率缓解部分供给不足的压力；但长期看，如果 AI 大幅降低了软件开发的门槛，也可能刺激出更多此前受限于人力成本而未被满足的开发需求，供需失衡的具体走向取决于需求侧的扩张速度是否快于效率提升的速度。</p>
+</details>
+<p><strong>5. AI Coding 对软件工程教育/人才培养会带来什么影响？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>传统以"手写代码熟练度"为核心的培养方式可能需要调整，转向更强调系统设计能力、代码审查与调试能力、以及如何有效地与 AI 工具协作（如任务拆解、验收标准设计），基础的编程原理和逻辑思维训练仍然重要，但训练侧重点会发生变化。</p>
+</details>
+<p><strong>6. AI Coding 是否会催生新的职业岗位（如"AI 编码审核员"）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>有可能，随着 AI 生成代码规模增加，专门负责审核 AI 产出质量、设计人机协作流程规范、维护项目级 AI 记忆和上下文资产的角色可能会逐步职业化，类似于此前 DevOps、SRE 等岗位从原有职责中独立出来的演变路径。</p>
+</details>
+<p><strong>7. AI Coding 会取代软件外包行业吗？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>对于标准化程度高、需求明确的外包项目，AI 可以显著提升交付效率，可能压缩此类业务的利润空间和人力需求；但需求沟通、定制化集成等环节的价值仍然存在，外包行业更可能转型而非完全消失。</p>
+</details>
+<p><strong>8. 中小企业和大企业在采用 AI Coding 工具的路径上有何不同？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>中小企业通常决策链条短、试错成本低，更容易快速采用商业化产品并根据实际效果灵活调整；大企业受限于数据安全审查、既有流程和系统集成的复杂度，采用路径通常更谨慎、分阶段试点，但一旦规模化落地，能够沉淀出更完善的内部工作流和治理规范。</p>
+</details>
+<p><strong>9. 未来 AI Coding 工具是否会向垂直行业（如金融、医疗软件）细分？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>有较大可能性，垂直行业往往有特定的合规要求、专有的领域知识和历史系统集成需求，通用工具难以充分覆盖这些行业特定的上下文，针对特定行业深度优化（如内置合规检查规则、行业专有框架的适配）的垂直产品存在差异化空间。</p>
+</details>
+<p><strong>10. 未来 AI Coding 是否会与低代码/无代码平台走向融合？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>两者的目标高度重合（降低软件开发门槛），AI Coding 提供了比传统拖拽式低代码更灵活的自然语言交互方式，未来低代码平台整合 AI 生成能力、AI Coding 工具反过来提供可视化的编排界面，二者边界模糊化、走向融合是较为合理的演进方向。</p>
+</details>
+<p><strong>11. 为什么很多 AI 编程产品最终未能存活下来？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>单纯的"代码生成"功能容易被底层模型能力的快速迭代所覆盖（模型本身越来越擅长编程），如果产品没有围绕特定工作流、数据飞轮或生态建立起难以复制的优势，很容易被新模型或竞品替代。</p>
+</details>
+<p><strong>12. AI Coding 产品真正的护城河是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可能在于：与开发者工作流的深度集成（编辑器/IDE生态位）、对用户代码库和使用习惯的持续学习积累、以及围绕团队协作（而非单人编码）构建的工作流和数据网络效应。</p>
+</details>
+<p><strong>13. AI Coding 产品的护城河会随着模型能力提升而消失吗？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>单纯依赖"模型能力差"形成的暂时性优势会随着底层模型迭代而快速消失；但建立在工作流集成深度、用户数据积累、团队协作网络效应之上的护城河相对更持久，因为这些优势不完全取决于模型本身的能力，而是产品层面长期积累的结果。</p>
+</details>
+<p><strong>14. 模型能力提升是否会让专门的 AI Coding 产品失去存在意义？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>不会完全失去意义，但会持续压缩仅靠"调用底层模型做简单封装"的产品的生存空间；真正有壁垒的产品价值会更多体现在工作流设计、企业级功能（权限、审计、私有化部署）和生态集成上，而非底层模型能力本身。</p>
+</details>
+<p><strong>15. AI Coding 创业公司当前面临的最大融资/生存压力是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>主要压力来自大模型厂商自身不断向应用层延伸（自建编程产品）带来的直接竞争，以及底层模型能力的快速迭代随时可能让创业公司此前构建的技术优势被"降维打击"，这使得投资人对纯模型封装型产品的长期壁垒普遍持谨慎态度。</p>
+</details>
+<p><strong>16. 开源 AI Coding 工具（如 Aider、Continue）对商业产品的冲击有多大？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>开源工具在灵活性和成本上对价格敏感、有自建能力的用户群体形成了一定分流，但商业产品在开箱即用体验、企业级支持和持续迭代速度上仍有优势，两者更可能长期并存、分别覆盖不同类型的用户群体，而非开源完全取代商业产品。</p>
+</details>
+<p><strong>17. 大模型厂商自己下场做编程工具（如 Anthropic 做 Claude Code），对第三方产品意味着什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>意味着第三方产品仅仅依赖"调用底层模型 API 做产品封装"的模式面临更直接的竞争压力，因为模型厂商在模型能力和成本上具有天然优势；第三方产品需要更加聚焦于模型厂商不擅长或不愿深耕的细分场景（如特定行业、特定企业级功能）才能维持差异化。</p>
+</details>
+<p><strong>18. AI Coding 领域的竞争会走向"赢家通吃"还是"百花齐放"？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>编辑器/IDE 这类高粘性入口型产品存在一定的赢家通吃倾向（用户迁移成本高）；但在垂直场景、特定语言生态、企业内部定制化需求上，仍然存在细分市场的生存空间，整体格局更可能是"头部集中 + 长尾细分"并存，而非单一赢家垄断所有场景。</p>
+</details>
+<p><strong>19. AI Coding 领域的商业模式主要有哪几种？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>主要包括面向个人开发者的订阅制、面向企业的按席位或按用量授权、以及模型厂商将编程能力作为 API/平台能力对外开放收费，不同商业模式对应不同的目标用户群体和产品设计逻辑。</p>
+</details>
+<p><strong>20. AI Coding 的普及会如何改变软件项目的定价与交付模式？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>如果开发效率大幅提升，按人时/工作量计价的传统交付模式可能逐步向按功能点、按最终交付价值定价转变，同时可能催生更多"小团队承接原本需要大团队才能完成的项目"的情况，改变行业原有的项目规模与团队配置的对应关系。</p>
+</details>
+<p><strong>21. 国内 AI Coding 产品与海外产品（Cursor、Claude Code 等）的差距体现在哪？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>差距更多体现在底层模型的代码能力（尤其是复杂推理和长上下文任务）而非产品形态本身，国内产品在工程实现和交互设计上已能快速跟进海外优秀实践，核心瓶颈仍在于底层基座模型的能力水平。</p>
+</details>
+<p><strong>22. 国内大厂布局 AI Coding 的战略逻辑是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>除了产品本身的商业价值外，编程场景往往被视为验证和打磨大模型代码能力、积累高质量代码交互数据、进而反哺模型迭代的重要战略入口，同时也是绑定开发者生态、增强自身云服务/开发者工具矩阵粘性的关键一环。</p>
+</details>
+<p><strong>23. 开发者社区对 AI Coding 工具的接受度受哪些因素影响？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>主要受工具是否真正融入现有工作流（而非增加额外操作负担）、生成质量的稳定性和可信度、数据隐私方面的顾虑、以及社区口碑和意见领袖的示范效应等因素共同影响，单纯的功能宣传难以转化为持续的实际使用。</p>
+</details>
+<p><strong>24. 下一代 AI Coding 工具可能会是什么样子？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可能进一步淡化"对话式"交互，更接近一个能够长时间自主运行、主动理解项目目标、跨越需求-编码-测试-部署全流程协作的"虚拟团队成员"，并具备更强的项目级长期记忆和自我验证能力。</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

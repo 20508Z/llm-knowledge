@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM面试题库 · LLM面试题库</title>
+<link rel="stylesheet" href="static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="index.html" class="active">🏠 首页</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="ch">
+  <div class="hero">
+    <h1>LLM 面试题库</h1>
+    <p class="sub">大模型技术面试 · 2,661 题 · 13 个核心领域</p>
+    <div class="badges">
+      <span class="badge">📚 2,661 题</span>
+      <span class="badge">🗂 13 章节</span>
+      <span class="badge">📄 122 小节</span>
+      <span class="badge">🌐 中文解析</span>
+    </div>
+  </div>
+  <h2 class="chtitle">章节<span>导航</span></h2>
+  <div class="ch-grid">
+<a class="ch-card" href="pages/chapter1_1.html">
+  <div class="accent" style="background:#6366f1"></div>
+  <div class="cnum">Chapter 1</div>
+  <div class="ctitle">大模型基础知识点</div>
+  <div class="cmeta">159 题 · 3 小节</div>
+</a>
+<a class="ch-card" href="pages/chapter2_1.html">
+  <div class="accent" style="background:#0ea5e9"></div>
+  <div class="cnum">Chapter 2</div>
+  <div class="ctitle">Prompt & Context Engineering</div>
+  <div class="cmeta">426 题 · 18 小节</div>
+</a>
+<a class="ch-card" href="pages/chapter3_1.html">
+  <div class="accent" style="background:#10b981"></div>
+  <div class="cnum">Chapter 3</div>
+  <div class="ctitle">预训练、推理与工程优化</div>
+  <div class="cmeta">287 题 · 10 小节</div>
+</a>
+<a class="ch-card" href="pages/chapter4_1.html">
+  <div class="accent" style="background:#f59e0b"></div>
+  <div class="cnum">Chapter 4</div>
+  <div class="ctitle">微调（Fine-Tuning）</div>
+  <div class="cmeta">98 题 · 9 小节</div>
+</a>
+<a class="ch-card" href="pages/chapter5_1.html">
+  <div class="accent" style="background:#ef4444"></div>
+  <div class="cnum">Chapter 5</div>
+  <div class="ctitle">强化学习与后训练对齐</div>
+  <div class="cmeta">216 题 · 10 小节</div>
+</a>
+<a class="ch-card" href="pages/chapter6_1.html">
+  <div class="accent" style="background:#8b5cf6"></div>
+  <div class="cnum">Chapter 6</div>
+  <div class="ctitle">Agent</div>
+  <div class="cmeta">335 题 · 9 小节</div>
+</a>
+<a class="ch-card" href="pages/chapter7_1.html">
+  <div class="accent" style="background:#06b6d4"></div>
+  <div class="cnum">Chapter 7</div>
+  <div class="ctitle">RAG（检索增强生成）</div>
+  <div class="cmeta">183 题 · 11 小节</div>
+</a>
+<a class="ch-card" href="pages/chapter8_1.html">
+  <div class="accent" style="background:#f97316"></div>
+  <div class="cnum">Chapter 8</div>
+  <div class="ctitle">评估与Benchmark</div>
+  <div class="cmeta">188 题 · 7 小节</div>
+</a>
+<a class="ch-card" href="pages/chapter9_1.html">
+  <div class="accent" style="background:#84cc16"></div>
+  <div class="cnum">Chapter 9</div>
+  <div class="ctitle">AI Coding</div>
+  <div class="cmeta">139 题 · 6 小节</div>
+</a>
+<a class="ch-card" href="pages/chapter10_1.html">
+  <div class="accent" style="background:#ec4899"></div>
+  <div class="cnum">Chapter 10</div>
+  <div class="ctitle">大模型产品落地与商业</div>
+  <div class="cmeta">31 题 · 7 小节</div>
+</a>
+<a class="ch-card" href="pages/chapter11_1.html">
+  <div class="accent" style="background:#14b8a6"></div>
+  <div class="cnum">Chapter 11</div>
+  <div class="ctitle">前沿话题与综合设计</div>
+  <div class="cmeta">200 题 · 13 小节</div>
+</a>
+<a class="ch-card" href="pages/chapter12_1.html">
+  <div class="accent" style="background:#a855f7"></div>
+  <div class="cnum">Chapter 12</div>
+  <div class="ctitle">多模态大模型</div>
+  <div class="cmeta">177 题 · 11 小节</div>
+</a>
+<a class="ch-card" href="pages/chapter13_1.html">
+  <div class="accent" style="background:#f43f5e"></div>
+  <div class="cnum">Chapter 13</div>
+  <div class="ctitle">嵌入模型训练</div>
+  <div class="cmeta">222 题 · 8 小节</div>
+</a></div>
+  <h2 class="chtitle" style="margin-top:60px">全部<span>小节</span></h2>
+  <div class="sec-accordion">
+<div class="sec-ch">
+  <div class="sec-ch-hd" style="border-left-color:#6366f1">
+    <span class="sc-num">第 1 章</span>
+    <span class="sc-name">大模型基础知识点</span>
+    <span class="sc-cnt">159 题</span>
+  </div>
+  <ul class="sec-list"><li><a href="pages/chapter1_1.html"><span>1.1&nbsp; 大模型基本认知</span><span class="cnt">33 题</span></a></li><li><a href="pages/chapter1_2.html"><span>1.2&nbsp; 大模型架构与原理</span><span class="cnt">107 题</span></a></li><li><a href="pages/chapter1_3.html"><span>1.3&nbsp; 训练与推理</span><span class="cnt">19 题</span></a></li></ul>
+</div>
+<div class="sec-ch">
+  <div class="sec-ch-hd" style="border-left-color:#0ea5e9">
+    <span class="sc-num">第 2 章</span>
+    <span class="sc-name">Prompt & Context Engineering</span>
+    <span class="sc-cnt">426 题</span>
+  </div>
+  <ul class="sec-list"><li><a href="pages/chapter2_1.html"><span>2.1&nbsp; 高质量提示设计基础</span><span class="cnt">16 题</span></a></li><li><a href="pages/chapter2_2.html"><span>2.2&nbsp; 上下文窗口管理与预算分配</span><span class="cnt">23 题</span></a></li><li><a href="pages/chapter2_3.html"><span>2.3&nbsp; 少样本提示与ICL基础</span><span class="cnt">16 题</span></a></li><li><a href="pages/chapter2_4.html"><span>2.4&nbsp; ICL示例选择、顺序与格式</span><span class="cnt">24 题</span></a></li><li><a href="pages/chapter2_5.html"><span>2.5&nbsp; ICL机理、理论与优化策略</span><span class="cnt">33 题</span></a></li><li><a href="pages/chapter2_6.html"><span>2.6&nbsp; 链式思考CoT与推理增强</span><span class="cnt">18 题</span></a></li><li><a href="pages/chapter2_7.html"><span>2.7&nbsp; 滚动摘要与结构化状态</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter2_8.html"><span>2.8&nbsp; 上下文加载与去重</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter2_9.html"><span>2.9&nbsp; Prompt Caching与上下文工程</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter2_10.html"><span>2.10&nbsp; Prompt Injection与安全防护</span><span class="cnt">22 题</span></a></li><li><a href="pages/chapter2_11.html"><span>2.11&nbsp; Prompt评估与AB测试</span><span class="cnt">37 题</span></a></li><li><a href="pages/chapter2_12.html"><span>2.12&nbsp; 自动Prompt优化APE DSPy</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter2_13.html"><span>2.13&nbsp; 各场景Prompt设计</span><span class="cnt">59 题</span></a></li><li><a href="pages/chapter2_14.html"><span>2.14&nbsp; Prompt Engineering进阶技巧</span><span class="cnt">22 题</span></a></li><li><a href="pages/chapter2_15.html"><span>2.15&nbsp; Prompt Engineering安全与鲁棒性</span><span class="cnt">15 题</span></a></li><li><a href="pages/chapter2_16.html"><span>2.16&nbsp; 上下文工程多组件集成与Agent应用</span><span class="cnt">36 题</span></a></li><li><a href="pages/chapter2_17.html"><span>2.17&nbsp; 评估监控MLOps与持续优化</span><span class="cnt">8 题</span></a></li><li><a href="pages/chapter2_18.html"><span>2.18&nbsp; 综合开放题系统设计与工程权衡</span><span class="cnt">17 题</span></a></li></ul>
+</div>
+<div class="sec-ch">
+  <div class="sec-ch-hd" style="border-left-color:#10b981">
+    <span class="sc-num">第 3 章</span>
+    <span class="sc-name">预训练、推理与工程优化</span>
+    <span class="sc-cnt">287 题</span>
+  </div>
+  <ul class="sec-list"><li><a href="pages/chapter3_1.html"><span>3.1&nbsp; 数学基础</span><span class="cnt">14 题</span></a></li><li><a href="pages/chapter3_2.html"><span>3.2&nbsp; 预训练基础</span><span class="cnt">33 题</span></a></li><li><a href="pages/chapter3_3.html"><span>3.3&nbsp; 数据工程</span><span class="cnt">63 题</span></a></li><li><a href="pages/chapter3_4.html"><span>3.4&nbsp; 预训练工程</span><span class="cnt">47 题</span></a></li><li><a href="pages/chapter3_5.html"><span>3.5&nbsp; 分布式训练并行策略与显存优化</span><span class="cnt">58 题</span></a></li><li><a href="pages/chapter3_6.html"><span>3.6&nbsp; 模型压缩</span><span class="cnt">12 题</span></a></li><li><a href="pages/chapter3_7.html"><span>3.7&nbsp; 推理过程</span><span class="cnt">13 题</span></a></li><li><a href="pages/chapter3_8.html"><span>3.8&nbsp; 推理优化与加速</span><span class="cnt">39 题</span></a></li><li><a href="pages/chapter3_9.html"><span>3.9&nbsp; 推理框架与部署vLLM TensorRT</span><span class="cnt">7 题</span></a></li><li><a href="pages/chapter3_10.html"><span>3.10&nbsp; 其他</span><span class="cnt">1 题</span></a></li></ul>
+</div>
+<div class="sec-ch">
+  <div class="sec-ch-hd" style="border-left-color:#f59e0b">
+    <span class="sc-num">第 4 章</span>
+    <span class="sc-name">微调（Fine-Tuning）</span>
+    <span class="sc-cnt">98 题</span>
+  </div>
+  <ul class="sec-list"><li><a href="pages/chapter4_1.html"><span>4.1&nbsp; 微调基础概念与方法选择</span><span class="cnt">8 题</span></a></li><li><a href="pages/chapter4_2.html"><span>4.2&nbsp; LoRA QLoRA与PEFT方法全景</span><span class="cnt">34 题</span></a></li><li><a href="pages/chapter4_3.html"><span>4.3&nbsp; 指令微调SFT与数据构建</span><span class="cnt">13 题</span></a></li><li><a href="pages/chapter4_4.html"><span>4.4&nbsp; 预训练vs微调vs继续预训练</span><span class="cnt">5 题</span></a></li><li><a href="pages/chapter4_5.html"><span>4.5&nbsp; 领域模型构建与垂直领域微调</span><span class="cnt">6 题</span></a></li><li><a href="pages/chapter4_6.html"><span>4.6&nbsp; 多任务与持续学习微调</span><span class="cnt">6 题</span></a></li><li><a href="pages/chapter4_7.html"><span>4.7&nbsp; 灾难性遗忘与模型合并</span><span class="cnt">9 题</span></a></li><li><a href="pages/chapter4_8.html"><span>4.8&nbsp; 微调实践与工程技巧</span><span class="cnt">9 题</span></a></li><li><a href="pages/chapter4_9.html"><span>4.9&nbsp; 微调评估与调试</span><span class="cnt">8 题</span></a></li></ul>
+</div>
+<div class="sec-ch">
+  <div class="sec-ch-hd" style="border-left-color:#ef4444">
+    <span class="sc-num">第 5 章</span>
+    <span class="sc-name">强化学习与后训练对齐</span>
+    <span class="sc-cnt">216 题</span>
+  </div>
+  <ul class="sec-list"><li><a href="pages/chapter5_1.html"><span>5.1&nbsp; RLHF基础</span><span class="cnt">23 题</span></a></li><li><a href="pages/chapter5_2.html"><span>5.2&nbsp; 奖励模型</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter5_3.html"><span>5.3&nbsp; PPO算法细节</span><span class="cnt">25 题</span></a></li><li><a href="pages/chapter5_4.html"><span>5.4&nbsp; DPO与偏好优化</span><span class="cnt">30 题</span></a></li><li><a href="pages/chapter5_5.html"><span>5.5&nbsp; GRPO与其他RL算法</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter5_6.html"><span>5.6&nbsp; 对齐税与安全性</span><span class="cnt">15 题</span></a></li><li><a href="pages/chapter5_7.html"><span>5.7&nbsp; 宪法AI与RLAIF</span><span class="cnt">22 题</span></a></li><li><a href="pages/chapter5_8.html"><span>5.8&nbsp; 数据与反馈收集</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter5_9.html"><span>5.9&nbsp; 对齐评估</span><span class="cnt">15 题</span></a></li><li><a href="pages/chapter5_10.html"><span>5.10&nbsp; 综合与前沿</span><span class="cnt">26 题</span></a></li></ul>
+</div>
+<div class="sec-ch">
+  <div class="sec-ch-hd" style="border-left-color:#8b5cf6">
+    <span class="sc-num">第 6 章</span>
+    <span class="sc-name">Agent</span>
+    <span class="sc-cnt">335 题</span>
+  </div>
+  <ul class="sec-list"><li><a href="pages/chapter6_1.html"><span>6.1&nbsp; Agent基础架构与核心组件</span><span class="cnt">40 题</span></a></li><li><a href="pages/chapter6_2.html"><span>6.2&nbsp; 工具使用与函数调用</span><span class="cnt">35 题</span></a></li><li><a href="pages/chapter6_3.html"><span>6.3&nbsp; 记忆系统设计</span><span class="cnt">30 题</span></a></li><li><a href="pages/chapter6_4.html"><span>6.4&nbsp; 规划与推理</span><span class="cnt">45 题</span></a></li><li><a href="pages/chapter6_5.html"><span>6.5&nbsp; 多Agent系统</span><span class="cnt">40 题</span></a></li><li><a href="pages/chapter6_6.html"><span>6.6&nbsp; Agent评估与基准</span><span class="cnt">35 题</span></a></li><li><a href="pages/chapter6_7.html"><span>6.7&nbsp; 安全与对齐</span><span class="cnt">30 题</span></a></li><li><a href="pages/chapter6_8.html"><span>6.8&nbsp; Agent应用与落地</span><span class="cnt">45 题</span></a></li><li><a href="pages/chapter6_9.html"><span>6.9&nbsp; 前沿话题</span><span class="cnt">35 题</span></a></li></ul>
+</div>
+<div class="sec-ch">
+  <div class="sec-ch-hd" style="border-left-color:#06b6d4">
+    <span class="sc-num">第 7 章</span>
+    <span class="sc-name">RAG（检索增强生成）</span>
+    <span class="sc-cnt">183 题</span>
+  </div>
+  <ul class="sec-list"><li><a href="pages/chapter7_1.html"><span>7.1&nbsp; RAG基础</span><span class="cnt">15 题</span></a></li><li><a href="pages/chapter7_2.html"><span>7.2&nbsp; 文档处理与分块</span><span class="cnt">18 题</span></a></li><li><a href="pages/chapter7_3.html"><span>7.3&nbsp; 嵌入与向量数据库</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter7_4.html"><span>7.4&nbsp; 检索策略</span><span class="cnt">22 题</span></a></li><li><a href="pages/chapter7_5.html"><span>7.5&nbsp; 上下文压缩与重排</span><span class="cnt">15 题</span></a></li><li><a href="pages/chapter7_6.html"><span>7.6&nbsp; 高级RAG架构</span><span class="cnt">25 题</span></a></li><li><a href="pages/chapter7_7.html"><span>7.7&nbsp; RAG评估</span><span class="cnt">18 题</span></a></li><li><a href="pages/chapter7_8.html"><span>7.8&nbsp; RAG与微调的权衡</span><span class="cnt">12 题</span></a></li><li><a href="pages/chapter7_9.html"><span>7.9&nbsp; 生产部署</span><span class="cnt">15 题</span></a></li><li><a href="pages/chapter7_10.html"><span>7.10&nbsp; Graph RAG</span><span class="cnt">12 题</span></a></li><li><a href="pages/chapter7_11.html"><span>7.11&nbsp; 综合设计</span><span class="cnt">11 题</span></a></li></ul>
+</div>
+<div class="sec-ch">
+  <div class="sec-ch-hd" style="border-left-color:#f97316">
+    <span class="sc-num">第 8 章</span>
+    <span class="sc-name">评估与Benchmark</span>
+    <span class="sc-cnt">188 题</span>
+  </div>
+  <ul class="sec-list"><li><a href="pages/chapter8_1.html"><span>8.1&nbsp; 评估基础</span><span class="cnt">25 题</span></a></li><li><a href="pages/chapter8_2.html"><span>8.2&nbsp; 自动评估方法</span><span class="cnt">30 题</span></a></li><li><a href="pages/chapter8_3.html"><span>8.3&nbsp; 人工评估</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter8_4.html"><span>8.4&nbsp; LLM-as-Judge</span><span class="cnt">35 题</span></a></li><li><a href="pages/chapter8_5.html"><span>8.5&nbsp; 特定能力评估</span><span class="cnt">30 题</span></a></li><li><a href="pages/chapter8_6.html"><span>8.6&nbsp; 对齐与安全评估</span><span class="cnt">23 题</span></a></li><li><a href="pages/chapter8_7.html"><span>8.7&nbsp; 综合与前沿</span><span class="cnt">25 题</span></a></li></ul>
+</div>
+<div class="sec-ch">
+  <div class="sec-ch-hd" style="border-left-color:#84cc16">
+    <span class="sc-num">第 9 章</span>
+    <span class="sc-name">AI Coding</span>
+    <span class="sc-cnt">139 题</span>
+  </div>
+  <ul class="sec-list"><li><a href="pages/chapter9_1.html"><span>9.1&nbsp; 代码生成基础</span><span class="cnt">25 题</span></a></li><li><a href="pages/chapter9_2.html"><span>9.2&nbsp; 代码理解与分析</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter9_3.html"><span>9.3&nbsp; 测试生成</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter9_4.html"><span>9.4&nbsp; 代码补全与IDE集成</span><span class="cnt">25 题</span></a></li><li><a href="pages/chapter9_5.html"><span>9.5&nbsp; 安全与可靠性</span><span class="cnt">24 题</span></a></li><li><a href="pages/chapter9_6.html"><span>9.6&nbsp; 工程实践</span><span class="cnt">25 题</span></a></li></ul>
+</div>
+<div class="sec-ch">
+  <div class="sec-ch-hd" style="border-left-color:#ec4899">
+    <span class="sc-num">第 10 章</span>
+    <span class="sc-name">大模型产品落地与商业</span>
+    <span class="sc-cnt">31 题</span>
+  </div>
+  <ul class="sec-list"><li><a href="pages/chapter10_1.html"><span>10.1&nbsp; 产品定位与市场</span><span class="cnt">5 题</span></a></li><li><a href="pages/chapter10_2.html"><span>10.2&nbsp; 成本与效率</span><span class="cnt">5 题</span></a></li><li><a href="pages/chapter10_3.html"><span>10.3&nbsp; 用户体验</span><span class="cnt">5 题</span></a></li><li><a href="pages/chapter10_4.html"><span>10.4&nbsp; 商业模式</span><span class="cnt">4 题</span></a></li><li><a href="pages/chapter10_5.html"><span>10.5&nbsp; 竞争格局</span><span class="cnt">4 题</span></a></li><li><a href="pages/chapter10_6.html"><span>10.6&nbsp; 风险与合规</span><span class="cnt">4 题</span></a></li><li><a href="pages/chapter10_7.html"><span>10.7&nbsp; 未来展望</span><span class="cnt">4 题</span></a></li></ul>
+</div>
+<div class="sec-ch">
+  <div class="sec-ch-hd" style="border-left-color:#14b8a6">
+    <span class="sc-num">第 11 章</span>
+    <span class="sc-name">前沿话题与综合设计</span>
+    <span class="sc-cnt">200 题</span>
+  </div>
+  <ul class="sec-list"><li><a href="pages/chapter11_1.html"><span>11.1&nbsp; 长上下文与记忆</span><span class="cnt">15 题</span></a></li><li><a href="pages/chapter11_2.html"><span>11.2&nbsp; 推理模型</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter11_3.html"><span>11.3&nbsp; 多模态融合</span><span class="cnt">18 题</span></a></li><li><a href="pages/chapter11_4.html"><span>11.4&nbsp; 模型编辑与知识注入</span><span class="cnt">15 题</span></a></li><li><a href="pages/chapter11_5.html"><span>11.5&nbsp; 持续学习</span><span class="cnt">12 题</span></a></li><li><a href="pages/chapter11_6.html"><span>11.6&nbsp; 高效架构</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter11_7.html"><span>11.7&nbsp; 涌现与可解释性</span><span class="cnt">15 题</span></a></li><li><a href="pages/chapter11_8.html"><span>11.8&nbsp; AI安全与对齐前沿</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter11_9.html"><span>11.9&nbsp; 具身智能</span><span class="cnt">15 题</span></a></li><li><a href="pages/chapter11_10.html"><span>11.10&nbsp; 世界模型</span><span class="cnt">12 题</span></a></li><li><a href="pages/chapter11_11.html"><span>11.11&nbsp; 开放式问题</span><span class="cnt">15 题</span></a></li><li><a href="pages/chapter11_12.html"><span>11.12&nbsp; 系统设计综合题</span><span class="cnt">13 题</span></a></li><li><a href="pages/chapter11_13.html"><span>11.13&nbsp; 综合面试场景</span><span class="cnt">10 题</span></a></li></ul>
+</div>
+<div class="sec-ch">
+  <div class="sec-ch-hd" style="border-left-color:#a855f7">
+    <span class="sc-num">第 12 章</span>
+    <span class="sc-name">多模态大模型</span>
+    <span class="sc-cnt">177 题</span>
+  </div>
+  <ul class="sec-list"><li><a href="pages/chapter12_1.html"><span>12.1&nbsp; 基础概念</span><span class="cnt">15 题</span></a></li><li><a href="pages/chapter12_2.html"><span>12.2&nbsp; 视觉语言模型VLM</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter12_3.html"><span>12.3&nbsp; 图像生成</span><span class="cnt">18 题</span></a></li><li><a href="pages/chapter12_4.html"><span>12.4&nbsp; 视频理解</span><span class="cnt">15 题</span></a></li><li><a href="pages/chapter12_5.html"><span>12.5&nbsp; 音频与语音</span><span class="cnt">12 题</span></a></li><li><a href="pages/chapter12_6.html"><span>12.6&nbsp; 多模态对齐</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter12_7.html"><span>12.7&nbsp; 文档理解</span><span class="cnt">15 题</span></a></li><li><a href="pages/chapter12_8.html"><span>12.8&nbsp; 具身多模态</span><span class="cnt">12 题</span></a></li><li><a href="pages/chapter12_9.html"><span>12.9&nbsp; 评估</span><span class="cnt">15 题</span></a></li><li><a href="pages/chapter12_10.html"><span>12.10&nbsp; 工程部署</span><span class="cnt">20 题</span></a></li><li><a href="pages/chapter12_11.html"><span>12.11&nbsp; 综合</span><span class="cnt">15 题</span></a></li></ul>
+</div>
+<div class="sec-ch">
+  <div class="sec-ch-hd" style="border-left-color:#f43f5e">
+    <span class="sc-num">第 13 章</span>
+    <span class="sc-name">嵌入模型训练</span>
+    <span class="sc-cnt">222 题</span>
+  </div>
+  <ul class="sec-list"><li><a href="pages/chapter13_1.html"><span>13.1&nbsp; 嵌入基础</span><span class="cnt">25 题</span></a></li><li><a href="pages/chapter13_2.html"><span>13.2&nbsp; 双编码器架构</span><span class="cnt">28 题</span></a></li><li><a href="pages/chapter13_3.html"><span>13.3&nbsp; 对比学习</span><span class="cnt">30 题</span></a></li><li><a href="pages/chapter13_4.html"><span>13.4&nbsp; 数据构建</span><span class="cnt">28 题</span></a></li><li><a href="pages/chapter13_5.html"><span>13.5&nbsp; 训练技巧</span><span class="cnt">30 题</span></a></li><li><a href="pages/chapter13_6.html"><span>13.6&nbsp; 评估方法</span><span class="cnt">28 题</span></a></li><li><a href="pages/chapter13_7.html"><span>13.7&nbsp; 多语言嵌入</span><span class="cnt">25 题</span></a></li><li><a href="pages/chapter13_8.html"><span>13.8&nbsp; 应用与工程</span><span class="cnt">28 题</span></a></li></ul>
+</div></div>
+</div>
+</div>
+</div>
+<script src="static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

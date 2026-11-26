@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.5 领域模型构建与垂直领域微调 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter4_1.html">第4章</a><a class="sep"></a><a href="../#" class="active">4.5</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter4_1.html"><span>4.1 微调基础概念与方法选择</span><span class="cnt">8</span></a></li><li><a href="chapter4_2.html"><span>4.2 LoRA QLoRA与PEFT方法全景</span><span class="cnt">34</span></a></li><li><a href="chapter4_3.html"><span>4.3 指令微调SFT与数据构建</span><span class="cnt">13</span></a></li><li><a href="chapter4_4.html"><span>4.4 预训练vs微调vs继续预训练</span><span class="cnt">5</span></a></li><li><a href="chapter4_5.html" class="active"><span>4.5 领域模型构建与垂直领域微调</span><span class="cnt">6</span></a></li><li><a href="chapter4_6.html"><span>4.6 多任务与持续学习微调</span><span class="cnt">6</span></a></li><li><a href="chapter4_7.html"><span>4.7 灾难性遗忘与模型合并</span><span class="cnt">9</span></a></li><li><a href="chapter4_8.html"><span>4.8 微调实践与工程技巧</span><span class="cnt">9</span></a></li><li><a href="chapter4_9.html"><span>4.9 微调评估与调试</span><span class="cnt">8</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 4 章 · 微调（Fine-Tuning）</div>
+      <h1>4.5&nbsp; 领域模型构建与垂直领域微调</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">6 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 领域模型 Continue PreTrain 的数据选取方法有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在领域模型的 Continue PreTrain 过程中，数据选取至关重要。以下是一些常见的方法：
+1. <strong>领域相关数据收集</strong>：从互联网、领域文档或公司内部数据中收集与目标领域相关的数据。
+2. <strong>领域专家标注</strong>：如果有领域专家，可以对数据进行标注，提供有监督的数据。
+3. <strong>伪标签生成</strong>：使用预训练模型对领域数据进行预测，将预测结果作为伪标签用于训练。
+4. <strong>数据平衡</strong>：注意数据的平衡性，对于样本较少的类别，可以使用数据增强或过采样技术。
+5. <strong>数据质量控制</strong>：使用质量评估指标筛选和过滤数据，确保数据的准确性和一致性。</p>
+</details>
+<p><strong>2. 领域模型词表扩增是否必要？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>领域模型的词表扩增是否必要取决于具体情况：
+1. <strong>领域特定词汇</strong>：如果目标领域存在通用词表未覆盖的特定词汇，词表扩增是必要的，以帮助模型更好地理解和处理这些词汇。
+2. <strong>领域特定上下文</strong>：如果领域上下文与通用预训练模型的上下文差异较大，词表扩增可以帮助模型更好地理解领域特定的上下文。
+3. <strong>数据稀缺性</strong>：如果目标领域的训练数据较少，词表扩增可以帮助模型更好地利用预训练知识，提升性能。
+需要注意的是，词表扩增可能会增加计算和存储成本，需要综合考虑领域特定词汇的重要性、数据稀缺性以及计算资源的限制。</p>
+</details>
+<p><strong>3. 如何缓解领域数据训练后模型遗忘通用能力？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>使用领域数据训练后，模型可能会遗忘通用能力。以下是一些缓解方法：
+1. <strong>保留通用数据</strong>：在领域数据训练中，仍需保留部分通用数据，以维持模型的通用语言能力。
+2. <strong>增量学习</strong>：交替使用领域数据和通用数据进行训练，帮助模型在学习新领域的同时保持对通用知识的记忆。
+3. <strong>预训练与微调结合</strong>：先使用大规模通用数据进行预训练，再在领域数据上微调，以平衡通用能力和领域性能。
+4. <strong>数据重采样</strong>：在训练中增加通用数据的采样频率，缓解遗忘通用能力的问题。</p>
+</details>
+<p><strong>4. 垂直领域微调有哪些策略？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>垂直领域（如医疗、法律、金融）微调的常见策略包括：</p>
+<p><strong>1. 数据策略</strong>：构建高质量领域指令数据集；通过继续预训练补充领域知识；混合通用数据，避免通用对话能力退化。</p>
+<p><strong>2. 训练策略</strong>：分阶段训练（领域继续预训练→通用指令微调→领域指令微调）；使用 LoRA 等 PEFT 方法进行领域适配。</p>
+<p><strong>3. 知识与检索结合（RAG）</strong>：对于知识更新频繁的垂直领域，微调负责"怎么说"，RAG 负责"说什么（具体事实）"。</p>
+<p><strong>4. 安全与合规约束</strong>：垂直领域对输出的安全性、合规性要求更高，微调数据中应包含拒绝回答超出能力范围问题的训练样本。</p>
+<p><strong>5. 评估体系与人类专家参与</strong>：建立针对该垂直领域的专业评测集，在数据标注、质量审核、评估等环节引入领域专家。</p>
+</details>
+<p><strong>5. 对于一个关键场景的分类任务（例如将"严重不良反应"误分类为"轻微不良反应"比反向错误更危险），如何选择评估指标，解决数据集类别不平衡的问题，并修改损失函数？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>这是一个<strong>非对称错误代价 + 类别不平衡</strong>的分类问题，需要从评估指标、数据处理和损失函数三个层面综合应对：</p>
+<p><strong>1. 评估指标的选择</strong>：不能仅看整体准确率；应重点关注少数类（严重不良反应）的召回率（Recall），漏检正是题目中描述的"更危险"的错误；同时使用 F-beta 分数（beta &gt; 1，如 F2）在召回率和精确率之间按业务需求加权平衡；在类别不平衡场景下，PR 曲线比 ROC 曲线更能反映模型在少数类上的表现。</p>
+<p><strong>2. 解决类别不平衡问题</strong>：过采样少数类（SMOTE 等）；欠采样多数类；数据增强扩充少数类样本数量；分层抽样确保各类别比例一致。</p>
+<p><strong>3. 修改损失函数</strong>：类别加权损失，给"严重不良反应"类别赋予更高的权重；代价敏感学习/非对称损失，针对特定错误方向（严重→轻微）赋予额外的惩罚；Focal Loss，在类别极度不平衡时让模型更聚焦于难分类样本。</p>
+<p><strong>4. 决策阈值调整</strong>：针对"严重不良反应"类别设置更低的判定阈值，宁可接受更多的"误报"，也要尽量降低"漏报"。</p>
+<p><img alt="非对称错误代价下分类决策阈值移动示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_asymmetric_classification.png" /></p>
+</details>
+<p><strong>6. 进行领域大模型预训练应用哪些数据集比较好？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>领域预训练数据的选取应遵循以下原则：</p>
+<ul>
+<li><strong>领域相关性</strong>：优先选择与目标领域高度相关的数据；</li>
+<li><strong>数据质量</strong>：选择高质量、准确的领域数据，避免噪声和错误信息；</li>
+<li><strong>数据多样性</strong>：确保数据涵盖目标领域的不同子领域和任务类型；</li>
+<li><strong>数据规模</strong>：足够大的数据量是保证预训练效果的基础；</li>
+<li><strong>数据合法性</strong>：确保所使用的数据符合相关法律法规和伦理规范；</li>
+<li><strong>通用数据混合</strong>：配合一定比例的通用语料，避免过度专注于领域数据导致通用能力退化。</li>
+</ul>
+<p>% ============================================================</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

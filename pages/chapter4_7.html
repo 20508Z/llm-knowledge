@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.7 灾难性遗忘与模型合并 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter4_1.html">第4章</a><a class="sep"></a><a href="../#" class="active">4.7</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter4_1.html"><span>4.1 微调基础概念与方法选择</span><span class="cnt">8</span></a></li><li><a href="chapter4_2.html"><span>4.2 LoRA QLoRA与PEFT方法全景</span><span class="cnt">34</span></a></li><li><a href="chapter4_3.html"><span>4.3 指令微调SFT与数据构建</span><span class="cnt">13</span></a></li><li><a href="chapter4_4.html"><span>4.4 预训练vs微调vs继续预训练</span><span class="cnt">5</span></a></li><li><a href="chapter4_5.html"><span>4.5 领域模型构建与垂直领域微调</span><span class="cnt">6</span></a></li><li><a href="chapter4_6.html"><span>4.6 多任务与持续学习微调</span><span class="cnt">6</span></a></li><li><a href="chapter4_7.html" class="active"><span>4.7 灾难性遗忘与模型合并</span><span class="cnt">9</span></a></li><li><a href="chapter4_8.html"><span>4.8 微调实践与工程技巧</span><span class="cnt">9</span></a></li><li><a href="chapter4_9.html"><span>4.9 微调评估与调试</span><span class="cnt">8</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 4 章 · 微调（Fine-Tuning）</div>
+      <h1>4.7&nbsp; 灾难性遗忘与模型合并</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">9 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 在微调过程中，为什么模型对学习率等超参数通常比预训练阶段更敏感？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>微调阶段对超参数更敏感的原因主要包括：
+1. <strong>模型已处于一个"较好"的参数区域</strong>：预训练后的模型参数对应着一个在大规模通用数据上损失较低的"盆地"。微调时如果学习率过大，参数更新可能"跳出"这个良好区域，导致模型迅速偏离预训练学到的有用表示（即灾难性遗忘）。
+2. <strong>微调数据量通常远小于预训练数据量</strong>：每个 batch 的梯度估计噪声更大，如果学习率过大，少量样本产生的较大梯度更新可能导致参数大幅震荡或过拟合。
+3. <strong>微调通常训练的 step 数很少</strong>：一旦初期由于学习率不当导致参数偏离较远，后续没有足够的步数"纠正"，最终效果会受到明显影响。
+4. <strong>过拟合风险更高</strong>：数据量小、训练步数少的情况下，学习率的"安全区间"通常比预训练阶段窄，需要更精细的调优。</p>
+</details>
+<p><strong>2. 微调阶段学习率应该如何设置？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li>微调学习率通常比预训练阶段小 1~2 个数量级；</li>
+<li>全参数微调的学习率常见范围在 <strong>1e-5 到 5e-5</strong>；</li>
+<li>PEFT 方法（如 LoRA），常见范围在 <strong>1e-4 到 5e-4</strong>；</li>
+<li>配合 warmup（前 3%~10% 的训练步数）和衰减策略（线性衰减或余弦衰减）；</li>
+<li>模型规模越大，适合的学习率越小；</li>
+<li>通常通过小范围网格搜索，结合验证集上的 loss 曲线和下游任务指标确定最终值。</li>
+</ul>
+</details>
+<p><strong>3. 微调模型时，学习率、LoRA alpha、LoRA rank 等超参数通常应该如何设置？应该如何决定模型何时停止训练，是不是验证集损失函数越低效果就越好？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>超参数设置</strong>：
+- <strong>学习率</strong>：全参数微调常用 1e-5~5e-5，LoRA 微调常用 1e-4~5e-4，配合 warmup 和衰减调度；
+- <strong>LoRA rank (r)</strong>：常用范围 4~64，多数任务 8~16 即可；
+- <strong>LoRA alpha</strong>：常见的经验设置是 alpha = 2×r（即缩放系数为 2）或 alpha = r（缩放系数为 1）。</p>
+<p><strong>何时停止训练——验证集损失越低越好吗？</strong></p>
+<p><strong>不是的</strong>，验证集损失（loss）最低并不等价于下游任务效果最好：
+1. Loss 衡量的是"预测下一个 token 的准确程度"，而下游任务效果衡量的是"生成内容的整体质量/有用性/正确性"，两者并非严格单调对应；
+2. 模型可能在 token 级别的预测损失上持续下降，但可能对训练数据特定模式过拟合，导致在更广泛未见过的输入上，实际生成质量反而下降；
+3. 指令遵循/生成质量等"软"目标难以完全用 loss 捕捉。</p>
+<p><strong>实践中决定何时停止训练的方法</strong>：同时监控验证集 loss 和下游任务指标，选择下游任务指标最优的 checkpoint；定期保存 checkpoint 对多个 checkpoint 进行综合评估；观察 loss 曲线的"拐点"；结合训练集与验证集 loss 的差距判断过拟合风险。</p>
+</details>
+<p><strong>4. 如何判断微调过拟合？出现过拟合怎么解决？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>判断微调过拟合的方法</strong>：
+- 训练集 loss 持续下降，但验证集 loss 不再下降甚至开始上升，两者差距持续扩大；
+- 下游任务指标在验证集上不再提升甚至变差；
+- 生成内容的多样性下降/重复训练数据中的特定模式；
+- 对训练数据中特定措辞/格式过度敏感，泛化能力差。</p>
+<p><strong>解决过拟合的方法</strong>：
+- 早停（Early Stopping）；
+- 减少训练 epoch 数 / 降低学习率；
+- 增加数据量与多样性，对训练数据进行去重；
+- 正则化技术（Dropout、权重衰减，或降低 LoRA 秩 r）；
+- 混合通用数据，避免模型过度拟合到狭窄的数据分布；
+- PEFT 方法本身的正则作用（可训练参数少，具有隐式正则化效果）。</p>
+<p><img alt="模型微调过拟合与早停策略示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_overfitting_loss_curves.png" /></p>
+</details>
+<p><strong>5. 如何在控制成本的同时获得 LLM 系统的最佳性能和功能？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li>LLM 按标记（单词、标点等）收费，需要专注于清晰、具体的提示，避免不必要的信息；</li>
+<li>如果使用 LLM API，考虑将类似的请求批量处理，减少所需的调用次数，从而降低成本；</li>
+<li>使用像 LLM Lingua 这样的技术从输入和输出中去除不必要的单词；</li>
+<li>对于聊天机器人或交互式系统，限制存储在内存中的对话历史记录；</li>
+<li>不同的 LLM 在成本和能力上各不相同，选择专门为你的任务设计的 LLM，以在预算内获得最佳性能。</li>
+</ul>
+</details>
+<p><strong>6. 微调中有哪些实用的数据增强方法？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>微调中常用的数据增强方法包括：</p>
+<p><strong>1. 文本层面的扰动方法</strong>：同义词替换；随机插入/删除/交换（EDA）；回译（Back Translation）。</p>
+<p><strong>2. 基于大模型的生成式增强</strong>：改写/扩写；指令扩展（基于少量种子指令生成更多变体）；困难样本生成（增加干扰信息、改变问题表述）。</p>
+<p><strong>3. 模板/格式层面的增强</strong>：指令措辞多样化（同一任务使用多种不同的指令表述方式）；few-shot 示例的随机组合。</p>
+<p><strong>4. 注意事项</strong>：数据增强生成的样本需要经过质量检查，避免引入语义偏移；增强数据的比例需要适当控制，过多的增强数据可能引入"合成数据特有的模式"，通常建议与原始真实数据按一定比例混合。</p>
+<p>% ============================================================</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

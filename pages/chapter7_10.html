@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.10 Graph RAG · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter7_1.html">第7章</a><a class="sep"></a><a href="../#" class="active">7.10</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter7_1.html"><span>7.1 RAG基础</span><span class="cnt">15</span></a></li><li><a href="chapter7_2.html"><span>7.2 文档处理与分块</span><span class="cnt">18</span></a></li><li><a href="chapter7_3.html"><span>7.3 嵌入与向量数据库</span><span class="cnt">20</span></a></li><li><a href="chapter7_4.html"><span>7.4 检索策略</span><span class="cnt">22</span></a></li><li><a href="chapter7_5.html"><span>7.5 上下文压缩与重排</span><span class="cnt">15</span></a></li><li><a href="chapter7_6.html"><span>7.6 高级RAG架构</span><span class="cnt">25</span></a></li><li><a href="chapter7_7.html"><span>7.7 RAG评估</span><span class="cnt">18</span></a></li><li><a href="chapter7_8.html"><span>7.8 RAG与微调的权衡</span><span class="cnt">12</span></a></li><li><a href="chapter7_9.html"><span>7.9 生产部署</span><span class="cnt">15</span></a></li><li><a href="chapter7_10.html" class="active"><span>7.10 Graph RAG</span><span class="cnt">12</span></a></li><li><a href="chapter7_11.html"><span>7.11 综合设计</span><span class="cnt">11</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 7 章 · RAG（检索增强生成）</div>
+      <h1>7.10&nbsp; Graph RAG</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">12 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. RAG 如何减少生成模型中的幻觉？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><img alt="RAG 幻觉分类与对应抑制手段" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_hallucination_mitigation.png" /></p>
+<p>通过将响应基于检索到的事实信息，RAG 减少了模型生成无根据或虚构内容的可能性。具体机制和工程手段如下：</p>
+<ol>
+<li><strong>事实锚定（Grounding）</strong>：RAG 的核心机制——将检索到的真实文档片段作为 prompt 上下文传给 LLM，LLM 被明确要求"基于以下文档回答"，将生成过程从"从训练记忆中回忆"转变为"从提供的文档中提取和综合"，从根本上降低了凭空生成的概率。</li>
+<li><strong>忠实度约束 Prompt</strong>：在 System Prompt 中明确指令，如"如果提供的文档中没有答案，请直接说明'根据当前知识库，我无法回答这个问题'，不要猜测或编造"，通过强指令约束 LLM 的行为边界。</li>
+<li><strong>引用来源标注</strong>：要求 LLM 在生成答案时标注每个关键陈述来自哪份文档（如"[文档 3]"），这一机制迫使 LLM 为每个陈述找到文档依据，无依据的内容被自然过滤。</li>
+<li><strong>Faithfulness 评估与过滤</strong>：使用 RAGAS 等框架自动评估答案的忠实度分数，对低分答案触发重生成或人工审核，形成质量保障闭环。</li>
+<li><strong>Corrective RAG（CRAG）</strong>：在生成前评估检索结果质量，若相关性低则拒绝生成或触发补充检索，从源头避免"基于不相关文档强行生成"导致的幻觉。</li>
+<li><strong>知识库质量保障</strong>：知识库中的错误信息会被 LLM "忠实地传播"，因此高质量的源文档、定期审查和更新是减少 RAG 幻觉的基础工程工作。</li>
+</ol>
+</details>
+<p><strong>2. RAG 中的"幻觉"与普通 LLM 幻觉有什么区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>普通 LLM 幻觉</strong>：模型从训练数据分布中"推断"不存在的事实，完全凭空生成。</p>
+<p><strong>RAG 中的幻觉</strong>更复杂，来源有：
+1. <strong>忠实度幻觉</strong>：检索到了正确文档，但 LLM 在生成时加入了文档中没有的内容（最常见）；
+2. <strong>检索失败幻觉</strong>：未检索到相关文档，LLM 用内置知识填充，退化为普通幻觉；
+3. <strong>误读幻觉</strong>：检索内容与答案相关，但 LLM 对文档内容产生了错误理解；
+4. <strong>过度外推幻觉</strong>：基于检索内容做了不合理的推断。
+RAG 的幻觉相比普通 LLM 更隐蔽，因为有"看起来有来源"的假象。</p>
+</details>
+<p><strong>3. RAG 能在多大程度上降低模型的幻觉？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>RAG 可以为模型提供事实依据，显著降低"无中生有"类幻觉，但如果检索内容本身有误、不相关或模型未能正确遵循检索内容，幻觉问题依然存在，RAG 不是幻觉问题的根本解法。详细分析如下：</p>
+<p><strong>RAG 能有效降低的幻觉类型</strong>：
+1. <strong>知识截止幻觉</strong>：LLM 对训练截止日期后的事实一无所知，倾向于猜测或编造。RAG 通过注入最新文档几乎可以完全消除这类幻觉；
+2. <strong>私有知识幻觉</strong>：LLM 不了解企业内部文档、产品规格等私有信息，RAG 能将这类知识准确注入；
+3. <strong>低置信度填充幻觉</strong>：LLM 对某些知识不确定时会"猜测并填充"，有了检索内容作为锚点后，这类幻觉显著减少。</p>
+<p><strong>RAG 难以消除的幻觉类型</strong>：
+1. <strong>忠实度幻觉</strong>：检索到了正确文档，但 LLM 在生成时仍然在文档内容之外"添加"了幻觉细节——这是 RAG 中最顽固的幻觉形式；
+2. <strong>误读幻觉</strong>：LLM 对检索文档的理解出现偏差（如将数字单位搞错、将否定句理解为肯定句）；
+3. <strong>检索失败退化幻觉</strong>：当知识库无法覆盖问题时，LLM 退化为用内置知识回答，与普通 LLM 幻觉无异；
+4. <strong>多文档矛盾幻觉</strong>：多个 chunk 之间存在矛盾，LLM 可能做出错误的综合判断。</p>
+<p><strong>结论</strong>：研究表明，RAG 可以将常见事实性错误率降低 30%--60%，但无法将幻觉率降至零。要进一步提升忠实度，需要结合 Faithfulness-focused Prompt、检索结果验证（CRAG）、以及对 LLM 的忠实度微调。</p>
+</details>
+<p><strong>4. RAG 系统如何确保事实一致性？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>检索结果的交叉验证</strong>：当同一事实需要从多个 chunk 中综合时，优先选取在多个独立来源中都得到一致支持的陈述；如果不同 chunk 对同一事实有不同描述，在答案中明确标注存在差异，而非武断地选择其中之一。</li>
+<li><strong>忠实度约束 Prompt</strong>：在系统 Prompt 中明确要求 LLM"只基于以下文档中明确陈述的信息回答，不要推断或补充文档中未提及的内容"，并要求 LLM 在生成答案时标注每个关键陈述的来源，迫使其自我约束。</li>
+<li><strong>事实验证层（Fact-Checking Layer）</strong>：在生成答案后，增加一个事实验证步骤——将答案中的每个关键陈述与检索到的文档进行对比，检查是否有无来源支持的陈述（即幻觉）。可使用轻量 NLI（自然语言推理）模型或 LLM 实现自动化验证。</li>
+<li><strong>知识库内容一致性管理</strong>：定期检测知识库中对同一实体/事实有不同描述的文档（版本不一致），建立"权威版本"机制，确保检索时优先返回最权威、最新版本的信息。</li>
+<li><strong>来源溯源与引用</strong>：要求 LLM 在答案中注明引用来源（[文档名, 页码]），用户可点击验证，系统可自动校验引用的准确性（引用的来源确实支持对应的陈述）。</li>
+<li><strong>Corrective RAG</strong>：部署检索质量评估器，当检索到的文档相关性低于阈值时，拒绝基于这些文档生成答案，而是触发重新检索或告知用户"当前知识库无法可靠回答此问题"，避免基于低质量检索结果强行生成可能不一致的答案。</li>
+</ol>
+</details>
+<p><strong>5. 为什么检索到了正确的内容，模型仍然给出错误答案？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>可能是相关内容混杂在大量无关文本中被忽略、内容与问题之间需要多步推理但模型未充分利用、或者上下文位置（如放在中间）导致模型注意力不足。完整的原因分析：</p>
+<ol>
+<li><strong>Lost in the Middle</strong>：正确内容在传入 LLM 的上下文中位于中间位置，LLM 的注意力分布在首尾强、中间弱，导致关键信息被忽视。解决方案：将最相关的 chunk 放在上下文的首部或尾部。</li>
+<li><strong>噪声淹没</strong>：正确内容虽然存在，但与它同时传入的还有大量低质量、弱相关的 chunk，LLM 被噪声内容分散注意力，或者在多个矛盾陈述中选择了错误的一个。</li>
+<li><strong>需要多步推理</strong>：答案需要综合多个 chunk 的信息进行推理，LLM 未能正确完成跨段落的逻辑链，生成了基于单个 chunk 的不完整答案。</li>
+<li><strong>文档表达与问题表达的语义距离</strong>：正确文档的表述方式与问题的逻辑角度不同，LLM 未能识别两者的对应关系（如文档描述的是"如何实现 X"，但问题问的是"X 的原理是什么"）。</li>
+<li><strong>LLM 倾向于使用内置知识</strong>：当检索内容与 LLM 的训练知识有冲突时，LLM 可能倾向于相信自己的训练知识而忽略检索内容，尤其在 prompt 中没有明确要求"只基于提供文档回答"时。</li>
+<li><strong>chunk 内容不完整</strong>：chunk 切分时截断了关键信息，正确答案的一半在当前 chunk，另一半在相邻 chunk，而相邻 chunk 未被检索到。</li>
+<li><strong>格式解析失败</strong>：chunk 包含复杂格式（嵌套表格、代码注释）导致 LLM 解读错误，误将格式符号当作内容的一部分。</li>
+</ol>
+</details>
+<p><strong>6. RAG 中"检索不到相关内容"时，LLM 应该如何处理？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>正确处理方式：
+1. <strong>承认局限</strong>：明确告知用户"在知识库中未找到与您问题相关的信息"，不强行生成答案；
+2. <strong>部分有用则部分回答</strong>：如果检索到了部分相关内容，基于这部分回答并标注局限范围；
+3. <strong>建议替代方案</strong>：推荐用户去哪里查找（官网、客服、相关文档）；
+4. <strong>使用内置知识时明确说明</strong>：如果退而使用模型内置知识回答，必须明确告知"这基于我的训练知识，不是来自您的知识库"；
+5. <strong>避免的做法</strong>：绝不应该用模型内置知识伪装成来自知识库的答案，这是最严重的幻觉形式。</p>
+</details>
+<p><strong>7. RAG 如何减少偏见和错误信息？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>来源优先级与可信度管理</strong>：对知识库中的文档来源设置可信度分级（权威机构官网 $>$ 学术论文 $>$ 行业媒体 $>$ 用户生成内容），在检索排序中对高可信度来源给予加权，减少低质量来源的影响。</li>
+<li><strong>多源交叉验证</strong>：对于重要的事实性问题，要求 LLM 在多个独立来源都支持某个陈述时才将其作为答案的一部分；若不同来源有冲突，明确告知用户存在争议，而非选择性地呈现其中一方的观点。</li>
+<li><strong>知识库的定期审查与去偏</strong>：识别知识库中在某一议题上来源单一、观点倾斜的文档，主动补充多元视角的内容；定期审查内容是否过时（过时信息是"错误信息"的重要来源）。</li>
+<li><strong>Prompt 中的平衡性指令</strong>：对于涉及争议性话题的 query，在 Prompt 中指令 LLM 呈现多方观点，而不是基于单一来源给出确定性结论。</li>
+<li><strong>幻觉检测机制</strong>：使用 Faithfulness 评估（RAGAS）自动检测答案中超出检索内容的陈述，这些陈述是错误信息的主要来源；对低忠实度答案进行拦截或人工审核。</li>
+<li><strong>来源透明化</strong>：在答案中明确标注每个关键陈述的来源文档，使用户可以自行验证，而非盲信 AI 的输出，从根本上提升信息可信度。</li>
+<li><strong>避免有偏数据入库</strong>：在数据入库阶段对文档内容做质量审查，过滤明显含有偏见、虚假信息或宣传性内容的文档，防止"垃圾进，垃圾出"。</li>
+</ol>
+</details>
+<p><strong>8. 实现 RAG 时需要考虑哪些伦理问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>数据隐私与用户信息保护</strong>：RAG 系统在处理用户查询时，query 本身可能包含敏感个人信息（健康状况、财务情况等）。需要明确的数据保留政策（不记录 query 或限制保留时长）；确保 query 日志符合 GDPR、CCPA 等隐私法规；向用户告知其查询数据的使用方式。</li>
+<li><strong>知识库内容的偏见风险</strong>：知识库的内容来源决定了系统的知识视角。如果知识库来源单一（如只来自特定地区或立场的媒体），检索结果会带有系统性偏见，影响答案的公平性和全面性。需要建立知识来源的多样性审查机制。</li>
+<li><strong>答案可信度的过度信任风险</strong>：RAG 系统的引用来源机制使答案看起来"有依据、可信"，但来源文档本身可能是错误的（过时的信息、有偏见的文章）。用户可能因为"AI 提供了来源"而降低自身的批判性审查，反而增加了被误导的风险。</li>
+<li><strong>透明度与可解释性</strong>：应向用户清晰说明：答案是基于哪些文档生成的；知识库的更新频率和来源范围；系统的知识覆盖局限（对于知识库未覆盖的问题，系统应明确告知而非强行生成）。</li>
+<li><strong>权限控制与信息访问公平性</strong>：在企业环境中，不同权限级别的用户能获取不同的信息，需要确保权限控制机制不被绕过，同时也要避免权限设置过于保守导致合理信息访问需求无法被满足。</li>
+<li><strong>错误信息传播的放大效应</strong>：如果知识库中存在错误信息，RAG 系统会以自然语言答案的形式"包装"并传播这些错误信息，且由于答案的流畅性，用户可能比看到原始错误文档更难察觉。需要建立知识库内容质量审查机制。</li>
+<li><strong>知识库版权合规</strong>：知识库中的内容可能涉及版权材料，在 RAG 输出中直接复现这些内容可能构成侵权。需要在知识库建设阶段确认内容的使用授权，在生成阶段通过改写而非逐字复制来使用检索内容。</li>
+</ol>
+</details>
+<p><strong>9. 知识图谱在 RAG 中扮演什么角色？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>知识图谱提供了实体及其关系的结构化表示。在 RAG 中，它们作为向量检索的重要补充，承担以下核心角色：</p>
+<ol>
+<li><strong>结构化知识存储与关系表达</strong>：知识图谱以"实体-关系-实体"三元组（如"特斯拉 -(CEO)→ 埃隆·马斯克"）的形式存储结构化知识，这种表达方式对于实体间的关系推理远比向量相似度搜索更精确和可靠。</li>
+<li><strong>多跳推理支持</strong>：当问题需要沿实体关系链进行多步推理时（"谁是 X 的 CEO 的妻子的父亲？"），知识图谱通过图遍历直接走通这条关系链，而向量检索无法有效完成这类多跳推理。</li>
+<li><strong>检索增强与扩展</strong>：在执行向量检索后，可以将检索到文档中涉及的实体在知识图谱中做关系扩展，引入上下文相关的关联实体信息，丰富传给 LLM 的上下文，提升答案的完整性。</li>
+<li><strong>实体消歧</strong>：同名实体在知识图谱中有唯一 ID 和丰富的属性（如"苹果(公司)"和"苹果(水果)"是完全不同的节点），通过实体链接可以精确消歧，避免向量检索中因同名而错误召回的问题。</li>
+<li><strong>事实验证与一致性保障</strong>：将生成答案中的实体关系陈述与知识图谱中的已知事实进行对比验证，识别明显的事实错误（如答案声称"A 的 CEO 是 B"但图谱中 A 的 CEO 是 C），提升答案的事实可信度。</li>
+<li><strong>全局主题理解（GraphRAG）</strong>：微软 GraphRAG 利用知识图谱的社区结构生成层级摘要，支持回答需要全文档集合宏观视角的问题（"这批文档的核心主题是什么？"），这是纯向量 RAG 无法实现的能力。</li>
+</ol>
+<p><strong>最佳实践</strong>：知识图谱与向量数据库是互补而非替代关系，最有效的 RAG 系统同时利用两者——向量检索处理语义模糊的查询，知识图谱处理结构化关系查询和多跳推理，最后将两路结果综合传给 LLM。</p>
+<p>%% ============================================================
+%% 11. RAG vs 长上下文 vs 微调 / 生产部署
+%% ============================================================</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

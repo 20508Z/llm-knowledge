@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11.2 推理模型 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter11_1.html">第11章</a><a class="sep"></a><a href="../#" class="active">11.2</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter11_1.html"><span>11.1 长上下文与记忆</span><span class="cnt">15</span></a></li><li><a href="chapter11_2.html" class="active"><span>11.2 推理模型</span><span class="cnt">20</span></a></li><li><a href="chapter11_3.html"><span>11.3 多模态融合</span><span class="cnt">18</span></a></li><li><a href="chapter11_4.html"><span>11.4 模型编辑与知识注入</span><span class="cnt">15</span></a></li><li><a href="chapter11_5.html"><span>11.5 持续学习</span><span class="cnt">12</span></a></li><li><a href="chapter11_6.html"><span>11.6 高效架构</span><span class="cnt">20</span></a></li><li><a href="chapter11_7.html"><span>11.7 涌现与可解释性</span><span class="cnt">15</span></a></li><li><a href="chapter11_8.html"><span>11.8 AI安全与对齐前沿</span><span class="cnt">20</span></a></li><li><a href="chapter11_9.html"><span>11.9 具身智能</span><span class="cnt">15</span></a></li><li><a href="chapter11_10.html"><span>11.10 世界模型</span><span class="cnt">12</span></a></li><li><a href="chapter11_11.html"><span>11.11 开放式问题</span><span class="cnt">15</span></a></li><li><a href="chapter11_12.html"><span>11.12 系统设计综合题</span><span class="cnt">13</span></a></li><li><a href="chapter11_13.html"><span>11.13 综合面试场景</span><span class="cnt">10</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 11 章 · 前沿话题与综合设计</div>
+      <h1>11.2&nbsp; 推理模型</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">20 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 小模型高效训练的技术路线有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>小模型高效训练的主要技术路线：</p>
+<ol>
+<li><strong>知识蒸馏（Knowledge Distillation）</strong>：用大模型（教师）指导小模型（学生）训练，传递软标签、中间层特征、推理路径（如 Distil-BERT、TinyLLaMA）；</li>
+<li><strong>数据高效训练</strong>：精心筛选高质量小数据集（如 Phi 系列用"教科书级别"合成数据），证明数据质量远比数量重要；</li>
+<li><strong>架构搜索（NAS）</strong>：针对特定部署约束自动搜索最优小模型架构（如 MobileNet、EfficientNet 思路在 LLM 上的迁移）；</li>
+<li><strong>结构化剪枝</strong>：在训练后对大模型的注意力头、层、神经元进行重要性评估后剪枝，再微调恢复性能；</li>
+<li><strong>量化感知训练（QAT）</strong>：在训练阶段模拟低比特量化，使模型对量化误差鲁棒，部署时可用 INT4/INT8 推理；</li>
+<li><strong>预训练课程设计</strong>：从简单到复杂的数据课程学习（Curriculum Learning），提高小模型的训练效率；</li>
+<li><strong>任务特化</strong>：放弃通用能力，专注特定领域（如代码、对话、翻译），以专换精。</li>
+</ol>
+</details>
+<p><strong>2. 模型压缩未来有哪些新方向？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>模型压缩的前沿方向：</p>
+<ol>
+<li><strong>超低比特量化（1-2 bit）</strong>：BitNet b1.58 探索 1.58 bit 量化训练，将权重限制在 {-1, 0, +1}，在保持性能的同时极大降低存储和推理成本；</li>
+<li><strong>量化感知训练（QAT）的规模化</strong>：将 QAT 扩展到百亿参数模型，使量化误差在训练阶段被充分补偿；</li>
+<li><strong>结构化稀疏（Structured Sparsity）</strong>：硬件友好的 N:M 稀疏（如 2:4 稀疏），可被 Ampere 架构 GPU 硬件加速；</li>
+<li><strong>知识蒸馏 + 数据合成</strong>：用大模型生成高质量合成数据蒸馏小模型，减少对真实标注数据的依赖（Phi 系列的成功验证了这条路线）；</li>
+<li><strong>层剪枝与宽度剪枝的联合优化</strong>：同时优化层数和隐藏维度，找到 Pareto 最优的体积-性能边界；</li>
+<li><strong>动态计算图（Early Exit）</strong>：根据输入难度自适应决定计算深度，简单输入早退出，复杂输入完整计算；</li>
+<li><strong>神经架构搜索（NAS）与压缩联合设计</strong>：从架构设计阶段就融入压缩约束，而非事后压缩。</li>
+</ol>
+</details>
+<p><strong>3. 无监督微调是否可行？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>无监督微调（无标注数据的微调）是一个活跃的研究方向：</p>
+<p><strong>已有的可行方案：</strong>
+1. <strong>自监督目标继续预训练</strong>：用 MLM、Next Token Prediction 等自监督目标在领域数据上继续训练，无需标注（Domain-Adaptive Pretraining）；
+2. <strong>对比学习微调</strong>：用无标注数据做对比学习，学习更好的表示（SimCSE 用 Dropout 制造正样本）；
+3. <strong>Self-Play 和 Self-Instruct</strong>：模型自己生成指令-回答对，再微调自身；
+4. <strong>无监督奖励建模</strong>：用人类行为数据（点击、停留时长）作为隐式反馈，替代显式标注。</p>
+<p><strong>挑战：</strong>
+- 无监督信号可能与下游任务目标不对齐；
+- 质量控制困难：自生成数据可能引入噪声和偏差；
+- 能力提升有上限：无法突破模型的知识边界。</p>
+<p><strong>结论：</strong> 无监督微调在领域适配（Domain Adaptation）和表示学习方面是可行的，但在任务特化和对齐方面仍需有监督信号的辅助。</p>
+</details>
+<p><strong>4. 知识蒸馏在大模型训练中如何应用？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>知识蒸馏（Knowledge Distillation）的基本思路是：用大模型（Teacher）的输出（软标签/logits 分布，或中间层特征）指导小模型（Student）训练，使 Student 在更小参数量下逼近 Teacher 的能力。</p>
+<p><strong>在大模型场景下的常见形式：</strong>
+1. <strong>输出层蒸馏</strong>：让 Student 学习匹配 Teacher 的输出概率分布（如最小化两者的 KL 散度），相比单纯的 one-hot 标签包含更多"暗知识"（不同类别/token 间的相对关系）；
+2. <strong>数据蒸馏</strong>：用 Teacher 模型生成大量高质量训练数据（含详细推理过程），再用这些数据对 Student 做 SFT，这是当前大模型蒸馏中最常用、工程上最简单直接的方式；
+3. <strong>中间层/注意力蒸馏</strong>：对齐 Teacher 和 Student 的隐藏状态或注意力分布，常见于同架构、逐层对应关系明确的压缩场景。</p>
+<p><strong>挑战：</strong> Student 容量有限时无法完全复现 Teacher 的全部能力，蒸馏数据的领域覆盖度和多样性直接决定了 Student 的能力上限。</p>
+</details>
+<p><strong>5. 什么是 LoRA / QLoRA？它们如何降低微调成本？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>LoRA（Low-Rank Adaptation）：</strong> 冻结预训练权重 $W$，在旁路引入低秩分解矩阵 $\Delta W = BA$（$B \in \mathbb{R}^{d\times r}$，$A \in \mathbb{R}^{r\times k}$，$r \ll d, k$），训练时只更新 $A, B$，大幅减少可训练参数量（通常降低至原参数量的 0.1%–1%）。</p>
+<p><strong>优势：</strong>
+- 显存占用大幅下降，无需存储原始权重对应的梯度和优化器状态；
+- 推理时可将 $BA$ 合并回原权重，不引入额外推理延迟；
+- 可为不同任务训练多套独立的 LoRA 权重，按需加载切换，便于多任务/多租户场景。</p>
+<p><strong>QLoRA：</strong> 在 LoRA 基础上进一步将底座模型量化为 4-bit（如 NF4 数据类型），并结合双重量化（Double Quantization）和分页优化器（Paged Optimizer）进一步降低显存占用，使得在单张消费级 GPU 上微调数十亿参数模型成为可能。</p>
+<p><strong>局限：</strong> 秩 $r$ 的选择影响效果上限；任务差异较大或需要改变模型底层能力时，LoRA 的表达能力可能不足，仍需全参数微调。</p>
+</details>
+<p><strong>6. 结构化剪枝与非结构化剪枝有什么区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>非结构化剪枝（Unstructured Pruning）：</strong> 按权重重要性（如绝对值大小）独立地将部分权重置零，剪枝粒度细、理论压缩率高，但产生的稀疏矩阵不规则，难以在通用硬件（GPU）上获得实际加速，需要专门的稀疏计算库支持才能发挥收益。</p>
+<p><strong>结构化剪枝（Structured Pruning）：</strong> 按照通道（channel）、注意力头（head）、层（layer）等结构化单元整体移除，剪枝后模型仍是稠密矩阵，可以直接获得推理加速和显存节省，工程落地更容易。</p>
+<p><strong>权衡：</strong>
+- 结构化剪枝粒度较粗，同等压缩率下精度损失通常大于非结构化剪枝；
+- 实践中常结合两者，或剪枝后配合少量继续训练（fine-tune / 知识蒸馏）恢复精度；
+- 大模型场景下更倾向结构化剪枝（如剪注意力头、剪 MLP 中间维度、甚至剪整层），因为其对推理硬件更友好，能直接转化为实际的延迟和显存收益。</p>
+</details>
+<p><strong>7. 当前主流的量化方案（GPTQ / AWQ / FP4 等）各自的核心思路是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>模型量化是把权重（有时也包括激活值）从 FP16/BF16 压缩到更低比特（INT8/INT4/FP4）表示，以降低显存占用和访存量。</p>
+<ul>
+<li><strong>GPTQ</strong>：基于二阶信息（近似 Hessian）的逐层量化方法，在量化某一层的权重时，利用未量化权重的梯度信息去补偿已量化权重引入的误差，实现训练后量化（PTQ）下较小的精度损失，且量化过程不需要重新训练；</li>
+<li><strong>AWQ（Activation-aware Weight Quantization）</strong>：观察到并非所有权重对精度同等重要，而是与之相乘的激活值幅度较大的权重通道更重要；因此 AWQ 通过分析激活值分布，对少量"显著权重通道"做保护性缩放，再统一量化，从而在几乎不增加计算开销的前提下保留关键精度；</li>
+<li><strong>FP4 / MXFP4 等新型低精度格式</strong>：相比传统 INT4 使用统一的整数量化步长，浮点格式在小范围内保留了指数位，能更好地表示数值分布中的长尾，配合硬件对应的 Tensor Core 支持（如 Blackwell 架构），在相近比特数下精度损失更小。</li>
+</ul>
+<p><strong>共同的权衡：</strong> 量化比特数越低，显存和带宽收益越大，但对模型能力（尤其是复杂推理、长链条任务）的损伤也越明显，通常需要结合校准数据集和逐层敏感度分析来决定哪些层可以量化到更低精度、哪些层需要保留较高精度。</p>
+</details>
+<p><strong>8. FP8 混合精度训练相比 BF16 训练有什么优势和风险？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>优势：</strong> FP8 相比 BF16 进一步减少了每个数值的存储位宽，理论上可以带来接近2倍的计算吞吐提升和显存节省，在千卡甚至万卡规模的预训练中，这种效率提升会直接转化为可观的成本降低（DeepSeek-V3 等模型的训练成本大幅降低即与此类技术相关）。</p>
+<p><strong>风险与应对：</strong>
+- FP8 的动态范围远小于 FP32/BF16，训练中容易出现数值溢出或下溢，尤其是梯度和优化器状态对精度更敏感；
+- 常见的应对方案包括：对不同张量（权重、激活、梯度）使用细粒度的、逐 tensor 或逐 block 的动态缩放因子；关键路径（如优化器状态、归一化层、损失计算）仍保留更高精度；
+- 训练稳定性需要额外的监控机制（如溢出检测、自动回退到高精度重算）来兜底，工程复杂度显著高于纯 BF16 训练。</p>
+</details>
+<p><strong>9. ZeRO 系列优化器状态分片相比传统数据并行有什么优势？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>传统数据并行（DP）中每张卡都保存完整的模型参数、梯度和优化器状态副本，显存冗余度高，模型规模越大冗余浪费越明显（尤其是 Adam 类优化器的动量和方差状态往往是参数量的 2 倍以上）。</p>
+<p><strong>ZeRO 的核心思路：</strong> 将优化器状态、梯度、参数按阶段逐步切分到不同 GPU 上：
+1. <strong>ZeRO-1</strong>：只切分优化器状态，每张卡只保存并更新自己负责的那部分状态；
+2. <strong>ZeRO-2</strong>：在 ZeRO-1 基础上进一步切分梯度；
+3. <strong>ZeRO-3</strong>：连参数本身也切分，每张卡在前向/反向传播需要某层参数时通过 All-Gather 临时拉取，用完即释放。</p>
+<p><strong>代价：</strong> 切分程度越高，显存节省越大，但通信开销（All-Gather / Reduce-Scatter）也越大，因此 ZeRO-3 通常需要较高带宽的互联（如 NVLink）才能避免通信成为新瓶颈；实践中常与张量并行、流水线并行组合使用，根据集群拓扑选择合适的切分组合。</p>
+</details>
+<p><strong>10. 训练阶段的激活重计算（Activation Checkpointing）如何权衡显存与计算量？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>前向传播过程中保存所有中间激活值以供反向传播使用会占用大量显存，尤其是层数很深、序列很长时。激活重计算的思路是：只保存少数关键"检查点"处的激活值，其余激活值在反向传播需要时<strong>重新执行一次前向计算</strong>得到，以计算量换显存。</p>
+<ul>
+<li><strong>选择性重计算</strong>：并非所有子层都值得重算，通常优先对计算量小但显存占用大的操作（如 Attention 中的中间张量）做重计算，而对计算量本身很大的操作（如大矩阵乘法）保留激活值，从而在增加的计算开销和节省的显存之间取得更优权衡；</li>
+<li><strong>典型代价</strong>：全量重计算通常带来约 20%-30% 的训练时间增加，换取数倍的显存节省，这一权衡使得在给定硬件下可以训练更大的模型或使用更大的 batch size。</li>
+</ul>
+</details>
+<p><strong>11. 课程学习（Curriculum Learning）在大模型训练中的价值是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>课程学习指按照由易到难、由简单到复杂的顺序组织训练数据或任务，而非随机打乱训练。</p>
+<p><strong>在大模型训练中的应用：</strong>
+- <strong>数据难度课程</strong>：如前面提到的"用小型验证模型评估数据难度与价值"的方法，在预训练阶段优先安排高质量、适中难度的数据，在训练后期逐步引入更难、更长尾的数据；
+- <strong>长度课程</strong>：长上下文训练通常采用"先短后长"的渐进式策略，先在较短序列上训练打好基础能力，再逐步扩展到目标长度，既能提升训练效率（短序列训练更快），也有助于长序列训练的稳定性；
+- <strong>任务难度课程</strong>：在推理能力训练（RL 阶段）中，从简单题目逐步过渡到高难度题目，有助于避免模型在训练初期因奖励信号过于稀疏（几乎全部失败）而无法有效学习。</p>
+<p><strong>注意事项：</strong> 课程设计需要可靠的难度评估手段，如果难度评估本身有偏差，课程学习可能起到反效果（如让模型过早接触超出当前能力的样本，导致训练不稳定）。</p>
+</details>
+<p><strong>12. 合成数据训练大模型存在什么风险？什么是"模型崩溃"（Model Collapse）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>随着高质量真实数据逐渐稀缺，越来越多训练流程引入模型自己（或其他模型）生成的合成数据。</p>
+<p><strong>模型崩溃的机制：</strong> 如果一代模型的输出被大量用作下一代模型的训练数据，且这个过程反复迭代，模型会逐渐"忘记"真实数据分布中的低概率尾部信息，只保留和强化分布中概率较高的部分，多轮迭代后生成内容的多样性坍缩、错误被不断放大和固化，这种现象被称为模型崩溃。</p>
+<p><strong>缓解方法：</strong>
+- 保持合成数据与真实数据混合训练，而非完全替代真实数据；
+- 对合成数据做严格的质量过滤和多样性控制（如前述用小型验证模型评估价值），而非无差别使用；
+- 引入外部验证信号（如可执行代码的运行结果、数学题的答案校验）来保证合成数据本身的正确性，而不是纯粹依赖模型自我生成再自我训练的闭环。</p>
+</details>
+<p><strong>13. 什么是测试时训练（Test-Time Training, TTT）？它与 Test-Time Compute 有什么不同？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Test-Time Compute（如多次采样 + verifier 选择）在推理时只做<strong>前向推理</strong>，不更新任何模型参数；而 <strong>Test-Time Training</strong> 在推理阶段针对当前输入样本，用少量梯度更新步骤临时调整模型（或部分模型参数，如 LoRA 适配器），使模型更好地拟合当前样本的分布特征，推理完成后这些临时更新通常会被丢弃或重置。</p>
+<p><strong>适用场景：</strong> 对于分布偏移明显、每个样本内部有较强局部规律性的任务（如某些长文本的上下文内特定模式、结构化数据推理）中，TTT 能够比纯粹的上下文学习获得更好的样本内适配效果。</p>
+<p><strong>代价：</strong> 每个样本都需要额外的前向 + 反向传播开销，推理延迟和成本显著高于普通推理，目前更多用于对延迟不敏感、对精度要求高的场景，而非低延迟在线服务。</p>
+</details>
+<p><strong>14. 什么是模型合并（Model Merging）？相比集成学习（Ensemble）有什么优势？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>模型合并是指将多个基于同一基座训练出的、具有不同能力侧重的模型（如分别在代码、数学、对话上微调的版本）的参数直接进行加权平均或更复杂的插值组合，得到一个融合了多种能力的单一模型，而不需要重新训练。</p>
+<ul>
+<li><strong>简单加权平均（Model Soup）</strong>：直接对多个模型的参数取（加权）平均，代价几乎为零，在很多场景下能取得比单一模型更好的泛化效果；</li>
+<li><strong>任务向量（Task Vectors）加减法</strong>：将"微调后模型参数 - 基座模型参数"视为一个可操作的向量，通过加减不同任务的向量组合出具备多任务能力或消除某种不良行为的模型；</li>
+<li><strong>相比 Ensemble 的优势</strong>：Ensemble 需要在推理时同时运行多个模型、成本随模型数量线性增长；而模型合并只产出一个模型，推理成本与单模型相同，代价是合并效果依赖于各模型参数空间的相容性（通常要求它们从同一基座微调而来，且没有发生过大的参数漂移）。</li>
+</ul>
+</details>
+<p><strong>15. 除 LoRA 外，还有哪些主流的参数高效微调（PEFT）方法？各自的思路是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>Prefix Tuning</strong>：在每一层 Attention 的 Key/Value 前额外拼接一段可训练的"虚拟前缀"向量，模型主体参数冻结，只训练这部分前缀参数，相当于给模型注入一段可学习的软提示；</li>
+<li><strong>Adapter</strong>：在 Transformer 每个子层之后插入小型瓶颈结构（先降维再升维的两层 MLP），只训练这些新增的 Adapter 模块，原始参数保持冻结；</li>
+<li><strong>Prompt Tuning</strong>：只在输入嵌入层增加一段可训练的软提示 token，是几种方法中参数量最小、但对模型规模依赖较强的方案（在超大模型上效果才能接近全参数微调）；</li>
+<li><strong>BitFit</strong>：只微调模型中的偏置（bias）参数，其余全部冻结，参数量极小，效果上限相对有限，但胜在极其轻量；</li>
+<li><strong>对比 LoRA</strong>：LoRA 通过低秩矩阵分解近似权重更新量，不引入额外的推理时延（可以将低秩矩阵直接合并回原权重），这是它相比 Adapter/Prefix Tuning（会引入额外的前向计算路径）的一大优势，也是目前工业界最广泛采用 PEFT 方法的原因。</li>
+</ul>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

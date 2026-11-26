@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.7 滚动摘要与结构化状态 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter2_1.html">第2章</a><a class="sep"></a><a href="../#" class="active">2.7</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter2_1.html"><span>2.1 高质量提示设计基础</span><span class="cnt">16</span></a></li><li><a href="chapter2_2.html"><span>2.2 上下文窗口管理与预算分配</span><span class="cnt">23</span></a></li><li><a href="chapter2_3.html"><span>2.3 少样本提示与ICL基础</span><span class="cnt">16</span></a></li><li><a href="chapter2_4.html"><span>2.4 ICL示例选择、顺序与格式</span><span class="cnt">24</span></a></li><li><a href="chapter2_5.html"><span>2.5 ICL机理、理论与优化策略</span><span class="cnt">33</span></a></li><li><a href="chapter2_6.html"><span>2.6 链式思考CoT与推理增强</span><span class="cnt">18</span></a></li><li><a href="chapter2_7.html" class="active"><span>2.7 滚动摘要与结构化状态</span><span class="cnt">20</span></a></li><li><a href="chapter2_8.html"><span>2.8 上下文加载与去重</span><span class="cnt">20</span></a></li><li><a href="chapter2_9.html"><span>2.9 Prompt Caching与上下文工程</span><span class="cnt">20</span></a></li><li><a href="chapter2_10.html"><span>2.10 Prompt Injection与安全防护</span><span class="cnt">22</span></a></li><li><a href="chapter2_11.html"><span>2.11 Prompt评估与AB测试</span><span class="cnt">37</span></a></li><li><a href="chapter2_12.html"><span>2.12 自动Prompt优化APE DSPy</span><span class="cnt">20</span></a></li><li><a href="chapter2_13.html"><span>2.13 各场景Prompt设计</span><span class="cnt">59</span></a></li><li><a href="chapter2_14.html"><span>2.14 Prompt Engineering进阶技巧</span><span class="cnt">22</span></a></li><li><a href="chapter2_15.html"><span>2.15 Prompt Engineering安全与鲁棒性</span><span class="cnt">15</span></a></li><li><a href="chapter2_16.html"><span>2.16 上下文工程多组件集成与Agent应用</span><span class="cnt">36</span></a></li><li><a href="chapter2_17.html"><span>2.17 评估监控MLOps与持续优化</span><span class="cnt">8</span></a></li><li><a href="chapter2_18.html"><span>2.18 综合开放题系统设计与工程权衡</span><span class="cnt">17</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 2 章 · Prompt & Context Engineering</div>
+      <h1>2.7&nbsp; 滚动摘要与结构化状态</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">20 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. LLM 的上下文窗口有什么限制？为什么长对话会出现问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>LLM 的上下文窗口有最大 token 数限制（如 GPT-4 的 128k、Claude 的 200k）。长对话中，历史消息不断累积，最终超出窗口限制。超出后要么报错，要么被强制截断，导致模型"遗忘"早期信息，影响回复质量。具体问题体现在以下几个层面：</p>
+<h4>硬性限制</h4>
+<ul>
+<li><strong>Token 上限</strong>：每次 API 调用的输入 + 输出 token 总数不能超过模型上下文窗口大小。以 GPT-4o（128k）为例，一段 100 轮的客服对话很容易突破该上限；</li>
+<li><strong>计费与延迟</strong>：即使未超限，超长上下文也会导致推理成本线性（甚至超线性）增长，且首 token 延迟（TTFT）显著上升，影响用户体验。</li>
+</ul>
+<h4>质量退化问题</h4>
+<ul>
+<li><strong>Lost in the Middle</strong>：研究表明，LLM 对上下文<strong>中间位置</strong>的信息提取能力显著弱于首尾，导致即使上下文未超限，早期关键信息也可能被"稀释"；</li>
+<li><strong>注意力漂移</strong>：随着上下文增长，模型注意力权重趋于分散，对最新指令的响应准确率下降；</li>
+<li><strong>幻觉率上升</strong>：当上下文中存在大量冗余或噪声文本时，模型更易产生与上下文矛盾的幻觉输出。</li>
+</ul>
+<h4>工程层面的挑战</h4>
+<ul>
+<li><strong>KV Cache 显存压力</strong>：长上下文会占用大量 GPU 显存用于存储 KV Cache，限制并发服务能力；</li>
+<li><strong>截断策略的两难</strong>：强制截断早期内容虽能解决 token 溢出，但会造成不可逆的信息丢失，尤其对依赖早期约定（如用户偏好、任务目标）的场景影响严重。</li>
+</ul>
+</details>
+<p><strong>2. 什么是对话历史管理？常见的策略有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>对话历史管理是指在多轮对话中，如何选择将哪些历史内容传给模型。核心目标是在<strong>信息完整性</strong>、<strong>推理成本</strong>与<strong>响应质量</strong>三者之间取得平衡。常见策略如下：</p>
+<ul>
+<li>
+<p><strong>全量保留（Full History）</strong>：将所有历史轮次完整传入上下文。适合短对话或 token 预算充足的场景，信息无损但成本随轮次线性增长，且面临窗口溢出风险。</p>
+</li>
+<li>
+<p><strong>固定窗口截断（Sliding Window）</strong>：只保留最近 $N$ 轮对话（如最近 10 轮），超出部分直接丢弃。实现简单，延迟可控，但会硬性丢失早期信息，对需要跨轮引用的场景（如用户在第 1 轮提到的需求在第 20 轮被再次提及）表现较差。</p>
+</li>
+<li>
+<p><strong>滚动摘要（Rolling Summary）</strong>：周期性地将早期历史压缩为语义摘要，以摘要替代原始记录。在保留语义连贯性的同时大幅压缩 token 用量，是长对话场景的主流策略之一（详见下节）。</p>
+</li>
+<li>
+<p><strong>结构化状态管理（Structured State）</strong>：不保留原始对话文本，而是通过实体抽取、槽位填充等 NLP 技术，将关键信息（如用户姓名、订单号、偏好设置）存入结构化状态对象（JSON/数据库），每轮请求时动态渲染为 prompt 片段。适合任务型对话（Task-Oriented Dialogue），信息密度高，但需要设计复杂的状态 Schema。</p>
+</li>
+<li>
+<p><strong>检索增强历史（RAG-based History）</strong>：将历史对话存入向量数据库，每轮根据当前用户输入检索最相关的历史片段注入上下文，而非全量传入。适合超长期对话（数百轮），兼顾相关性与 token 效率，但引入了检索延迟和召回准确率问题。</p>
+</li>
+<li>
+<p><strong>混合策略（Hybrid）</strong>：结合上述多种方法，例如"近期 $N$ 轮全量保留 + 远期历史滚动摘要 + 关键实体结构化存储"，是生产级对话系统的常见架构。</p>
+</li>
+</ul>
+<p>各策略的对比如表~\ref{tab:history_strategies} 所示。</p>
+<p><em>对话历史管理策略对比</em></p>
+<table>
+<thead>
+<tr>
+<th><strong>策略</strong></th>
+<th><strong>信息完整性</strong></th>
+<th><strong>Token 效率</strong></th>
+<th><strong>实现复杂度</strong></th>
+<th><strong>适用场景</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全量保留</td>
+<td>高</td>
+<td>低</td>
+<td>低</td>
+<td>短对话</td>
+</tr>
+<tr>
+<td>固定窗口截断</td>
+<td>低</td>
+<td>高</td>
+<td>低</td>
+<td>无长依赖对话</td>
+</tr>
+<tr>
+<td>滚动摘要</td>
+<td>中</td>
+<td>高</td>
+<td>中</td>
+<td>通用长对话</td>
+</tr>
+<tr>
+<td>结构化状态</td>
+<td>中</td>
+<td>高</td>
+<td>高</td>
+<td>任务型对话</td>
+</tr>
+<tr>
+<td>RAG 历史检索</td>
+<td>高</td>
+<td>高</td>
+<td>高</td>
+<td>超长期对话</td>
+</tr>
+<tr>
+<td>混合策略</td>
+<td>高</td>
+<td>高</td>
+<td>很高</td>
+<td>生产级系统</td>
+</tr>
+</tbody>
+</table>
+</details>
+<p><strong>3. 什么是滚动摘要（Rolling Summary）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>滚动摘要是指在对话进行过程中，周期性地将早期对话历史压缩为一段文字摘要，用摘要替换原始记录，从而腾出 token 空间。每次请求时将摘要拼接在上下文开头，使模型仍能感知历史语义。</p>
+<h4>工作流程</h4>
+<ol>
+<li><strong>触发条件判断</strong>：当当前上下文 token 数超过预设阈值（如窗口上限的 70%）时，触发摘要流程；</li>
+<li><strong>划定摘要范围</strong>：选取"最近 $M$ 轮以前"的历史内容作为待压缩区域，保留最近 $M$ 轮原始内容以维持短期连贯性；</li>
+<li><strong>调用 LLM 生成摘要</strong>：将待压缩内容发送给 LLM，使用专门的摘要 prompt（如"请将以下对话压缩为不超过 200 字的摘要，保留所有关键信息和用户偏好"）生成压缩摘要；</li>
+<li>
+<p><strong>替换并拼接</strong>：将原始历史替换为生成的摘要，与最近 $M$ 轮原始记录和新用户输入共同构成下一次请求的上下文：</p>
+<p>$$
+    Context_{t} = [\underbrace{Summary_{1:t-M}}_{压缩历史} \| \underbrace{H_{t-M:t-1}}_{近期原始历史} \| \underbrace{Q_t}_{当前输入}]
+    $$</p>
+</li>
+<li>
+<p><strong>迭代更新</strong>：随着对话继续推进，新产生的内容不断加入近期历史，当再次触发阈值时，将上一次摘要与新增历史合并再次压缩（即"摘要的摘要"），形成滚动更新机制。</p>
+</li>
+</ol>
+<h4>关键设计决策</h4>
+<ul>
+<li><strong>摘要粒度</strong>：摘要过短会丢失细节，过长则节省 token 有限。通常将摘要目标长度设为原始内容的 10%--20%；</li>
+<li><strong>信息权重</strong>：在摘要 prompt 中明确指定需要重点保留的信息类型，如"用户的个人信息、明确的偏好设置、尚未完成的任务目标"；</li>
+<li><strong>异步摘要</strong>：在生产系统中，可在用户输入后立即异步触发摘要任务，避免摘要生成延迟阻塞主对话流程；</li>
+<li><strong>摘要版本管理</strong>：保存每次生成的摘要版本，支持在摘要质量较差时回溯到原始历史重新压缩。</li>
+</ul>
+<h4>局限性与应对</h4>
+<ul>
+<li><strong>信息有损</strong>：压缩本质上是有损的，用户早期提及的细节（如具体数字、特殊约定）可能在摘要中被省略。应对方法是使用<strong>结构化补丁</strong>：在摘要之外维护一个关键实体字典，确保高优先级信息不被丢弃；</li>
+<li><strong>摘要漂移</strong>：多轮"摘要的摘要"可能导致语义偏差逐渐累积。可定期插入<strong>锚点摘要</strong>（基于完整原始历史生成的高质量摘要）来校正漂移；</li>
+<li><strong>额外延迟与成本</strong>：每次摘要需要额外的 LLM 调用。可通过控制摘要触发频率（如每 20 轮触发一次而非每轮）来降低开销。</li>
+</ul>
+</details>
+<p><strong>4. 滚动摘要和直接截断有什么区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<table>
+<thead>
+<tr>
+<th><strong>方式</strong></th>
+<th><strong>信息保留</strong></th>
+<th><strong>实现复杂度</strong></th>
+<th><strong>适用场景</strong> \ \hline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接截断</td>
+<td>丢失被截部分</td>
+<td>极低</td>
+<td>历史不重要的场景 \ \hline</td>
+</tr>
+<tr>
+<td>滚动摘要</td>
+<td>保留语义压缩</td>
+<td>中等</td>
+<td>需要长期记忆的对话 \ \hline</td>
+</tr>
+</tbody>
+</table>
+<p>截断会让模型完全遗忘被截内容；滚动摘要通过压缩保留了关键信息的语义连续性。</p>
+</details>
+<p><strong>5. 滚动摘要的基本工作流程是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li>维护 <code>summary</code>（初始为空）和 <code>history</code>（对话历史列表）</li>
+<li>每轮对话后检查 <code>history</code> token 数是否超过阈值</li>
+<li>若超过，取最旧的 N 轮历史，调用 LLM 生成摘要，追加到 <code>summary</code></li>
+<li>从 <code>history</code> 中删除已压缩的轮次</li>
+<li>每次请求时构造：<code>[summary] + [剩余 history] + [新消息]</code></li>
+</ol>
+</details>
+<p><strong>6. 什么是结构化状态（Structured State）？它解决什么问题？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>结构化状态是用 JSON/YAML 等结构化格式记录对话中的关键变量，而非保存完整对话文本。它解决的问题是：在任务型对话中，真正有价值的往往是几个核心字段（目标、已确认项、待决策项），而非大量冗余的聊天文本。</p>
+<h4>核心思想</h4>
+<p>传统的对话历史管理本质上是在"保存原始文本"，而结构化状态管理则将对话视为一个<strong>状态机（State Machine）</strong>：每一轮对话是一次状态转移，模型的任务是读取当前状态、结合用户输入、输出回复并更新状态。这与软件工程中"数据与视图分离"的思想一脉相承——结构化状态是"数据层"，自然语言对话是"视图层"。</p>
+<h4>它解决的具体问题</h4>
+<ol>
+<li>
+<p><strong>Token 冗余问题</strong>：自然语言对话中存在大量语气词、重复确认、闲聊内容，这些内容对任务完成几乎无贡献却消耗大量 token。结构化状态仅保留语义提炼后的核心字段，信息密度远高于原始文本。</p>
+<p>例如，以下三轮对话：</p>
+</li>
+</ol>
+<blockquote>
+<p>用户："我想订一张明天从北京到上海的机票。" \
+    助手："好的，请问您偏好哪个舱位？" \
+    用户："经济舱就行，越便宜越好。"</p>
+</blockquote>
+<pre><code>可以被压缩为如下结构化状态，token 用量减少约 80%：
+</code></pre>
+<pre><code>{
+&quot;task&quot;: &quot;book_flight&quot;,
+&quot;departure&quot;: &quot;北京&quot;,
+&quot;destination&quot;: &quot;上海&quot;,
+&quot;date&quot;: &quot;明天&quot;,
+&quot;cabin&quot;: &quot;经济舱&quot;,
+&quot;preference&quot;: &quot;最低价&quot;,
+&quot;status&quot;: &quot;待确认航班&quot;
+}
+</code></pre>
+<ol>
+<li>
+<p><strong>信息遗忘问题</strong>：在纯文本历史管理中，早期确认的关键信息（如用户姓名、任务目标）可能因上下文截断而丢失。结构化状态将这些信息固化为字段，只要状态对象存在，信息就不会丢失。</p>
+</li>
+<li>
+<p><strong>多轮一致性问题</strong>：长对话中，模型可能因注意力分散而"忘记"之前的约定，产生前后矛盾的回复。结构化状态在每轮请求时将当前状态显式注入 prompt，强制模型以状态为基准生成回复，从根本上消除了这类不一致。</p>
+</li>
+<li>
+<p><strong>可调试性与可维护性问题</strong>：纯文本历史对开发者不透明，难以追踪"模型为何做出某个判断"。结构化状态提供了清晰的中间表示，便于日志记录、问题排查和业务审计。</p>
+</li>
+</ol>
+<h4>结构化状态的典型 Schema 设计</h4>
+<p>一个生产级任务型对话系统的状态对象通常包含以下层次：</p>
+<pre><code>{
+    &quot;session_id&quot;: &quot;uuid-xxxx&quot;,
+    &quot;task&quot;: {
+        &quot;type&quot;: &quot;hotel_booking&quot;,
+        &quot;goal&quot;: &quot;预订酒店&quot;,
+        &quot;status&quot;: &quot;in_progress&quot;       // pending / in_progress / completed / failed
+    },
+    &quot;slots&quot;: {
+        &quot;confirmed&quot;: {                 // 已被用户明确确认的槽位
+            &quot;city&quot;: &quot;上海&quot;,
+            &quot;check_in&quot;: &quot;2025-08-01&quot;,
+            &quot;check_out&quot;: &quot;2025-08-03&quot;,
+            &quot;guests&quot;: 2
+        },
+        &quot;pending&quot;: [&quot;hotel_grade&quot;],    // 待收集的槽位
+        &quot;optional&quot;: {
+            &quot;breakfast&quot;: true
+        }
+    },
+    &quot;user_profile&quot;: {
+        &quot;name&quot;: &quot;张三&quot;,
+        &quot;membership&quot;: &quot;金卡会员&quot;,
+        &quot;preferences&quot;: [&quot;高楼层&quot;, &quot;禁烟房&quot;]
+    },
+    &quot;constraints&quot;: {
+        &quot;budget_max&quot;: 800,
+        &quot;currency&quot;: &quot;CNY&quot;
+    },
+    &quot;history_summary&quot;: &quot;用户已确认入住日期和人数，正在选择酒店级别。&quot;,
+    &quot;last_action&quot;: &quot;ask_hotel_grade&quot;,
+    &quot;turn_count&quot;: 5
+}
+</code></pre>
+<h4>与 LLM 的集成方式</h4>
+<p>结构化状态通常通过以下流程与 LLM 协同工作：</p>
+<ol>
+<li><strong>状态渲染（State Rendering）</strong>：每轮请求前，将当前状态对象序列化并插入 prompt 的系统消息或用户消息中，告知模型当前已知信息；</li>
+<li><strong>状态提取（State Extraction）</strong>：要求 LLM 在生成回复的同时，以 JSON 格式输出状态更新补丁（State Patch），例如：</li>
+</ol>
+<pre><code>{
+&quot;slots.confirmed.hotel_grade&quot;: &quot;五星级&quot;,
+&quot;slots.pending&quot;: [],
+&quot;last_action&quot;: &quot;confirm_all_slots&quot;,
+&quot;status&quot;: &quot;ready_to_book&quot;
+}
+</code></pre>
+<ol>
+<li><strong>状态合并（State Merge）</strong>：后端将 LLM 返回的状态补丁与当前状态合并，持久化到数据库，作为下一轮请求的输入；</li>
+<li><strong>状态校验（State Validation）</strong>：对合并后的状态进行 Schema 校验（如字段类型、枚举值范围），拒绝非法更新，防止 LLM 幻觉污染状态。</li>
+</ol>
+<p>整体数据流可以表示为：</p>
+<p>$$
+	S_{t+1} = Merge(S_t,\ Patch_t), \quad Patch_t = LLM(Render(S_t) \| Q_t)
+$$</p>
+<p>其中 $S_t$ 为第 $t$ 轮的状态对象，$Q_t$ 为用户输入，$Render(\cdot)$ 为状态序列化函数，$Merge(\cdot)$ 为状态合并函数。</p>
+<h4>局限性与适用边界</h4>
+<ul>
+<li><strong>Schema 设计成本高</strong>：需要业务方提前定义完整的状态 Schema，对于开放域对话或需求模糊的场景难以预先穷举所有字段；</li>
+<li><strong>非结构化信息丢失</strong>：用户的情绪、措辞风格、隐含偏好等难以结构化的信息无法被捕获，可能导致回复缺乏个性化；</li>
+<li><strong>适用场景</strong>：结构化状态最适合<strong>任务边界清晰</strong>的场景，如电商下单、机票预订、表单填写、IT 工单处理等；对于开放域闲聊、创意写作等场景，滚动摘要或全量历史通常是更合适的选择。</li>
+</ul>
+</details>
+<p><strong>7. 给出一个结构化状态的示例，并说明如何在对话中使用它。</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>以餐厅预订为例：</p>
+<pre><code>{
+    &quot;restaurant&quot;: &quot;某某餐厅&quot;,
+    &quot;date&quot;: &quot;2025-06-20&quot;,
+    &quot;time&quot;: &quot;19:00&quot;,
+    &quot;guests&quot;: 4,
+    &quot;special_requests&quot;: &quot;靠窗座位&quot;,
+    &quot;confirmed&quot;: false
+}
+</code></pre>
+<p>每轮对话后，让模型根据用户输入更新该 JSON。下一轮请求时将状态注入 system prompt："当前预订状态如下：{state}"，使模型无需依赖原始对话即可继续任务。</p>
+</details>
+<p><strong>8. 结构化状态适合哪些场景？不适合哪些场景？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>结构化状态并非万能方案，其适用性高度依赖于业务场景的特征。核心判断标准是：<strong>对话的目标是否明确、关键信息是否可枚举、任务完成标准是否可验证</strong>。</p>
+<h4>适合的场景</h4>
+<ul>
+<li>
+<p><strong>任务型对话（预订、表单填写、配置向导）</strong>：此类场景的槽位（Slot）集合有限且可预定义，对话的唯一目标是收集齐所有必填字段并触发下游动作。例如机票预订需要收集"出发地、目的地、日期、舱位、乘客信息"等固定字段，结构化状态天然契合此类需求，可将任务完成度量化为"已填槽位数 / 总槽位数"。</p>
+</li>
+<li>
+<p><strong>多步骤工作流（状态明确、字段有限）</strong>：IT 运维自动化、审批流程、软件安装向导等场景中，每一步的输入输出均有明确定义，前序步骤的结果需要被后续步骤引用。结构化状态可以精确记录"当前处于第几步、哪些步骤已完成、哪些条件已满足"，避免因上下文截断导致流程中断。</p>
+</li>
+<li>
+<p><strong>多 Agent 协作（共享结构化状态）</strong>：在多 Agent 系统中，不同 Agent 可能承担不同子任务（如一个负责信息收集、另一个负责决策、第三个负责执行）。结构化状态作为 Agent 间的<strong>共享内存（Shared Memory）</strong>，天然解决了跨 Agent 的信息传递问题，避免了将完整对话历史在多个 Agent 间重复传输的开销。每个 Agent 只需读取与自身职责相关的状态字段，写入自己产出的字段，实现松耦合协作。</p>
+</li>
+<li>
+<p><strong>长期用户画像管理</strong>：对于需要跨会话（跨天、跨周）记住用户偏好的产品（如个人助理、学习辅导），将用户的稳定属性（风格偏好、历史目标、已学知识点）持久化为结构化档案，每次新对话时注入，比重新从对话历史中提炼效率高得多。</p>
+</li>
+<li>
+<p><strong>合规与可审计场景</strong>：金融、医疗、法律等受监管行业要求对关键决策字段留存可审计记录。结构化状态提供了清晰的字段级操作日志，便于事后追溯"哪一轮对话确认了哪个字段、值是什么"，而纯文本历史则难以支持精确的字段级审计。</p>
+</li>
+</ul>
+<h4>不适合的场景</h4>
+<ul>
+<li>
+<p><strong>开放式闲聊（情感、话题随机，难以结构化）</strong>：闲聊对话的话题高度动态，情感表达、隐喻、幽默等维度几乎无法被有限字段捕获。强行结构化不仅 Schema 设计困难，还会导致大量有价值的语境信息丢失，使回复缺乏温度和个性化。此类场景更适合使用<strong>滚动摘要</strong>或<strong>全量历史</strong>策略。</p>
+</li>
+<li>
+<p><strong>需要精确还原原话的场景（如法律记录、逐字分析）</strong>：法庭证词分析、合同逐条审查、代码逐行评审等场景要求保留原始措辞，任何摘要或结构化提取都存在信息失真风险，原始文本不可替代。</p>
+</li>
+<li>
+<p><strong>状态字段难以预定义的探索性对话</strong>：产品需求探索、创意头脑风暴、哲学讨论等场景中，对话方向随时可能发生根本性转变，关键信息的维度无法提前穷举。若强行定义 Schema，要么字段过于宽泛失去意义，要么频繁扩展 Schema 带来高维护成本。</p>
+</li>
+<li>
+<p><strong>原始措辞本身是分析对象的场景</strong>：情感分析、风格迁移、语言学研究等任务中，用户的用词选择、句式结构、语气变化本身就是核心分析维度，结构化提取会破坏这些信息。</p>
+</li>
+<li>
+<p><strong>Schema 演化频繁的早期产品</strong>：若产品处于快速迭代阶段，业务需求尚未稳定，频繁修改 Schema 会导致历史状态数据的兼容性问题，引入额外的数据迁移工程成本。</p>
+</li>
+</ul>
+<h4>决策框架</h4>
+<p>在实际工程中，可通过以下问题快速判断是否采用结构化状态：</p>
+<ol>
+<li>对话是否有明确的<strong>终态</strong>（任务完成标志）？<em>是 $\to$ 倾向结构化</em></li>
+<li>关键信息是否可以被<strong>有限字段</strong>枚举？<em>是 $\to$ 倾向结构化</em></li>
+<li>是否需要<strong>跨会话</strong>或<strong>跨 Agent</strong> 共享信息？<em>是 $\to$ 强烈建议结构化</em></li>
+<li>原始措辞是否具有<strong>不可替代性</strong>？<em>是 $\to$ 不适合结构化，保留原文</em></li>
+<li>业务 Schema 是否足够<strong>稳定</strong>？<em>否 $\to$ 暂缓引入，先用摘要策略过渡</em></li>
+</ol>
+<p>在大多数生产系统中，最优解通常是<strong>混合策略</strong>：对可枚举的关键字段使用结构化状态，对无法结构化的上下文保留近期原始历史或滚动摘要，两者互补而非互斥。</p>
+</details>
+<p><strong>9. 滚动摘要中，摘要的 Prompt 应该怎么写？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>摘要 Prompt 的设计质量直接决定了压缩后信息的可用性。一个好的摘要 Prompt 需要明确三个核心要素：<strong>压缩目标</strong>（压缩到多少字、保留什么类型的信息）、<strong>保留要点</strong>（哪些内容绝对不能丢失）、<strong>输出格式</strong>（纯文本、结构化段落还是要点列表）。</p>
+<h4>设计原则</h4>
+<ul>
+<li><strong>明确信息优先级</strong>：告诉模型哪些信息"必须保留"，哪些"可以省略"，避免模型自行判断导致关键信息丢失</li>
+<li><strong>限定输出长度</strong>：给出明确的字数或 token 上限，防止摘要膨胀失去压缩意义</li>
+<li><strong>规定叙述视角</strong>：建议用第三人称客观描述，避免摘要混入模型的主观判断</li>
+<li><strong>处理冲突规则</strong>：预先指定当用户前后表态矛盾时，保留哪一个</li>
+</ul>
+<h4>基础示例</h4>
+<pre><code>请将以下对话历史压缩为简洁摘要（不超过200字）。
+要求：
+- 保留所有用户明确表达的需求、偏好、决策
+- 保留重要的数字、日期、名称、地点
+- 省略寒暄、重复确认、模型的解释性话语等冗余内容
+- 用第三人称描述用户行为（如&quot;用户希望…&quot;&quot;用户确认了…&quot;）
+- 如用户对同一事项有多次表态，只保留最新表态
+
+对话历史：
+{history}
+</code></pre>
+<h4>增强版示例（带结构化输出）</h4>
+<p>当下游系统需要解析摘要时，可要求模型输出结构化摘要：</p>
+<pre><code>请将以下对话历史压缩为结构化摘要。
+
+输出格式：
+## 用户核心需求
+（一句话概括用户的主要目标）
+
+## 关键信息
+- 重要数字/日期/名称：...
+- 用户明确的偏好或约束：...
+- 已达成的决策：...
+
+## 待确认事项
+（用户尚未明确或存在歧义的内容）
+
+要求：
+- 总字数不超过300字
+- 只记录对话中出现的信息，不做推断
+- 用户改变主意的事项只保留最新版本
+
+对话历史：
+{history}
+</code></pre>
+<h4>Few-shot 增强</h4>
+<p>对于复杂场景，在 Prompt 中加入示例效果更佳：</p>
+<pre><code>【示例输入片段】
+用户：我想订去上海的机票，最好是明天早上的。
+助手：好的，请问您从哪个城市出发？
+用户：北京，预算不超过800元。
+助手：明白，我来为您查询。
+用户：对了，改成后天吧，明天我有事。
+
+【示例输出摘要】
+用户计划乘坐从北京飞往上海的航班，
+出发日期已从明天更新为后天（已更新），
+票价预算上限为800元。
+</code></pre>
+</details>
+<p><strong>10. 如何决定滚动摘要的触发时机？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>触发时机的选择需要在<strong>信息完整性</strong>与<strong>计算成本</strong>之间取得平衡。触发过早会浪费压缩调用、损失近期细节；触发过晚则可能导致上下文溢出，强制截断历史。</p>
+<h4>常见触发策略</h4>
+<ul>
+<li><strong>固定轮次触发</strong>：每 $N$ 轮对话触发一次压缩（如每 10 轮）。实现简单，但不灵活——有时10轮内容很短完全无需压缩，有时3轮就已撑满窗口。</li>
+<li><strong>Token 阈值触发</strong>：当累积历史的 token 数超过上下文窗口的某个比例（通常 50%～70%）时触发。这是最直接的方式，因为它与上下文窗口压力直接挂钩，推荐作为主策略。</li>
+<li><strong>时间触发</strong>：超过一定时间间隔（如30分钟无新消息）后触发压缩。适合异步对话场景（如工单系统），利用空闲时间预压缩，不占用响应链路。</li>
+<li><strong>语义触发</strong>：检测到话题切换时触发，将上一个话题段落压缩存档。实现复杂，但摘要质量高，信息边界清晰。</li>
+<li><strong>混合策略</strong>：Token 阈值作为主触发条件，叠加最小轮次保护——即便达到阈值，也至少保留最近 3～5 轮的原始对话不压缩，确保模型能看到完整的即时上下文。</li>
+</ul>
+<h4>推荐实现逻辑</h4>
+<pre><code>def should_trigger_summary(history_tokens, window_size, recent_turns):
+&quot;&quot;&quot;
+history_tokens : 当前历史的 token 数
+window_size    : 模型上下文窗口大小
+recent_turns   : 最近几轮对话轮次数
+&quot;&quot;&quot;
+threshold = window_size * 0.6       # 60% 作为触发阈值
+min_turns_before_compress = 3       # 至少保留最近3轮不压缩
+
+if history_tokens &gt; threshold and recent_turns &gt;= min_turns_before_compress:
+return True
+return False
+</code></pre>
+<h4>各策略对比</h4>
+<table>
+<thead>
+<tr>
+<th><strong>策略</strong></th>
+<th><strong>实现复杂度</strong></th>
+<th><strong>灵活性</strong></th>
+<th><strong>推荐场景</strong> \ \hline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定轮次</td>
+<td>低</td>
+<td>低</td>
+<td>快速原型 \ \hline</td>
+</tr>
+<tr>
+<td>Token 阈值</td>
+<td>低</td>
+<td>高</td>
+<td>大多数生产场景 \ \hline</td>
+</tr>
+<tr>
+<td>时间触发</td>
+<td>低</td>
+<td>中</td>
+<td>异步/客服系统 \ \hline</td>
+</tr>
+<tr>
+<td>语义触发</td>
+<td>高</td>
+<td>高</td>
+<td>长期复杂任务 \ \hline</td>
+</tr>
+<tr>
+<td>混合策略</td>
+<td>中</td>
+<td>高</td>
+<td>生产级推荐方案 \ \hline</td>
+</tr>
+</tbody>
+</table>
+</details>
+<p><strong>11. 结构化状态更新失败时如何处理？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>结构化状态依赖模型输出合法的 JSON 或特定格式，而模型输出本质上是概率性的，更新失败不可避免。常见失败类型包括：<strong>字段遗漏</strong>（模型未输出某些字段）、<strong>格式错误</strong>（JSON 不合法、类型不匹配）、<strong>值幻觉</strong>（模型凭空生成不存在的值）、<strong>字段污染</strong>（本次未讨论的字段被错误修改）。</p>
+<h4>处理策略</h4>
+<ol>
+<li><strong>Schema 验证（第一道防线）</strong>：使用 Pydantic（Python）或 JSON Schema 对模型输出进行严格校验。验证失败时，附带错误信息重新请求模型，最多重试 2～3 次。</li>
+</ol>
+<pre><code>    from pydantic import BaseModel, ValidationError
+
+    class TaskState(BaseModel):
+    destination: str
+    budget: int
+    departure_date: str
+
+    def update_state(model_output: str, retries=2):
+    for attempt in range(retries):
+    try:
+    state = TaskState.model_validate_json(model_output)
+    return state
+    except ValidationError as e:
+    model_output = call_model_with_error(model_output, str(e))
+    raise RuntimeError(&quot;状态更新多次失败，触发回滚&quot;)
+</code></pre>
+<ol>
+<li><strong>差量更新（减小出错面）</strong>：不要求模型返回完整状态对象，只让它输出本轮<strong>发生变化的字段</strong>。这样单次输出量小，出错概率低，同时也能明确区分"模型未提及"与"模型认为未变化"。</li>
+</ol>
+<pre><code>    # 差量更新 Prompt 示例
+    请根据最新一轮对话，输出状态中需要更新的字段。
+    仅输出发生变化的字段，不变的字段不要输出。
+    输出格式为 JSON，例如：
+    {&quot;destination&quot;: &quot;大阪&quot;, &quot;budget&quot;: 5000}
+
+    如本轮对话未涉及任何状态变更，输出空对象：{}
+</code></pre>
+<ol>
+<li>
+<p><strong>版本回滚（最后安全网）</strong>：每次成功更新状态后，将上一个合法状态存入回滚槽。当本次更新最终失败时，恢复到上一个合法状态，并在日志中记录失败原因，保证系统不会因状态损坏而崩溃。</p>
+</li>
+<li>
+<p><strong>字段级保护</strong>：对关键字段（如用户 ID、订单号、金额）设置写保护——只有满足特定条件（如用户显式确认）才允许修改，防止模型随意覆盖关键数据。</p>
+</li>
+<li>
+<p><strong>人工兜底</strong>：当关键字段发生变更，或连续多次更新失败时，触发人工审核流程，由人工确认后手动更新状态。适用于高价值、高风险业务场景。</p>
+</li>
+</ol>
+<h4>失败处理决策树</h4>
+<pre><code>模型输出状态
+│
+├─ Schema 验证通过？
+│       ├─ 是 → 差量合并到当前状态 → 保存新版本
+│       └─ 否 → 附带错误重试（最多2次）
+│                   ├─ 重试成功 → 合并保存
+│                   └─ 重试失败 → 回滚到上一合法版本
+│                                   └─ 记录日志 + 触发告警
+</code></pre>
+</details>
+<p><strong>12. 如何评估滚动摘要的质量？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>摘要质量评估需要从多个维度综合衡量，单一指标容易导致片面优化。</p>
+<h4>核心评估维度</h4>
+<ul>
+<li>
+<p><strong>信息保留率</strong>：从原始对话中提取关键实体集合（人名、地名、数字、决策项），检验这些实体是否出现在摘要中。可用实体 F1 分数量化：$F1 = \frac{2 \cdot precision \cdot recall}{precision + recall}$。</p>
+</li>
+<li>
+<p><strong>压缩比</strong>：$压缩比 = \frac{摘要 token 数}{原始历史 token 数}$。合理范围为 10%～30%。压缩比过高说明摘要未起到压缩作用；过低则可能丢失大量信息。</p>
+</li>
+<li>
+<p><strong>下游任务准确率（最重要指标）</strong>：构建标准问答测试集，分别使用原始历史和摘要历史回答相同问题，比较答案一致率。若摘要版答案与原始版答案高度一致，说明摘要质量良好。</p>
+</li>
+<li>
+<p><strong>一致性（稳定性）</strong>：对同一段历史，在 temperature=0 下多次生成摘要，检验结果是否稳定。不稳定的摘要会导致系统行为不可预测。</p>
+</li>
+<li>
+<p><strong>幻觉率</strong>：摘要中出现但原始对话中<strong>不存在</strong>的信息比例。幻觉信息可能误导后续对话，需重点监控。</p>
+</li>
+</ul>
+<h4>自动评估 Pipeline 设计</h4>
+<pre><code>评估流程：
+
+1. 收集测试集
+原始对话历史 D → 人工标注关键实体集 E
+针对 D 设计 10~20 个标准问题 Q 及参考答案 A_ref
+
+2. 生成摘要
+摘要模型(D) → 摘要 S
+
+3. 指标计算
+a. 实体保留率 = |E ∩ entities(S)| / |E|
+b. 压缩比     = tokens(S) / tokens(D)
+c. 下游准确率 = Answer(Q, context=S) 与 A_ref 的一致率
+d. 幻觉率     = |entities(S) - entities(D)| / |entities(S)|
+
+4. 汇总报告
+输出各维度得分，标记低于阈值的摘要供人工复查
+</code></pre>
+<h4>评估阈值参考</h4>
+<table>
+<thead>
+<tr>
+<th><strong>指标</strong></th>
+<th><strong>合格线</strong></th>
+<th><strong>优秀线</strong> \ \hline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实体保留率</td>
+<td>$\geq 85%$</td>
+<td>$\geq 95%$ \ \hline</td>
+</tr>
+<tr>
+<td>压缩比</td>
+<td>$10%\sim30%$</td>
+<td>$15%\sim25%$ \ \hline</td>
+</tr>
+<tr>
+<td>下游准确率</td>
+<td>$\geq 80%$</td>
+<td>$\geq 90%$ \ \hline</td>
+</tr>
+<tr>
+<td>幻觉率</td>
+<td>$\leq 5%$</td>
+<td>$\leq 1%$ \ \hline</td>
+</tr>
+</tbody>
+</table>
+</details>
+<p><strong>13. 滚动摘要与 RAG 的记忆方案有何本质区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>两者在设计哲学上存在根本差异：滚动摘要是<strong>有损压缩后全量注入</strong>，RAG 是<strong>无损存储后按需检索</strong>。理解这一本质区别，有助于在不同场景下做出正确的技术选型。</p>
+<h4>核心对比</h4>
+<table>
+<thead>
+<tr>
+<th><strong>维度</strong></th>
+<th><strong>滚动摘要</strong></th>
+<th><strong>RAG 记忆</strong> \ \hline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>存储形式</td>
+<td>压缩文本，注入上下文</td>
+<td>向量数据库，按需检索 \ \hline</td>
+</tr>
+<tr>
+<td>检索方式</td>
+<td>全量注入（无需检索）</td>
+<td>语义相似度检索 \ \hline</td>
+</tr>
+<tr>
+<td>适合规模</td>
+<td>单次对话内的历史</td>
+<td>跨会话、海量历史 \ \hline</td>
+</tr>
+<tr>
+<td>信息完整性</td>
+<td>可能压缩损失</td>
+<td>保留原始片段 \ \hline</td>
+</tr>
+<tr>
+<td>实现复杂度</td>
+<td>低</td>
+<td>高（需向量库、Embedding） \ \hline</td>
+</tr>
+<tr>
+<td>检索延迟</td>
+<td>无额外延迟</td>
+<td>需检索耗时（几十～几百ms） \ \hline</td>
+</tr>
+<tr>
+<td>召回可控性</td>
+<td>完全可控（全量）</td>
+<td>依赖相似度，可能漏召回 \ \hline</td>
+</tr>
+<tr>
+<td>存储成本</td>
+<td>低（仅存文本）</td>
+<td>高（向量索引） \ \hline</td>
+</tr>
+</tbody>
+</table>
+<h4>各自的适用场景</h4>
+<ul>
+<li><strong>滚动摘要更适合</strong>：单次会话内的连续对话、对话轮次有限（几十轮以内）、需要保证所有历史信息都被模型看到、工程资源有限的场景。</li>
+<li><strong>RAG 记忆更适合</strong>：跨会话的长期用户记忆、历史数据量巨大（数百次会话）、只有部分历史与当前问题相关、需要精确召回特定历史片段的场景。</li>
+</ul>
+<h4>组合使用架构</h4>
+<p>两者并非互斥，生产系统中通常组合使用：</p>
+<pre><code>上下文构造逻辑：
+
+[当前会话]
+└─ 近期5轮：原始对话（全量）
+└─ 较早历史：滚动摘要（压缩后注入）
+
+[跨会话长期记忆]
+└─ RAG 检索：根据当前 Query 召回历史会话中的相关片段
+
+最终注入上下文 = 长期记忆召回片段 + 会话摘要 + 近期原始对话
+</code></pre>
+<p>这种分层设计兼顾了<strong>即时上下文的完整性</strong>与<strong>长期记忆的可扩展性</strong>。</p>
+</details>
+<p><strong>14. 多轮对话中，结构化状态和滚动摘要如何协同使用？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>结构化状态和滚动摘要并非竞争关系，而是<strong>互补的两个记忆层</strong>，分别负责不同类型的信息。将二者割裂使用往往导致要么状态过于僵硬（只有结构化状态）、要么上下文过于模糊（只有摘要）。</p>
+<h4>职责划分</h4>
+<ul>
+<li><strong>结构化状态</strong>：负责存储<strong>可枚举、可验证</strong>的核心任务变量。例如：目标城市、预算上限、已完成步骤、当前阶段。这类信息需要被程序精确读写，因此必须结构化。</li>
+<li><strong>滚动摘要</strong>：负责存储<strong>难以结构化</strong>的叙事背景。例如：用户的情绪倾向、讨论过的方案及被否决的原因、软性偏好（"用户不喜欢太商业化的地方"）。这类信息以自然语言描述最为合适。</li>
+</ul>
+<h4>典型协作场景</h4>
+<p>以旅行规划助手为例：
+- 结构化状态记录：<code>\{"destination": "大阪", "budget": 8000, "days": 5, "confirmed": true\}</code>
+- 滚动摘要记录：「用户最初考虑东京，后因价格原因改为大阪。用户偏好文艺氛围，明确表示不想去太多购物中心。对美食体验优先级高于住宿档次。」</p>
+<p>两者结合后，模型既能获取精确的约束参数，又能理解用户的深层偏好，从而给出更贴切的建议。</p>
+<p><img alt="滚动摘要与结构化状态在多轮对话系统中的协同流程图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_dialogue_memory_flow.png" /></p>
+<h4>上下文注入模板</h4>
+<pre><code>[System]: 你是旅行规划助手。
+
+## 当前任务状态（结构化）
+{structured_state}
+
+## 对话背景摘要
+{rolling_summary}
+
+## 最近对话记录（最近3轮，原始）
+{recent_history}
+
+[User]: {new_message}
+</code></pre>
+<h4>更新时序</h4>
+<p>两者的更新应当<strong>独立触发</strong>，不要耦合在一起：
+- 结构化状态：<strong>每轮</strong>对话后尝试差量更新（成本低）
+- 滚动摘要：<strong>达到 token 阈值</strong>时触发压缩（成本较高，不宜每轮调用）</p>
+</details>
+<p><strong>15. 如何处理摘要中的信息冲突？例如用户在后来改变了主意。</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>信息冲突是多轮对话中的高频问题。用户改变主意时，若摘要未能正确处理，旧信息与新信息并存会导致模型行为混乱。</p>
+<h4>在 Prompt 层面明确冲突规则</h4>
+<p>摘要 Prompt 中需显式指定冲突处理策略：</p>
+<pre><code>冲突处理规则：
+- 如果对话中用户对同一事项有多次表态，
+只保留最新的表态，并在括号内标注&quot;（已更新）&quot;。
+- 如果用户明确撤销了之前的决定，
+在摘要中注明&quot;原计划X已取消&quot;。
+- 不要将新旧两个版本同时保留在摘要中，
+避免模型在使用摘要时产生歧义。
+</code></pre>
+<h4>在结构化状态中保留变更历史</h4>
+<p>仅靠文字标注"已更新"还不够，建议在状态对象中同时记录变更轨迹，使模型和程序都能感知历史：</p>
+<pre><code>{
+    &quot;destination&quot;: &quot;大阪&quot;,
+    &quot;destination_updated_at&quot;: &quot;第5轮对话&quot;,
+    &quot;destination_history&quot;: [&quot;东京（第1轮）&quot;, &quot;大阪（第5轮，已更新）&quot;],
+    &quot;budget&quot;: 8000,
+    &quot;budget_updated_at&quot;: &quot;第3轮对话&quot;
+}
+</code></pre>
+<h4>变更感知的摘要生成</h4>
+<p>当检测到状态字段发生变更时，可在摘要 Prompt 中注入变更提示，引导模型在摘要中特别标注：</p>
+<pre><code>注意：本轮对话中以下字段发生了变更，
+请在摘要中明确体现这些变更：
+- destination: 东京 → 大阪
+请使用类似&quot;用户将目的地从东京更改为大阪（已更新）&quot;的表述。
+</code></pre>
+<h4>冲突检测机制</h4>
+<p>在系统层面，可加入自动冲突检测：对比新旧状态对象，若核心字段发生变化，自动触发用户确认提示，防止误更新：</p>
+<pre><code>检测到关键信息变更：
+目的地：东京 → 大阪
+请问您确认将目的地更改为大阪吗？（是/否）
+</code></pre>
+</details>
+<p><strong>16. 大规模生产系统中，滚动摘要的存储和架构如何设计？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>生产级滚动摘要系统面临的核心挑战包括：高并发下的性能要求、摘要生成不能阻塞响应链路、历史版本的可追溯性、以及跨服务的状态一致性。</p>
+<h4>存储层设计</h4>
+<ul>
+<li><strong>热数据层（Redis）</strong>：存储当前活跃会话的 <code>\{session_id, summary, recent_history, state\}</code>。读写延迟低（$<$1ms），适合高频访问。设置 TTL（如24小时），会话结束后自动过期。</li>
+<li><strong>持久化层（关系型/文档数据库）</strong>：存储所有历史版本的摘要和状态，支持回溯审计。可使用 PostgreSQL（结构化状态）+ MongoDB（非结构化摘要文本）的组合。</li>
+<li><strong>向量层（可选）</strong>：将历史摘要向量化存入 Pinecone/Weaviate 等向量数据库，支持跨会话的语义检索。</li>
+</ul>
+<h4>摘要异步化</h4>
+<p>摘要生成是高成本操作（需调用 LLM），不应阻塞用户响应：</p>
+<pre><code>请求处理流程：
+
+用户发送消息
+│
+├─ 同步：调用 LLM 生成回复 → 立即返回给用户
+│
+└─ 异步（消息队列）：
+检查是否触发摘要阈值
+└─ 是 → 将压缩任务推入队列（Celery/Kafka）
+Worker 异步调用 LLM 生成摘要
+完成后写入 Redis + DB
+</code></pre>
+<h4>版本管理</h4>
+<p>每次摘要更新不覆盖旧版本，而是追加新版本：</p>
+<pre><code>summary_versions 表结构：
+{
+    session_id   : &quot;sess_abc123&quot;,
+    version      : 3,
+    summary_text : &quot;...&quot;,
+    covered_turns: [1, 15],   // 本摘要覆盖的对话轮次范围
+    created_at   : &quot;2025-06-01T10:23:00Z&quot;,
+    token_count  : 186
+}
+</code></pre>
+<h4>分层摘要架构</h4>
+<p>对于超长会话，摘要本身可以再被摘要，形成树状结构：</p>
+<pre><code>Level 0: 原始对话轮次（最近5轮保留原文）
+Level 1: 单次压缩摘要（每15轮压缩一次，覆盖当次窗口）
+Level 2: 会话级摘要（对多个 Level-1 摘要再次压缩）
+Level 3: 用户级长期摘要（跨会话的用户画像和长期偏好）
+</code></pre>
+<h4>监控指标</h4>
+<ul>
+<li>摘要触发频率（过高说明历史增长过快）</li>
+<li>摘要生成延迟（P50/P99）</li>
+<li>压缩比分布</li>
+<li>摘要生成失败率（触发告警阈值）</li>
+<li>下游问答准确率（离线周期性评估）</li>
+</ul>
+</details>
+<p><strong>17. 结构化状态如何支持多 Agent 协作场景？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在多 Agent 系统中，结构化状态扮演<strong>共享黑板（Blackboard）</strong>的角色——各 Agent 通过读写同一个状态对象来协调行动，避免重复工作和信息孤岛。</p>
+<h4>核心设计原则</h4>
+<ul>
+<li><strong>共享读取</strong>：所有 Agent 均可读取全局状态，获取当前任务进度、约束条件和已有结论，无需重复询问用户。</li>
+<li><strong>原子写入</strong>：状态写入必须原子化，防止多个 Agent 并发写入导致数据竞争。可使用数据库事务、Redis 分布式锁或消息队列（每次只有一个 Agent 持有写权限）。</li>
+<li><strong>字段分区</strong>：不同 Agent 负责状态的不同字段，减少写冲突。规划 Agent 只写 <code>plan</code> 字段，执行 Agent 只写 <code>execution_log</code>，评估 Agent 只写 <code>quality_score</code>。</li>
+<li><strong>事件驱动通知</strong>：状态变更后，通过事件总线（如 Redis Pub/Sub、Kafka）通知订阅该字段的 Agent，触发其后续动作。</li>
+</ul>
+<h4>状态结构示例</h4>
+<pre><code>{
+    // Orchestrator Agent 维护
+    &quot;task_id&quot;: &quot;task_001&quot;,
+    &quot;current_phase&quot;: &quot;execution&quot;,
+    &quot;overall_goal&quot;: &quot;为用户规划5日大阪行程&quot;,
+
+    // Planner Agent 负责写入
+    &quot;plan&quot;: {
+        &quot;days&quot;: [...],
+        &quot;confirmed&quot;: true,
+        &quot;planned_at&quot;: &quot;turn_3&quot;
+    },
+
+    // Executor Agent 负责写入
+    &quot;execution_log&quot;: [
+    {&quot;action&quot;: &quot;查询酒店&quot;, &quot;status&quot;: &quot;done&quot;, &quot;result&quot;: &quot;...&quot;},
+    {&quot;action&quot;: &quot;预订餐厅&quot;, &quot;status&quot;: &quot;in_progress&quot;}
+    ],
+
+    // Reviewer Agent 负责写入
+    &quot;quality_score&quot;: null,
+    &quot;review_notes&quot;: []
+}
+</code></pre>
+<h4>典型协作流程</h4>
+<pre><code>1. Orchestrator 读取全局状态，判断当前阶段
+2. Orchestrator 将子任务分发给对应 SubAgent
+3. SubAgent 执行后，将结果写入自己负责的字段
+4. 状态变更事件触发 Orchestrator 重新读取状态
+5. Orchestrator 决定下一步：继续分发 / 请求用户确认 / 结束任务
+</code></pre>
+<h4>并发冲突防护</h4>
+<pre><code># 使用 Redis 分布式锁保护状态写入
+def update_state_safe(session_id, field, value):
+lock_key = f&quot;lock:state:{session_id}&quot;
+with redis.lock(lock_key, timeout=5):
+current = redis.get(f&quot;state:{session_id}&quot;)
+current[field] = value
+redis.set(f&quot;state:{session_id}&quot;, current)
+</code></pre>
+</details>
+<p><strong>18. 如何防止结构化状态在长对话中"状态漂移"（State Drift）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>状态漂移是指随着对话轮次增加，每轮模型对状态的微小更新误差逐渐积累，最终导致状态与用户真实意图产生显著偏差。漂移往往是渐进式的，难以在单轮发现，却会在后期严重影响系统表现。</p>
+<h4>漂移的成因</h4>
+<ul>
+<li>模型在差量更新时，将未变化的字段也微调了措辞或值</li>
+<li>摘要压缩时丢失了关键约束，导致后续状态更新失去参照</li>
+<li>模型对字段语义的理解随上下文变化而漂移</li>
+<li>多次重试和回滚后状态版本混乱</li>
+</ul>
+<h4>防止措施</h4>
+<ol>
+<li><strong>强类型约束</strong>：为每个字段定义严格的类型和枚举值范围，模型无法写入不合法的值，从源头限制漂移空间。</li>
+</ol>
+<pre><code>    class TaskState(BaseModel):
+    destination: Literal[&quot;东京&quot;, &quot;大阪&quot;, &quot;京都&quot;, &quot;其他&quot;]
+    budget: int  # 必须为整数，单位：元
+    travel_style: Literal[&quot;文艺&quot;, &quot;美食&quot;, &quot;自然&quot;, &quot;购物&quot;]
+    status: Literal[&quot;规划中&quot;, &quot;已确认&quot;, &quot;执行中&quot;, &quot;已完成&quot;]
+</code></pre>
+<ol>
+<li><strong>周期性核验</strong>：每隔 $N$ 轮（建议 10～15 轮），让模型根据<strong>近期原始对话</strong>重新生成关键字段的值，与当前状态对比，若差异超过阈值则触发修正。</li>
+</ol>
+<pre><code>    核验 Prompt：
+    请仅根据以下最近5轮原始对话，
+    重新确认以下字段的当前值：
+    - destination（目的地）
+    - budget（预算上限）
+    - travel_style（旅行风格）
+
+    不要参考系统提供的当前状态，
+    完全基于对话原文判断。
+
+    最近5轮对话：{recent_raw_history}
+</code></pre>
+<ol>
+<li>
+<p><strong>用户确认机制</strong>：当关键字段发生变更时，主动向用户展示当前状态并请求确认，将用户的认可作为状态"锚点"，防止漂移后无法纠正。</p>
+</li>
+<li>
+<p><strong>变更日志审计</strong>：记录每次状态变更的触发轮次、变更内容和触发原因，便于事后分析漂移的起始点和传播路径。</p>
+</li>
+</ol>
+<pre><code>    state_changelog 记录格式：
+    {
+    &quot;turn&quot;: 12,
+    &quot;field&quot;: &quot;budget&quot;,
+    &quot;old_value&quot;: 8000,
+    &quot;new_value&quot;: 10000,
+    &quot;trigger&quot;: &quot;用户说'预算可以稍微放宽一点'&quot;,
+    &quot;updated_by&quot;: &quot;model_diff_update&quot;
+    }
+</code></pre>
+<ol>
+<li><strong>不可变字段保护</strong>：对于用户在会话初期明确设定、后续未提及修改的字段，设置写保护标志，只有用户显式重新设定才允许变更。</li>
+</ol>
+</details>
+<p><strong>19. 针对超长会话（如客服系统中数百轮对话），滚动摘要有哪些优化策略？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>标准滚动摘要在超长会话中面临两个核心挑战：<strong>摘要自身的膨胀</strong>（摘要越积越长，最终也撑满窗口）和<strong>信息混淆</strong>（早期信息与近期信息混杂，模型难以区分轻重）。针对这两个问题，需要多层次的优化策略。</p>
+<h4>优化策略详解</h4>
+<ul>
+<li><strong>分层摘要（Hierarchical Summarization）</strong>：将摘要本身进行再次摘要，形成多级压缩树。近期历史保持详细，远期历史逐级压缩为更抽象的概述。层级越高，细节越少，但核心脉络得以保留。</li>
+</ul>
+<pre><code>    Level 1 摘要（第1-20轮）：
+    用户报告订单#12345延误问题，提供了收件地址和
+    联系方式，客服承诺48小时内回复。
+
+    Level 2 摘要（Level 1 + 第21-50轮的摘要再压缩）：
+    用户因订单延误联系客服，问题已升级处理，
+    用户情绪较为激动，对补偿方案有较高期望。
+</code></pre>
+<ul>
+<li>
+<p><strong>主题感知压缩（Topic-Aware Compression）</strong>：检测对话中的话题切换点（如从"投诉延误"切换到"申请退款"），以话题为单位分段摘要。每个话题段的摘要相互独立，避免不同话题的信息互相污染。</p>
+</li>
+<li>
+<p><strong>抽取式与生成式混合</strong>：对于高重要性内容（如用户明确的投诉内容、客服的承诺），直接抽取原句保留，避免生成式摘要引入幻觉；对于背景性内容，使用生成式摘要压缩。</p>
+</li>
+<li>
+<p><strong>重要性标注与分级保留</strong>：在摘要生成时，让模型同时为每条信息标注重要性等级（高/中/低）。当需要进一步压缩时，优先删除低重要性内容，保留高重要性内容。</p>
+</li>
+</ul>
+<pre><code>    摘要生成 Prompt（带重要性标注）：
+    请生成摘要，并为每条信息标注重要性：
+    [高] 用户订单号：#12345，问题：物流延误7天
+    [高] 客服承诺：3日内安排补发
+    [中] 用户情绪：较为激动，多次催促
+    [低] 用户提及曾购买过3次，是老客户
+</code></pre>
+<ul>
+<li><strong>外部记忆转存</strong>：当会话长度超过某个阈值（如100轮），将早期摘要转存为向量数据库中的 RAG 记忆，从上下文中移除，按需检索。这样上下文窗口中始终只保留近期摘要和原始历史，不会无限膨胀。</li>
+</ul>
+<pre><code>    超长会话上下文结构：
+
+    [RAG 检索结果]（与当前问题相关的早期摘要片段）
+    [Level-2 会话摘要]（第1-80轮的高度压缩概述）
+    [Level-1 近期摘要]（第81-95轮的详细摘要）
+    [原始对话]（最近5轮，完整保留）
+    [当前用户消息]
+</code></pre>
+</details>
+<p><strong>20. 设计一个完整的对话记忆系统，需要考虑哪些工程权衡？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>完整的对话记忆系统没有银弹，每一个设计决策都涉及多个维度的权衡。理解这些权衡轴，才能根据具体业务场景做出合理的取舍。</p>
+<h4>核心权衡维度</h4>
+<table>
+<thead>
+<tr>
+<th><strong>权衡轴</strong></th>
+<th><strong>选项 A</strong></th>
+<th><strong>选项 B</strong> \ \hline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>信息完整性</td>
+<td>全量历史（高保真，高 token）</td>
+<td>摘要/状态（低 token，有损） \ \hline</td>
+</tr>
+<tr>
+<td>响应延迟</td>
+<td>同步摘要（阻塞响应）</td>
+<td>异步摘要（不阻塞，略有延迟） \ \hline</td>
+</tr>
+<tr>
+<td>存储介质</td>
+<td>内存/Redis（快速、易失）</td>
+<td>数据库（持久、较慢） \ \hline</td>
+</tr>
+<tr>
+<td>召回方式</td>
+<td>全量注入（无漏召回风险）</td>
+<td>向量检索 RAG（省 token，有漏召回风险） \ \hline</td>
+</tr>
+<tr>
+<td>更新粒度</td>
+<td>每轮更新（实时，成本高）</td>
+<td>批量触发（成本低，有滞后） \ \hline</td>
+</tr>
+<tr>
+<td>实现复杂度</td>
+<td>简单截断历史（易维护）</td>
+<td>分层摘要+RAG（功能强、复杂） \ \hline</td>
+</tr>
+<tr>
+<td>可解释性</td>
+<td>原始对话可审计</td>
+<td>摘要内容难以追溯来源 \ \hline</td>
+</tr>
+</tbody>
+</table>
+<h4>各场景的推荐选型</h4>
+<ul>
+<li><strong>快速原型 / 低复杂度场景</strong>：简单截断历史（保留最近 $N$ 轮），无摘要，实现最简单。适合 Demo 和内部工具。</li>
+<li><strong>中等复杂度生产场景</strong>：滚动摘要（token 阈值触发）+ 结构化状态（每轮差量更新）+ Redis 缓存。</li>
+<li><strong>高复杂度生产场景（推荐架构）</strong>：分层记忆系统，各层异步写入。</li>
+</ul>
+<h4>推荐生产级架构（分层记忆）</h4>
+<ul>
+<li><strong>Layer 0 — 即时上下文</strong>：最近 5～10 轮原始对话，全量注入，无损，每轮自动滑动窗口更新</li>
+<li><strong>Layer 1 — 会话摘要</strong>：滚动摘要，token 阈值触发，异步生成，注入上下文</li>
+<li><strong>Layer 2 — 结构化状态</strong>：核心任务变量，每轮差量更新，Schema 验证，支持版本回滚</li>
+<li><strong>Layer 3 — 长期记忆</strong>：跨会话历史向量化存入 RAG，按当前 Query 语义检索，按需注入</li>
+<li><strong>Layer 4 — 用户画像</strong>：跨会话的用户偏好和行为模式，周期性更新，作为系统 Prompt 的一部分</li>
+</ul>
+<h4>架构示意</h4>
+<pre><code>用户消息到达
+│
+├─ [读取] Redis: 近期历史 + 会话摘要 + 结构化状态
+├─ [检索] 向量库: 与当前消息相关的长期记忆片段
+│
+├─ 构造上下文：长期记忆 + 用户画像 + 状态 + 摘要 + 近期历史
+│
+├─ 调用 LLM → 生成回复 → 立即返回用户
+│
+└─ 异步写入队列：
+├─ 更新结构化状态（差量）
+├─ 检查摘要阈值，触发则压缩
+└─ 定期将摘要写入向量库（长期记忆）
+</code></pre>
+<h4>关键工程原则</h4>
+<ul>
+<li><strong>响应链路零阻塞</strong>：所有记忆更新操作（摘要生成、状态写入、向量化）均异步执行，用户等待的只有 LLM 生成回复的时间</li>
+<li><strong>降级策略</strong>：任何记忆层失败时，系统应能降级运行（如摘要服务故障时，直接使用截断历史），而非整体崩溃</li>
+<li><strong>可观测性</strong>：为每一层记忆操作添加监控指标，便于定位性能瓶颈和质量问题</li>
+<li><strong>渐进式演进</strong>：从最简单的截断历史开始，根据实际业务痛点逐步引入摘要、状态、RAG，避免过度设计</li>
+</ul>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

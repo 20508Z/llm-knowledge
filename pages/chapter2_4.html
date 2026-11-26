@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.4 ICL示例选择、顺序与格式 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter2_1.html">第2章</a><a class="sep"></a><a href="../#" class="active">2.4</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter2_1.html"><span>2.1 高质量提示设计基础</span><span class="cnt">16</span></a></li><li><a href="chapter2_2.html"><span>2.2 上下文窗口管理与预算分配</span><span class="cnt">23</span></a></li><li><a href="chapter2_3.html"><span>2.3 少样本提示与ICL基础</span><span class="cnt">16</span></a></li><li><a href="chapter2_4.html" class="active"><span>2.4 ICL示例选择、顺序与格式</span><span class="cnt">24</span></a></li><li><a href="chapter2_5.html"><span>2.5 ICL机理、理论与优化策略</span><span class="cnt">33</span></a></li><li><a href="chapter2_6.html"><span>2.6 链式思考CoT与推理增强</span><span class="cnt">18</span></a></li><li><a href="chapter2_7.html"><span>2.7 滚动摘要与结构化状态</span><span class="cnt">20</span></a></li><li><a href="chapter2_8.html"><span>2.8 上下文加载与去重</span><span class="cnt">20</span></a></li><li><a href="chapter2_9.html"><span>2.9 Prompt Caching与上下文工程</span><span class="cnt">20</span></a></li><li><a href="chapter2_10.html"><span>2.10 Prompt Injection与安全防护</span><span class="cnt">22</span></a></li><li><a href="chapter2_11.html"><span>2.11 Prompt评估与AB测试</span><span class="cnt">37</span></a></li><li><a href="chapter2_12.html"><span>2.12 自动Prompt优化APE DSPy</span><span class="cnt">20</span></a></li><li><a href="chapter2_13.html"><span>2.13 各场景Prompt设计</span><span class="cnt">59</span></a></li><li><a href="chapter2_14.html"><span>2.14 Prompt Engineering进阶技巧</span><span class="cnt">22</span></a></li><li><a href="chapter2_15.html"><span>2.15 Prompt Engineering安全与鲁棒性</span><span class="cnt">15</span></a></li><li><a href="chapter2_16.html"><span>2.16 上下文工程多组件集成与Agent应用</span><span class="cnt">36</span></a></li><li><a href="chapter2_17.html"><span>2.17 评估监控MLOps与持续优化</span><span class="cnt">8</span></a></li><li><a href="chapter2_18.html"><span>2.18 综合开放题系统设计与工程权衡</span><span class="cnt">17</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 2 章 · Prompt & Context Engineering</div>
+      <h1>2.4&nbsp; ICL示例选择、顺序与格式</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">24 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 什么是 prompt 的"格式"（format）？它对 ICL 的影响有多大？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>格式指 prompt 的结构化呈现方式，包括示例的排布方式、分隔符、标签的表示形式（<code>Label: X</code> vs <code>Answer: X</code>）、输入输出的对齐方式等。影响非常大：</p>
+<ol>
+<li>格式不一致会导致模型误解任务结构，输出格式错乱；</li>
+<li>同一任务不同格式下，准确率差异可达 10–20%；</li>
+<li>格式直接影响模型"从哪里读取标签"的理解；</li>
+<li>好的格式：清晰的分隔符（`###`、`<input>`/`<output>` 标签）、一致的对齐方式、每个示例结构相同。格式的重要性甚至高于示例内容本身的质量。</li>
+</ol>
+</details>
+<p><strong>2. ICL 中 query 和 demonstration 的格式是否需要保持一致？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>必须保持一致。query 和 demonstration 应该使用完全相同的格式模板，只是 query 缺少输出部分（模型需要填充的部分）。如果格式不一致：</p>
+<ol>
+<li>模型可能误判任务结构，不知道"输出应该出现在哪里"；</li>
+<li>格式差异会被模型解读为不同任务，导致输出偏差；</li>
+<li>分隔符、标签名称（"Input:"/"Question:"）需要在所有示例和 query 中完全一致。最佳实践：用统一的模板生成所有示例和 query，避免手工组合时的格式不一致。</li>
+</ol>
+</details>
+<p><strong>3. 什么是"任务描述"（task description）？它在 ICL 中是否必须？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>任务描述是在示例之前对任务的自然语言说明（"请将以下英文句子翻译为中文："、"判断以下评论的情感倾向，输出正面/负面："）。是否必须：</p>
+<ol>
+<li>**Zero-shot**：没有示例时，任务描述是关键的唯一信号，对效果影响很大；</li>
+<li>**Few-shot**：有充分示例时，任务描述的重要性下降，模型可以从示例中推断任务；</li>
+<li>**复杂任务**：任务有特殊约束时，任务描述用于补充示例无法展示的细节；</li>
+<li>一般建议：始终提供任务描述，即使有示例，任务描述能消除歧义，降低输出不稳定性。</li>
+</ol>
+</details>
+<p><strong>4. ICL 适合处理哪些类型的 NLP 任务？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>适合</strong>：</p>
+<ol>
+<li>文本分类（情感分析、主题分类）；</li>
+<li>命名实体识别（NER）；</li>
+<li>文本摘要；</li>
+<li>机器翻译；</li>
+<li>问答（知识已在模型中）；</li>
+<li>文本生成（风格迁移、续写）；</li>
+<li>代码生成（模式固定的任务）；</li>
+<li>格式转换（JSON 结构化抽取）。**效果有限的任务**：
+- 需要实时知识的问答（知识不在模型中）；</li>
+<li>复杂数值计算（需要结合代码执行）；</li>
+<li>需要大量专业知识的深度推理；</li>
+<li>极度个性化（需要大量用户数据适配）。</li>
+</ol>
+</details>
+<p><strong>5. Few-shot 示例的选择对 ICL 效果影响有多大？有哪些选择原则？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>影响非常大，不同示例集合可以导致 5–20% 的准确率差异。选择原则：</p>
+<ol>
+<li><strong>多样性</strong>：覆盖不同的输入模式、类型和难度，避免高度相似的示例；</li>
+<li><strong>代表性</strong>：示例应来自目标任务的真实数据分布，而非特意挑选的极端案例；</li>
+<li><strong>质量</strong>：示例的输入输出必须正确且格式规范；</li>
+<li><strong>相关性</strong>：与当前查询（query）语义相近的动态选择示例，效果优于固定随机示例约 5%–10%；</li>
+<li><strong>难度梯度</strong>：示例应包含从简单到困难的层次，以帮助模型理解任务边界；</li>
+<li><strong>标签均衡</strong>：在分类任务中，各类别示例数量应尽量保持均衡。</li>
+</ol>
+</details>
+<p><strong>6. 什么是静态示例和动态示例？各自的优缺点是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>静态示例</strong>：为所有 query 使用固定的同一套示例。优点：实现简单，推理稳定，无额外计算开销。缺点：对于与示例分布差异大的 query 效果差，示例相关性不保证。<strong>动态示例</strong>：根据当前 query 从示例池中实时检索最相关的示例（通常用 Embedding 相似度）。优点：示例与 query 高度相关，效果更好；适应性强。缺点：需要额外的检索步骤（延迟增加、实现复杂）；检索质量影响最终效果。经验：数据分布相对均匀时静态示例够用；分布差异大或对效果要求高时用动态示例，通常提升 5–10%。</p>
+</details>
+<p><strong>7. 什么是 KATE（KNN-Augmented in-conText Example selection）？它的核心思路是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>KATE（Liu et al. 2021）：用 K 近邻算法为每个测试 query 选择最相似的训练样本作为 ICL 示例，而不是随机选择。核心思路：</p>
+<ol>
+<li>将所有候选示例用 Sentence Embedding 向量化；</li>
+<li>对当前 query 做 embedding；</li>
+<li>计算 query 与所有候选示例的余弦相似度；</li>
+<li>选取 top-k 相似的样本作为示例；</li>
+<li>按相似度降序排列（最相关的放最后，靠近 query，利用近因效应）。效果：相比随机示例选择，KATE 在多个 NLP 任务上提升 3–10%。局限：需要预先对候选池做 embedding，有一定计算和存储开销。</li>
+</ol>
+</details>
+<p><strong>8. 如何为 ICL 构建一个高质量的示例候选池（demonstration pool）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>来源多样化</strong>：从不同数据源、不同用户、不同场景收集样本，确保覆盖全面；</li>
+<li><strong>质量标注</strong>：人工或用强 LLM 对每个候选示例的输入输出对进行质量审核，去除低质量样本；</li>
+<li><strong>去重处理</strong>：去除高度相似的示例（相似度 &gt; 0.9），保证池内多样性；</li>
+<li><strong>均衡采样</strong>：分类任务确保每个类别有足够数量的高质量样本；</li>
+<li><strong>难度分层</strong>：维护简单、中等、困难三个层次的示例，便于按需选取；</li>
+<li><strong>持续更新</strong>：随业务数据积累，定期更新示例池，加入新模式，移除过时示例；</li>
+<li><strong>规模建议</strong>：每个类别至少 20–50 个高质量样本，总池大小 200–1000。</li>
+</ol>
+</details>
+<p><strong>9. 示例的多样性和相关性之间如何权衡？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>两者都重要，但方向不同：<strong>相关性</strong>（KATE 方向）：确保示例与当前 query 匹配，模型更容易迁移；<strong>多样性</strong>（覆盖方向）：确保示例覆盖任务的不同输入模式，模型理解任务全貌。权衡策略：</p>
+<ol>
+<li>**任务分布均匀时**：优先相关性，每个 query 选最相似的示例；</li>
+<li>**任务分布不均匀时**：先按多样性选基础示例集，再用相关性筛选；</li>
+<li>**MMR 算法**：Maximal Marginal Relevance，在选择时同时考虑与 query 的相关性和与已选示例的差异性，取得平衡；</li>
+<li>经验：通常 4 个示例中，2 个高相关 + 2 个多样性覆盖，效果优于 4 个全相关或全多样。</li>
+</ol>
+</details>
+<p><strong>10. 如何选择适合当前 query 的最相关示例（Selective ICL）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>主流方法：</p>
+<ol>
+<li>**Embedding 相似度**：对 query 和候选示例做 embedding，按余弦相似度选 top-k（KATE）；</li>
+<li>**BM25 检索**：关键词匹配选相似示例，速度快，适合有大量精确术语的任务；</li>
+<li>**混合检索**：Embedding 相似度 + BM25 的融合，兼顾语义和词汇匹配；</li>
+<li>**LLM 评分**：让 LLM 对 query-示例对的相关性打分，精度最高但成本高；</li>
+<li>**EPR（Efficient Prompt Retrieval）**：专门训练一个示例检索模型，以 ICL 最终效果作为训练信号；</li>
+<li>实践建议：大多数场景 Embedding 相似度 + 简单 BM25 即可满足需求。</li>
+</ol>
+<p><img alt="基于检索的动态少样本示例选择 (Selective ICL) 工作流" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_selective_icl.png" /></p>
+</details>
+<p><strong>11. 示例中的难度梯度（从易到难）对 ICL 效果有什么影响？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>从易到难的示例排列通常优于随机顺序：</p>
+<ol>
+<li>**学习曲线模拟**：先展示简单案例让模型理解基本模式，再展示复杂案例扩展边界；</li>
+<li>**难度感知**：模型能感知任务的复杂程度范围，不会因为只看到简单示例而低估任务复杂度；</li>
+<li>**近因效应叠加**：将最复杂（与难 query 最相似）的示例放最后，既满足难度梯度又利用近因效应；</li>
+<li>注意：如果所有示例都是简单案例，模型对复杂 query 的泛化效果差；反之，全是复杂示例可能让模型过度复杂化简单问题。</li>
+</ol>
+</details>
+<p><strong>12. 如何处理候选示例池中的重复或高度相似的样本？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>预处理去重</strong>：在构建示例池时，计算所有样本对的 Embedding 相似度，相似度 &gt; 0.9 的样本只保留一个（质量更高的那个）；</li>
+<li><strong>MinHash LSH</strong>：对于大规模示例池，用 MinHash 局部敏感哈希快速检测近似重复，比全量两两比较效率高；</li>
+<li><strong>聚类去重</strong>：对示例池做聚类（K-Means），每个聚类只保留离中心最近的代表性样本；</li>
+<li><strong>在线去重</strong>：动态示例选择时，已选的示例不再参与后续选择，避免选出高度相似的多个示例；</li>
+<li><strong>多样性约束</strong>：选示例时加 MMR 约束，自然减少相似示例入选。</li>
+</ol>
+</details>
+<p><strong>13. 当任务数据非常少时（如 3–5 个样本），如何最大化 ICL 效果？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>精心设计格式</strong>：格式的影响在数据极少时更大，花时间优化 prompt 结构；</li>
+<li><strong>优化任务描述</strong>：补充详细的任务说明，弥补示例数量不足；</li>
+<li><strong>数据增强</strong>：用 LLM 生成更多伪标注示例扩充示例池（让 GPT-4 生成类似格式的更多示例）；</li>
+<li><strong>选最有代表性的示例</strong>：手工挑选涵盖不同输入模式的示例，最大化多样性；</li>
+<li><strong>CoT 示例</strong>：如果任务涉及推理，在少量示例中加入推理步骤，效果往往优于纯输入输出示例；</li>
+<li><strong>Self-Consistency</strong>：多次采样取投票，减少少量示例带来的不稳定性；</li>
+<li><strong>结合 Zero-shot CoT</strong>：数据太少时，Zero-shot CoT（"Let's think step by step"）有时比少量低质量示例效果更好。</li>
+</ol>
+</details>
+<p><strong>14. 如何自动化评估示例选择策略的质量？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>构建评估集</strong>：从目标任务数据中划出验证集（不用于示例池），标注标准答案；</li>
+<li><strong>基线对比</strong>：分别运行随机示例选择和目标选择策略，在验证集上计算准确率/F1；</li>
+<li><strong>Leave-one-out 评估</strong>：对验证集每个样本，选取其余样本中的示例，评估预测准确率；</li>
+<li><strong>检索质量指标</strong>：如果是检索式选择，额外评估检索到的示例与 query 的相关性分数分布；</li>
+<li><strong>稳定性测试</strong>：多次运行评估（不同随机种子），计算准确率的方差，方差小说明策略稳定；</li>
+<li><strong>成本-效果曲线</strong>：对比不同 k 值下的效果和 token 消耗，找最优 k。</li>
+</ol>
+</details>
+<p><strong>15. 示例的顺序会影响 ICL 的输出结果吗？研究结论是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>会显著影响，这是 ICL 的已知脆弱性之一。主要研究结论：</p>
+<ol>
+<li>**近因偏见（Recency Bias）**：最后几个示例对模型影响最大，应把最重要的示例放在靠近 query 的位置（Lu et al. 2021）；</li>
+<li>**顺序敏感性**：不同顺序导致的准确率差异可达 10–20%（小模型更敏感，大模型相对稳定）；</li>
+<li>**最优顺序难以预测**：不存在普遍最优顺序，不同任务和模型的最优顺序不同；</li>
+<li>缓解方法：Self-Consistency（多次采样不同顺序后投票）；专门的示例排序优化算法（GlobalE、METAICL）。</li>
+</ol>
+</details>
+<p><strong>16. 什么是"近因效应"（recency bias）？在 ICL 中如何应对？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>近因效应：模型对 prompt 末尾（靠近 query）的示例赋予更高权重，而忽视开头的示例，导致最终预测偏向最后几个示例的标签。应对方法：</p>
+<ol>
+<li>**策略性排序**：将与当前 query 最相关或最重要的示例放在最后；</li>
+<li>**多样性平衡**：如果标签有分布不均，把少数类别的示例放在后面补偿；</li>
+<li>**Self-Consistency**：多次运行不同顺序的 prompt，投票取多数结果，稀释近因效应；</li>
+<li>**Calibration**：用 PMI 或无内容 prompt 的基线校正各标签的先验偏见；</li>
+<li>**更大的模型**：大模型对近因效应相对不那么敏感。</li>
+</ol>
+</details>
+<p><strong>17. 示例标签分布（如正负样本比例）对 ICL 有什么影响？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>标签分布对 ICL 效果有显著影响，称为"多数标签偏见"：</p>
+<ol>
+<li>**正样本偏多**：模型会偏向预测正标签，即使输入更像负类；</li>
+<li>**标签不均衡可以被利用**：故意构造不均衡的示例分布，可以引导模型偏向特定标签（但不推荐用于生产）；</li>
+<li>**理想状态**：各标签在示例中均匀分布（2分类任务各50%，多分类任务各均等）；</li>
+<li>**实验发现**：即使标签是随机分配的（错误标签），模型的标签分布偏见依然存在，说明这不仅是学习效果，也是先验偏见问题；</li>
+<li>**校准修正**：使用 Calibration（PMI 归一化）可以在一定程度上纠正多数标签偏见。</li>
+</ol>
+</details>
+<p><strong>18. 如何缓解 ICL 中的"多数标签偏见"（majority label bias）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>均衡示例</strong>：构建标签分布均匀的示例集，从源头避免偏见；</li>
+<li><strong>Calibration（校准）</strong>：用无内容的 null input 测量模型对各标签的先验概率，在预测时减去这个先验（PMI 归一化）；</li>
+<li><strong>Contextual Calibration（CC）</strong>：Zhao et al. 2021 提出，用 "N/A" 或空格替换输入，获取每个标签的上下文先验，然后在预测时用这个先验校正；</li>
+<li><strong>Domain-Context Calibration（DC）</strong>：用与测试分布相似但无标注的样本估计先验，比 CC 更准确；</li>
+<li><strong>Self-Consistency</strong>：多次采样时不同随机性自然分散偏见；</li>
+<li><strong>明确的任务描述</strong>：在任务描述中强调"请根据输入内容判断，不要偏向任何特定标签"。</li>
+</ol>
+</details>
+<p><strong>19. 输入输出的分隔符设计对 ICL 效果有影响吗？有哪些最佳实践？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>有明显影响，清晰的分隔符帮助模型准确解析 prompt 结构。最佳实践：</p>
+<ol>
+<li>**明确分隔符**：使用清晰的标签（`Input:` / `Output:`，`Question:` / `Answer:`，`###`）而不是纯空格分隔；</li>
+<li>**一致性**：所有示例和 query 使用完全相同的分隔符；</li>
+<li>**XML/Markdown 标签**：对于复杂 prompt，使用结构化标签（`<input>`/`</input>`）更清晰；</li>
+<li>**示例间分隔**：不同示例之间用明显分隔（如 `---` 或双换行）；</li>
+<li>**避免歧义**：分隔符本身不应出现在输入内容中（否则模型可能误解结构）；</li>
+<li>实验表明，换用不同风格的分隔符（`Q:` vs `Question:`），准确率可能差 2–5%。</li>
+</ol>
+</details>
+<p><strong>20. 示例的长度对 ICL 有什么影响？过长的示例有什么风险？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>示例过短</strong>：不提供足够的上下文，模型可能无法准确理解任务的复杂性和期望输出的详细程度。<strong>示例过长</strong>：</p>
+<ol>
+<li>占用过多上下文窗口，减少可用的示例数量；</li>
+<li>关键信息被稀释，模型注意力分散；</li>
+<li>生成速度变慢，成本增加；</li>
+<li>模型可能过拟合到示例的特定格式而非任务本身。**经验值**：对于分类任务，示例长度通常 50–200 token 足够；生成任务的示例可以更长（200–500 token），但尽量控制总示例 token 数在 1000–2000 以内；</li>
+<li>如果单个示例很长，考虑减少示例数量，保证关键示例的完整性。</li>
+</ol>
+</details>
+<p><strong>21. 什么是"对齐噪声"（calibration）问题？如何用 PMI 等方式缓解？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>对齐噪声（Calibration 问题）：LLM 对不同标签有内置的先验偏好（如倾向输出"正面"而不是"负面"），这个偏好在 ICL 中叠加到学习效果上，导致预测偏差。PMI（Pointwise Mutual Information）缓解方法：</p>
+<ol>
+<li>用无意义输入（如 "N/A"）测量模型输出各标签的先验概率 P(label | null)；</li>
+<li>实际预测时计算 `P(label | input) / P(label | null)`（PMI 归一化）；</li>
+<li>这样消除了先验偏差，只保留与输入相关的判断。其他方法：Contextual Calibration（CC）、Batch Calibration（BC）、Domain-Calibration。实践意义：在标签有明显先验偏差的任务（如情感分析）上，校准可提升 3–8%。</li>
+</ol>
+</details>
+<p><strong>22. 如何设计 ICL 中的输出格式（结构化 vs. 自由文本）？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>选择原则：</p>
+<ol>
+<li>**下游是否需要解析**：如果答案需要被程序处理（提取字段、数值），必须用结构化格式（JSON/YAML/固定模板）；</li>
+<li>**任务复杂度**：简单分类用单词/短语输出；解释性任务用自由文本；需要中间步骤的用 CoT 结构；</li>
+<li>**结构化输出设计**：在示例中展示完整的 JSON 模板，包括所有字段；在任务描述中说明"只输出 JSON，不要任何解释"；</li>
+<li>**自由文本输出**：适合摘要、翻译、创意写作，但需要在示例中展示期望的详细程度和语气；</li>
+<li>**混合格式**：先输出推理过程（自由文本），再输出结构化结论（如 CoT + 最终答案标签）；</li>
+<li>统一格式：query 和所有示例必须使用完全相同的输出格式。</li>
+</ol>
+</details>
+<p><strong>23. 将 query 放在示例之前 vs. 之后，哪种方式更好？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>通常<strong>将 query 放在示例之后</strong>效果更好。原因：</p>
+<ol>
+<li>**近因效应**：query 放最后，模型在回答时对其关注度最高；</li>
+<li>**示例引导**：先看示例后看 query，模型按示例格式回答的一致性更高；</li>
+<li>**少数情况相反**：当 query 非常长或复杂时，先展示 query 让模型"带着问题"看示例，有时帮助更好理解任务；</li>
+<li>**标准位置**：绝大多数 few-shot prompt 设计都将 query 放在示例末尾，这也是预训练数据中更常见的格式。结论：默认将 query 放在所有示例之后，必要时根据任务特点实验调整。</li>
+</ol>
+</details>
+<p><strong>24. 如何测试 ICL prompt 对示例顺序变化的鲁棒性？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>随机顺序测试</strong>：对同一组示例生成多个随机排列（如 20 种不同顺序），分别运行，统计准确率的均值和方差；</li>
+<li><strong>最大/最小差异</strong>：找出最优和最差顺序，分析导致差异的示例特征；</li>
+<li><strong>近因效应测试</strong>：保持示例集不变，只改变最后一个示例（换入不同类别），观察对预测的影响程度；</li>
+<li><strong>鲁棒性评分</strong>：方差越小 = 对顺序越鲁棒；</li>
+<li><strong>改进策略</strong>：如果方差大，使用 Self-Consistency（多顺序采样 + 投票）提升鲁棒性；</li>
+<li><strong>目标</strong>：在 20 种顺序下，准确率方差 &lt;3% 认为鲁棒性可接受；方差 &gt;5% 需要重新设计示例或使用 Self-Consistency。</li>
+</ol>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

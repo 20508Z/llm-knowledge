@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12.3 图像生成 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter12_1.html">第12章</a><a class="sep"></a><a href="../#" class="active">12.3</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter12_1.html"><span>12.1 基础概念</span><span class="cnt">15</span></a></li><li><a href="chapter12_2.html"><span>12.2 视觉语言模型VLM</span><span class="cnt">20</span></a></li><li><a href="chapter12_3.html" class="active"><span>12.3 图像生成</span><span class="cnt">18</span></a></li><li><a href="chapter12_4.html"><span>12.4 视频理解</span><span class="cnt">15</span></a></li><li><a href="chapter12_5.html"><span>12.5 音频与语音</span><span class="cnt">12</span></a></li><li><a href="chapter12_6.html"><span>12.6 多模态对齐</span><span class="cnt">20</span></a></li><li><a href="chapter12_7.html"><span>12.7 文档理解</span><span class="cnt">15</span></a></li><li><a href="chapter12_8.html"><span>12.8 具身多模态</span><span class="cnt">12</span></a></li><li><a href="chapter12_9.html"><span>12.9 评估</span><span class="cnt">15</span></a></li><li><a href="chapter12_10.html"><span>12.10 工程部署</span><span class="cnt">20</span></a></li><li><a href="chapter12_11.html"><span>12.11 综合</span><span class="cnt">15</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 12 章 · 多模态大模型</div>
+      <h1>12.3&nbsp; 图像生成</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">18 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. 什么是模态对齐？有哪些主流实现方法？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>模态对齐（Modality Alignment）指建立不同模态数据之间的语义对应关系（如图像中的"猫"与文本中的"cat"应映射到相近的表示）。其挑战在于不同模态的数据结构和分布差异巨大，且高质量的图文/多模态对齐数据相对稀缺，模型需要学会在共享表示空间中建立跨模态的语义一致性。</p>
+<p>主流实现方法包括：</p>
+<ol>
+<li><strong>对比学习对齐</strong>：使用 InfoNCE / NT-Xent 损失，使配对的图文表示在嵌入空间中相互靠近，非配对样本相互远离（CLIP 的做法）。</li>
+<li><strong>跨模态注意力对齐</strong>：在 Transformer 层中，文本 Query 与图像 Key/Value 做 Cross-Attention，让文本特征动态关注相关图像区域（如 Flamingo 的 Gated Cross-Attention）。</li>
+<li><strong>Q-Former 对齐</strong>（BLIP-2）：引入轻量级 Querying Transformer，通过若干可学习 query tokens 从冻结图像编码器中提取与文本最相关的视觉信息，再输入语言模型。</li>
+<li><strong>线性投影对齐</strong>（LLaVA）：使用简单的线性层或 MLP 将图像编码器输出映射到语言模型的 token 空间，结构简单但效果出色。</li>
+<li><strong>预训练目标对齐</strong>：通过图文匹配（ITM）、图文对比（ITC）、图文生成（ITG）等联合训练目标，在大规模图文数据上进行对齐预训练。</li>
+</ol>
+</details>
+<p><strong>2. CLIP 模型的基本原理是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>CLIP（Contrastive Language-Image Pretraining）由 OpenAI 于 2021 年提出，核心思想是用对比学习在大规模图文对上联合训练图像编码器和文本编码器。</p>
+<p><strong>基本流程：</strong>
+- 图像编码器（ViT 或 ResNet）将图像映射为向量 $v_i$；
+- 文本编码器（Transformer）将对应描述映射为向量 $t_i$；
+- 对 Batch 内 $N$ 个图文对，构成 $N \times N$ 的相似度矩阵，对角线为正样本；
+- 用对称的 InfoNCE 损失让正样本相似度最大、负样本相似度最小。</p>
+<p><strong>训练数据：</strong> 4 亿个从互联网爬取的图文对（WIT 数据集）。</p>
+<p><strong>推理方式：</strong> 零样本分类时，将类别名包装成文本模板（如 "a photo of a {class}"），与图像向量计算余弦相似度，取最高分类别作为预测结果。</p>
+<p><strong>优势：</strong> 强大的零样本泛化能力，可直接迁移到未见过的分类任务；表示质量高，广泛用作下游多模态模型的图像编码器骨干。</p>
+<p><img alt="CLIP 对比学习框架" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_clip_framework.png" /></p>
+</details>
+<p><strong>3. 多模态模型中编码器一般如何设计？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>多模态模型的编码器通常针对不同模态分别设计：</p>
+<p><strong>图像编码器：</strong>
+- 主流选择为 Vision Transformer（ViT），将图像切成固定大小的 patch（如 14×14 或 16×16 像素），线性投影后加位置编码，送入 Transformer 层；
+- 也有使用卷积网络（ResNet、EfficientNet）作为编码器；
+- 高分辨率图像处理时会采用动态分辨率或切图策略（如 LLaVA-HD、InternVL）。</p>
+<p><strong>文本编码器：</strong>
+- 通常为预训练 BERT 风格的 Transformer，对文本做双向建模；
+- 在生成式架构中，文本编码功能往往由语言模型本身承担。</p>
+<p><strong>编码器初始化：</strong>
+- 常从预训练模型（如 CLIP ViT、OpenCLIP）初始化图像编码器；
+- 在多模态微调阶段，图像编码器可以选择冻结（节省算力）或随语言模型联合微调（效果更好）。</p>
+</details>
+<p><strong>4. 图像编码器与文本编码器如何配合？连接模块（Connector）常见有哪些实现方式？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>两者配合的关键在于<strong>模态对齐接口（Connector）</strong>的设计，常见实现方式包括：</p>
+<ol>
+<li><strong>共享嵌入空间</strong>（CLIP 范式）：两个编码器各自独立，通过对比损失对齐输出空间，不做深度融合。</li>
+<li><strong>投影层桥接</strong>（LLaVA 范式）：图像编码器输出经过线性层或 MLP，投影到与文本 token 相同的维度，然后直接拼接进 LLM 输入序列。</li>
+<li><strong>Q-Former 桥接</strong>（BLIP-2 范式）：用可学习 query tokens 通过 Cross-Attention 从图像特征中提取信息，再送入语言模型，解耦图像编码器与语言模型的维度差异。</li>
+<li><strong>Gated Cross-Attention</strong>（Flamingo 范式）：在语言模型每隔几层插入 Gated Cross-Attention 层，让语言模型在解码时动态关注图像编码器输出，图像编码器与语言模型并行运行。</li>
+</ol>
+</details>
+<p><strong>5. LLaVA / MiniGPT-4 是如何将预训练好的视觉编码器和大语言模型连接起来的？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>LLaVA 和 MiniGPT-4 这类模型开创了一种高效构建强大 VLM 的范式，核心思想是复用已经非常强大的预训练单模态模型，并通过一个轻量级的"连接器"将它们桥接起来。其关键架构设计通常包含三个核心组件：</p>
+<ol>
+<li><strong>冻结的视觉编码器</strong>：通常采用已预训练好的 CLIP ViT。训练 VLM 时大部分时间保持冻结，保留其强大的、泛化的视觉特征提取能力，并节省计算资源，作用是将图像转换为一系列视觉特征向量。</li>
+<li><strong>连接器模块</strong>：将视觉特征转换为大语言模型能理解的"视觉词元"。LLaVA 中是简单的线性投影层；MiniGPT-4/BLIP-2 中是更复杂的 Q-Former，通过可学习 query 向量从视觉特征中"浓缩"出最相关的信息。这是模型中主要需要训练的部分。</li>
+<li><strong>冻结的大语言模型</strong>：使用现成的强大预训练 LLM（如 Llama、Vicuna），通常也冻结（或用 LoRA 微调），接收拼接后的序列（视觉词元 + 文本词元），自回归地生成回答。</li>
+</ol>
+<p>训练过程通常分为两阶段：第一阶段（视觉-语言对齐预训练）只训练连接器模块，用大量图像-标题数据教会连接器如何将视觉特征映射为 LLM 能理解的表示；第二阶段（视觉指令微调）用高质量多模态指令数据对连接器和 LLM（通常配合 LoRA）进行微调，教会模型如何根据指令进行对话、描述和推理。</p>
+</details>
+<p><strong>6. 什么是 Q-Former？它解决了什么问题？（BLIP-2 的设计动机与优势）</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>Q-Former（Querying Transformer）使用一组固定数量的可学习 Query 向量，通过 Cross-Attention 从视觉编码器输出的大量图像特征中提取出固定且较少数量的压缩表示，再输入给语言模型。</p>
+<p><strong>动机</strong>：ViT 和 LLM 的预训练成本极高，全量训练不现实；视觉和语言的表示空间差异需要一个桥接模块；同时视觉特征序列过长会带来计算和上下文压力。</p>
+<p><strong>优势</strong>：冻结视觉编码器和 LLM 两端保留各自强大能力，只训练轻量级 Q-Former 大幅降低训练成本；Q-Former 将视觉特征压缩为少量 token，缓解 LLM 的上下文长度压力。</p>
+<p><img alt="BLIP-2 中的 Q-Former 内部结构及交互方式" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_q_former_structure.png" /></p>
+</details>
+<p><strong>7. 交叉注意力、Q-Former、线性映射的信息保留能力对比</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ol>
+<li><strong>交叉注意力</strong>：信息保留能力最完整——文本 Token 在语言模型的每一层、每一步生成时，都可以通过 Cross-Attention 动态地"回看"并查询原始视觉特征的全部细节（而不是依赖一次性压缩好的固定表示），理论上不存在信息瓶颈；但代价是计算开销最大，因为每一层都需要额外计算一次完整的跨模态注意力，且视觉特征需要在推理全程被保留、反复访问。</li>
+<li><strong>Q-Former</strong>：通过一组数量有限的可学习 Query 向量，从原始视觉特征中提炼压缩出与任务/语义最相关的信息，是信息完整性和计算效率之间的折中方案——它能较好地保留"重要"的视觉信息，但由于 Query 数量有限，那些没有被 Query 显式关注到的细节（尤其是与训练时预训练目标不太相关的细节）容易被丢弃，一旦下游任务需要用到这些被舍弃的细节，就会出现信息缺失的问题。</li>
+<li><strong>线性映射</strong>：实现最简单、计算开销最低，但信息瓶颈也最严重——它将视觉编码器输出的全部特征，通过一次简单的线性变换直接投影到语言模型的维度，没有任何针对性的信息筛选或压缩机制，本质上是把所有视觉特征"硬塞"进固定维度的向量表示中，当原始视觉信息量远超目标维度能够承载的容量时，细节丢失情况最为严重。
+三者的选择本质上是在"信息完整性"和"计算/工程复杂度"之间做权衡：对精度要求最高、可以承受更大计算开销的场景（如 Flamingo）倾向于交叉注意力；追求训练效率与效果平衡的场景（如 BLIP-2、MiniGPT-4）倾向于 Q-Former；而追求极致简洁、训练成本最低的场景（如 LLaVA）则选择线性映射，实践证明即便是最简单的线性映射，配合足够的训练数据，也能取得相当不错的效果。</li>
+</ol>
+</details>
+<p><strong>8. SigLIP 相比 CLIP 做了哪些改进？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>CLIP 使用的 Softmax 对比损失（InfoNCE）要求在每个 Batch 内，对每个图像（或文本）与 Batch 内所有文本（或图像）计算相似度后做 Softmax 归一化，这意味着损失函数的计算天然依赖一个足够大的 Batch 才能提供足够多、足够有代表性的负样本，CLIP 论文中实际使用的 Batch Size 高达 32768，这对训练时的显存和通信开销提出了极高要求。</p>
+<p>SigLIP 将这一损失函数替换为 <strong>Sigmoid 损失</strong>：不再对整个 Batch 做归一化的多分类判断，而是把"图文对齐"问题重新表述为对<strong>每一个图文对独立</strong>进行"是否匹配"的二分类判断（类似逻辑回归），即对 Batch 内的每一对 $(image_i, text_j)$：若 $i=j$（真实配对）则标签为正，否则为负，分别计算独立的二元交叉熵损失并求和/平均。这样做带来的好处包括：</p>
+<ul>
+<li>不再需要计算全局 Softmax 归一化（分母不再依赖整个 Batch），使得训练对 Batch Size 的依赖大幅降低，即使用相对较小的 Batch 也能有效训练；</li>
+<li>由于每个图文对的损失可以独立计算，数值计算更简单，也更容易做分布式并行（不需要跨设备同步整个相似度矩阵做 Softmax）；</li>
+<li>论文实验表明，在相近的训练计算预算下，SigLIP 训练出的模型在零样本分类等下游任务上往往能取得与 CLIP 相当甚至更好的效果。</li>
+</ul>
+</details>
+<p><strong>9. 什么是对比学习中的"温度系数"（Temperature）？如何影响训练效果？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>温度系数 $\tau$ 用于对相似度得分做缩放（即将原始的余弦相似度 $sim(v, t)$ 除以 $\tau$ 后，再输入 Softmax 计算概率分布），本质上控制着输出概率分布的"尖锐程度"（Sharpness）：</p>
+<ul>
+<li>$\tau$ <strong>越小</strong>：缩放后的相似度差异被放大，Softmax 输出的概率分布越尖锐（正样本概率接近 1，负样本概率接近 0），意味着模型在训练时会被要求把正负样本区分得非常清楚，梯度也会更集中在那些相似度较高、容易混淆的"难负样本"上，训练信号更"严格"但也更容易因为个别难样本产生较大的梯度波动；</li>
+<li>$\tau$ <strong>越大</strong>：分布更平滑，各个负样本之间的概率差异被"熨平"，训练更加稳定，但模型对正负样本的区分能力可能不足，收敛后的表示空间可分性较弱。
+CLIP 没有把 $\tau$ 设为固定超参数，而是将其设置为一个<strong>可学习的标量参数</strong>（通常还会对其取值范围做截断，防止训练不稳定），让模型在训练过程中自适应地找到最合适的分布尖锐程度，这也是对比学习训练技巧中的一个重要细节。</li>
+</ul>
+</details>
+<p><strong>10. 图文对齐质量常用哪些指标来评估？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<ul>
+<li><strong>检索类指标 Recall@K</strong>：在图文检索任务中（给定一张图检索最相关的 K 条文本，或反之），统计真实正确的匹配项是否出现在返回的前 K 个结果之中的比例，常用 K=1、5、10，是衡量对齐质量最直接的指标之一；</li>
+<li><strong>CLIP Score</strong>：计算生成的图像（或描述文本）与参考文本（或图像）之间的 CLIP 余弦相似度，数值越高说明图文语义越一致，常用于评估文生图模型的图文一致性，也可用于粗略衡量对齐模型本身的表示质量；</li>
+<li><strong>零样本分类准确率</strong>：将对齐后的图像编码器直接用于零样本分类任务（不做任何微调），准确率越高说明习得的联合表示空间语义可分性越好，是 CLIP 类模型最常用的对外报告指标；</li>
+<li><strong>下游任务性能</strong>：由于对齐质量很难有一个完美的"理论真值"，实践中也常常通过将对齐好的编码器接入下游的 VQA、Image Captioning 等任务中进行微调，间接通过下游任务表现反映对齐表示的质量高低。</li>
+</ul>
+</details>
+<p><strong>11. 什么是"模态鸿沟"（Modality Gap）现象？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>模态鸿沟指的是：即便经过大规模对比学习训练，理论上应该让匹配的图文对表示相互靠近、让整个联合嵌入空间语义连续，但实证研究发现，图像嵌入向量和文本嵌入向量在高维空间中往往仍然分别聚集在两个几何上可明显区分的、类似"锥形"的子区域中，二者之间存在一条系统性的、几乎恒定的"间隙"，而非像理想假设中那样完全混合、水乳交融地分布在同一片空间里。</p>
+<p>研究表明，这一现象并非简单的训练不充分所致，而是与对比学习损失函数本身的性质以及神经网络（尤其是深层网络、非线性激活函数的组合方式）的初始化特性密切相关——即使正负样本对之间的相对相似度关系已经被模型正确学习（即对齐损失已经收敛得很好），两个模态的嵌入向量在绝对的几何位置上仍然难以完全"融为一体"。这提示我们：仅仅通过对比损失使正确样本对"相似度更高"，并不等价于让两种模态的表示分布完全一致，模态鸿沟因此也被视为当前对齐范式的一个理论局限，后续一些工作尝试通过额外的正则化项或不同的模型初始化策略来缩小这一间隙。</p>
+</details>
+<p><strong>12. BLIP 和 BLIP-2 的主要区别是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>BLIP</strong>：采用一种"多任务统一编码器-解码器"架构（MED, Multimodal mixture of Encoder-Decoder），同一套视觉编码器和文本 Transformer 通过共享部分参数、切换不同的注意力掩码方式，联合训练三个预训练目标——图文对比（ITC，学习全局语义对齐）、图文匹配（ITM，细粒度判断图文是否匹配，作为二分类任务）、以及图文生成（LM，以图像为条件自回归生成描述文本）。BLIP 另一项重要贡献是 <strong>CapFilt</strong> 机制：利用一个在干净数据上微调过的 Captioner 模型为网络爬取的图片重新生成更准确的描述，同时用一个 Filter 模型剔除原始网络描述和生成描述中质量较低的样本，从而用模型自身的能力清洗和扩充训练数据，缓解了网络图文对普遍存在的噪声问题。</p>
+<p><strong>BLIP-2</strong>：在 BLIP 的基础上进一步引入 <strong>Q-Former</strong> 模块，其核心目标是最大限度降低训练成本——完全<strong>冻结</strong>预训练好的大规模图像编码器和预训练语言模型，只训练一个规模远小于两者的轻量级 Q-Former 作为桥梁，通过两阶段训练（第一阶段让 Q-Former 学习从冻结图像编码器中提取与文本最相关的视觉表示；第二阶段将 Q-Former 输出接入冻结的语言模型，学习生成任务）实现视觉-语言对齐。这种"复用现成强大单模态模型 + 轻量桥接模块"的范式大幅降低了训练所需的计算资源，是后续 LLaVA、MiniGPT-4 等一系列工作沿用的重要设计思路。</p>
+</details>
+<p><strong>13. 视觉与语言的"细粒度对齐"与"粗粒度对齐"分别适用于什么场景？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>粗粒度对齐</strong>（图像级/句子级）：将整张图像和整句文本分别编码为单一的全局向量后计算相似度，不关心图像内部具体哪个区域对应文本中的哪个词。这种方式计算高效（图像和文本各自只需一次编码，之后即可快速批量计算相似度），适用于图文检索（从海量图库中快速找出与查询文本最相关的图片）、零样本图像分类（判断整张图属于哪个类别）等只需要整体语义匹配、不要求空间定位的任务。</p>
+<p><strong>细粒度对齐</strong>（区域级/词级）：需要建立图像中局部区域（如某个物体的边界框区域）与文本中特定短语/词语之间的精确对应关系，例如"红色的杯子"这个短语应该对应图像中红色杯子所在的具体像素区域。这种对齐方式适用于视觉定位（Grounding，输出物体的边界框坐标）、指代消解（Referring Expression，根据描述找到图像中唯一对应的物体）、细粒度视觉问答（如"图中左边第二个人在做什么"这类需要精确空间理解的问题）。实现细粒度对齐通常需要在训练数据中加入带有边界框标注的样本（如 Visual Genome、RefCOCO），并设计更复杂的对齐机制（如区域特征与词嵌入的局部相似度计算，而非简单的全局向量相似度），训练和标注成本都远高于粗粒度对齐。</p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.2 奖励模型 · LLM面试题库</title>
+<link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
+<link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<style>
+*{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
+body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
+#startrack{height:140%;width:100%}
+.background.fixed{position:fixed;top:-60%}
+.background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
+.background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
+nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
+nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
+nav a.active,nav a:hover{text-decoration:underline;opacity:1}
+@keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+@-webkit-keyframes fadedown{0%{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:translateY(0)}}
+.main{position:relative;z-index:10}
+.container{position:relative;max-width:1000px;width:92%;margin:0 auto;padding:20px 0}
+.ch{width:100%;padding:80px 0;animation:fadedown 1s cubic-bezier(.19,1,.22,1)}
+.ch h2.chtitle{padding-bottom:30px;font-size:26px;letter-spacing:.2em;color:hsla(0,0%,100%,.5)}
+.ch h2.chtitle span{color:#fff}
+.ch h2.chtitle:after{content:'';display:block;width:10%;height:5px;background-color:hsla(0,0%,100%,.5);margin-top:30px}
+
+/* chapter cards (mimicking .gate .links .item) */
+.ch-grid{display:flex;flex-wrap:wrap;margin:0 -8px}
+.ch-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 20px;margin:8px;width:calc(25% - 16px);text-decoration:none;color:#fff;display:block;transition:all .2s cubic-bezier(.19,1,.22,1)}
+.ch-card:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);box-shadow:0 8px 28px rgba(0,0,0,.4);text-decoration:none}
+.ch-card .accent{display:inline-block;width:24px;height:3px;border-radius:2px;margin-bottom:10px}
+.ch-card .cnum{font-size:.7em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.3em}
+.ch-card .ctitle{font-size:.92em;font-weight:600;margin-bottom:.5em;line-height:1.4}
+.ch-card .cmeta{font-size:.74em;opacity:.35}
+
+/* section accordion */
+.sec-accordion{margin:40px 0}
+.sec-ch{margin-bottom:24px}
+.sec-ch-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.2);border-radius:0 8px 8px 0;margin-bottom:4px}
+.sec-ch-hd .sc-num{font-size:.7em;letter-spacing:.15em;opacity:.35;text-transform:uppercase;flex-shrink:0}
+.sec-ch-hd .sc-name{font-size:.9em;font-weight:600;flex:1}
+.sec-ch-hd .sc-cnt{font-size:.74em;opacity:.3;flex-shrink:0}
+.sec-list{list-style:none;padding-left:14px}
+.sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
+.sec-list li:last-child{border-bottom:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
+
+/* hero */
+.hero{padding:100px 0 50px;animation:fadedown 2s cubic-bezier(.19,1,.22,1)}
+.hero h1{font-size:3.2rem;letter-spacing:.35em;font-weight:400}
+.hero .sub{opacity:.4;letter-spacing:.12em;font-size:.88em;margin-top:.4em}
+.hero .badges{margin-top:1.6em;display:flex;gap:12px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
+
+/* content page layout */
+.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
+.sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
+.content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.content-hd .ch-tag{font-size:.72em;letter-spacing:.18em;opacity:.35;text-transform:uppercase;margin-bottom:.5em}
+.content-hd h1{font-size:1.6rem;letter-spacing:.05em;font-weight:600}
+.content-body{font-size:.95em;animation:fadedown .8s cubic-bezier(.19,1,.22,1)}
+
+/* typography */
+.content-body h1,.content-body h2,.content-body h3,.content-body h4{font-weight:600;line-height:1.35}
+.content-body h2{font-size:1.1rem;margin:1.5em 0 .5em;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:.3em}
+.content-body h3{font-size:1rem;margin:1.1em 0 .4em;color:rgba(255,255,255,.85)}
+.content-body h4{font-size:.95rem;margin:.9em 0 .35em;color:rgba(255,255,255,.75)}
+.content-body p{margin:.55em 0;color:rgba(255,255,255,.8)}
+.content-body a{color:#7dd3fc}
+.content-body a:hover{text-decoration:underline}
+.content-body strong{color:#fff}
+.content-body em{color:rgba(255,255,255,.7)}
+.content-body ul,.content-body ol{padding-left:1.6em;margin:.5em 0}
+.content-body li{margin:.22em 0;color:rgba(255,255,255,.78)}
+.content-body blockquote{border-left:3px solid rgba(255,255,255,.2);padding:.4em 1em;margin:.8em 0;color:rgba(255,255,255,.55);font-style:italic}
+
+/* table */
+.content-body table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.87em}
+.content-body th,.content-body td{border:1px solid rgba(255,255,255,.1);padding:.45em .85em;text-align:left;color:rgba(255,255,255,.78)}
+.content-body th{background:rgba(255,255,255,.07);color:#fff;font-weight:600}
+.content-body tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+
+/* code */
+.content-body code{font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:.86em;background:rgba(255,255,255,.09);padding:.12em .36em;border-radius:4px;color:#e2e8f0}
+.content-body pre{background:#1a1f2e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:1.1em 1.3em;overflow-x:auto;margin:.9em 0}
+.content-body pre code{background:none;padding:0;color:#abb2bf;font-size:.85em;line-height:1.65;border-radius:0}
+
+/* details / answer */
+.content-body details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:9px;margin:.9em 0}
+.content-body details[open]{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.045)}
+.content-body summary{padding:.75em 1.1em;cursor:pointer;user-select:none;font-size:.9em;color:rgba(255,255,255,.6);list-style:none;display:flex;align-items:center;gap:.45em}
+.content-body summary::-webkit-details-marker{display:none}
+.content-body summary::before{content:'▶';font-size:.62em;color:rgba(255,255,255,.3);transition:transform .22s;flex-shrink:0}
+.content-body details[open] summary::before{transform:rotate(90deg);color:rgba(255,255,255,.65)}
+.content-body details>*:not(summary){padding:0 1.3em 1em}
+
+/* question text */
+.content-body p>strong:first-child{color:#fff;font-size:.97em}
+.tex-center{text-align:center;margin:.8em 0}
+
+@media(max-width:900px){
+  .container{width:auto;margin:0 5%}
+  .ch-grid{display:grid;grid-template-columns:1fr 1fr}
+  .ch-card{margin:0;width:auto}
+  .content-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+@media(max-width:600px){
+  .hero h1{font-size:1.8rem;letter-spacing:.12em}
+  .ch-grid{grid-template-columns:1fr}
+  nav{padding:12px 5%;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <canvas id="startrack"></canvas>
+  <div class="cover"></div>
+</div>
+<nav><a href="../../index.html">主页</a><a class="sep"></a><a href="../chapter5_1.html">第5章</a><a class="sep"></a><a href="../#" class="active">5.2</a></nav>
+<div class="main">
+<div class="container">
+
+<div class="content-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">本章小节</div>
+    <ul class="sec-list"><li><a href="chapter5_1.html"><span>5.1 RLHF基础</span><span class="cnt">23</span></a></li><li><a href="chapter5_2.html" class="active"><span>5.2 奖励模型</span><span class="cnt">20</span></a></li><li><a href="chapter5_3.html"><span>5.3 PPO算法细节</span><span class="cnt">25</span></a></li><li><a href="chapter5_4.html"><span>5.4 DPO与偏好优化</span><span class="cnt">30</span></a></li><li><a href="chapter5_5.html"><span>5.5 GRPO与其他RL算法</span><span class="cnt">20</span></a></li><li><a href="chapter5_6.html"><span>5.6 对齐税与安全性</span><span class="cnt">15</span></a></li><li><a href="chapter5_7.html"><span>5.7 宪法AI与RLAIF</span><span class="cnt">22</span></a></li><li><a href="chapter5_8.html"><span>5.8 数据与反馈收集</span><span class="cnt">20</span></a></li><li><a href="chapter5_9.html"><span>5.9 对齐评估</span><span class="cnt">15</span></a></li><li><a href="chapter5_10.html"><span>5.10 综合与前沿</span><span class="cnt">26</span></a></li></ul>
+  </aside>
+  <div>
+    <div class="content-hd">
+      <div class="ch-tag">第 5 章 · 强化学习与后训练对齐</div>
+      <h1>5.2&nbsp; 奖励模型</h1>
+      <p style="opacity:.3;font-size:.8em;margin-top:.35em">20 道题目</p>
+    </div>
+    <div class="content-body">
+<p><strong>1. SFT vs RLHF：核心问题与"对齐"</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>SFT（有监督微调）通过模仿专家标注的"标准答案"来训练模型，本质是<strong>行为克隆（behavior cloning）</strong>。它的局限在于：</p>
+<ul>
+<li><strong>分布偏移问题</strong>：模型在训练时只见过标注者写的"好答案"，但推理时面对的是模型自己生成的分布，一旦生成偏离训练分布，错误会累积（exposure bias）。</li>
+<li><strong>缺乏负反馈信号</strong>：SFT 只告诉模型"该怎么说"，不告诉模型"哪些回答更好/更差"，无法表达人类的<strong>偏好排序</strong>和<strong>程度差异</strong>。</li>
+<li><strong>目标函数与人类意图不一致</strong>：SFT 优化的是 token 级别的最大似然，而"有用、无害、诚实"是更高层次、难以用单一参考答案穷尽的目标。同一个问题可能有多种合理表达，SFT 会强行让模型逼近某一种"标准答案"，容易导致模式坍塌或风格僵化。</li>
+</ul>
+<p>RLHF 通过训练一个<strong>奖励模型</strong>来建模人类的偏好（而不是具体答案），再用 RL 让策略模型在更大的输出空间中探索，找到能获得高奖励（即更符合人类偏好）的回复分布，从而实现从"模仿"到"优化人类满意度"的转变，这正是"对齐"的核心——让模型的行为目标与人类真实意图一致。</p>
+</details>
+<p><strong>2. 为何 SFT 后进行 RL 能取得较好的效果？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在现代 LLM 开发中，最有效的训练范式之一是先进行监督微调（SFT），然后进行强化学习（RL）的两阶段过程。这种组合有效的原因为：</p>
+<ul>
+<li><strong>通过 SFT 建立强大基础</strong>：SFT 在高质量数据上微调模型，为模型提供了一个坚实的基础，减少模型输出的初始方差，并为后续优化设定基线分布。</li>
+<li><strong>在 RL 中安全有效的策略更新</strong>：RL 阶段通过整合反映人类偏好的奖励模型来优化策略，使用截断和 KL 散度惩罚等机制确保策略更新保持接近原始的 SFT 模型。</li>
+<li><strong>课程学习视角</strong>：模型首先通过 SFT 学习更简单、定义良好的任务，然后通过 RL 逐步应对更复杂的决策挑战。</li>
+<li><strong>实际优势</strong>：SFT 提供了基于专家数据的明确指导，而 RL 则允许优化长期奖励，捕捉人类偏好的细微差别。</li>
+</ul>
+</details>
+<p><strong>3. 为什么不用最佳生成答案进行监督微调？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>如果一个人类或奖励模型明确识别出“最佳”答案，对这个答案进行监督微调（SFT）存在几个缺点：
+1. <strong>多样性受限和过拟合</strong>：SFT 通常涉及训练模型以模仿单一目标输出，可能使模型过拟合到这个狭窄的输出，错过语言的全部多样性。
+2. <strong>序列信用分配</strong>：在语言生成任务中，奖励信号通常是由整个生成序列的质量决定的。RL 方法能够跨决策序列分配信用，而纯粹的监督方法很难执行这种微妙的时间信用分配。
+3. <strong>处理不可微信号</strong>：许多人类反馈信号是不可微的，策略梯度方法可以直接优化预期奖励，即使奖励函数不可微。
+4. <strong>探索与利用</strong>：RL 本质上包含一个探索组件，鼓励模型采样并评估多条轨迹，导致更稳健的策略。</p>
+</details>
+<p><strong>4. 通过 RL 探索 LLM 训练有哪些优势？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>将强化学习整合到 LLM 的训练流程中的一个显著好处是其固有的增强泛化能力和处理分布外场景的能力。</p>
+<ul>
+<li><strong>广泛探索输出空间</strong>：与在固定目标响应集上训练模型的监督微调不同，RL 强调探索。在训练过程中，模型通过采样和策略梯度更新接触到广泛的输出。</li>
+<li><strong>学习相对优势</strong>：RL 方法为每条轨迹计算一个优势估计，这本质上是一个相对衡量，比较一个序列比平均结果好多少。</li>
+<li><strong>对新输入的鲁棒性</strong>：当模型仅通过监督学习进行训练时，它可能会对训练数据过拟合。相比之下，RL 中固有的探索意味着模型会定期接触到各种输入和输出。</li>
+<li><strong>通过探索改进</strong>：通常是在探索阶段，模型发现了比监督数据集中看到的更好的轨迹。</li>
+</ul>
+</details>
+<p><strong>5. RLHF 的整体流程是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>RLHF（Reinforcement Learning from Human Feedback）是当前主流的大模型对齐方法，其完整流程通常分为三个阶段：</p>
+<p><strong>阶段一：监督微调（SFT, Supervised Fine-Tuning）</strong>
+- 在高质量的（指令, 回复）对数据上对预训练模型进行有监督微调，使模型具备基本的指令遵循能力；
+- 目的：为后续 RL 训练提供良好的策略初始化——若从随机初始化开始做 RL，奖励信号过于稀疏，探索效率极低。</p>
+<p><strong>阶段二：奖励模型训练（Reward Model Training）</strong>
+- 对同一个 prompt，让 SFT 模型生成多条候选回复；
+- 人类标注员对这些回复进行偏好排序，产生成对偏好数据 $(y_w, y_l)$；
+- 用 Bradley-Terry 模型训练奖励模型 $r_\phi$：$Loss = -\log\sigma(r_\phi(y_w) - r_\phi(y_l))$；
+- 奖励模型本质上是"人类偏好的可微代理"，为后续 RL 提供可微分的奖励信号。</p>
+<p><strong>阶段三：强化学习优化（PPO Fine-Tuning）</strong>
+- 以 SFT 模型初始化 Actor，用奖励模型 $r_\phi$ 提供奖励信号；
+- PPO 算法优化目标：最大化奖励同时通过 KL 散度约束偏离 SFT 模型的幅度：$Objective = \mathbb{E}[r_\phi(y)] - \beta \cdot KL(\pi_\theta || \pi_{SFT})$；
+- 训练中共有四个模型：Actor（训练中）、Critic（训练中）、Reward Model（冻结）、Reference Model（冻结）。</p>
+<p><strong>整体设计逻辑</strong>：SFT 解决"冷启动"，RM 解决"偏好量化"，PPO 解决"策略优化"。三阶段缺一不可，共同实现模型从"知道怎么说"到"说人类想听的"的转变。</p>
+<p><img alt="RLHF 三阶段完整流程图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_rlhf_three_stages.png" /></p>
+</details>
+<p><strong>6. 什么是 RLHF？请简述其训练流程。</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>RLHF（Reinforcement Learning from Human Feedback，基于人类反馈的强化学习）</strong> 是让模型输出更符合人类偏好的对齐训练方法。
+<strong>训练流程分三步</strong>：
+1. <strong>SFT</strong>：用人工标注的高质量数据对预训练模型做有监督微调，得到 SFT 模型
+2. <strong>训练奖励模型（Reward Model）</strong>：让 SFT 模型对同一 prompt 生成多个回答，人工对回答进行偏好排序，用排序数据训练一个奖励模型，使其能打分评估回答质量
+3. <strong>PPO 强化学习</strong>：以奖励模型的得分为反馈信号，用 PPO 算法优化 SFT 模型，同时加入 KL 散度约束，防止模型偏离原始分布太远</p>
+</details>
+<p><strong>7. 和传统SFT相比，RLHF旨在解决语言模型中的哪些核心问题？为什么说SFT本身不足以实现我们期望的“对齐”目标？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>与传统的监督微调（SFT）相比，RLHF（从人类反馈中进行强化学习）旨在解决语言模型中更深层次的“对齐”（Alignment）问题。这具体包括三个方面，通常被称为“HHH”原则：</p>
+<ol>
+<li>有用性（Helpfulness）： 模型应该提供准确、相关且信息量丰富的内容，尽力帮助用户解决问题。</li>
+<li>诚实性（Honesty）： 模型应基于其知识进行回答，不应捏造事实。在不知道答案或无法满足要求时，应主动承认，而不是产生幻觉。</li>
+<li>无害性（Harmlessness）： 模型不能产生有偏见、歧视性、暴力、色情或任何其他可能造成伤害的内容。</li>
+</ol>
+<p>为什么SFT本身不足以实现对齐目标？</p>
+<ol>
+<li>目标定义模糊： “有用”、“诚实”、“无害”这些概念是复杂、主观且依赖上下文的，很难通过一个静态的、固定的SFT数据集来精确定义。例如，“怎样算一个有帮助的回答？”并没有唯一的正确答案，它取决于用户的偏好。</li>
+<li>偏好难以标注： 对于一个问题，可能有多个“正确”但风格、详略、侧重点不同的回答。SFT通常采用类似（prompt, ideal_response）的数据格式，它无法表达“回答A比回答B更好”这类细粒度的偏好信息。</li>
+<li>行为空间巨大： LLM可以生成几乎无限的回复。SFT数据集只能覆盖其中极小的一部分高质量示例，模型很容易学到数据集中的表面统计特征（statistical artifacts），而不是真正理解背后的原则。它教会了模型“模仿”，但没有教会模型“判断”。</li>
+<li>暴露偏差（Exposure Bias）： SFT在训练时，每一步都基于真实的“黄金”上下文。但在推理时，模型是基于自己生成的上下文来继续生成，一旦早期出现偏差，错误会累积。</li>
+</ol>
+<p>RLHF通过引入一个代表人类偏好的奖励模型，让LLM在一个探索性的框架（强化学习）中学习，使其能够理解并优化那些难以用SFT范式表达的、模糊的人类偏好，从而更好地实现对齐。</p>
+</details>
+<p><strong>8. 请详细阐述经典RLHF流程的三个核心阶段。在每个阶段，输入是什么，输出是什么，以及该阶段的关键目标是什么？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>经典的RLHF流程（由OpenAI的InstructGPT论文提出）包含三个核心阶段：</p>
+<p>阶段一：监督微调（Supervised Fine-Tuning, SFT）</p>
+<ul>
+<li>输入： 一个高质量的、由人工编写或筛选的指令跟随数据集。数据格式通常是（指令 Prompt, 理想回答 Response）。</li>
+<li>输出： 一个经过微调的基础语言模型，我们称之为SFT模型。</li>
+<li>关键目标： 让预训练好的LLM初步具备理解和遵循人类指令的能力。这是为后续阶段提供一个良好初始策略（policy）的基础，让模型先学会“说什么话”，而不是“胡言乱语”。</li>
+</ul>
+<p>阶段二：训练奖励模型（Reward Model, RM）</p>
+<ul>
+<li>
+<p>输入： 一个人类偏好比较数据集。生成这个数据集的流程是：</p>
+</li>
+<li>
+<p>从指令数据集中采样一个Prompt。</p>
+</li>
+<li>用第一阶段的SFT模型对该Prompt生成多个（通常是2到4个）不同的回答。</li>
+<li>
+<p>由人类标注者对这些回答进行排序，选出最好的和最差的。数据格式通常是（Prompt, 胜出回答 $y_w$, 落败回答 $y_l$）。</p>
+</li>
+<li>
+<p>输出： 一个奖励模型（RM）。这个模型能够输入任何（Prompt, Response）对，并输出一个标量分数，这个分数代表了人类对该回答的偏好程度。</p>
+</li>
+<li>关键目标： 学习一个能够模仿和泛化人类偏好的函数。这个RM将作为下一阶段强化学习的“环境”或“裁判”，为LLM的探索提供指导信号。</li>
+</ul>
+<p>阶段三：近端策略优化（Proximal Policy Optimization, PPO）</p>
+<ul>
+<li>
+<p>输入：</p>
+</li>
+<li>
+<p>第一阶段的SFT模型（作为初始策略）。</p>
+</li>
+<li>第二阶段训练好的RM（作为奖励函数）。</li>
+<li>
+<p>一个新的、用于策略探索的指令数据集。</p>
+</li>
+<li>
+<p>输出： 经过RLHF对齐的最终语言模型。</p>
+</li>
+<li>关键目标： 使用强化学习来进一步微调SFT模型。在这个阶段，模型（作为Agent）会针对一个Prompt生成一个回答（Action），奖励模型（作为Environment）会给这个回答打分（Reward），然后通过PPO算法更新模型参数，使其生成的回答能在获得高奖励的同时，又不过于偏离原始SFT模型的风格和内容，从而实现“对齐”。</li>
+</ul>
+</details>
+<p><strong>9. RLHF 中有哪些数据集？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>RLHF 的三个阶段分别需要不同类型的数据集，数据质量直接决定对齐效果的上限。</p>
+<p><strong>1. SFT 数据集（监督微调阶段）</strong>
+- <strong>格式</strong>：（指令/问题, 高质量参考回答）对；
+- <strong>特点</strong>：需要高质量、多样化，覆盖各类任务（问答、创作、代码、对话等）；
+- <strong>来源</strong>：人工撰写、从互联网筛选、用更强模型蒸馏生成；
+- <strong>典型示例</strong>：InstructGPT 使用的约 13k 条人工标注数据；ShareGPT、Alpaca 等公开数据集。</p>
+<p><strong>2. 偏好对数据集（奖励模型训练阶段）</strong>
+- <strong>格式</strong>：（prompt, $y_{chosen}$, $y_{rejected}$）三元组；
+- <strong>特点</strong>：需要多样化的对比场景，包含难以区分的"接近对"（信息量大）和明显不同的"简单对"；
+- <strong>标注方式</strong>：人类标注员对比两条或多条回复，选择更符合 HHH（有帮助、无害、诚实）原则的那条；
+- <strong>典型示例</strong>：Anthropic HH-RLHF、OpenAI 偏好数据集、HelpSteer 等。</p>
+<p><strong>3. PPO 训练的 Prompt 数据集（强化学习阶段）</strong>
+- <strong>格式</strong>：仅包含 prompt，无需参考回答；
+- <strong>作用</strong>：作为 rollout 的输入，让模型自主生成回复，由奖励模型评分，驱动策略更新；
+- 数量远大于前两类数据，通常达到数万到数十万条。</p>
+<p><strong>4. 评估数据集</strong></p>
+<p>用于独立评估各阶段效果的 held-out 测试集，覆盖安全性、有用性、诚实性等多维度。</p>
+<p>三类训练数据的质量关系：偏好数据质量 $>$ SFT 数据质量 $>$ Prompt 数量，前两者决定对齐的天花板。</p>
+</details>
+<p><strong>10. RL 相比于 SFT 的好处有哪些？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>强化学习（RL）相比监督微调（SFT）在多个核心维度具有独特优势，这也是后训练流程从 SFT 向 RL 演进的根本驱动力：</p>
+<p><strong>1. 突破示范者上限</strong></p>
+<p>SFT 是模仿学习，模型性能上限受限于训练数据中最好的示范回复。RL 只需要结果的好坏信号，通过自主探索可以发现训练数据中从未出现过的更优解法——尤其在数学和代码等有客观验证标准的任务上，模型可以通过尝试和验证，发现超越人类示范者的解题路径。</p>
+<p><strong>2. 整体序列优化</strong></p>
+<p>SFT 对每个 token 进行独立的交叉熵损失计算，将整条回复中的每个 token 视为同等重要。RL 基于整条回复的最终奖励进行优化，能够学习"哪些 token 的组合产生了好的整体结果"，从而对推理过程的关键步骤给予更多权重。</p>
+<p><strong>3. 数据利用更高效</strong></p>
+<p>SFT 需要高质量的（prompt, 回复）标注对，这类数据稀缺且昂贵。RL 只需要 prompt 和奖励信号——对于可验证的任务（数学答案正确性、代码测试通过率），可以用自动化方式获得海量奖励信号，大幅降低数据成本。</p>
+<p><strong>4. 探索新的推理模式</strong></p>
+<p>RL 通过高 temperature 采样鼓励模型尝试不同的推理路径，再通过奖励信号强化有效路径。这种"探索-强化"机制使模型能够<strong>自主涌现</strong>出反思、自我验证、多方法尝试等高阶推理行为，这是 SFT 很难实现的。</p>
+<p><strong>5. 直接优化目标指标</strong></p>
+<p>SFT 优化的是对数似然，与最终任务指标（如数学正确率、代码通过率、人类满意度）不完全对齐。RL 可以直接优化与任务目标最相关的奖励，减少了代理目标与真实目标之间的差距。</p>
+</details>
+<p><strong>11. 为何大模型非 RLHF 不可？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>SFT 虽然有效，但存在多个根本性局限，使得 RLHF 对于真正实现大模型的安全对齐和高质量输出不可或缺：</p>
+<p><strong>1. SFT 无法真正区分"好"与"坏"</strong></p>
+<p>SFT 的训练信号是"让模型的输出概率尽量接近训练数据中的回复"，但它对高质量回复和低质量回复一视同仁——只要是训练数据，都会被最大化似然。这意味着 SFT 无法让模型真正理解"什么样的回复更受人类欢迎"，只能学习"什么样的回复出现在训练集里"。</p>
+<p><strong>2. SFT 数据的局限性</strong></p>
+<ul>
+<li><strong>数量有限且固定</strong>：高质量 SFT 数据的获取成本很高，数量远低于预训练语料；</li>
+<li><strong>分布固定</strong>：一旦 SFT 数据收集完毕，模型就被锁定在这个固定分布内，无法适应真实用户多样化的需求；</li>
+<li><strong>单一正确答案的假设</strong>：SFT 假设每个 prompt 对应一个"标准回复"，但很多问题没有唯一正确答案，人类偏好是多元的。</li>
+</ul>
+<p><strong>3. 无法捕捉人类偏好的细微差别</strong></p>
+<p>人类对回复质量的判断涉及有帮助性、无害性、诚实性等多个维度的平衡，这种多维度的主观偏好很难用 SFT 的单一交叉熵损失来完整表达。RLHF 通过专门训练奖励模型来捕捉这种多维度偏好，再用 RL 直接优化模型以最大化这个偏好函数，能够更准确地对齐人类真实意图。</p>
+<p><strong>4. 安全性保证不足</strong></p>
+<p>纯 SFT 训练的模型在面对对抗性输入或边缘案例时，往往无法保证安全输出。RLHF 通过奖励模型明确地对安全行为给予奖励、对不安全行为给予惩罚，提供了一种系统性的安全对齐机制。</p>
+</details>
+<p><strong>12. RLHF 模型为什么会表现比 SFT 更好？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>RLHF（基于人类反馈的强化学习）在 SFT 基础上能够进一步提升模型表现，主要原因包括：</p>
+<p><strong>1. SFT 受限于"模仿学习"的本质局限</strong></p>
+<ul>
+<li>SFT 本质上是让模型模仿训练数据中给出的"标准答案"，模型学到的是"在给定输入下，输出与标注答案尽可能接近的内容"；但标注答案往往只是众多"可接受"回答中的<strong>一种</strong>，模型可能因为追求逐 token 匹配而学到一些不必要的、过于"模板化"的表达方式；</li>
+<li>SFT 数据本质上提供的是<strong>正例</strong>（应该怎么做），缺乏对"哪些输出更好、哪些更差"的<strong>相对比较</strong>信号，模型难以学到"在多个可能的、都还算合理的回答之间，哪种更受偏好"这种细粒度的质量差异。</li>
+</ul>
+<p><strong>2. RLHF 引入了"相对偏好"这一更丰富的训练信号</strong></p>
+<ul>
+<li>RLHF 通过训练一个奖励模型（基于人类对多个候选回答的相对偏好排序），再用强化学习优化策略模型以最大化奖励，使模型能够学习到<strong>比"模仿单一标准答案"更丰富的质量梯度信息</strong>——奖励模型可以对模型自身采样生成的、多样化的输出给出质量评分，模型据此调整自己的生成分布，朝着"更受人类偏好"的方向优化，而不局限于复现某个固定的标注文本。</li>
+</ul>
+<p><strong>3. 探索与利用：模型可以从"自己的输出分布"中学习</strong></p>
+<ul>
+<li>RLHF 阶段，策略模型生成的样本来自<strong>模型自身的输出分布</strong>（on-policy 或近似 on-policy），训练信号直接针对"模型实际会生成什么"进行优化；相比之下，SFT 的训练信号来自"标注者会怎么写"，这两者的分布可能存在差异（<strong>分布不匹配，distribution mismatch</strong>）——SFT 训练模型去拟合一个它自身采样时未必会自然产生的分布，而 RLHF 直接在模型自身的输出分布上进行优化，更"对症"。</li>
+</ul>
+<p><strong>4. 更好地对齐人类的整体偏好（而非局部 token 级别匹配）</strong></p>
+<ul>
+<li>SFT 的损失是逐 token 的交叉熵，本质上鼓励的是"局部"的匹配（每一步预测尽量接近标注），但一段文本的"整体质量"（如是否有用、是否安全、是否符合某种风格）是一个<strong>整体/序列级</strong>的属性，逐 token 的损失未必能很好地捕捉到这种整体属性；RLHF 中的奖励信号通常是针对<strong>整段输出</strong>给出的，更直接地优化"整体质量"这一目标。</li>
+</ul>
+<p><strong>5. 实践中的效果体现</strong></p>
+<ul>
+<li>RLHF 后的模型通常在<strong>指令遵循的精确度、回复的有用性、安全性（拒绝有害请求的恰当程度）、以及人类评估的整体偏好胜率</strong>等方面相比纯 SFT 模型有明显提升；多项研究和实践（如 InstructGPT 论文）也表明，经过 RLHF 的模型在人类评估中的偏好胜率显著高于仅经过 SFT 的模型，即使后者参数量更大。</li>
+</ul>
+<p><strong>总结</strong>：RLHF 表现更好的核心原因在于它引入了<strong>基于相对偏好的、序列级别的训练信号</strong>，并直接在模型自身的输出分布上进行优化，弥补了 SFT 仅通过"模仿固定标注文本的逐 token 损失"所带来的信号粒度不足和分布不匹配问题，使模型能够更精细地朝着"人类真正偏好的整体输出质量"方向调整。</p>
+</details>
+<p><strong>13. 现在的强化学习与之前的 RLHF 有什么区别？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>以 DeepSeek-R1 为代表的新一代强化学习与以 InstructGPT 为代表的经典 RLHF 在设计哲学和技术实现上存在显著差异：</p>
+<p><strong>1. 奖励来源的根本差异</strong>
+- <strong>经典 RLHF</strong>：依赖人类偏好训练的<strong>奖励模型（RM）</strong>提供主观奖励信号，本质是"人类满意度的模拟"，具有主观性和噪声；
+- <strong>新一代 RL</strong>：优先使用<strong>基于规则的可验证奖励</strong>——数学答案的正确性、代码是否通过单测等客观标准，几乎不存在 Reward Hacking 问题。</p>
+<p><strong>2. 核心目标的差异</strong>
+- <strong>经典 RLHF</strong>：主要目标是对齐"人类偏好"——让模型的回复更有帮助、更无害、更诚实；
+- <strong>新一代 RL</strong>：主要目标是提升<strong>实际推理能力</strong>——让模型学会"慢思考"，探索和强化有效的推理路径，追求在客观任务上的性能突破。</p>
+<p><strong>3. 算法的演进</strong>
+- 经典 RLHF 主要使用 PPO（需要 4 个模型）；
+- 新一代 RL 更多采用 GRPO（去除 Critic，3 个模型），或 ReMax、Dr.GRPO 等更简化的变体。</p>
+<p><strong>4. 对 SFT 的依赖程度</strong>
+- 经典 RLHF 通常需要高质量 SFT 作为冷启动；
+- DeepSeek R1-Zero 证明了在某些任务上可以<strong>跳过 SFT 直接进行大规模 RL</strong>，模型自发涌现出推理能力。</p>
+<p>总结：新一代 RL 更接近传统强化学习的"结果导向探索"理念，而非经典 RLHF 的"偏好拟合"理念。</p>
+</details>
+<p><strong>14. 后训练阶段使用的强化学习是什么类型？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>大模型后训练阶段的强化学习有几个关键特征，使其与传统游戏/控制类 RL 有所不同：</p>
+<p><strong>1. 基于策略的方法（Policy-Based）</strong></p>
+<p>后训练主要使用<strong>直接优化策略参数</strong>的方法（PPO、GRPO），而非基于价值的方法（Q-Learning、DQN）。原因：LLM 的动作空间是离散词汇表（数万维），无法为每个状态-动作对计算 Q 值；而策略梯度方法直接在策略空间优化，天然适配。</p>
+<p><strong>2. 无模型方法（Model-Free）</strong></p>
+<p>不学习环境的转移模型 $P(s'|s,a)$，而是直接通过与环境（奖励模型或规则验证器）交互来优化策略，简化了训练流程。</p>
+<p><strong>3. Online 为主，兼顾 Offline</strong>
+- PPO/GRPO 属于 Online 方法，需要实时 rollout 采样；
+- DPO/IPO 等偏好优化方法属于 Offline 方法，利用预收集的数据；
+- Iterative DPO 是两者的折衷。</p>
+<p><strong>4. 近端 On-Policy（Proximal On-Policy）</strong></p>
+<p>PPO 通过 clip 机制实现"近端 on-policy"——允许在有限范围内复用旧数据（提升效率），同时通过重要性采样修正保证优化方向正确。这是纯 on-policy（样本效率极低）和完全 off-policy（数据偏移严重）之间的工程折衷。</p>
+<p><strong>5. Actor-Critic 或去 Critic 框架</strong></p>
+<p>PPO 采用 Actor-Critic：Actor 生成 token，Critic 估计状态价值。GRPO 去除了 Critic，通过组内多次采样的相对奖励来估计优势，降低了显存需求和工程复杂度。</p>
+</details>
+<p><strong>15. post-training 通常有哪些算法？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>大模型后训练（Post-Training）旨在将预训练模型对齐人类意图，主要算法体系如下：</p>
+<p><strong>1. 监督微调类（SFT）</strong>
+- <strong>标准 SFT</strong>：在（指令, 回复）对上进行标准交叉熵训练，是后训练的基础阶段；
+- <strong>拒绝采样微调（RFT）</strong>：对每个问题多次采样，保留正确样本做 SFT；
+- <strong>专家迭代（Expert Iteration）</strong>：让模型生成候选答案，筛选正确答案后再做 SFT，迭代提升。</p>
+<p><strong>2. 偏好优化类（Offline RL）</strong>
+- <strong>DPO</strong>：将 PPO+RM 的目标直接推导为闭合损失函数，无需显式 RM；
+- <strong>IPO</strong>：DPO 的改进，防止 chosen 和 rejected 概率同时下降；
+- <strong>KTO</strong>：无需成对数据，直接使用单条回复的好/坏标签；
+- <strong>ORPO</strong>：将 SFT 损失和偏好损失统一，无需参考模型。</p>
+<p><strong>3. 强化学习类（Online RL）</strong>
+- <strong>PPO</strong>：经典 RLHF 的核心算法，需要 4 个模型，训练稳健；
+- <strong>GRPO</strong>：去除 Critic，组内奖励归一化，DeepSeek-R1 采用；
+- <strong>REINFORCE++/ReMax</strong>：更简化的 REINFORCE 变体，去除 Critic；
+- <strong>RLAIF</strong>：用 AI 模型替代人类标注提供偏好信号。</p>
+<p><strong>4. 其他方法</strong>
+- <strong>Best-of-N（BoN）</strong>：推理时采样 N 条，选奖励最高的，无需训练但推理成本高；
+- <strong>STaR</strong>：通过自生成推理链数据进行迭代 SFT。</p>
+<p>当前主流组合：SFT 冷启动 → GRPO（推理型任务）或 DPO（通用对齐）→ 迭代优化。</p>
+</details>
+<p><strong>16. 不以 RLHF 这种方式进行 post-training 对齐，还有啥方法？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>除了完整的 RLHF（SFT + RM + PPO）流程，还有多种更简化或不同思路的后训练对齐方法：</p>
+<p><strong>1. DPO 及其变体（无需显式 RM）</strong></p>
+<p>DPO 将 PPO+RM 的优化目标直接推导为对策略模型的损失函数，用偏好数据直接训练，避免了单独训练奖励模型和在线 rollout 的开销。变体包括 IPO、KTO（无需成对数据）、ORPO（合并 SFT 和偏好目标）等。</p>
+<p><strong>2. Best-of-N 采样（BoN）</strong></p>
+<p>推理时生成 N 条候选回复，用奖励模型或规则选择最优的一条。无需修改模型参数，实现最简单，但推理成本随 N 线性增长，常作为评估基线。</p>
+<p><strong>3. 拒绝采样微调（RFT / STaR）</strong></p>
+<p>让模型对每个问题生成多个答案，保留正确/高质量的答案做 SFT。通过迭代（新模型生成更好的答案→再筛选→再 SFT），逐步提升模型能力。无需 RM，但只能在有客观正确答案的任务上使用。</p>
+<p><strong>4. RLAIF（AI Feedback）</strong></p>
+<p>用大模型（如 GPT-4、Claude）替代人类标注员提供偏好信号，训练 RM 后再做 RL 或 DPO。大幅降低标注成本，但引入了 AI 偏见的风险。</p>
+<p><strong>5. 宪法 AI（Constitutional AI）</strong></p>
+<p>Anthropic 提出：用一套预设"原则"（宪法）引导模型自我批评和修改回复，再用这些数据做 SFT 和 RL，实现可解释的对齐。</p>
+<p><strong>6. 直接推理时对齐</strong></p>
+<p>不修改模型参数，而是通过改进提示词（System Prompt、思维链）或推理时解码策略（对比解码）来引导输出。成本最低，但效果上限受模型本身能力限制。</p>
+</details>
+<p><strong>17. 强化学习之前的后训练阶段通常使用什么方法？</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>在强化学习阶段之前，后训练通常经历以下步骤：</p>
+<p><strong>1. 监督微调（SFT）——最核心的前置阶段</strong></p>
+<p>SFT 是强化学习不可或缺的基础。对预训练基座模型在人工标注的高质量（指令, 回复）数据上进行有监督训练，使模型：
+- 学会对话格式（从预测任意下一个 token 转变为生成有结构的助手回复）；
+- 具备基本的指令遵循能力（理解"请写一篇关于..."之类的指令）；
+- 为 RL 提供合理的策略初始化点——若从预训练模型直接做 RL，探索空间过大，奖励信号极度稀疏。
+SFT 的数据量通常在几千到数万条，强调质量而非数量。</p>
+<p><strong>2. DPO 或偏好预热（可选）</strong></p>
+<p>部分训练流程在 SFT 之后、强化学习之前加入一轮 DPO 训练，利用预先收集的偏好数据进行初步对齐：
+- 在不依赖在线 rollout 的情况下快速改善模型的安全性和有用性；
+- 为后续 PPO/GRPO 提供更好的策略起点，使 RL 阶段更快收敛。</p>
+<p><strong>3. 拒绝采样微调（RFT，可选）</strong></p>
+<p>在有客观评判标准的任务（如数学、代码）中，可以在 SFT 后加入 RFT——让模型生成多条候选，筛选正确的做 SFT，进一步提升基础能力再转入 RL 阶段。</p>
+<p>总结：标准流程为 <strong>SFT（必须）$\rightarrow$ DPO/RFT（可选）$\rightarrow$ RL（PPO/GRPO）</strong>，其中 SFT 为强化学习奠定"知道如何说话"的基础。</p>
+</details>
+<p><strong>18. 目前业界从 SFT 切换到 RL 的一些原因和看法</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p>业界逐渐从 SFT 主导的后训练切换到 RL 辅助的后训练，背后有多重技术和实践驱动因素：</p>
+<p><strong>1. SFT 的核心局限</strong>
+- <strong>上限受限于标注数据</strong>：SFT 本质上是模仿学习，模型的上限由训练数据中最好的回复决定。高质量标注数据稀缺且昂贵，是 SFT 效果的天花板；
+- <strong>无法超越示范者</strong>：SFT 只能让模型"学会已知的好答案"，无法发现人类标注者未曾给出的更优解法；
+- <strong>缺乏信用分配</strong>：SFT 对整条回复做均匀的 token 级监督，无法区分回复中的关键步骤和无关内容。</p>
+<p><strong>2. RL 的独特优势</strong>
+- <strong>结果导向，突破人类上限</strong>：RL 只需要"对/错"或"好/坏"的信号，不需要示范正确过程。对于数学、代码等可验证任务，模型可以通过自主探索发现人类未曾想到的解题路径；
+- <strong>可利用海量无标注 Prompt</strong>：RL 只需要 prompt，不需要人工标注的回复，大大降低了数据成本，可以利用更广泛的用户查询数据；
+- <strong>多步推理能力的涌现</strong>：DeepSeek-R1-Zero 等工作表明，RL 可以激发模型自主涌现出反思、自我验证等高阶推理行为，这是 SFT 很难实现的。</p>
+<p><strong>3. 业界的主流看法</strong>
+- SFT 和 RL 不是对立关系，而是互补关系——SFT 提供良好的初始化，RL 在此基础上进一步优化；
+- 对于有客观可验证奖励的任务（数学、代码、工具调用），RL 的提升非常显著，业界已基本形成共识；
+- 对于主观性强的通用对话任务，RL 的效果更依赖奖励模型的质量，DPO 等简化方案也是合理选择。</p>
+</details>
+<p><strong>19. 大模型的推理能力一般是在哪一个训练阶段产生的？（为什么说 SFT memorize，RL generalize）</strong></p>
+<details>
+<summary>💡 查看答案</summary>
+<p><strong>"SFT memorize, RL generalize" 的含义与原因</strong>：</p>
+<p>这一观点（在DeepSeek-R1等工作的讨论中被广泛提及）的核心论点是：</p>
+<p><strong>1. SFT（监督微调）阶段——"记忆/模仿"</strong></p>
+<ul>
+<li>SFT的训练信号是"模仿标注的推理过程/答案"——模型学习的是"在给定问题下，输出与训练数据中给定的解题步骤/答案尽可能匹配"；</li>
+<li>这种学习方式本质上是<strong>对训练数据中出现的"推理模式/解题路径"的记忆和模仿</strong>——模型可能学会了"在见过的题型上，复现类似的解题步骤"，但<strong>对于训练数据中未出现过的新题型/新的推理路径，模型缺乏从"模仿"中泛化出"通用推理能力"的机制</strong>；</li>
+<li>SFT的逐token交叉熵损失，鼓励模型在每一步都尽量匹配标注的token，这种"局部匹配"的优化目标，与"学会一种可以应用到新问题的、通用的推理策略/思维方式"这一目标之间存在差距。</li>
+</ul>
+<p><strong>2. RL阶段——"泛化/探索"</strong></p>
+<ul>
+<li>RL（如GRPO配合基于结果的奖励）的训练信号是"<strong>最终结果是否正确</strong>"，模型可以通过<strong>自主探索/采样不同的推理路径</strong>，只要最终能得到正确答案，无论中间的具体推理步骤是什么，都能获得正奖励；</li>
+<li>这种"以结果为导向、允许多样化探索路径"的训练方式，使得模型有机会<strong>发现和强化那些"真正有效、可泛化的推理策略/模式"</strong>（而不局限于模仿某个固定的标注路径）——模型在RL训练中<strong>自主"发现"</strong>了一些有效的推理行为（如DeepSeek-R1论文中观察到的，模型在RL训练中自发出现了"反思"、"自我验证"、"尝试多种方法"等行为模式，这些行为模式并非来自SFT阶段的显式标注，而是在RL优化"最终正确率"的过程中自然涌现的）；</li>
+<li>由于RL的优化目标更直接对应"最终任务表现"（而非"模仿某个特定的中间过程"），且模型是在<strong>自身的输出分布上</strong>进行优化（探索自己"会"产生的多种推理路径中哪些更有效），这种训练方式更有利于模型形成<strong>可迁移到新问题的、更本质的推理能力/策略</strong>，而不是记住特定问题的特定解法。</li>
+</ul>
+<p><strong>3. 推理能力产生的训练阶段</strong></p>
+<ul>
+<li>基础的推理"模式/格式"（如分步骤思考、使用某种符号表示）可能在<strong>预训练阶段</strong>就已经部分具备（大规模语料中包含大量含有推理过程的文本）；</li>
+<li><strong>SFT阶段</strong>可以让模型"学会"以某种期望的格式/风格输出推理过程（如显式的思维链格式），起到"激活/引导"模型展现已有能力的作用，但其对"提升推理能力本身（尤其是泛化到新问题的能力）"的贡献相对有限；</li>
+<li><strong>RL阶段（尤其是基于可验证结果奖励的大规模RL）</strong>被认为是<strong>显著提升模型推理能力，特别是在新颖、复杂问题上的泛化推理能力的关键阶段</strong>——通过"探索-验证-强化"的循环，模型逐步发现并巩固那些真正有效的推理策略。</li>
+</ul>
+<p><strong>总结</strong>：基础的推理"格式/能力雏形"可能源自预训练，SFT阶段更多起到"格式对齐/能力激活"的作用（被认为更偏向"记忆模仿"已有的解题路径），而<strong>RL阶段（基于结果导向的奖励，允许模型自主探索多样化的推理路径并强化有效策略）被认为是大模型推理能力（尤其是泛化到新问题的能力）显著提升的关键阶段</strong>——"SFT memorize, RL generalize"这一说法正是对这种差异的概括：SFT倾向于让模型"记住"标注数据中的特定模式，RL倾向于让模型"发现并泛化"出真正有效的、可迁移的推理策略。</p>
+<p><img alt="SFT 记忆模仿 vs RL 广泛探索对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_sft_vs_rl_exploration.png" /></p>
+</details>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<script src="../static/js/page.3a0791a3.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('pre code').forEach(function(el){hljs.highlightElement(el);});
+});
+</script>
+</body></html>
