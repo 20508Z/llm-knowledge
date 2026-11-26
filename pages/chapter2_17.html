@@ -20,6 +20,7 @@ body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-
 .background.fixed{position:fixed;top:-60%}
 .background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
 .background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+.background::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:220px;background:linear-gradient(0deg,#212121 0%,rgba(33,33,33,0) 100%);pointer-events:none;z-index:2}
 nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
 nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
 nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
@@ -131,7 +132,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
   <canvas id="startrack"></canvas>
   <div class="cover"></div>
 </div>
-<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../chapter2_1.html">第2章</a><a class="sep"></a><a href="#" class="active">2.17</a></nav>
+<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../pages/chapter2_1.html">第2章</a><a class="sep"></a><a href="#" class="active">2.17</a></nav>
 <div class="main">
 <div class="container">
 
@@ -177,13 +178,13 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>关键监控指标：</p>
 <ol>
-<li>**Token 消耗分布**：按上下文组成部分（System Prompt/检索/历史/记忆）统计 token 占比，识别异常增长；</li>
-<li>**压缩触发频率**：压缩操作的触发次数和频率，频繁触发可能说明预算分配不合理；</li>
-<li>**缓存命中率**：Prompt Cache 的命中率趋势，下降可能说明上下文结构发生了意外变化；</li>
-<li>**任务失败率与上下文长度的关联**：分析是否存在"上下文越长，失败率越高"的相关性；</li>
-<li>**压缩前后质量对比**：对触发了压缩的任务，对比压缩前后的输出质量（用 LLM-judge）；</li>
-<li>**异常检测**：单次请求的 token 数突然激增（可能是某个组件出现了bug，注入了大量冗余内容）；</li>
-<li>**Dashboard**：可视化上述指标，按时间趋势和按场景分类展示。</li>
+<li><strong>Token 消耗分布</strong>：按上下文组成部分（System Prompt/检索/历史/记忆）统计 token 占比，识别异常增长；</li>
+<li><strong>压缩触发频率</strong>：压缩操作的触发次数和频率，频繁触发可能说明预算分配不合理；</li>
+<li><strong>缓存命中率</strong>：Prompt Cache 的命中率趋势，下降可能说明上下文结构发生了意外变化；</li>
+<li><strong>任务失败率与上下文长度的关联</strong>：分析是否存在"上下文越长，失败率越高"的相关性；</li>
+<li><strong>压缩前后质量对比</strong>：对触发了压缩的任务，对比压缩前后的输出质量（用 LLM-judge）；</li>
+<li><strong>异常检测</strong>：单次请求的 token 数突然激增（可能是某个组件出现了bug，注入了大量冗余内容）；</li>
+<li><strong>Dashboard</strong>：可视化上述指标，按时间趋势和按场景分类展示。</li>
 </ol>
 </details>
 <p><strong>4. 如何设计 A/B 测试来比较两种不同的上下文组织策略？</strong></p>
@@ -203,13 +204,13 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>排查步骤：</p>
 <ol>
-<li>**位置分析**：检查该信息在上下文中的位置——是否处于"中间"区域（Lost in the Middle 高发区）；</li>
-<li>**格式检查**：信息的呈现格式是否清晰、是否与周围内容混淆，是否有明确的标记（标题、分隔符）使其突出；</li>
-<li>**冗余检查**：该信息周围是否有大量噪声内容，稀释了其权重；</li>
-<li>**指令明确性**：System Prompt 或任务指令中是否明确告知模型"必须参考某类信息"；</li>
-<li>**重新定位测试**：将该信息移到上下文的开头或紧邻 query 的位置，观察是否改善；</li>
-<li>**信息密度测试**：将该信息进行结构化/加粗/独立分段处理，测试格式调整后是否被利用；</li>
-<li>**模型能力测试**：用更强的模型测试相同上下文，如果效果显著改善，说明问题在于当前模型的长上下文处理能力上限。</li>
+<li><strong>位置分析</strong>：检查该信息在上下文中的位置——是否处于"中间"区域（Lost in the Middle 高发区）；</li>
+<li><strong>格式检查</strong>：信息的呈现格式是否清晰、是否与周围内容混淆，是否有明确的标记（标题、分隔符）使其突出；</li>
+<li><strong>冗余检查</strong>：该信息周围是否有大量噪声内容，稀释了其权重；</li>
+<li><strong>指令明确性</strong>：System Prompt 或任务指令中是否明确告知模型"必须参考某类信息"；</li>
+<li><strong>重新定位测试</strong>：将该信息移到上下文的开头或紧邻 query 的位置，观察是否改善；</li>
+<li><strong>信息密度测试</strong>：将该信息进行结构化/加粗/独立分段处理，测试格式调整后是否被利用；</li>
+<li><strong>模型能力测试</strong>：用更强的模型测试相同上下文，如果效果显著改善，说明问题在于当前模型的长上下文处理能力上限。</li>
 </ol>
 </details>
 <p><strong>6. 在迭代优化上下文工程方案时，应该如何避免"过度工程化"（为了优化而引入不必要的复杂度）？</strong></p>

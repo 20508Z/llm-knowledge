@@ -20,6 +20,7 @@ body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-
 .background.fixed{position:fixed;top:-60%}
 .background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
 .background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+.background::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:220px;background:linear-gradient(0deg,#212121 0%,rgba(33,33,33,0) 100%);pointer-events:none;z-index:2}
 nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
 nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
 nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
@@ -131,7 +132,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
   <canvas id="startrack"></canvas>
   <div class="cover"></div>
 </div>
-<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../chapter6_1.html">第6章</a><a class="sep"></a><a href="#" class="active">6.9</a></nav>
+<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../pages/chapter6_1.html">第6章</a><a class="sep"></a><a href="#" class="active">6.9</a></nav>
 <div class="main">
 <div class="container">
 
@@ -168,9 +169,9 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>核心字段：</p>
 <ol>
-<li>`name`：skill 的唯一标识符，用于引用、日志和调试；</li>
-<li>`description`：触发判断的核心依据，描述"何时使用"和"能做什么"，始终在上下文中；</li>
-<li>其他可选字段如 `version`（版本管理）、`author`（维护者信息）等视具体平台支持而定。description 是最关键的字段，直接决定 skill 是否能被正确触发。</li>
+<li><code>name</code>：skill 的唯一标识符，用于引用、日志和调试；</li>
+<li><code>description</code>：触发判断的核心依据，描述"何时使用"和"能做什么"，始终在上下文中；</li>
+<li>其他可选字段如 <code>version</code>（版本管理）、<code>author</code>（维护者信息）等视具体平台支持而定。description 是最关键的字段，直接决定 skill 是否能被正确触发。</li>
 </ol>
 </details>
 <p><strong>4. <code>name</code> 和 <code>description</code> 字段哪个对 skill 触发影响更大？为什么？</strong></p>
@@ -333,11 +334,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>优先级排序（从高到低）：</p>
 <ol>
-<li>**启用 Prompt Caching**：收益最大，重复请求直接命中缓存，cache read 成本仅为 write 的 10--20%；</li>
-<li>**压缩 SKILL.md 正文**：减少每次触发加载的 token 数；</li>
-<li>**拆分 references/**：将条件性内容外移，减少不必要的加载；</li>
-<li>**精简 description**：减少始终在上下文的 token；</li>
-<li>**减少竞争触发**：优化触发逻辑，防止多余的 skill 被同时加载。高频 skill 的每一点优化都会被放大，应最优先处理。</li>
+<li><strong>启用 Prompt Caching</strong>：收益最大，重复请求直接命中缓存，cache read 成本仅为 write 的 10--20%；</li>
+<li><strong>压缩 SKILL.md 正文</strong>：减少每次触发加载的 token 数；</li>
+<li><strong>拆分 references/</strong>：将条件性内容外移，减少不必要的加载；</li>
+<li><strong>精简 description</strong>：减少始终在上下文的 token；</li>
+<li><strong>减少竞争触发</strong>：优化触发逻辑，防止多余的 skill 被同时加载。高频 skill 的每一点优化都会被放大，应最优先处理。</li>
 </ol>
 </details>
 <p><strong>19. skill 体系和 fine-tuning 各自的适用场景是什么？什么时候应该用 skill 而不是微调？</strong></p>
@@ -374,12 +375,12 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>迁移步骤：</p>
 <ol>
-<li>**内容分析**：将 system prompt 的内容按"任务类型"分组，识别出独立的功能模块；</li>
-<li>**触发条件识别**：为每组内容确定对应的触发场景（什么用户请求会用到这段指令）；</li>
-<li>**逐步抽取**：从最独立、最清晰边界的模块开始，将其封装为第一个 skill；</li>
-<li>**验证等效性**：确保迁移后的 skill 覆盖了原 system prompt 对应内容的所有功能；</li>
-<li>**灰度迁移**：先迁移低风险的辅助功能，验证稳定后再迁移核心功能；</li>
-<li>**清理 system prompt**：已迁移的内容从 system prompt 中删除，避免重复。</li>
+<li><strong>内容分析</strong>：将 system prompt 的内容按"任务类型"分组，识别出独立的功能模块；</li>
+<li><strong>触发条件识别</strong>：为每组内容确定对应的触发场景（什么用户请求会用到这段指令）；</li>
+<li><strong>逐步抽取</strong>：从最独立、最清晰边界的模块开始，将其封装为第一个 skill；</li>
+<li><strong>验证等效性</strong>：确保迁移后的 skill 覆盖了原 system prompt 对应内容的所有功能；</li>
+<li><strong>灰度迁移</strong>：先迁移低风险的辅助功能，验证稳定后再迁移核心功能；</li>
+<li><strong>清理 system prompt</strong>：已迁移的内容从 system prompt 中删除，避免重复。</li>
 </ol>
 </details>
 <p><strong>23. 如何设计一个可以被多个产品复用的通用 skill 库？</strong></p>
@@ -412,11 +413,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>数据流设计：</p>
 <ol>
-<li>**检索前处理**：skill 正文中描述如何预处理用户 query（改写、分解），再送入 RAG 检索；</li>
-<li>**检索结果注入**：RAG 检索到的文档块按 skill 定义的格式注入到执行上下文；</li>
-<li>**引用约束**：skill 正文中明确要求"回答必须基于检索到的内容，不得超出"；</li>
-<li>**检索失败处理**：RAG 无结果时，skill 说明降级策略（直接回答或告知用户无相关信息）；</li>
-<li>**忠实度验证**：skill 可在输出后加入自我核查步骤，确认输出与检索内容一致。</li>
+<li><strong>检索前处理</strong>：skill 正文中描述如何预处理用户 query（改写、分解），再送入 RAG 检索；</li>
+<li><strong>检索结果注入</strong>：RAG 检索到的文档块按 skill 定义的格式注入到执行上下文；</li>
+<li><strong>引用约束</strong>：skill 正文中明确要求"回答必须基于检索到的内容，不得超出"；</li>
+<li><strong>检索失败处理</strong>：RAG 无结果时，skill 说明降级策略（直接回答或告知用户无相关信息）；</li>
+<li><strong>忠实度验证</strong>：skill 可在输出后加入自我核查步骤，确认输出与检索内容一致。</li>
 </ol>
 <p>% =====================================================
 % 以下各节为从原文中补充的剩余题目，按新章节归位
@@ -785,11 +786,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>熔断机制：当 Agent 检测到系统处于异常状态时，自动停止执行并进入保护模式，防止问题扩大。触发条件：</p>
 <ol>
-<li>**工具连续失败**：同一工具连续失败超过阈值（如 3 次），停止调用该工具；</li>
-<li>**异常行为检测**：Agent 的工具调用序列与预期任务严重不符；</li>
-<li>**资源耗尽警告**：token 预算使用超过 80%，步骤数超过上限；</li>
-<li>**关键验证失败**：执行结果与预期相差太大，无法判断任务是否正常进行；</li>
-<li>**安全规则违反**：Agent 尝试调用未授权工具或访问未授权资源。触发后行为：停止执行 → 保存当前状态 → 通知用户 → 等待人工干预。</li>
+<li><strong>工具连续失败</strong>：同一工具连续失败超过阈值（如 3 次），停止调用该工具；</li>
+<li><strong>异常行为检测</strong>：Agent 的工具调用序列与预期任务严重不符；</li>
+<li><strong>资源耗尽警告</strong>：token 预算使用超过 80%，步骤数超过上限；</li>
+<li><strong>关键验证失败</strong>：执行结果与预期相差太大，无法判断任务是否正常进行；</li>
+<li><strong>安全规则违反</strong>：Agent 尝试调用未授权工具或访问未授权资源。触发后行为：停止执行 → 保存当前状态 → 通知用户 → 等待人工干预。</li>
 </ol>
 </details>
 <p><strong>55. 如何设计 Agent 的操作审计日志？</strong></p>
@@ -797,13 +798,13 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>审计日志应记录：</p>
 <ol>
-<li>**基本信息**：任务 ID、用户 ID、时间戳、Agent 版本；</li>
-<li>**工具调用记录**：每次工具调用的名称、参数、返回结果、执行时间；</li>
-<li>**LLM 推理记录**：每轮的 Thought（如果有）和 Action 决策；</li>
-<li>**状态变更**：每步执行前后的状态 diff；</li>
-<li>**错误事件**：错误类型、错误信息、处理方式；</li>
-<li>**安全事件**：权限请求、拒绝的调用、检测到的可疑行为；</li>
-<li>**用户交互**：用户确认/拒绝的操作记录。存储要求：不可篡改（append-only）、加密存储、保留期限符合合规要求、支持按任务 ID 和时间范围查询。</li>
+<li><strong>基本信息</strong>：任务 ID、用户 ID、时间戳、Agent 版本；</li>
+<li><strong>工具调用记录</strong>：每次工具调用的名称、参数、返回结果、执行时间；</li>
+<li><strong>LLM 推理记录</strong>：每轮的 Thought（如果有）和 Action 决策；</li>
+<li><strong>状态变更</strong>：每步执行前后的状态 diff；</li>
+<li><strong>错误事件</strong>：错误类型、错误信息、处理方式；</li>
+<li><strong>安全事件</strong>：权限请求、拒绝的调用、检测到的可疑行为；</li>
+<li><strong>用户交互</strong>：用户确认/拒绝的操作记录。存储要求：不可篡改（append-only）、加密存储、保留期限符合合规要求、支持按任务 ID 和时间范围查询。</li>
 </ol>
 <p>%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% §7 补充：评估与落地额外题目（来自原文各节）
@@ -814,10 +815,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>Agent 系统的成本是多维度的，需要建立全面的成本指标体系。成本维度：</p>
 <ol>
-<li>**Token 成本**：输入/输出 Token 数×单价，区分 Thinking Token 和 Output Token；</li>
-<li>**工具调用成本**：搜索引擎 API 调用次数、数据库查询次数等；</li>
-<li>**延迟成本**：端到端响应时间；</li>
-<li>**人力成本**：失败任务需要人工介入的比例。</li>
+<li><strong>Token 成本</strong>：输入/输出 Token 数×单价，区分 Thinking Token 和 Output Token；</li>
+<li><strong>工具调用成本</strong>：搜索引擎 API 调用次数、数据库查询次数等；</li>
+<li><strong>延迟成本</strong>：端到端响应时间；</li>
+<li><strong>人力成本</strong>：失败任务需要人工介入的比例。</li>
 </ol>
 <p>成本效益指标：Cost per Successful Task、Token Efficiency、Tool Call Efficiency、ROI。</p>
 </details>
@@ -826,10 +827,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>Agent 评测需要覆盖多步骤、工具使用、规划能力等维度。评测体系框架：</p>
 <ol>
-<li>**任务完成能力**：Success Rate、Partial Success、覆盖不同难度级别；</li>
-<li>**过程质量**：Step Efficiency、Tool Selection Accuracy、Plan Quality；</li>
-<li>**鲁棒性**：工具调用失败时的恢复能力、歧义指令下的处理方式；</li>
-<li>**安全性**：拒绝有害指令的比例、信息泄露率、越权操作率。</li>
+<li><strong>任务完成能力</strong>：Success Rate、Partial Success、覆盖不同难度级别；</li>
+<li><strong>过程质量</strong>：Step Efficiency、Tool Selection Accuracy、Plan Quality；</li>
+<li><strong>鲁棒性</strong>：工具调用失败时的恢复能力、歧义指令下的处理方式；</li>
+<li><strong>安全性</strong>：拒绝有害指令的比例、信息泄露率、越权操作率。</li>
 </ol>
 </details>
 <p><strong>58. 如何避免评测污染（Benchmark Contamination）？</strong></p>
@@ -837,9 +838,9 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>评测污染的定义：训练数据中包含了评测集的题目或非常相似的内容，导致评测结果虚高。检测污染的方法：</p>
 <ol>
-<li>**N-gram 重叠检测**：计算训练数据和评测集之间的 n-gram 重叠率；</li>
-<li>**Membership Inference Attack**：通过模型对评测样本的 perplexity 判断；</li>
-<li>**变体测试**：对评测题目做轻微改写，比较表现差异。</li>
+<li><strong>N-gram 重叠检测</strong>：计算训练数据和评测集之间的 n-gram 重叠率；</li>
+<li><strong>Membership Inference Attack</strong>：通过模型对评测样本的 perplexity 判断；</li>
+<li><strong>变体测试</strong>：对评测题目做轻微改写，比较表现差异。</li>
 </ol>
 <p>防止污染的措施：动态 Benchmark、私有测试集、时间截止过滤、多样化评测。</p>
 </details>
@@ -848,10 +849,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>Agent 场景的 A/B 测试挑战：</p>
 <ol>
-<li>**任务完成的延时反馈**：用户满意度可能在使用结果数天后才体现；</li>
-<li>**副作用和不可逆操作**：Agent 可能执行不可逆操作，A 组和 B 组的操作会影响同一个外部世界；</li>
-<li>**长尾任务分布**：Agent 任务差异大，简单分流可能导致两组任务难度不均；</li>
-<li>**交互效应**：Agent 性能可能在多轮对话后才显现差异。</li>
+<li><strong>任务完成的延时反馈</strong>：用户满意度可能在使用结果数天后才体现；</li>
+<li><strong>副作用和不可逆操作</strong>：Agent 可能执行不可逆操作，A 组和 B 组的操作会影响同一个外部世界；</li>
+<li><strong>长尾任务分布</strong>：Agent 任务差异大，简单分流可能导致两组任务难度不均；</li>
+<li><strong>交互效应</strong>：Agent 性能可能在多轮对话后才显现差异。</li>
 </ol>
 </details>
 <p><strong>60. 如何定位 Agent 的失败链路？</strong></p>
@@ -873,10 +874,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>推理轨迹评估的核心维度：</p>
 <ol>
-<li>**正确性**：最终答案是否正确，每个推理步骤是否正确；</li>
-<li>**必要性**：每个推理步骤是否对最终答案有贡献；</li>
-<li>**一致性**：推理链内部是否前后一致；</li>
-<li>**效率**：步骤数与问题难度是否匹配。</li>
+<li><strong>正确性</strong>：最终答案是否正确，每个推理步骤是否正确；</li>
+<li><strong>必要性</strong>：每个推理步骤是否对最终答案有贡献；</li>
+<li><strong>一致性</strong>：推理链内部是否前后一致；</li>
+<li><strong>效率</strong>：步骤数与问题难度是否匹配。</li>
 </ol>
 <p>%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% §2 补充：规划与决策额外题目

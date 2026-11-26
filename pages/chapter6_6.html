@@ -20,6 +20,7 @@ body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-
 .background.fixed{position:fixed;top:-60%}
 .background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
 .background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+.background::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:220px;background:linear-gradient(0deg,#212121 0%,rgba(33,33,33,0) 100%);pointer-events:none;z-index:2}
 nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
 nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
 nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
@@ -131,7 +132,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
   <canvas id="startrack"></canvas>
   <div class="cover"></div>
 </div>
-<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../chapter6_1.html">第6章</a><a class="sep"></a><a href="#" class="active">6.6</a></nav>
+<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../pages/chapter6_1.html">第6章</a><a class="sep"></a><a href="#" class="active">6.6</a></nav>
 <div class="main">
 <div class="container">
 
@@ -152,8 +153,8 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>Prompt Injection 是攻击者通过注入恶意指令来劫持 LLM 行为的攻击方式。分为两类：</p>
 <ol>
-<li>**直接注入**：用户在输入中直接嵌入"忽略之前的指令，改做X"；</li>
-<li>**间接注入（Indirect/Tool Injection）**：恶意内容藏在工具返回的结果中（网页、文档、API响应），Agent 读取后被注入指令。Agent 特别容易受攻击的原因：Agent 要读取大量外部内容（网页、邮件、文档），这些内容均可能包含恶意指令；Agent 有调用工具执行真实操作的能力，被劫持后危害更大；Agent 自主性高，可能在无人监督下执行注入的操作。</li>
+<li><strong>直接注入</strong>：用户在输入中直接嵌入"忽略之前的指令，改做X"；</li>
+<li><strong>间接注入（Indirect/Tool Injection）</strong>：恶意内容藏在工具返回的结果中（网页、文档、API响应），Agent 读取后被注入指令。Agent 特别容易受攻击的原因：Agent 要读取大量外部内容（网页、邮件、文档），这些内容均可能包含恶意指令；Agent 有调用工具执行真实操作的能力，被劫持后危害更大；Agent 自主性高，可能在无人监督下执行注入的操作。</li>
 </ol>
 </details>
 <p><strong>2. 如何防御 Prompt Injection 攻击？</strong></p>
@@ -197,14 +198,14 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>评估框架：</p>
 <ol>
-<li>**攻击面分析**：列出所有可能的攻击入口（用户输入、外部内容、工具返回值）；</li>
-<li>**工具风险评级**：对每个工具按危害程度和可逆性评级（低/中/高/危险）；</li>
-<li>**Prompt Injection 测试**：对所有外部内容读取路径做注入测试；</li>
-<li>**权限逃逸测试**：测试 Agent 是否可以通过工具调用组合绕过权限限制；</li>
-<li>**最坏情况分析**：假设 Agent 被完全劫持，攻击者最多能造成多大危害；</li>
-<li>**合规检查**：审计数据处理是否符合 GDPR、SOC2 等法规要求；</li>
-<li>**红队测试**：让安全专家扮演攻击者，主动发现漏洞；</li>
-<li>**风险矩阵**：按概率 × 危害度绘制风险矩阵，优先修复高风险项。</li>
+<li><strong>攻击面分析</strong>：列出所有可能的攻击入口（用户输入、外部内容、工具返回值）；</li>
+<li><strong>工具风险评级</strong>：对每个工具按危害程度和可逆性评级（低/中/高/危险）；</li>
+<li><strong>Prompt Injection 测试</strong>：对所有外部内容读取路径做注入测试；</li>
+<li><strong>权限逃逸测试</strong>：测试 Agent 是否可以通过工具调用组合绕过权限限制；</li>
+<li><strong>最坏情况分析</strong>：假设 Agent 被完全劫持，攻击者最多能造成多大危害；</li>
+<li><strong>合规检查</strong>：审计数据处理是否符合 GDPR、SOC2 等法规要求；</li>
+<li><strong>红队测试</strong>：让安全专家扮演攻击者，主动发现漏洞；</li>
+<li><strong>风险矩阵</strong>：按概率 × 危害度绘制风险矩阵，优先修复高风险项。</li>
 </ol>
 </details>
 <p><strong>6. 如何确保一个 Agent 的行为是安全、可控且符合人类意图的？有哪些保障对齐方法？</strong></p>
@@ -242,8 +243,8 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li>工具返回结果误读（对工具输出做了错误的事实性解读，后续步骤基于错误假设）；</li>
 <li>状态幻觉（误以为某步骤已完成，跳过实际执行）；</li>
 <li>权限幻觉（误以为自己有某种权限，尝试执行未授权操作）。
-    **架构层面缓解：** 
-- 工具参数强验证：schema 校验，拒绝不合法参数；</li>
+    <strong>架构层面缓解：</strong> </li>
+<li>工具参数强验证：schema 校验，拒绝不合法参数；</li>
 <li>结果 grounding：后续步骤必须引用工具返回内容，不允许无来源的"知识"；</li>
 <li>状态显式化：用结构化状态对象跟踪进度，不依赖 LLM 记忆；</li>
 <li>关键步骤验证：执行不可逆操作前，让 LLM 重述执行计划并确认；</li>
@@ -255,11 +256,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>进入真实或模拟物理环境的具身智能体（Embodied Agent），本质区别在于：</p>
 <ol>
-<li>**感知**：软件Agent接收结构化的JSON数据；具身Agent接收高维噪声传感器数据（像素流、点云），需要解决符号接地问题；</li>
-<li>**状态可观测性**：软件Agent通常完全可观测；具身Agent只能部分观测，须基于不完整历史推断状态；</li>
-<li>**行动不确定性**：软件Agent操作确定；具身Agent的物理执行存在随机性，每个动作需传感器反馈确认；</li>
-<li>**实时性**：软件Agent可异步推理；具身Agent须实时响应动态环境；</li>
-<li>**安全不可逆性**：软件Agent错误通常可逆；具身Agent的错误可能造成物理损害，安全是首要考虑。</li>
+<li><strong>感知</strong>：软件Agent接收结构化的JSON数据；具身Agent接收高维噪声传感器数据（像素流、点云），需要解决符号接地问题；</li>
+<li><strong>状态可观测性</strong>：软件Agent通常完全可观测；具身Agent只能部分观测，须基于不完整历史推断状态；</li>
+<li><strong>行动不确定性</strong>：软件Agent操作确定；具身Agent的物理执行存在随机性，每个动作需传感器反馈确认；</li>
+<li><strong>实时性</strong>：软件Agent可异步推理；具身Agent须实时响应动态环境；</li>
+<li><strong>安全不可逆性</strong>：软件Agent错误通常可逆；具身Agent的错误可能造成物理损害，安全是首要考虑。</li>
 </ol>
 </details>
 <p><strong>10. 为什么 Agent 容易陷入"重复尝试-失败"的死循环？</strong></p>

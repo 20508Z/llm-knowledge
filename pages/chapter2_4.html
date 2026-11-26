@@ -20,6 +20,7 @@ body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-
 .background.fixed{position:fixed;top:-60%}
 .background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
 .background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+.background::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:220px;background:linear-gradient(0deg,#212121 0%,rgba(33,33,33,0) 100%);pointer-events:none;z-index:2}
 nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
 nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
 nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
@@ -131,7 +132,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
   <canvas id="startrack"></canvas>
   <div class="cover"></div>
 </div>
-<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../chapter2_1.html">第2章</a><a class="sep"></a><a href="#" class="active">2.4</a></nav>
+<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../pages/chapter2_1.html">第2章</a><a class="sep"></a><a href="#" class="active">2.4</a></nav>
 <div class="main">
 <div class="container">
 
@@ -155,7 +156,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li>格式不一致会导致模型误解任务结构，输出格式错乱；</li>
 <li>同一任务不同格式下，准确率差异可达 10–20%；</li>
 <li>格式直接影响模型"从哪里读取标签"的理解；</li>
-<li>好的格式：清晰的分隔符（`###`、`<input>`/`<output>` 标签）、一致的对齐方式、每个示例结构相同。格式的重要性甚至高于示例内容本身的质量。</li>
+<li>好的格式：清晰的分隔符（<code>###</code>、<code>&lt;input&gt;</code>/<code>&lt;output&gt;</code> 标签）、一致的对齐方式、每个示例结构相同。格式的重要性甚至高于示例内容本身的质量。</li>
 </ol>
 </details>
 <p><strong>2. ICL 中 query 和 demonstration 的格式是否需要保持一致？</strong></p>
@@ -173,9 +174,9 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>任务描述是在示例之前对任务的自然语言说明（"请将以下英文句子翻译为中文："、"判断以下评论的情感倾向，输出正面/负面："）。是否必须：</p>
 <ol>
-<li>**Zero-shot**：没有示例时，任务描述是关键的唯一信号，对效果影响很大；</li>
-<li>**Few-shot**：有充分示例时，任务描述的重要性下降，模型可以从示例中推断任务；</li>
-<li>**复杂任务**：任务有特殊约束时，任务描述用于补充示例无法展示的细节；</li>
+<li><strong>Zero-shot</strong>：没有示例时，任务描述是关键的唯一信号，对效果影响很大；</li>
+<li><strong>Few-shot</strong>：有充分示例时，任务描述的重要性下降，模型可以从示例中推断任务；</li>
+<li><strong>复杂任务</strong>：任务有特殊约束时，任务描述用于补充示例无法展示的细节；</li>
 <li>一般建议：始终提供任务描述，即使有示例，任务描述能消除歧义，降低输出不稳定性。</li>
 </ol>
 </details>
@@ -191,8 +192,8 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li>问答（知识已在模型中）；</li>
 <li>文本生成（风格迁移、续写）；</li>
 <li>代码生成（模式固定的任务）；</li>
-<li>格式转换（JSON 结构化抽取）。**效果有限的任务**：
-- 需要实时知识的问答（知识不在模型中）；</li>
+<li>格式转换（JSON 结构化抽取）。<strong>效果有限的任务</strong>：</li>
+<li>需要实时知识的问答（知识不在模型中）；</li>
 <li>复杂数值计算（需要结合代码执行）；</li>
 <li>需要大量专业知识的深度推理；</li>
 <li>极度个性化（需要大量用户数据适配）。</li>
@@ -246,9 +247,9 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>两者都重要，但方向不同：<strong>相关性</strong>（KATE 方向）：确保示例与当前 query 匹配，模型更容易迁移；<strong>多样性</strong>（覆盖方向）：确保示例覆盖任务的不同输入模式，模型理解任务全貌。权衡策略：</p>
 <ol>
-<li>**任务分布均匀时**：优先相关性，每个 query 选最相似的示例；</li>
-<li>**任务分布不均匀时**：先按多样性选基础示例集，再用相关性筛选；</li>
-<li>**MMR 算法**：Maximal Marginal Relevance，在选择时同时考虑与 query 的相关性和与已选示例的差异性，取得平衡；</li>
+<li><strong>任务分布均匀时</strong>：优先相关性，每个 query 选最相似的示例；</li>
+<li><strong>任务分布不均匀时</strong>：先按多样性选基础示例集，再用相关性筛选；</li>
+<li><strong>MMR 算法</strong>：Maximal Marginal Relevance，在选择时同时考虑与 query 的相关性和与已选示例的差异性，取得平衡；</li>
 <li>经验：通常 4 个示例中，2 个高相关 + 2 个多样性覆盖，效果优于 4 个全相关或全多样。</li>
 </ol>
 </details>
@@ -257,11 +258,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>主流方法：</p>
 <ol>
-<li>**Embedding 相似度**：对 query 和候选示例做 embedding，按余弦相似度选 top-k（KATE）；</li>
-<li>**BM25 检索**：关键词匹配选相似示例，速度快，适合有大量精确术语的任务；</li>
-<li>**混合检索**：Embedding 相似度 + BM25 的融合，兼顾语义和词汇匹配；</li>
-<li>**LLM 评分**：让 LLM 对 query-示例对的相关性打分，精度最高但成本高；</li>
-<li>**EPR（Efficient Prompt Retrieval）**：专门训练一个示例检索模型，以 ICL 最终效果作为训练信号；</li>
+<li><strong>Embedding 相似度</strong>：对 query 和候选示例做 embedding，按余弦相似度选 top-k（KATE）；</li>
+<li><strong>BM25 检索</strong>：关键词匹配选相似示例，速度快，适合有大量精确术语的任务；</li>
+<li><strong>混合检索</strong>：Embedding 相似度 + BM25 的融合，兼顾语义和词汇匹配；</li>
+<li><strong>LLM 评分</strong>：让 LLM 对 query-示例对的相关性打分，精度最高但成本高；</li>
+<li><strong>EPR（Efficient Prompt Retrieval）</strong>：专门训练一个示例检索模型，以 ICL 最终效果作为训练信号；</li>
 <li>实践建议：大多数场景 Embedding 相似度 + 简单 BM25 即可满足需求。</li>
 </ol>
 <p><img alt="基于检索的动态少样本示例选择 (Selective ICL) 工作流" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_selective_icl.png" /></p>
@@ -271,9 +272,9 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>从易到难的示例排列通常优于随机顺序：</p>
 <ol>
-<li>**学习曲线模拟**：先展示简单案例让模型理解基本模式，再展示复杂案例扩展边界；</li>
-<li>**难度感知**：模型能感知任务的复杂程度范围，不会因为只看到简单示例而低估任务复杂度；</li>
-<li>**近因效应叠加**：将最复杂（与难 query 最相似）的示例放最后，既满足难度梯度又利用近因效应；</li>
+<li><strong>学习曲线模拟</strong>：先展示简单案例让模型理解基本模式，再展示复杂案例扩展边界；</li>
+<li><strong>难度感知</strong>：模型能感知任务的复杂程度范围，不会因为只看到简单示例而低估任务复杂度；</li>
+<li><strong>近因效应叠加</strong>：将最复杂（与难 query 最相似）的示例放最后，既满足难度梯度又利用近因效应；</li>
 <li>注意：如果所有示例都是简单案例，模型对复杂 query 的泛化效果差；反之，全是复杂示例可能让模型过度复杂化简单问题。</li>
 </ol>
 </details>
@@ -318,9 +319,9 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>会显著影响，这是 ICL 的已知脆弱性之一。主要研究结论：</p>
 <ol>
-<li>**近因偏见（Recency Bias）**：最后几个示例对模型影响最大，应把最重要的示例放在靠近 query 的位置（Lu et al. 2021）；</li>
-<li>**顺序敏感性**：不同顺序导致的准确率差异可达 10–20%（小模型更敏感，大模型相对稳定）；</li>
-<li>**最优顺序难以预测**：不存在普遍最优顺序，不同任务和模型的最优顺序不同；</li>
+<li><strong>近因偏见（Recency Bias）</strong>：最后几个示例对模型影响最大，应把最重要的示例放在靠近 query 的位置（Lu et al. 2021）；</li>
+<li><strong>顺序敏感性</strong>：不同顺序导致的准确率差异可达 10–20%（小模型更敏感，大模型相对稳定）；</li>
+<li><strong>最优顺序难以预测</strong>：不存在普遍最优顺序，不同任务和模型的最优顺序不同；</li>
 <li>缓解方法：Self-Consistency（多次采样不同顺序后投票）；专门的示例排序优化算法（GlobalE、METAICL）。</li>
 </ol>
 </details>
@@ -329,11 +330,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>近因效应：模型对 prompt 末尾（靠近 query）的示例赋予更高权重，而忽视开头的示例，导致最终预测偏向最后几个示例的标签。应对方法：</p>
 <ol>
-<li>**策略性排序**：将与当前 query 最相关或最重要的示例放在最后；</li>
-<li>**多样性平衡**：如果标签有分布不均，把少数类别的示例放在后面补偿；</li>
-<li>**Self-Consistency**：多次运行不同顺序的 prompt，投票取多数结果，稀释近因效应；</li>
-<li>**Calibration**：用 PMI 或无内容 prompt 的基线校正各标签的先验偏见；</li>
-<li>**更大的模型**：大模型对近因效应相对不那么敏感。</li>
+<li><strong>策略性排序</strong>：将与当前 query 最相关或最重要的示例放在最后；</li>
+<li><strong>多样性平衡</strong>：如果标签有分布不均，把少数类别的示例放在后面补偿；</li>
+<li><strong>Self-Consistency</strong>：多次运行不同顺序的 prompt，投票取多数结果，稀释近因效应；</li>
+<li><strong>Calibration</strong>：用 PMI 或无内容 prompt 的基线校正各标签的先验偏见；</li>
+<li><strong>更大的模型</strong>：大模型对近因效应相对不那么敏感。</li>
 </ol>
 </details>
 <p><strong>17. 示例标签分布（如正负样本比例）对 ICL 有什么影响？</strong></p>
@@ -341,11 +342,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>标签分布对 ICL 效果有显著影响，称为"多数标签偏见"：</p>
 <ol>
-<li>**正样本偏多**：模型会偏向预测正标签，即使输入更像负类；</li>
-<li>**标签不均衡可以被利用**：故意构造不均衡的示例分布，可以引导模型偏向特定标签（但不推荐用于生产）；</li>
-<li>**理想状态**：各标签在示例中均匀分布（2分类任务各50%，多分类任务各均等）；</li>
-<li>**实验发现**：即使标签是随机分配的（错误标签），模型的标签分布偏见依然存在，说明这不仅是学习效果，也是先验偏见问题；</li>
-<li>**校准修正**：使用 Calibration（PMI 归一化）可以在一定程度上纠正多数标签偏见。</li>
+<li><strong>正样本偏多</strong>：模型会偏向预测正标签，即使输入更像负类；</li>
+<li><strong>标签不均衡可以被利用</strong>：故意构造不均衡的示例分布，可以引导模型偏向特定标签（但不推荐用于生产）；</li>
+<li><strong>理想状态</strong>：各标签在示例中均匀分布（2分类任务各50%，多分类任务各均等）；</li>
+<li><strong>实验发现</strong>：即使标签是随机分配的（错误标签），模型的标签分布偏见依然存在，说明这不仅是学习效果，也是先验偏见问题；</li>
+<li><strong>校准修正</strong>：使用 Calibration（PMI 归一化）可以在一定程度上纠正多数标签偏见。</li>
 </ol>
 </details>
 <p><strong>18. 如何缓解 ICL 中的"多数标签偏见"（majority label bias）？</strong></p>
@@ -365,12 +366,12 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>有明显影响，清晰的分隔符帮助模型准确解析 prompt 结构。最佳实践：</p>
 <ol>
-<li>**明确分隔符**：使用清晰的标签（`Input:` / `Output:`，`Question:` / `Answer:`，`###`）而不是纯空格分隔；</li>
-<li>**一致性**：所有示例和 query 使用完全相同的分隔符；</li>
-<li>**XML/Markdown 标签**：对于复杂 prompt，使用结构化标签（`<input>`/`</input>`）更清晰；</li>
-<li>**示例间分隔**：不同示例之间用明显分隔（如 `---` 或双换行）；</li>
-<li>**避免歧义**：分隔符本身不应出现在输入内容中（否则模型可能误解结构）；</li>
-<li>实验表明，换用不同风格的分隔符（`Q:` vs `Question:`），准确率可能差 2–5%。</li>
+<li><strong>明确分隔符</strong>：使用清晰的标签（<code>Input:</code> / <code>Output:</code>，<code>Question:</code> / <code>Answer:</code>，<code>###</code>）而不是纯空格分隔；</li>
+<li><strong>一致性</strong>：所有示例和 query 使用完全相同的分隔符；</li>
+<li><strong>XML/Markdown 标签</strong>：对于复杂 prompt，使用结构化标签（<code>&lt;input&gt;</code>/<code>&lt;/input&gt;</code>）更清晰；</li>
+<li><strong>示例间分隔</strong>：不同示例之间用明显分隔（如 <code>---</code> 或双换行）；</li>
+<li><strong>避免歧义</strong>：分隔符本身不应出现在输入内容中（否则模型可能误解结构）；</li>
+<li>实验表明，换用不同风格的分隔符（<code>Q:</code> vs <code>Question:</code>），准确率可能差 2–5%。</li>
 </ol>
 </details>
 <p><strong>20. 示例的长度对 ICL 有什么影响？过长的示例有什么风险？</strong></p>
@@ -381,7 +382,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li>占用过多上下文窗口，减少可用的示例数量；</li>
 <li>关键信息被稀释，模型注意力分散；</li>
 <li>生成速度变慢，成本增加；</li>
-<li>模型可能过拟合到示例的特定格式而非任务本身。**经验值**：对于分类任务，示例长度通常 50–200 token 足够；生成任务的示例可以更长（200–500 token），但尽量控制总示例 token 数在 1000–2000 以内；</li>
+<li>模型可能过拟合到示例的特定格式而非任务本身。<strong>经验值</strong>：对于分类任务，示例长度通常 50–200 token 足够；生成任务的示例可以更长（200–500 token），但尽量控制总示例 token 数在 1000–2000 以内；</li>
 <li>如果单个示例很长，考虑减少示例数量，保证关键示例的完整性。</li>
 </ol>
 </details>
@@ -391,7 +392,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p>对齐噪声（Calibration 问题）：LLM 对不同标签有内置的先验偏好（如倾向输出"正面"而不是"负面"），这个偏好在 ICL 中叠加到学习效果上，导致预测偏差。PMI（Pointwise Mutual Information）缓解方法：</p>
 <ol>
 <li>用无意义输入（如 "N/A"）测量模型输出各标签的先验概率 P(label | null)；</li>
-<li>实际预测时计算 `P(label | input) / P(label | null)`（PMI 归一化）；</li>
+<li>实际预测时计算 <code>P(label | input) / P(label | null)</code>（PMI 归一化）；</li>
 <li>这样消除了先验偏差，只保留与输入相关的判断。其他方法：Contextual Calibration（CC）、Batch Calibration（BC）、Domain-Calibration。实践意义：在标签有明显先验偏差的任务（如情感分析）上，校准可提升 3–8%。</li>
 </ol>
 </details>
@@ -400,11 +401,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>选择原则：</p>
 <ol>
-<li>**下游是否需要解析**：如果答案需要被程序处理（提取字段、数值），必须用结构化格式（JSON/YAML/固定模板）；</li>
-<li>**任务复杂度**：简单分类用单词/短语输出；解释性任务用自由文本；需要中间步骤的用 CoT 结构；</li>
-<li>**结构化输出设计**：在示例中展示完整的 JSON 模板，包括所有字段；在任务描述中说明"只输出 JSON，不要任何解释"；</li>
-<li>**自由文本输出**：适合摘要、翻译、创意写作，但需要在示例中展示期望的详细程度和语气；</li>
-<li>**混合格式**：先输出推理过程（自由文本），再输出结构化结论（如 CoT + 最终答案标签）；</li>
+<li><strong>下游是否需要解析</strong>：如果答案需要被程序处理（提取字段、数值），必须用结构化格式（JSON/YAML/固定模板）；</li>
+<li><strong>任务复杂度</strong>：简单分类用单词/短语输出；解释性任务用自由文本；需要中间步骤的用 CoT 结构；</li>
+<li><strong>结构化输出设计</strong>：在示例中展示完整的 JSON 模板，包括所有字段；在任务描述中说明"只输出 JSON，不要任何解释"；</li>
+<li><strong>自由文本输出</strong>：适合摘要、翻译、创意写作，但需要在示例中展示期望的详细程度和语气；</li>
+<li><strong>混合格式</strong>：先输出推理过程（自由文本），再输出结构化结论（如 CoT + 最终答案标签）；</li>
 <li>统一格式：query 和所有示例必须使用完全相同的输出格式。</li>
 </ol>
 </details>
@@ -413,10 +414,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>通常<strong>将 query 放在示例之后</strong>效果更好。原因：</p>
 <ol>
-<li>**近因效应**：query 放最后，模型在回答时对其关注度最高；</li>
-<li>**示例引导**：先看示例后看 query，模型按示例格式回答的一致性更高；</li>
-<li>**少数情况相反**：当 query 非常长或复杂时，先展示 query 让模型"带着问题"看示例，有时帮助更好理解任务；</li>
-<li>**标准位置**：绝大多数 few-shot prompt 设计都将 query 放在示例末尾，这也是预训练数据中更常见的格式。结论：默认将 query 放在所有示例之后，必要时根据任务特点实验调整。</li>
+<li><strong>近因效应</strong>：query 放最后，模型在回答时对其关注度最高；</li>
+<li><strong>示例引导</strong>：先看示例后看 query，模型按示例格式回答的一致性更高；</li>
+<li><strong>少数情况相反</strong>：当 query 非常长或复杂时，先展示 query 让模型"带着问题"看示例，有时帮助更好理解任务；</li>
+<li><strong>标准位置</strong>：绝大多数 few-shot prompt 设计都将 query 放在示例末尾，这也是预训练数据中更常见的格式。结论：默认将 query 放在所有示例之后，必要时根据任务特点实验调整。</li>
 </ol>
 </details>
 <p><strong>24. 如何测试 ICL prompt 对示例顺序变化的鲁棒性？</strong></p>

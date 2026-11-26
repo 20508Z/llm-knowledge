@@ -20,6 +20,7 @@ body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-
 .background.fixed{position:fixed;top:-60%}
 .background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
 .background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+.background::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:220px;background:linear-gradient(0deg,#212121 0%,rgba(33,33,33,0) 100%);pointer-events:none;z-index:2}
 nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
 nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
 nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
@@ -131,7 +132,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
   <canvas id="startrack"></canvas>
   <div class="cover"></div>
 </div>
-<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../chapter2_1.html">第2章</a><a class="sep"></a><a href="#" class="active">2.5</a></nav>
+<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../pages/chapter2_1.html">第2章</a><a class="sep"></a><a href="#" class="active">2.5</a></nav>
 <div class="main">
 <div class="container">
 
@@ -180,10 +181,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>综合现有研究，<strong>更依赖输入-输出格式</strong>，但两者都有影响：</p>
 <ol>
-<li>**格式的作用**（更强）：格式定义了模型"如何组织输出"，不一致的格式会显著降低效果；正确格式是 ICL 有效工作的基础条件；</li>
-<li>**标签的作用**（较弱但存在）：在标准任务上，随机标签的影响较小（Min et al.）；在非标准任务（模型从未见过的标签空间）上，标签影响更大（Wei et al.）；</li>
-<li>**模型规模影响**：更大的模型对标签的利用更充分；</li>
-<li>**任务复杂度影响**：简单任务格式足够，复杂任务标签的影响更显著。实践结论：先确保格式完全正确和一致，再优化标签质量；两者都重要，但格式是前提条件。</li>
+<li><strong>格式的作用</strong>（更强）：格式定义了模型"如何组织输出"，不一致的格式会显著降低效果；正确格式是 ICL 有效工作的基础条件；</li>
+<li><strong>标签的作用</strong>（较弱但存在）：在标准任务上，随机标签的影响较小（Min et al.）；在非标准任务（模型从未见过的标签空间）上，标签影响更大（Wei et al.）；</li>
+<li><strong>模型规模影响</strong>：更大的模型对标签的利用更充分；</li>
+<li><strong>任务复杂度影响</strong>：简单任务格式足够，复杂任务标签的影响更显著。实践结论：先确保格式完全正确和一致，再优化标签质量；两者都重要，但格式是前提条件。</li>
 </ol>
 </details>
 <p><strong>5. 什么是"贝叶斯推断"视角下的 ICL 解释？</strong></p>
@@ -202,11 +203,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>ICL 能力与规模的关系：</p>
 <ol>
-<li>**涌现阈值**：基本 ICL 能力（简单任务的 few-shot）在约 7B–13B 参数时开始出现；</li>
-<li>**持续提升**：规模从 13B 到 70B 到 175B+，ICL 效果持续提升，复杂任务的提升更明显；</li>
-<li>**CoT 阈值更高**：CoT Prompting 的有效性需要约 100B+ 参数；</li>
-<li>**涌现不连续性**：某些能力（如多步数学推理）在特定规模点突然出现，而非线性增长；</li>
-<li>**任务难度影响**：简单分类任务在 7B 上已可用；复杂推理任务在 70B+ 才有满意效果。实践意义：选择模型规模时，需要考虑目标任务的复杂度和对应的 ICL 能力阈值。</li>
+<li><strong>涌现阈值</strong>：基本 ICL 能力（简单任务的 few-shot）在约 7B–13B 参数时开始出现；</li>
+<li><strong>持续提升</strong>：规模从 13B 到 70B 到 175B+，ICL 效果持续提升，复杂任务的提升更明显；</li>
+<li><strong>CoT 阈值更高</strong>：CoT Prompting 的有效性需要约 100B+ 参数；</li>
+<li><strong>涌现不连续性</strong>：某些能力（如多步数学推理）在特定规模点突然出现，而非线性增长；</li>
+<li><strong>任务难度影响</strong>：简单分类任务在 7B 上已可用；复杂推理任务在 70B+ 才有满意效果。实践意义：选择模型规模时，需要考虑目标任务的复杂度和对应的 ICL 能力阈值。</li>
 </ol>
 </details>
 <p><strong>7. 预训练数据的分布如何影响 ICL 能力？</strong></p>
@@ -225,8 +226,8 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p><strong>被认为是元学习的原因</strong>：ICL 实现了"学习如何从示例中学习"的能力——预训练相当于在大量任务上训练了一个学习算法，测试时（ICL）这个算法面对新任务只需少量示例即可快速适应。与传统元学习（如 MAML）的比较：</p>
 <ol>
-<li>**相同之处**：目标都是快速从少量样本中泛化；都依赖在多样化任务上的大量预训练；</li>
-<li>**不同之处**：传统元学习明确优化"快速适应新任务的能力"；ICL 是预训练的副产品，没有明确的元学习目标；传统元学习在推理时仍做梯度更新；ICL 完全不更新参数；传统元学习的"任务"概念是显式的；ICL 的任务识别是隐式的。</li>
+<li><strong>相同之处</strong>：目标都是快速从少量样本中泛化；都依赖在多样化任务上的大量预训练；</li>
+<li><strong>不同之处</strong>：传统元学习明确优化"快速适应新任务的能力"；ICL 是预训练的副产品，没有明确的元学习目标；传统元学习在推理时仍做梯度更新；ICL 完全不更新参数；传统元学习的"任务"概念是显式的；ICL 的任务识别是隐式的。</li>
 </ol>
 </details>
 <p><strong>9. ICL 的"上下文学习"是真正的学习还是只是模式匹配？如何用实验区分？</strong></p>
@@ -247,8 +248,8 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <ol>
 <li>将 K（keys）视为"训练输入"，V（values）视为"训练标签"；</li>
 <li>Q（query）是测试输入；</li>
-<li>注意力权重 `softmax(QKᵀ)` 相当于计算测试输入与训练输入的相似度；</li>
-<li>最终输出 `Σ weight_i * V_i` 相当于基于相似度的加权预测，这在特定设置下等价于一步梯度下降后的预测。Olsson et al. 2022 进一步提出"induction heads"是实现 ICL 的关键注意力头，专门负责"完成序列中的重复模式"，是 ICL 的底层机制。</li>
+<li>注意力权重 <code>softmax(QKᵀ)</code> 相当于计算测试输入与训练输入的相似度；</li>
+<li>最终输出 <code>Σ weight_i * V_i</code> 相当于基于相似度的加权预测，这在特定设置下等价于一步梯度下降后的预测。Olsson et al. 2022 进一步提出"induction heads"是实现 ICL 的关键注意力头，专门负责"完成序列中的重复模式"，是 ICL 的底层机制。</li>
 </ol>
 </details>
 <p><strong>11. 如何系统性地优化一个 ICL 任务的性能？给出完整调优流程。</strong></p>
@@ -256,16 +257,16 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p><strong>完整调优流程</strong>：</p>
 <ol>
-<li>**基线建立**：先用 Zero-shot 测试，记录当前性能；</li>
-<li>**示例数量实验**：从 1-shot 到 8-shot 逐步增加，找收益递减点；</li>
-<li>**示例质量优化**：人工筛选高质量、多样化示例，去除低质量样本；</li>
-<li>**示例选择策略**：从静态随机示例升级到 KATE 动态检索，评估提升；</li>
-<li>**格式优化**：测试不同的分隔符、标签名称、排布方式；</li>
-<li>**推理策略**：为涉及推理的任务加入 CoT 提示；</li>
-<li>**顺序优化**：将最相关示例放在靠近 query 的位置；</li>
-<li>**Self-Consistency**：对复杂任务多次采样投票；</li>
-<li>**校准**：如果存在标签偏见，用 Calibration 修正；</li>
-<li>**与 Fine-tuning 对比**：如果 ICL 达到性能瓶颈，用 ICL 生成的数据做 Fine-tuning。</li>
+<li><strong>基线建立</strong>：先用 Zero-shot 测试，记录当前性能；</li>
+<li><strong>示例数量实验</strong>：从 1-shot 到 8-shot 逐步增加，找收益递减点；</li>
+<li><strong>示例质量优化</strong>：人工筛选高质量、多样化示例，去除低质量样本；</li>
+<li><strong>示例选择策略</strong>：从静态随机示例升级到 KATE 动态检索，评估提升；</li>
+<li><strong>格式优化</strong>：测试不同的分隔符、标签名称、排布方式；</li>
+<li><strong>推理策略</strong>：为涉及推理的任务加入 CoT 提示；</li>
+<li><strong>顺序优化</strong>：将最相关示例放在靠近 query 的位置；</li>
+<li><strong>Self-Consistency</strong>：对复杂任务多次采样投票；</li>
+<li><strong>校准</strong>：如果存在标签偏见，用 Calibration 修正；</li>
+<li><strong>与 Fine-tuning 对比</strong>：如果 ICL 达到性能瓶颈，用 ICL 生成的数据做 Fine-tuning。</li>
 </ol>
 </details>
 <p><strong>12. 什么是 Automatic Prompt Optimization（APO）？有哪些代表性方法？</strong></p>
@@ -273,11 +274,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>APO：自动优化 prompt（包括 ICL 示例和任务描述），减少人工试错。代表性方法：</p>
 <ol>
-<li>**APE（Automatic Prompt Engineer）**：用 LLM 生成大量候选 prompt，在验证集上评估，选最优（Zhou et al. 2022）；</li>
-<li>**OPRO（Optimization by PROmpting）**：将 prompt 优化视为优化问题，用 LLM 作为优化器（Yang et al. 2023），每轮基于历史效果生成更好的 prompt；</li>
-<li>**TextGrad**：将文本反馈（LLM 对当前 prompt 失败案例的分析）类比为"梯度"，迭代优化 prompt；</li>
-<li>**DSPy**：将 prompt 的各模块声明式定义，用 Teleprompter 自动优化 ICL 示例和指令；</li>
-<li>**PromptBreeder**：进化算法优化 prompt，通过变异和选择迭代改进。</li>
+<li><strong>APE（Automatic Prompt Engineer）</strong>：用 LLM 生成大量候选 prompt，在验证集上评估，选最优（Zhou et al. 2022）；</li>
+<li><strong>OPRO（Optimization by PROmpting）</strong>：将 prompt 优化视为优化问题，用 LLM 作为优化器（Yang et al. 2023），每轮基于历史效果生成更好的 prompt；</li>
+<li><strong>TextGrad</strong>：将文本反馈（LLM 对当前 prompt 失败案例的分析）类比为"梯度"，迭代优化 prompt；</li>
+<li><strong>DSPy</strong>：将 prompt 的各模块声明式定义，用 Teleprompter 自动优化 ICL 示例和指令；</li>
+<li><strong>PromptBreeder</strong>：进化算法优化 prompt，通过变异和选择迭代改进。</li>
 </ol>
 </details>
 <p><strong>13. 什么是 Prompt Tuning？它与 ICL 有什么联系和区别？</strong></p>
@@ -285,11 +286,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>Prompt Tuning（Lester et al. 2021）：在模型输入前添加一段可学习的连续向量（soft prompt），这些向量通过梯度下降在下游任务数据上训练，模型其他参数冻结。与 ICL 的联系：都是通过修改输入侧来适配下游任务，而不是修改模型全部参数。区别：</p>
 <ol>
-<li>**参数更新**：ICL 完全不更新参数；Prompt Tuning 更新 soft prompt 向量；</li>
-<li>**数据需求**：ICL 只需 few-shot；Prompt Tuning 需要有标注的训练集；</li>
-<li>**性能**：Prompt Tuning 效果通常优于 ICL（特别是大量数据时）；</li>
-<li>**灵活性**：ICL 即时切换，Prompt Tuning 每个任务需要单独训练；</li>
-<li>**可解释性**：ICL 的示例人类可读；Prompt Tuning 的 soft prompt 向量无可读性。</li>
+<li><strong>参数更新</strong>：ICL 完全不更新参数；Prompt Tuning 更新 soft prompt 向量；</li>
+<li><strong>数据需求</strong>：ICL 只需 few-shot；Prompt Tuning 需要有标注的训练集；</li>
+<li><strong>性能</strong>：Prompt Tuning 效果通常优于 ICL（特别是大量数据时）；</li>
+<li><strong>灵活性</strong>：ICL 即时切换，Prompt Tuning 每个任务需要单独训练；</li>
+<li><strong>可解释性</strong>：ICL 的示例人类可读；Prompt Tuning 的 soft prompt 向量无可读性。</li>
 </ol>
 </details>
 <p><strong>14. 什么是 Instruction Induction？如何让模型从示例中自动归纳任务指令？</strong></p>
@@ -297,9 +298,9 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>Instruction Induction（Honovich et al. 2022）：给模型提供若干输入输出示例（不含任务描述），让模型自动推断并生成任务指令（"这些示例体现了什么任务？请给出该任务的指令"）。应用场景：</p>
 <ol>
-<li>**反向任务发现**：从现有数据集推断任务描述，用于自动构建指令微调数据；</li>
-<li>**任务描述优化**：让模型生成多个候选任务描述，从中选最优的；</li>
-<li>**零标注场景**：当没有任务描述时，先用少量示例让模型推断，再用推断的描述做 ICL。效果：在简单任务上，模型能准确推断出类似"这是情感分析任务"的描述；复杂任务上推断质量下降。与 APE 的关系：APE 是生成 prompt 候选→选最优；Instruction Induction 是从示例推断描述。</li>
+<li><strong>反向任务发现</strong>：从现有数据集推断任务描述，用于自动构建指令微调数据；</li>
+<li><strong>任务描述优化</strong>：让模型生成多个候选任务描述，从中选最优的；</li>
+<li><strong>零标注场景</strong>：当没有任务描述时，先用少量示例让模型推断，再用推断的描述做 ICL。效果：在简单任务上，模型能准确推断出类似"这是情感分析任务"的描述；复杂任务上推断质量下降。与 APE 的关系：APE 是生成 prompt 候选→选最优；Instruction Induction 是从示例推断描述。</li>
 </ol>
 </details>
 <p><strong>15. 如何用 ICL 数据生成高质量的 Fine-tuning 训练集（Self-Play 路线）？</strong></p>
@@ -307,11 +308,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>Self-Play 路线（Alpaca、WizardLM 等的做法）：</p>
 <ol>
-<li>**种子数据**：从少量人工编写的高质量示例开始；</li>
-<li>**数据扩充**：用强 LLM（GPT-4）以种子示例为 ICL 示例，生成大量相似格式的新指令和回答；</li>
-<li>**质量过滤**：用 LLM-as-judge 或规则过滤低质量生成数据（过短、重复、幻觉）；</li>
-<li>**多样性增强**：主动增加话题、难度、风格的多样性；</li>
-<li>**迭代精炼**：将生成的数据微调模型，再用微调后的模型生成下一轮更高质量数据（迭代蒸馏）。注意：这个路线依赖原始强 LLM 的能力，如果种子模型质量差，生成数据质量也差；模型塌缩问题（Model Collapse）需要持续混入真实数据防止。</li>
+<li><strong>种子数据</strong>：从少量人工编写的高质量示例开始；</li>
+<li><strong>数据扩充</strong>：用强 LLM（GPT-4）以种子示例为 ICL 示例，生成大量相似格式的新指令和回答；</li>
+<li><strong>质量过滤</strong>：用 LLM-as-judge 或规则过滤低质量生成数据（过短、重复、幻觉）；</li>
+<li><strong>多样性增强</strong>：主动增加话题、难度、风格的多样性；</li>
+<li><strong>迭代精炼</strong>：将生成的数据微调模型，再用微调后的模型生成下一轮更高质量数据（迭代蒸馏）。注意：这个路线依赖原始强 LLM 的能力，如果种子模型质量差，生成数据质量也差；模型塌缩问题（Model Collapse）需要持续混入真实数据防止。</li>
 </ol>
 </details>
 <p><strong>16. 什么是 Calibration（校准）？如何用 calibration 提升 ICL 的分类准确率？</strong></p>
@@ -319,9 +320,9 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>Calibration 是纠正 LLM 对不同标签的先验偏见的技术。实现步骤：</p>
 <ol>
-<li>**估计先验**：用无意义输入（N/A、空格或随机词）构造 prompt，测量模型在没有有效输入时对各标签的输出概率（先验）；</li>
-<li>**校准预测**：实际预测时，将模型输出概率除以先验概率（或取 PMI），获得"净概率"；</li>
-<li>**重新排序**：按净概率选最高的标签作为预测。效果：在情感分析、自然语言推理等分类任务上，Calibration 可提升 2–8% 准确率。变体：</li>
+<li><strong>估计先验</strong>：用无意义输入（N/A、空格或随机词）构造 prompt，测量模型在没有有效输入时对各标签的输出概率（先验）；</li>
+<li><strong>校准预测</strong>：实际预测时，将模型输出概率除以先验概率（或取 PMI），获得"净概率"；</li>
+<li><strong>重新排序</strong>：按净概率选最高的标签作为预测。效果：在情感分析、自然语言推理等分类任务上，Calibration 可提升 2–8% 准确率。变体：</li>
 <li>Contextual Calibration（CC）：用与测试分布相似的无标注样本估计先验（比 N/A 更准确）；</li>
 <li>Batch Calibration（BC）：批量计算的高效校准方法。</li>
 </ol>
@@ -344,12 +345,12 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>用 LLM 的 ICL 能力生成额外训练数据：</p>
 <ol>
-<li>**同义改写**：提供原始样本作为示例，让模型生成多种措辞不同但语义相同的版本；</li>
-<li>**反例生成**：提供正例示例，让模型生成对应的负例（分类任务中生成错误答案作为硬负例）；</li>
-<li>**条件生成**：给定特定标签，让模型生成对应的输入（逆向数据增强）；</li>
-<li>**风格迁移**：将原始样本改写为不同风格（正式/非正式、长/短），扩大数据多样性；</li>
-<li>**跨语言增强**：生成目标语言的翻译版本；</li>
-<li>**质量控制**：生成后用规则（长度、格式）和 LLM-judge 过滤低质量数据；</li>
+<li><strong>同义改写</strong>：提供原始样本作为示例，让模型生成多种措辞不同但语义相同的版本；</li>
+<li><strong>反例生成</strong>：提供正例示例，让模型生成对应的负例（分类任务中生成错误答案作为硬负例）；</li>
+<li><strong>条件生成</strong>：给定特定标签，让模型生成对应的输入（逆向数据增强）；</li>
+<li><strong>风格迁移</strong>：将原始样本改写为不同风格（正式/非正式、长/短），扩大数据多样性；</li>
+<li><strong>跨语言增强</strong>：生成目标语言的翻译版本；</li>
+<li><strong>质量控制</strong>：生成后用规则（长度、格式）和 LLM-judge 过滤低质量数据；</li>
 <li>注意：ICL 生成数据的多样性受限于原始示例，无法覆盖模型和示例之外的分布。</li>
 </ol>
 </details>
@@ -388,12 +389,12 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li>超长示例被截断，完整性受损；</li>
 <li>长上下文中早期示例被忽视（lost in the middle）；</li>
 <li>token 成本随 context 长度线性增长。应对方法：</li>
-<li>**压缩示例**：精简每个示例的长度，保留关键信息，去除冗余；</li>
-<li>**减少示例数量**：高质量的 3–4 个示例优于低质量的 8 个；</li>
-<li>**RAG-ICL 结合**：用检索技术动态选择最相关示例，减少无关示例占用 context；</li>
-<li>**Summary-based**：对长示例生成摘要作为展示，而非原文；</li>
-<li>**长上下文模型**：使用支持 128K+ context 的模型；</li>
-<li>**Fine-tuning 代替**：超过 context 限制的数据量时，转向 fine-tuning。</li>
+<li><strong>压缩示例</strong>：精简每个示例的长度，保留关键信息，去除冗余；</li>
+<li><strong>减少示例数量</strong>：高质量的 3–4 个示例优于低质量的 8 个；</li>
+<li><strong>RAG-ICL 结合</strong>：用检索技术动态选择最相关示例，减少无关示例占用 context；</li>
+<li><strong>Summary-based</strong>：对长示例生成摘要作为展示，而非原文；</li>
+<li><strong>长上下文模型</strong>：使用支持 128K+ context 的模型；</li>
+<li><strong>Fine-tuning 代替</strong>：超过 context 限制的数据量时，转向 fine-tuning。</li>
 </ol>
 </details>
 <p><strong>22. ICL 在哪些任务类型上效果差？为什么？</strong></p>
@@ -413,12 +414,12 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>必须选 Fine-tuning 的情况：</p>
 <ol>
-<li>**数据量充足**：有 1000+ 高质量标注样本，Fine-tuning 效果会显著超越 ICL；</li>
-<li>**极高一致性要求**：输出格式、风格需要极高的一致性，ICL 的随机性难以满足；</li>
-<li>**成本敏感**：大量重复使用时，每次推理都需传入示例的 ICL 成本（token 费用）远高于一次性的微调成本；</li>
-<li>**延迟敏感**：ICL 的长 prompt 增加 TTFT，Fine-tuning 后的推理更快；</li>
-<li>**私有知识注入**：需要将大量私有知识"内化"到模型中，RAG+ICL 覆盖不了的情况；</li>
-<li>**安全和一致性**：需要强健的安全过滤，RLHF/DPO 微调是更可靠的方案。</li>
+<li><strong>数据量充足</strong>：有 1000+ 高质量标注样本，Fine-tuning 效果会显著超越 ICL；</li>
+<li><strong>极高一致性要求</strong>：输出格式、风格需要极高的一致性，ICL 的随机性难以满足；</li>
+<li><strong>成本敏感</strong>：大量重复使用时，每次推理都需传入示例的 ICL 成本（token 费用）远高于一次性的微调成本；</li>
+<li><strong>延迟敏感</strong>：ICL 的长 prompt 增加 TTFT，Fine-tuning 后的推理更快；</li>
+<li><strong>私有知识注入</strong>：需要将大量私有知识"内化"到模型中，RAG+ICL 覆盖不了的情况；</li>
+<li><strong>安全和一致性</strong>：需要强健的安全过滤，RLHF/DPO 微调是更可靠的方案。</li>
 </ol>
 </details>
 <p><strong>24. 如何处理 ICL 中的"语言偏见"（模型偏好某种语言风格的输出）？</strong></p>
@@ -439,12 +440,12 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>错误传播：在多步推理（CoT）中，如果某个中间步骤产生错误，这个错误会作为后续步骤的输入，导致错误在推理链中传播和放大，最终得出错误答案。缓解方法：</p>
 <ol>
-<li>**Self-Consistency**：多次采样，错误步骤的随机性会在不同路径中消散，投票取多数；</li>
-<li>**验证步骤插入**：在关键推理步骤后插入"验证这一步是否正确"的子 prompt；</li>
-<li>**细粒度步骤设计**：将推理步骤拆得更细，减少每步的复杂度，降低单步出错概率；</li>
-<li>**代码执行替代**：将数值计算步骤用代码执行，消除这类错误；</li>
-<li>**PRM 指导**：用 Process Reward Model 评分引导搜索，剪枝错误路径；</li>
-<li>**Backtracking**：ToT 架构允许发现错误后回溯到更早的正确节点。</li>
+<li><strong>Self-Consistency</strong>：多次采样，错误步骤的随机性会在不同路径中消散，投票取多数；</li>
+<li><strong>验证步骤插入</strong>：在关键推理步骤后插入"验证这一步是否正确"的子 prompt；</li>
+<li><strong>细粒度步骤设计</strong>：将推理步骤拆得更细，减少每步的复杂度，降低单步出错概率；</li>
+<li><strong>代码执行替代</strong>：将数值计算步骤用代码执行，消除这类错误；</li>
+<li><strong>PRM 指导</strong>：用 Process Reward Model 评分引导搜索，剪枝错误路径；</li>
+<li><strong>Backtracking</strong>：ToT 架构允许发现错误后回溯到更早的正确节点。</li>
 </ol>
 </details>
 <p><strong>26. 什么是 ICL 的"过拟合"现象（对示例分布的过度敏感）？</strong></p>
@@ -491,15 +492,15 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>差于英语的原因：</p>
 <ol>
-<li>**训练数据不均衡**：LLM 预训练数据中英语占绝大多数（70%+），低资源语言覆盖极少；</li>
-<li>**词表不友好**：BPE/SPE 词表对低资源语言效率低（一个汉字一个 token，但稀有语言可能多个 token 才表示一个词）；</li>
-<li>**ICL 格式理解偏弱**：模型对低资源语言的 prompt 格式理解不够准确；</li>
-<li>**质量评估困难**：低资源语言的人工标注数据少，评估本身也有挑战。改进方向：</li>
-<li>**翻译桥接**：将低资源语言输入翻译为英语，用英语示例做 ICL，再翻译输出；</li>
-<li>**跨语言 ICL**：提供英语示例（模型理解更好），输入仍是目标语言；</li>
-<li>**多语言微调**：在目标语言数据上做 PEFT；</li>
-<li>**多语言 Embedding 优化**：改进低资源语言的 tokenization 方案；</li>
-<li>**合成数据**：用 LLM 为低资源语言生成高质量训练数据。</li>
+<li><strong>训练数据不均衡</strong>：LLM 预训练数据中英语占绝大多数（70%+），低资源语言覆盖极少；</li>
+<li><strong>词表不友好</strong>：BPE/SPE 词表对低资源语言效率低（一个汉字一个 token，但稀有语言可能多个 token 才表示一个词）；</li>
+<li><strong>ICL 格式理解偏弱</strong>：模型对低资源语言的 prompt 格式理解不够准确；</li>
+<li><strong>质量评估困难</strong>：低资源语言的人工标注数据少，评估本身也有挑战。改进方向：</li>
+<li><strong>翻译桥接</strong>：将低资源语言输入翻译为英语，用英语示例做 ICL，再翻译输出；</li>
+<li><strong>跨语言 ICL</strong>：提供英语示例（模型理解更好），输入仍是目标语言；</li>
+<li><strong>多语言微调</strong>：在目标语言数据上做 PEFT；</li>
+<li><strong>多语言 Embedding 优化</strong>：改进低资源语言的 tokenization 方案；</li>
+<li><strong>合成数据</strong>：用 LLM 为低资源语言生成高质量训练数据。</li>
 </ol>
 </details>
 <p><strong>30. 随着上下文长度增加（如 128K token），ICL 的效果是否持续提升？有哪些研究发现？</strong></p>
@@ -507,11 +508,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>并非持续提升，存在明显的非线性关系。主要研究发现：</p>
 <ol>
-<li>**"Lost in the Middle" 效应**（Liu et al. 2023）：LLM 对长上下文的中间部分注意力明显低于开头和结尾，增加示例数超过某个阈值后，中间示例几乎被忽视；</li>
-<li>**质量 &gt; 数量**：更多低质量示例的效果不如少量高质量示例；</li>
-<li>**128K 的实际利用**：大多数模型声称支持 128K，但在超过 32K 的位置，性能已有明显下降（"effective context"远小于最大 context）；</li>
-<li>**示例饱和点**：对大多数任务，8–16 个高质量示例已接近 ICL 效果上限；</li>
-<li>**位置重要性**：无论 context 多长，靠近 query 的示例效果最好。</li>
+<li><strong>"Lost in the Middle" 效应</strong>（Liu et al. 2023）：LLM 对长上下文的中间部分注意力明显低于开头和结尾，增加示例数超过某个阈值后，中间示例几乎被忽视；</li>
+<li><strong>质量 &gt; 数量</strong>：更多低质量示例的效果不如少量高质量示例；</li>
+<li><strong>128K 的实际利用</strong>：大多数模型声称支持 128K，但在超过 32K 的位置，性能已有明显下降（"effective context"远小于最大 context）；</li>
+<li><strong>示例饱和点</strong>：对大多数任务，8–16 个高质量示例已接近 ICL 效果上限；</li>
+<li><strong>位置重要性</strong>：无论 context 多长，靠近 query 的示例效果最好。</li>
 </ol>
 </details>
 <p><strong>31. 请为"从非结构化客户反馈中提取情感和关键问题"设计一个 ICL prompt，说明示例选择和格式设计的理由。</strong></p>
@@ -540,11 +541,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>结合方案：</p>
 <ol>
-<li>**RAG 提供知识 + ICL 提供格式**：RAG 检索相关知识文档传入 context，ICL 示例展示如何基于检索内容生成格式正确的答案；</li>
-<li>**动态示例检索**（RAG-style ICL）：用相似度检索从示例库中动态选取最相关示例，而不是固定示例，同时检索知识和示例；</li>
-<li>**分工**：RAG 负责"知道什么"（事实性知识），ICL 负责"怎么输出"（格式和推理方式）；</li>
-<li>**示例即知识**：当示例本身包含知识时（如专业问答对），RAG 选择示例同时传递了知识；</li>
-<li>典型 prompt 结构：`[System] [RAG 检索结果] [ICL 示例] [当前 Query]`。好处：ICL 示例数量减少（让位给知识文档），但示例与 query 更相关（RAG 选择）。</li>
+<li><strong>RAG 提供知识 + ICL 提供格式</strong>：RAG 检索相关知识文档传入 context，ICL 示例展示如何基于检索内容生成格式正确的答案；</li>
+<li><strong>动态示例检索</strong>（RAG-style ICL）：用相似度检索从示例库中动态选取最相关示例，而不是固定示例，同时检索知识和示例；</li>
+<li><strong>分工</strong>：RAG 负责"知道什么"（事实性知识），ICL 负责"怎么输出"（格式和推理方式）；</li>
+<li><strong>示例即知识</strong>：当示例本身包含知识时（如专业问答对），RAG 选择示例同时传递了知识；</li>
+<li>典型 prompt 结构：<code>[System] [RAG 检索结果] [ICL 示例] [当前 Query]</code>。好处：ICL 示例数量减少（让位给知识文档），但示例与 query 更相关（RAG 选择）。</li>
 </ol>
 </details>
 <p><strong>33. 如何设计一个 ICL 示例的自动更新机制（随业务数据变化自动优化示例池）？</strong></p>

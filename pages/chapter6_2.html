@@ -20,6 +20,7 @@ body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-
 .background.fixed{position:fixed;top:-60%}
 .background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
 .background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+.background::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:220px;background:linear-gradient(0deg,#212121 0%,rgba(33,33,33,0) 100%);pointer-events:none;z-index:2}
 nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
 nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
 nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
@@ -131,7 +132,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
   <canvas id="startrack"></canvas>
   <div class="cover"></div>
 </div>
-<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../chapter6_1.html">第6章</a><a class="sep"></a><a href="#" class="active">6.2</a></nav>
+<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../pages/chapter6_1.html">第6章</a><a class="sep"></a><a href="#" class="active">6.2</a></nav>
 <div class="main">
 <div class="container">
 
@@ -152,9 +153,9 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>ReAct（Reasoning + Acting）：让 LLM 交替输出思考（Thought）和动作（Action），观察环境反馈（Observation），再继续推理。工作流程：</p>
 <ol>
-<li>**Thought**：模型以自然语言写出推理过程（"我需要先查询用户信息，再查订单"）；</li>
-<li>**Action**：指定要调用的工具和参数（`search_user(id=123)`）；</li>
-<li>**Observation**：工具返回结果被写入上下文（`\{"name": "张三", "email": "..."\}`）；</li>
+<li><strong>Thought</strong>：模型以自然语言写出推理过程（"我需要先查询用户信息，再查订单"）；</li>
+<li><strong>Action</strong>：指定要调用的工具和参数（<code>search_user(id=123)</code>）；</li>
+<li><strong>Observation</strong>：工具返回结果被写入上下文（<code>\{"name": "张三", "email": "..."\}</code>）；</li>
 <li>模型读取 Observation 后继续思考，决定下一步。优点：推理过程可见，便于调试；中间步骤可验证，减少错误传播。</li>
 </ol>
 <p><img alt="ReAct (Reasoning + Acting) 框架执行与交互逻辑" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter6/fig_react_loop.png" /></p>
@@ -224,11 +225,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>CoT 在 Agent 规划中的作用：</p>
 <ol>
-<li>**任务分解辅助**：让模型逐步思考"要完成目标，需要哪些前置条件和步骤"；</li>
-<li>**工具选择推理**：思考"哪个工具最适合当前步骤，参数应该是什么"；</li>
-<li>**错误预判**：在执行前推理"这个步骤可能失败的原因，应该如何预防"；</li>
-<li>**结果验证**：在输出最终答案前，用 CoT 自我审查"这个答案是否真正回答了用户的问题"；</li>
-<li>**Thought 字段**：ReAct 框架中的 Thought 本质上就是 CoT，使推理过程可见，便于调试和审计。</li>
+<li><strong>任务分解辅助</strong>：让模型逐步思考"要完成目标，需要哪些前置条件和步骤"；</li>
+<li><strong>工具选择推理</strong>：思考"哪个工具最适合当前步骤，参数应该是什么"；</li>
+<li><strong>错误预判</strong>：在执行前推理"这个步骤可能失败的原因，应该如何预防"；</li>
+<li><strong>结果验证</strong>：在输出最终答案前，用 CoT 自我审查"这个答案是否真正回答了用户的问题"；</li>
+<li><strong>Thought 字段</strong>：ReAct 框架中的 Thought 本质上就是 CoT，使推理过程可见，便于调试和审计。</li>
 </ol>
 </details>
 <p><strong>9. 为什么“长思考”在复杂任务上有效？</strong></p>
@@ -371,9 +372,9 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>ReWOO 是一种将规划与执行分离的 Agent 框架：先让 Planner LLM 生成完整的执行计划（包括所有工具调用序列），再批量执行工具调用，最后让 Solver LLM 汇总所有结果生成答案。解决的问题：</p>
 <ol>
-<li>**ReAct 的 token 浪费**：ReAct 每步都把全部历史和 Observation 塞入上下文，token 消耗随步骤数平方增长；</li>
-<li>**延迟问题**：ReWOO 的工具调用可以并行执行，总延迟更低；</li>
-<li>**效果**：在多步骤任务上，token 消耗减少 3--4×，同时保持相近的准确率。适合步骤依赖关系可以提前确定的任务。</li>
+<li><strong>ReAct 的 token 浪费</strong>：ReAct 每步都把全部历史和 Observation 塞入上下文，token 消耗随步骤数平方增长；</li>
+<li><strong>延迟问题</strong>：ReWOO 的工具调用可以并行执行，总延迟更低；</li>
+<li><strong>效果</strong>：在多步骤任务上，token 消耗减少 3--4×，同时保持相近的准确率。适合步骤依赖关系可以提前确定的任务。</li>
 </ol>
 </details>
 <p><strong>23. 如何设计一个高质量的 Planner 模块？</strong></p>
@@ -435,10 +436,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>判断方式：</p>
 <ol>
-<li>**显式完成标准**：规划时为每个子任务定义明确的完成标准（"当查询返回非空结果时"、"当文件写入成功时"）；</li>
-<li>**工具返回码**：工具执行成功/失败的状态码作为完成判断依据；</li>
-<li>**LLM 评估**：让 LLM 读取工具返回结果，判断是否达到预期；</li>
-<li>**输出验证**：对结构化输出做 schema 验证，通过则视为完成；</li>
+<li><strong>显式完成标准</strong>：规划时为每个子任务定义明确的完成标准（"当查询返回非空结果时"、"当文件写入成功时"）；</li>
+<li><strong>工具返回码</strong>：工具执行成功/失败的状态码作为完成判断依据；</li>
+<li><strong>LLM 评估</strong>：让 LLM 读取工具返回结果，判断是否达到预期；</li>
+<li><strong>输出验证</strong>：对结构化输出做 schema 验证，通过则视为完成；</li>
 <li>重要原则：完成判断应尽量客观（基于工具返回），而不是让 LLM 主观判断，减少幻觉影响。</li>
 </ol>
 </details>

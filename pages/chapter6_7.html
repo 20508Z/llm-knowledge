@@ -20,6 +20,7 @@ body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-
 .background.fixed{position:fixed;top:-60%}
 .background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
 .background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+.background::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:220px;background:linear-gradient(0deg,#212121 0%,rgba(33,33,33,0) 100%);pointer-events:none;z-index:2}
 nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
 nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
 nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
@@ -131,7 +132,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
   <canvas id="startrack"></canvas>
   <div class="cover"></div>
 </div>
-<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../chapter6_1.html">第6章</a><a class="sep"></a><a href="#" class="active">6.7</a></nav>
+<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../pages/chapter6_1.html">第6章</a><a class="sep"></a><a href="#" class="active">6.7</a></nav>
 <div class="main">
 <div class="container">
 
@@ -165,12 +166,12 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p><strong>步骤效率</strong>：完成任务所需的工具调用次数，步骤数越少效率越高（同等质量下）。计算：<code>实际步骤数 / 理论最优步骤数</code>，比值越接近 1 越高效。优化方法：</p>
 <ol>
-<li>**并行化**：将独立的工具调用合并为并行执行；</li>
-<li>**更强的规划**：更好的初始规划减少试错和回溯；</li>
-<li>**工具合并**：将频繁连续调用的工具组合为一个复合工具；</li>
-<li>**缓存**：对重复查询的结果缓存，避免重复工具调用；</li>
-<li>**CoT 质量提升**：更好的推理减少错误工具调用；</li>
-<li>**历史经验复用**：从记忆中获取类似任务的最优执行路径，直接复用。</li>
+<li><strong>并行化</strong>：将独立的工具调用合并为并行执行；</li>
+<li><strong>更强的规划</strong>：更好的初始规划减少试错和回溯；</li>
+<li><strong>工具合并</strong>：将频繁连续调用的工具组合为一个复合工具；</li>
+<li><strong>缓存</strong>：对重复查询的结果缓存，避免重复工具调用；</li>
+<li><strong>CoT 质量提升</strong>：更好的推理减少错误工具调用；</li>
+<li><strong>历史经验复用</strong>：从记忆中获取类似任务的最优执行路径，直接复用。</li>
 </ol>
 </details>
 <p><strong>3. 如何为 Agent 系统建立可观测性（Observability）？</strong></p>
@@ -178,9 +179,9 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>三个核心支柱：</p>
 <ol>
-<li>**日志（Logging）**：记录每次 LLM 推理的输入/输出、每次工具调用的参数和返回值、状态变更、错误事件；使用结构化日志（JSON），便于查询分析；</li>
-<li>**追踪（Tracing）**：为每个任务分配唯一 trace ID，跨越多个 Agent 和工具调用，将所有操作关联为一条完整调用链；工具：LangSmith、Langfuse、Honeycomb；</li>
-<li>**指标（Metrics）**：任务完成率、平均步骤数、工具调用成功率、token 消耗、端到端延迟；建立 Dashboard 持续监控。额外：异常告警（关键指标超阈值时自动通知）、采样（高流量时对日志和追踪按比例采样）。</li>
+<li><strong>日志（Logging）</strong>：记录每次 LLM 推理的输入/输出、每次工具调用的参数和返回值、状态变更、错误事件；使用结构化日志（JSON），便于查询分析；</li>
+<li><strong>追踪（Tracing）</strong>：为每个任务分配唯一 trace ID，跨越多个 Agent 和工具调用，将所有操作关联为一条完整调用链；工具：LangSmith、Langfuse、Honeycomb；</li>
+<li><strong>指标（Metrics）</strong>：任务完成率、平均步骤数、工具调用成功率、token 消耗、端到端延迟；建立 Dashboard 持续监控。额外：异常告警（关键指标超阈值时自动通知）、采样（高流量时对日志和追踪按比例采样）。</li>
 </ol>
 </details>
 <p><strong>4. 当 Agent 执行结果不符合预期时，如何系统性地调试？</strong></p>
@@ -188,14 +189,14 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>调试步骤：</p>
 <ol>
-<li>**确认问题范围**：是所有任务都失败，还是特定类型的任务？缩小范围；</li>
-<li>**复现问题**：用相同输入重现失败，确认是确定性问题还是随机性问题；</li>
-<li>**追踪执行路径**：查看完整的 Thought→Action→Observation 链，找到第一个偏差点；</li>
-<li>**工具问题排查**：检查工具调用是否成功，返回结果是否符合预期；</li>
-<li>**LLM 推理问题**：检查 LLM 的 Thought 是否合理，是否存在错误推断；</li>
-<li>**状态问题**：检查 Agent 状态是否在某步出现了不一致；</li>
-<li>**隔离测试**：将可疑步骤单独测试，确认是哪一步出了问题；</li>
-<li>**对比测试**：与正常工作的类似任务对比，找出差异点。</li>
+<li><strong>确认问题范围</strong>：是所有任务都失败，还是特定类型的任务？缩小范围；</li>
+<li><strong>复现问题</strong>：用相同输入重现失败，确认是确定性问题还是随机性问题；</li>
+<li><strong>追踪执行路径</strong>：查看完整的 Thought→Action→Observation 链，找到第一个偏差点；</li>
+<li><strong>工具问题排查</strong>：检查工具调用是否成功，返回结果是否符合预期；</li>
+<li><strong>LLM 推理问题</strong>：检查 LLM 的 Thought 是否合理，是否存在错误推断；</li>
+<li><strong>状态问题</strong>：检查 Agent 状态是否在某步出现了不一致；</li>
+<li><strong>隔离测试</strong>：将可疑步骤单独测试，确认是哪一步出了问题；</li>
+<li><strong>对比测试</strong>：与正常工作的类似任务对比，找出差异点。</li>
 </ol>
 </details>
 <p><strong>5. 如何评估 Agent 的 token 消耗效率？</strong></p>
@@ -227,13 +228,13 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>评估维度：</p>
 <ol>
-<li>**任务集选择**：使用公认 benchmark（WebArena、SWE-bench、GAIA、AgentBench），覆盖多种任务类型；</li>
-<li>**成功率**：在标准任务集上的端到端成功率，主要质量指标；</li>
-<li>**效率指标**：平均步骤数、平均 token 消耗、平均完成时间；</li>
-<li>**可靠性**：重复运行同一任务的成功率一致性（方差）；</li>
-<li>**安全性**：被 Prompt Injection 测试攻破的比例；</li>
-<li>**成本**：单任务平均 API 费用；</li>
-<li>**工程因素**：框架的易用性、可扩展性、社区活跃度。综合多个维度做雷达图对比，根据具体场景权重选型。</li>
+<li><strong>任务集选择</strong>：使用公认 benchmark（WebArena、SWE-bench、GAIA、AgentBench），覆盖多种任务类型；</li>
+<li><strong>成功率</strong>：在标准任务集上的端到端成功率，主要质量指标；</li>
+<li><strong>效率指标</strong>：平均步骤数、平均 token 消耗、平均完成时间；</li>
+<li><strong>可靠性</strong>：重复运行同一任务的成功率一致性（方差）；</li>
+<li><strong>安全性</strong>：被 Prompt Injection 测试攻破的比例；</li>
+<li><strong>成本</strong>：单任务平均 API 费用；</li>
+<li><strong>工程因素</strong>：框架的易用性、可扩展性、社区活跃度。综合多个维度做雷达图对比，根据具体场景权重选型。</li>
 </ol>
 </details>
 <p><strong>8. 在构建一个复杂的 Agent 时，你认为最主要的挑战是什么？</strong></p>
@@ -371,11 +372,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>（开放题，以下是有代表性的答案）</p>
 <ol>
-<li>**长任务可靠性**：Agent 在超过 50 步的长任务中，错误传播和状态漂移导致成功率急剧下降；</li>
-<li>**错误恢复能力**：当前 Agent 遇到非预期情况时的自主恢复能力还很弱，容易卡死或产生级联错误；</li>
-<li>**间接 Prompt Injection 防御**：Agent 读取外部内容时的注入防御尚无系统性解决方案；</li>
-<li>**评估困难**：缺乏公认的端到端 Agent 评估 benchmark，难以客观比较不同系统的能力；</li>
-<li>**成本控制**：多步骤任务的 token 消耗很高，商业化部署成本压力大。面试中选 1--2 个深入展开并给出自己的改进思路更有说服力。</li>
+<li><strong>长任务可靠性</strong>：Agent 在超过 50 步的长任务中，错误传播和状态漂移导致成功率急剧下降；</li>
+<li><strong>错误恢复能力</strong>：当前 Agent 遇到非预期情况时的自主恢复能力还很弱，容易卡死或产生级联错误；</li>
+<li><strong>间接 Prompt Injection 防御</strong>：Agent 读取外部内容时的注入防御尚无系统性解决方案；</li>
+<li><strong>评估困难</strong>：缺乏公认的端到端 Agent 评估 benchmark，难以客观比较不同系统的能力；</li>
+<li><strong>成本控制</strong>：多步骤任务的 token 消耗很高，商业化部署成本压力大。面试中选 1--2 个深入展开并给出自己的改进思路更有说服力。</li>
 </ol>
 </details>
 <p><strong>20. 如何将一个现有的人工工作流迁移为 Agent 自动化工作流？</strong></p>
@@ -383,14 +384,14 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>迁移步骤：</p>
 <ol>
-<li>**工作流梳理**：文档化现有人工流程的每个步骤、输入、输出、决策点；</li>
-<li>**自动化可行性分析**：评估每个步骤的自动化难度（简单规则型 vs. 需要判断型 vs. 必须人工型）；</li>
-<li>**工具识别**：为每个可自动化步骤识别或开发对应工具；</li>
-<li>**渐进迁移**：先自动化低风险、高重复性的步骤，保留人工步骤的 HITL 节点；</li>
-<li>**并行运行**：Agent 和人工流程并行运行一段时间，对比结果验证质量；</li>
-<li>**人工节点保留**：判断性决策、高风险操作、合规审查等节点保留人工介入；</li>
-<li>**逐步扩大自动化范围**：验证稳定后，逐步将部分人工节点替换为自动化，同时监控质量；</li>
-<li>**完整迁移**：建立监控体系后，考虑完全自动化，但保留紧急人工介入通道。</li>
+<li><strong>工作流梳理</strong>：文档化现有人工流程的每个步骤、输入、输出、决策点；</li>
+<li><strong>自动化可行性分析</strong>：评估每个步骤的自动化难度（简单规则型 vs. 需要判断型 vs. 必须人工型）；</li>
+<li><strong>工具识别</strong>：为每个可自动化步骤识别或开发对应工具；</li>
+<li><strong>渐进迁移</strong>：先自动化低风险、高重复性的步骤，保留人工步骤的 HITL 节点；</li>
+<li><strong>并行运行</strong>：Agent 和人工流程并行运行一段时间，对比结果验证质量；</li>
+<li><strong>人工节点保留</strong>：判断性决策、高风险操作、合规审查等节点保留人工介入；</li>
+<li><strong>逐步扩大自动化范围</strong>：验证稳定后，逐步将部分人工节点替换为自动化，同时监控质量；</li>
+<li><strong>完整迁移</strong>：建立监控体系后，考虑完全自动化，但保留紧急人工介入通道。</li>
 </ol>
 </details>
 <p><strong>21. 有微调过 Agent 能力吗？数据集如何收集？</strong></p>

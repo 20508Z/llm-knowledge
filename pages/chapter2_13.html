@@ -20,6 +20,7 @@ body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-
 .background.fixed{position:fixed;top:-60%}
 .background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
 .background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+.background::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:220px;background:linear-gradient(0deg,#212121 0%,rgba(33,33,33,0) 100%);pointer-events:none;z-index:2}
 nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
 nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
 nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
@@ -131,7 +132,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
   <canvas id="startrack"></canvas>
   <div class="cover"></div>
 </div>
-<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../chapter2_1.html">第2章</a><a class="sep"></a><a href="#" class="active">2.13</a></nav>
+<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../pages/chapter2_1.html">第2章</a><a class="sep"></a><a href="#" class="active">2.13</a></nav>
 <div class="main">
 <div class="container">
 
@@ -664,12 +665,12 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>完整 prompt 的六个组成部分：</p>
 <ol>
-<li>**角色设定（Role）**：定义 AI 的身份和专业背景（"你是一位资深数据分析师"）；</li>
-<li>**任务指令（Instruction）**：明确需要完成的具体任务；</li>
-<li>**上下文（Context）**：提供背景信息、约束条件、相关知识；</li>
-<li>**示例（Examples）**：展示期望的输入输出格式（few-shot）；</li>
-<li>**输入数据（Input）**：当前需要处理的具体内容；</li>
-<li>**输出格式（Output Format）**：指定回答的格式、长度、结构要求。并非所有部分都必须，根据任务复杂度按需组合，简单任务只需指令+输入即可。</li>
+<li><strong>角色设定（Role）</strong>：定义 AI 的身份和专业背景（"你是一位资深数据分析师"）；</li>
+<li><strong>任务指令（Instruction）</strong>：明确需要完成的具体任务；</li>
+<li><strong>上下文（Context）</strong>：提供背景信息、约束条件、相关知识；</li>
+<li><strong>示例（Examples）</strong>：展示期望的输入输出格式（few-shot）；</li>
+<li><strong>输入数据（Input）</strong>：当前需要处理的具体内容；</li>
+<li><strong>输出格式（Output Format）</strong>：指定回答的格式、长度、结构要求。并非所有部分都必须，根据任务复杂度按需组合，简单任务只需指令+输入即可。</li>
 </ol>
 </details>
 <p><strong>28. Prompt 中的"示例"（examples）有什么作用？</strong></p>
@@ -689,10 +690,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>长度与质量不成正比。核心关系：</p>
 <ol>
-<li>**内容密度**：有效信息才有价值，冗余说明不提升质量反而增加 token 成本；</li>
-<li>**过短的问题**：任务描述过于简略，模型可能理解偏差；</li>
-<li>**过长的问题**：关键指令被稀释，模型注意力分散，可能出现"指令遗忘"（instruction following 失效）；</li>
-<li>**最优长度**：覆盖所有必要约束即可，不需要为"看起来更完整"而填充；</li>
+<li><strong>内容密度</strong>：有效信息才有价值，冗余说明不提升质量反而增加 token 成本；</li>
+<li><strong>过短的问题</strong>：任务描述过于简略，模型可能理解偏差；</li>
+<li><strong>过长的问题</strong>：关键指令被稀释，模型注意力分散，可能出现"指令遗忘"（instruction following 失效）；</li>
+<li><strong>最优长度</strong>：覆盖所有必要约束即可，不需要为"看起来更完整"而填充；</li>
 <li>原则：每增加一句话，都应该有明确的目的（澄清、约束、示例）；没有目的的内容应删除。</li>
 </ol>
 </details>
@@ -726,11 +727,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>上下文是提供给模型的背景信息，帮助模型理解当前任务的具体场景。作用：</p>
 <ol>
-<li>**消除歧义**：相同问题在不同上下文下有不同正确答案（"如何处理这个问题"——什么行业？什么场景？）；</li>
-<li>**知识补充**：提供模型可能没有的专业知识、最新信息或私有数据；</li>
-<li>**范围限定**：限制模型回答的范围（"基于以下合同条款……"）；</li>
-<li>**个性化**：提供用户信息，使回答更有针对性（"用户是一位初学者……"）；</li>
-<li>**减少幻觉**：将答案锚定在具体上下文，减少模型凭空推断；</li>
+<li><strong>消除歧义</strong>：相同问题在不同上下文下有不同正确答案（"如何处理这个问题"——什么行业？什么场景？）；</li>
+<li><strong>知识补充</strong>：提供模型可能没有的专业知识、最新信息或私有数据；</li>
+<li><strong>范围限定</strong>：限制模型回答的范围（"基于以下合同条款……"）；</li>
+<li><strong>个性化</strong>：提供用户信息，使回答更有针对性（"用户是一位初学者……"）；</li>
+<li><strong>减少幻觉</strong>：将答案锚定在具体上下文，减少模型凭空推断；</li>
 <li>注意：上下文过长会引发 lost in the middle 问题，关键信息应放在开头或结尾。</li>
 </ol>
 </details>
@@ -739,13 +740,13 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>最适合纯 Prompt Engineering 的任务：</p>
 <ol>
-<li>**通用推理**：数学解题、逻辑分析、代码调试，模型已有能力，prompt 只需激活；</li>
-<li>**格式转换**：结构化信息提取、翻译、摘要，通过示例即可精确指定格式；</li>
-<li>**多任务场景**：产品需要同时支持多种任务，不能为每个任务单独微调；</li>
-<li>**快速验证**：新功能的 PoC 阶段，需要快速测试可行性；</li>
-<li>**频繁变化的任务**：业务规则经常更新，微调跟不上变化节奏；</li>
-<li>**数据不足**：标注数据 &lt;100 条，无法支撑微调；</li>
-<li>**隐私限制**：数据不能发送到训练平台。</li>
+<li><strong>通用推理</strong>：数学解题、逻辑分析、代码调试，模型已有能力，prompt 只需激活；</li>
+<li><strong>格式转换</strong>：结构化信息提取、翻译、摘要，通过示例即可精确指定格式；</li>
+<li><strong>多任务场景</strong>：产品需要同时支持多种任务，不能为每个任务单独微调；</li>
+<li><strong>快速验证</strong>：新功能的 PoC 阶段，需要快速测试可行性；</li>
+<li><strong>频繁变化的任务</strong>：业务规则经常更新，微调跟不上变化节奏；</li>
+<li><strong>数据不足</strong>：标注数据 &lt;100 条，无法支撑微调；</li>
+<li><strong>隐私限制</strong>：数据不能发送到训练平台。</li>
 </ol>
 </details>
 <p><strong>34. 如何通过 Prompt 让模型输出结构化的 JSON 格式？</strong></p>
@@ -765,10 +766,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>Prompt Chaining 是将复杂任务分解为多个步骤，每个步骤是一次独立的 LLM 调用，前一步的输出作为后一步的输入，形成处理流水线。适合的问题类型：</p>
 <ol>
-<li>**超出单次 context window 限制的任务**（如长文档处理→分段摘要→整体摘要）；</li>
-<li>**需要中间验证的任务**（生成→审查→修改）；</li>
-<li>**不同步骤需要不同专业知识的任务**（先提取信息，再法律分析，再生成建议）；</li>
-<li>**有条件分支的流程**（根据第一步判断结果决定后续路径）；</li>
+<li><strong>超出单次 context window 限制的任务</strong>（如长文档处理→分段摘要→整体摘要）；</li>
+<li><strong>需要中间验证的任务</strong>（生成→审查→修改）；</li>
+<li><strong>不同步骤需要不同专业知识的任务</strong>（先提取信息，再法律分析，再生成建议）；</li>
+<li><strong>有条件分支的流程</strong>（根据第一步判断结果决定后续路径）；</li>
 <li>优势：每步可以独立优化和测试；便于追踪中间结果；错误更容易定位。代价：增加延迟和 API 调用次数。</li>
 </ol>
 </details>
@@ -777,10 +778,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>Meta Prompting 是让 LLM 自己生成、评估或优化 prompt，而不是人工手写。实现方式：</p>
 <ol>
-<li>**Prompt 生成**：`"设计一个 prompt，让 LLM 完成以下任务：[任务描述]"`；</li>
-<li>**Prompt 优化**：`"以下 prompt 在这些案例上失败了：[失败案例]。请分析原因并改进 prompt"`；</li>
-<li>**Prompt 评估**：`"评估以下两个 prompt 的优劣，说明哪个更适合任务 X"`；</li>
-<li>**迭代优化（OPRO）**：每轮将历史 prompt 版本和对应效果提供给优化器 LLM，让它生成更好的版本。优势：减少人工试错，加速迭代。局限：LLM 生成的 prompt 仍需人工验证；存在"AI 自说自话"的风险，需要用真实评估集验证效果。</li>
+<li><strong>Prompt 生成</strong>：<code>"设计一个 prompt，让 LLM 完成以下任务：[任务描述]"</code>；</li>
+<li><strong>Prompt 优化</strong>：<code>"以下 prompt 在这些案例上失败了：[失败案例]。请分析原因并改进 prompt"</code>；</li>
+<li><strong>Prompt 评估</strong>：<code>"评估以下两个 prompt 的优劣，说明哪个更适合任务 X"</code>；</li>
+<li><strong>迭代优化（OPRO）</strong>：每轮将历史 prompt 版本和对应效果提供给优化器 LLM，让它生成更好的版本。优势：减少人工试错，加速迭代。局限：LLM 生成的 prompt 仍需人工验证；存在"AI 自说自话"的风险，需要用真实评估集验证效果。</li>
 </ol>
 </details>
 <p><strong>37. 如何设计 Prompt 使模型在不确定时主动说"我不知道"而不是胡乱编造？</strong></p>
@@ -814,10 +815,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>"Let's think step by step"（Kojima et al. 2022）是最简单的 Zero-shot CoT 触发词。有效原因：</p>
 <ol>
-<li>**激活逐步推理模式**：这个短语在预训练数据中与高质量的逐步推理内容高度相关（教程、解题过程），使用它相当于告知模型"进入推理模式"；</li>
-<li>**分配更多计算**：让模型生成更多中间 token，相当于增加了"思考时间"；</li>
-<li>**错误可见化**：显式推理步骤使中间错误暴露，有机会在后续步骤中修正；</li>
-<li>**格式先例**：这个短语成为 LLM 使用中的"元语言"，大量微调数据中都与高质量 CoT 关联。其他有效触发词："Let's work through this carefully"、"Think step by step"、"First, let's understand the problem"。</li>
+<li><strong>激活逐步推理模式</strong>：这个短语在预训练数据中与高质量的逐步推理内容高度相关（教程、解题过程），使用它相当于告知模型"进入推理模式"；</li>
+<li><strong>分配更多计算</strong>：让模型生成更多中间 token，相当于增加了"思考时间"；</li>
+<li><strong>错误可见化</strong>：显式推理步骤使中间错误暴露，有机会在后续步骤中修正；</li>
+<li><strong>格式先例</strong>：这个短语成为 LLM 使用中的"元语言"，大量微调数据中都与高质量 CoT 关联。其他有效触发词："Let's work through this carefully"、"Think step by step"、"First, let's understand the problem"。</li>
 </ol>
 </details>
 <p><strong>40. 什么是"角色扮演"Prompt？它有哪些实际应用场景？</strong></p>
@@ -825,13 +826,13 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>角色扮演 Prompt 是让模型扮演特定角色（人物、系统、实体），以该角色的视角和能力参与对话。实际应用场景：</p>
 <ol>
-<li>**客服助手**：扮演特定品牌的客服，使用品牌语气和知识库；</li>
-<li>**教育辅导**：扮演耐心的老师，用适合学生水平的语言解释；</li>
-<li>**代码审查员**：扮演严格的高级工程师，指出代码问题；</li>
-<li>**面试模拟**：扮演面试官，提供模拟面试体验；</li>
-<li>**文档助手**：扮演特定技术领域的专家，解答专业问题；</li>
-<li>**创意写作**：扮演特定历史人物或虚拟角色参与创作；</li>
-<li>**压力测试**：扮演挑剔的用户，对产品设计提出批评。注意：角色扮演不应用于绕过安全约束。</li>
+<li><strong>客服助手</strong>：扮演特定品牌的客服，使用品牌语气和知识库；</li>
+<li><strong>教育辅导</strong>：扮演耐心的老师，用适合学生水平的语言解释；</li>
+<li><strong>代码审查员</strong>：扮演严格的高级工程师，指出代码问题；</li>
+<li><strong>面试模拟</strong>：扮演面试官，提供模拟面试体验；</li>
+<li><strong>文档助手</strong>：扮演特定技术领域的专家，解答专业问题；</li>
+<li><strong>创意写作</strong>：扮演特定历史人物或虚拟角色参与创作；</li>
+<li><strong>压力测试</strong>：扮演挑剔的用户，对产品设计提出批评。注意：角色扮演不应用于绕过安全约束。</li>
 </ol>
 </details>
 <p><strong>41. 如何设计 Prompt 让模型给出置信度或不确定性说明？</strong></p>
@@ -892,11 +893,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>设计要点：</p>
 <ol>
-<li>**摘要类型**：抽取式 vs. 生成式；面向专家 vs. 面向大众；关键点列表 vs. 连贯段落；</li>
-<li>**长度约束**："用不超过 200 字概括……"；</li>
-<li>**内容重点**："重点关注[主题]，忽略[不相关内容]"；</li>
-<li>**格式**："输出：[1–3 句话执行摘要] + [关键点列表]"；</li>
-<li>**保真度要求**："只总结文档中明确提到的内容，不要添加推断"。常见陷阱：</li>
+<li><strong>摘要类型</strong>：抽取式 vs. 生成式；面向专家 vs. 面向大众；关键点列表 vs. 连贯段落；</li>
+<li><strong>长度约束</strong>："用不超过 200 字概括……"；</li>
+<li><strong>内容重点</strong>："重点关注[主题]，忽略[不相关内容]"；</li>
+<li><strong>格式</strong>："输出：[1–3 句话执行摘要] + [关键点列表]"；</li>
+<li><strong>保真度要求</strong>："只总结文档中明确提到的内容，不要添加推断"。常见陷阱：</li>
 <li>模型过于简化，丢失关键信息→加"必须包含[关键字段]"；</li>
 <li>模型添加文档中没有的内容（幻觉）→加"只基于文档内容"；</li>
 <li>摘要太长（与文档差不多）→加字数限制；</li>

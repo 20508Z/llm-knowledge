@@ -20,6 +20,7 @@ body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-
 .background.fixed{position:fixed;top:-60%}
 .background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
 .background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+.background::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:220px;background:linear-gradient(0deg,#212121 0%,rgba(33,33,33,0) 100%);pointer-events:none;z-index:2}
 nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
 nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
 nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
@@ -131,7 +132,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
   <canvas id="startrack"></canvas>
   <div class="cover"></div>
 </div>
-<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../chapter2_1.html">第2章</a><a class="sep"></a><a href="#" class="active">2.16</a></nav>
+<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../pages/chapter2_1.html">第2章</a><a class="sep"></a><a href="#" class="active">2.16</a></nav>
 <div class="main">
 <div class="container">
 
@@ -165,11 +166,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>决策依据：</p>
 <ol>
-<li>**后续依赖性**：该结果是否会被后续步骤直接引用？如果是，必须保留（至少保留关键字段）；如果只是中间验证步骤，可以压缩为"验证通过/失败"的简短记录；</li>
-<li>**信息时效性**：状态信息（"文件已创建"）一旦完成其作用，详细内容可以丢弃，只保留状态标记；</li>
-<li>**数据规模**：大型返回值（完整文件内容、长列表）应提取摘要或关键统计信息，而非全文保留；</li>
-<li>**错误信息**：失败的工具调用记录通常需要保留（用于避免重复犯错），但可以压缩为"错误类型+简要描述"；</li>
-<li>**唯一性**：如果某信息后续会被重新查询获取最新状态，旧的记录可以丢弃，避免信息冲突。</li>
+<li><strong>后续依赖性</strong>：该结果是否会被后续步骤直接引用？如果是，必须保留（至少保留关键字段）；如果只是中间验证步骤，可以压缩为"验证通过/失败"的简短记录；</li>
+<li><strong>信息时效性</strong>：状态信息（"文件已创建"）一旦完成其作用，详细内容可以丢弃，只保留状态标记；</li>
+<li><strong>数据规模</strong>：大型返回值（完整文件内容、长列表）应提取摘要或关键统计信息，而非全文保留；</li>
+<li><strong>错误信息</strong>：失败的工具调用记录通常需要保留（用于避免重复犯错），但可以压缩为"错误类型+简要描述"；</li>
+<li><strong>唯一性</strong>：如果某信息后续会被重新查询获取最新状态，旧的记录可以丢弃，避免信息冲突。</li>
 </ol>
 </details>
 <p><strong>4. 什么是"分层记忆架构"？短期、工作记忆、长期记忆在上下文工程中如何协同？</strong></p>
@@ -177,9 +178,9 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>分层记忆架构借鉴认知科学的记忆模型：</p>
 <ol>
-<li>**短期记忆（Immediate Context）**：当前请求的上下文窗口，容量有限，包含正在处理的内容；</li>
-<li>**工作记忆（Working Memory）**：当前任务/会话相关的关键信息，以结构化状态形式维护，比短期记忆更精简但跨越多个请求保持；</li>
-<li>**长期记忆（Long-term Memory）**：跨 session 持久化存储（向量数据库/数据库），包含用户偏好、历史经验、知识库内容。协同方式：</li>
+<li><strong>短期记忆（Immediate Context）</strong>：当前请求的上下文窗口，容量有限，包含正在处理的内容；</li>
+<li><strong>工作记忆（Working Memory）</strong>：当前任务/会话相关的关键信息，以结构化状态形式维护，比短期记忆更精简但跨越多个请求保持；</li>
+<li><strong>长期记忆（Long-term Memory）</strong>：跨 session 持久化存储（向量数据库/数据库），包含用户偏好、历史经验、知识库内容。协同方式：</li>
 <li>每次请求时，从长期记忆中检索与当前任务相关的内容，注入工作记忆；</li>
 <li>工作记忆中的内容构成短期记忆（实际 prompt）的一部分；</li>
 <li>任务/会话结束时，工作记忆中的重要信息被提炼并写回长期记忆，形成闭环。</li>
@@ -201,10 +202,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>权衡框架：总预算 = 检索文档数 k × 平均压缩后长度。</p>
 <ol>
-<li>**高 k + 强压缩**：召回更多候选文档，但每个文档只保留摘要或关键句子，适合需要广泛信息覆盖的综合性问题；</li>
-<li>**低 k + 弱压缩**：召回少量高度相关的文档，保留原文细节，适合需要精确引用的问答；</li>
-<li>**动态调整**：根据 query 类型自动选择策略——简单事实性问题用低 k+完整原文；综合分析类问题用高 k+压缩摘要；</li>
-<li>**两阶段策略**：先用低成本方式（标题/摘要级别）召回大量候选，让 LLM 判断哪些文档真正需要详细内容，再对这部分做"展开"获取原文；</li>
+<li><strong>高 k + 强压缩</strong>：召回更多候选文档，但每个文档只保留摘要或关键句子，适合需要广泛信息覆盖的综合性问题；</li>
+<li><strong>低 k + 弱压缩</strong>：召回少量高度相关的文档，保留原文细节，适合需要精确引用的问答；</li>
+<li><strong>动态调整</strong>：根据 query 类型自动选择策略——简单事实性问题用低 k+完整原文；综合分析类问题用高 k+压缩摘要；</li>
+<li><strong>两阶段策略</strong>：先用低成本方式（标题/摘要级别）召回大量候选，让 LLM 判断哪些文档真正需要详细内容，再对这部分做"展开"获取原文；</li>
 <li>实际系统中常见配置：k=5，每个 chunk 经压缩后保留 100–200 token，总检索内容预算约 500–1000 token。</li>
 </ol>
 </details>
@@ -213,12 +214,12 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>推荐顺序（从前到后）：</p>
 <ol>
-<li>**System Prompt**：最稳定，放最前以利用 Prompt Caching；</li>
-<li>**工具定义（Tool Schemas）**：相对稳定，紧随 System Prompt；</li>
-<li>**长期记忆/用户画像**：中等稳定性，提供背景信息；</li>
-<li>**检索内容（RAG）**：每次请求可能变化，放在历史之前；</li>
-<li>**对话历史**：动态变化，按时间顺序排列；</li>
-<li>**当前用户输入**：放在最后，利用近因效应，确保模型对当前请求最敏感。设计原则：</li>
+<li><strong>System Prompt</strong>：最稳定，放最前以利用 Prompt Caching；</li>
+<li><strong>工具定义（Tool Schemas）</strong>：相对稳定，紧随 System Prompt；</li>
+<li><strong>长期记忆/用户画像</strong>：中等稳定性，提供背景信息；</li>
+<li><strong>检索内容（RAG）</strong>：每次请求可能变化，放在历史之前；</li>
+<li><strong>对话历史</strong>：动态变化，按时间顺序排列；</li>
+<li><strong>当前用户输入</strong>：放在最后，利用近因效应，确保模型对当前请求最敏感。设计原则：</li>
 <li>越稳定的内容越靠前（缓存收益最大化）；</li>
 <li>越重要/越相关的内容越靠后（注意力收益最大化）；</li>
 <li>检索内容如果与当前 query 强相关，可以考虑放在 query 附近而非历史之前。</li>
@@ -276,11 +277,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>上下文模板化是将上下文的各个组成部分定义为参数化的模板片段（snippet），通过模板引擎（如 Jinja2）在运行时组装成最终的 prompt。可维护性提升：</p>
 <ol>
-<li>**关注点分离**：System Prompt、工具说明、格式要求等分别维护在独立模板中，修改一处不影响其他；</li>
-<li>**复用**：多个场景可以共享相同的模板片段（如统一的输出格式说明），避免重复维护；</li>
-<li>**条件渲染**：根据任务类型动态决定包含哪些模板片段（`{% if needs_rag %}...{% endif %}`），实现"按需组装"；</li>
-<li>**版本管理**：每个模板片段可以独立进行版本控制和 A/B 测试；</li>
-<li>**一致性**：所有场景使用统一的模板组装逻辑，确保格式风格一致。</li>
+<li><strong>关注点分离</strong>：System Prompt、工具说明、格式要求等分别维护在独立模板中，修改一处不影响其他；</li>
+<li><strong>复用</strong>：多个场景可以共享相同的模板片段（如统一的输出格式说明），避免重复维护；</li>
+<li><strong>条件渲染</strong>：根据任务类型动态决定包含哪些模板片段（<code>{% if needs_rag %}...{% endif %}</code>），实现"按需组装"；</li>
+<li><strong>版本管理</strong>：每个模板片段可以独立进行版本控制和 A/B 测试；</li>
+<li><strong>一致性</strong>：所有场景使用统一的模板组装逻辑，确保格式风格一致。</li>
 </ol>
 </details>
 <p><strong>13. 如何处理多语言场景下的上下文工程问题？</strong></p>
@@ -299,11 +300,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>上下文版本一致性问题：当系统的 System Prompt、工具定义、记忆格式等发生迭代更新后，正在进行中的长任务可能携带"旧版本"的上下文片段（如断点续跑恢复的旧状态），与新版本的指令产生冲突或不兼容。避免方法：</p>
 <ol>
-<li>**版本标记**：每个上下文组件（System Prompt、状态 schema）都有版本号，恢复任务时检测版本是否匹配；</li>
-<li>**向后兼容设计**：新版本 System Prompt 应能正确处理旧版本格式的状态对象，或提供迁移逻辑；</li>
-<li>**任务级版本锁定**：长任务在启动时锁定当前版本的所有组件，整个任务生命周期内不切换版本；</li>
-<li>**灰度发布**：新版本先用于新启动的任务，已在执行的任务继续使用旧版本直至完成；</li>
-<li>**迁移脚本**：对于必须升级的情况，编写状态迁移逻辑，将旧格式转换为新格式。</li>
+<li><strong>版本标记</strong>：每个上下文组件（System Prompt、状态 schema）都有版本号，恢复任务时检测版本是否匹配；</li>
+<li><strong>向后兼容设计</strong>：新版本 System Prompt 应能正确处理旧版本格式的状态对象，或提供迁移逻辑；</li>
+<li><strong>任务级版本锁定</strong>：长任务在启动时锁定当前版本的所有组件，整个任务生命周期内不切换版本；</li>
+<li><strong>灰度发布</strong>：新版本先用于新启动的任务，已在执行的任务继续使用旧版本直至完成；</li>
+<li><strong>迁移脚本</strong>：对于必须升级的情况，编写状态迁移逻辑，将旧格式转换为新格式。</li>
 </ol>
 </details>
 <p><strong>15. 如何为一个同时支持"快速问答"和"深度研究"两种模式的应用设计差异化的上下文策略？</strong></p>
@@ -315,13 +316,13 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li>检索 k 值小（3–5个高相关文档）；</li>
 <li>不维护复杂的长期记忆，只用最近几轮对话；</li>
 <li>工具集精简，只包含最常用的1–2个工具；</li>
-<li>System Prompt 强调"简洁直接"。**深度研究模式**：
-- 上下文预算大（如 64K+），允许多轮迭代检索；</li>
+<li>System Prompt 强调"简洁直接"。<strong>深度研究模式</strong>：</li>
+<li>上下文预算大（如 64K+），允许多轮迭代检索；</li>
 <li>支持 Agentic RAG，多次检索+综合；</li>
 <li>维护完整的任务状态和执行计划；</li>
 <li>工具集完整（搜索、代码执行、文件操作等）；</li>
-<li>System Prompt 强调"全面、有依据、展示推理过程"。**统一设计**：
-- 用同一套上下文管理框架，但配置不同的预算分配策略；</li>
+<li>System Prompt 强调"全面、有依据、展示推理过程"。<strong>统一设计</strong>：</li>
+<li>用同一套上下文管理框架，但配置不同的预算分配策略；</li>
 <li>模式切换时，上下文管理器根据模式标志加载对应的预算配置和模板；</li>
 <li>监控两种模式下的实际 token 消耗和质量，分别优化。</li>
 </ol>
@@ -331,13 +332,13 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p><strong>设计要点</strong>：</p>
 <ol>
-<li>**统一数据模型**：定义一个标准的"Context Item"结构，包含 `{source, content, priority, token_count, timestamp, format}`，所有数据源的内容统一转换为这个格式；</li>
-<li>**来源适配器**：为每种数据源（数据库、向量检索、API）实现转换器，将原始返回数据转换为标准 Context Item，同时进行必要的压缩和格式优化；</li>
-<li>**优先级队列**：所有 Context Item 按优先级和相关性排序，进入待组装队列；</li>
-<li>**预算分配引擎**：根据预设的预算策略，从队列中按优先级选取 Item，直到达到预算上限；</li>
-<li>**位置编排**：根据每类内容的"缓存稳定性"和"近因重要性"决定其在最终 prompt 中的位置；</li>
-<li>**模板渲染**：将选中的 Context Item 套入模板，生成最终 prompt；</li>
-<li>**可观测性**：记录每次组装的决策过程（哪些内容被包含/排除及原因），便于调试和优化。</li>
+<li><strong>统一数据模型</strong>：定义一个标准的"Context Item"结构，包含 <code>{source, content, priority, token_count, timestamp, format}</code>，所有数据源的内容统一转换为这个格式；</li>
+<li><strong>来源适配器</strong>：为每种数据源（数据库、向量检索、API）实现转换器，将原始返回数据转换为标准 Context Item，同时进行必要的压缩和格式优化；</li>
+<li><strong>优先级队列</strong>：所有 Context Item 按优先级和相关性排序，进入待组装队列；</li>
+<li><strong>预算分配引擎</strong>：根据预设的预算策略，从队列中按优先级选取 Item，直到达到预算上限；</li>
+<li><strong>位置编排</strong>：根据每类内容的"缓存稳定性"和"近因重要性"决定其在最终 prompt 中的位置；</li>
+<li><strong>模板渲染</strong>：将选中的 Context Item 套入模板，生成最终 prompt；</li>
+<li><strong>可观测性</strong>：记录每次组装的决策过程（哪些内容被包含/排除及原因），便于调试和优化。</li>
 </ol>
 </details>
 <p><strong>17. 在 Agent 的 Agentic Loop 中，每一轮迭代的上下文应该如何更新？</strong></p>
@@ -345,12 +346,12 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>每轮迭代的更新流程：</p>
 <ol>
-<li>**追加新信息**：将上一轮的 Action 和 Observation（工具调用及其结果）追加到上下文；</li>
-<li>**状态更新**：更新结构化状态对象（已完成步骤+1，记录新获得的关键信息）；</li>
-<li>**预算检查**：检查累积的上下文是否接近预算上限，如果接近，触发压缩（摘要旧步骤）；</li>
-<li>**冗余清理**：检查新增内容是否与已有内容重复，去重；</li>
-<li>**优先级重评估**：某些早期信息可能因为新信息的出现而变得不再重要，可以降级或移除；</li>
-<li>**目标重申**（可选）：在长任务中，定期在上下文末尾重申任务目标，防止任务漂移。整个过程应该是增量式的，避免每轮都重新组装整个上下文（除非触发了压缩）。</li>
+<li><strong>追加新信息</strong>：将上一轮的 Action 和 Observation（工具调用及其结果）追加到上下文；</li>
+<li><strong>状态更新</strong>：更新结构化状态对象（已完成步骤+1，记录新获得的关键信息）；</li>
+<li><strong>预算检查</strong>：检查累积的上下文是否接近预算上限，如果接近，触发压缩（摘要旧步骤）；</li>
+<li><strong>冗余清理</strong>：检查新增内容是否与已有内容重复，去重；</li>
+<li><strong>优先级重评估</strong>：某些早期信息可能因为新信息的出现而变得不再重要，可以降级或移除；</li>
+<li><strong>目标重申</strong>（可选）：在长任务中，定期在上下文末尾重申任务目标，防止任务漂移。整个过程应该是增量式的，避免每轮都重新组装整个上下文（除非触发了压缩）。</li>
 </ol>
 </details>
 <p><strong>18. 什么是"上下文窗口分区"（Context Partitioning）在多步骤 Agent 任务中的应用？</strong></p>
@@ -358,11 +359,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>Context Partitioning 是将上下文窗口划分为多个功能区域，每个区域有固定或动态的预算，分别管理。常见分区：</p>
 <ol>
-<li>**指令区**：System Prompt + 工具定义，固定大小，可缓存；</li>
-<li>**目标区**：原始任务目标和约束条件，固定不变，确保始终可见；</li>
-<li>**计划区**：当前执行计划（步骤列表及完成状态），随执行更新；</li>
-<li>**工作区**：最近几步的详细执行记录（Thought-Action-Observation），滚动更新，超出范围的移入历史区；</li>
-<li>**历史区**：被压缩的早期步骤摘要。应用价值：</li>
+<li><strong>指令区</strong>：System Prompt + 工具定义，固定大小，可缓存；</li>
+<li><strong>目标区</strong>：原始任务目标和约束条件，固定不变，确保始终可见；</li>
+<li><strong>计划区</strong>：当前执行计划（步骤列表及完成状态），随执行更新；</li>
+<li><strong>工作区</strong>：最近几步的详细执行记录（Thought-Action-Observation），滚动更新，超出范围的移入历史区；</li>
+<li><strong>历史区</strong>：被压缩的早期步骤摘要。应用价值：</li>
 <li>每个区域可以采用不同的更新和压缩策略；</li>
 <li>即使工作区内容因压缩而减少，目标区始终保持可见，防止任务漂移；</li>
 <li>便于监控——可以分别统计每个分区的 token 占用，识别哪个分区是预算消耗的主要来源。</li>
@@ -428,10 +429,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>是的，Skill 的三层加载结构（元数据-正文-资源文件）正是上下文工程"Just-in-Time 加载"原则的具体实现。联系：</p>
 <ol>
-<li>**预算意识**：Skill 设计中"description 始终在上下文，正文按需加载"的原则，本质上是对"哪些内容应该常驻上下文（高频但需精简），哪些内容应该按需获取（低频但可详细）"的预算分配决策；</li>
-<li>**信息密度**：Skill 的 description 要求精简、高信息密度，正是上下文工程中"提升信息密度"原则的应用；</li>
-<li>**分层管理**：Skill 的元数据层/正文层/资源层对应上下文工程中的"全局层/任务层/步骤层"分层思想；</li>
-<li>**动态组装**：Skill 系统根据触发条件动态决定加载哪些内容，这正是上下文组装器（Context Assembler）的一个具体实例。可以说，Skill 系统是上下文工程原则在"指令和知识管理"这一具体场景下的工程化产品。</li>
+<li><strong>预算意识</strong>：Skill 设计中"description 始终在上下文，正文按需加载"的原则，本质上是对"哪些内容应该常驻上下文（高频但需精简），哪些内容应该按需获取（低频但可详细）"的预算分配决策；</li>
+<li><strong>信息密度</strong>：Skill 的 description 要求精简、高信息密度，正是上下文工程中"提升信息密度"原则的应用；</li>
+<li><strong>分层管理</strong>：Skill 的元数据层/正文层/资源层对应上下文工程中的"全局层/任务层/步骤层"分层思想；</li>
+<li><strong>动态组装</strong>：Skill 系统根据触发条件动态决定加载哪些内容，这正是上下文组装器（Context Assembler）的一个具体实例。可以说，Skill 系统是上下文工程原则在"指令和知识管理"这一具体场景下的工程化产品。</li>
 </ol>
 </details>
 <p><strong>25. 在设计一个 Skill 时，如何运用上下文工程的"分层预算"思想来决定哪些内容放入 SKILL.md 正文、哪些放入 references？</strong></p>
@@ -460,12 +461,12 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p><strong>相通的原则</strong>：</p>
 <ol>
-<li>**预算意识**：两者都强调 token 是稀缺资源，需要精打细算；</li>
-<li>**按需加载**：两者都倡导"不需要时不加载，需要时精准加载"；</li>
-<li>**信息密度**：两者都追求用最少的 token 表达最多的有效信息；</li>
-<li>**分层管理**：都采用"稳定/常驻 vs. 动态/按需"的分层思路；</li>
-<li>**触发/选择机制**：上下文工程中的"何时加载某信息"与 Skill 中的"何时触发某skill"本质是同一类决策问题。**各自特有的方面**：
-- Skill 设计特有"触发精准度"问题——需要平衡 description 的覆盖范围与误触发风险，这是上下文工程的其他场景（如RAG检索、记忆注入）中不完全相同的问题（RAG的"检索精度"虽然类似，但skill触发是二元的"是否触发"，检索是连续的"相关性排序"）；</li>
+<li><strong>预算意识</strong>：两者都强调 token 是稀缺资源，需要精打细算；</li>
+<li><strong>按需加载</strong>：两者都倡导"不需要时不加载，需要时精准加载"；</li>
+<li><strong>信息密度</strong>：两者都追求用最少的 token 表达最多的有效信息；</li>
+<li><strong>分层管理</strong>：都采用"稳定/常驻 vs. 动态/按需"的分层思路；</li>
+<li><strong>触发/选择机制</strong>：上下文工程中的"何时加载某信息"与 Skill 中的"何时触发某skill"本质是同一类决策问题。<strong>各自特有的方面</strong>：</li>
+<li>Skill 设计特有"触发精准度"问题——需要平衡 description 的覆盖范围与误触发风险，这是上下文工程的其他场景（如RAG检索、记忆注入）中不完全相同的问题（RAG的"检索精度"虽然类似，但skill触发是二元的"是否触发"，检索是连续的"相关性排序"）；</li>
 <li>上下文工程特有"跨阶段/跨步骤的累积管理"问题——Agent长任务中上下文随时间增长，需要滚动压缩、状态管理等机制，这在单次skill触发场景中不那么突出；</li>
 <li>Skill 设计更偏向"静态的知识和指令组织"，上下文工程还需处理"动态的、实时变化的执行状态"。</li>
 </ol>
@@ -506,10 +507,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>上下文锚定是指将任务的核心目标、关键约束等"锚点信息"以固定、显著的方式持续保留在上下文中（通常在每轮迭代都重新出现，或始终位于固定位置），防止随着上下文增长和压缩，这些核心信息被稀释或遗忘。实现方式：</p>
 <ol>
-<li>**固定位置重申**：在每轮 prompt 的开头或结尾，固定包含一段"任务目标提醒"；</li>
-<li>**永不压缩标记**：将任务目标和关键约束标记为最高优先级，任何压缩操作都不能触碰；</li>
-<li>**定期对齐检查**：每隔 N 步，让模型显式输出"当前进展是否仍符合原始目标"的自我检查；</li>
-<li>**结构化目标追踪**：将目标分解为可勾选的子目标列表，每轮迭代都展示"已完成 / 待完成"的状态，使目标始终可见且具体。这是应对"任务漂移"问题在上下文工程层面的具体手段。</li>
+<li><strong>固定位置重申</strong>：在每轮 prompt 的开头或结尾，固定包含一段"任务目标提醒"；</li>
+<li><strong>永不压缩标记</strong>：将任务目标和关键约束标记为最高优先级，任何压缩操作都不能触碰；</li>
+<li><strong>定期对齐检查</strong>：每隔 N 步，让模型显式输出"当前进展是否仍符合原始目标"的自我检查；</li>
+<li><strong>结构化目标追踪</strong>：将目标分解为可勾选的子目标列表，每轮迭代都展示"已完成 / 待完成"的状态，使目标始终可见且具体。这是应对"任务漂移"问题在上下文工程层面的具体手段。</li>
 </ol>
 </details>
 <p><strong>32. 什么是"反向上下文工程"（Reverse Context Engineering）？在调试场景中如何应用？</strong></p>
@@ -517,10 +518,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>反向上下文工程是指从一个"不理想的输出"出发，反向推断和分析是上下文中的哪些因素导致了这个输出，从而定位问题并改进上下文设计。应用方法：</p>
 <ol>
-<li>**逐步移除法**：从导致问题的完整上下文出发，逐步移除某些部分，观察输出是否恢复正常，定位"罪魁祸首"内容；</li>
-<li>**逐步替换法**：将怀疑有问题的内容替换为不同版本（更简洁的版本/不同位置），对比输出变化；</li>
-<li>**注意力可视化**（如果可行）：分析模型在生成问题输出时，对上下文各部分的注意力分布，识别异常关注的区域；</li>
-<li>**对比正常案例**：将导致问题的上下文与一个正常工作的相似案例进行 diff 比较，找出差异点。这种"反向调试"是排查"为什么这次输出不对"这类具体问题的实用方法，与系统性的"消融实验"互补——消融实验是统计性的，反向工程是针对单个 case 的。</li>
+<li><strong>逐步移除法</strong>：从导致问题的完整上下文出发，逐步移除某些部分，观察输出是否恢复正常，定位"罪魁祸首"内容；</li>
+<li><strong>逐步替换法</strong>：将怀疑有问题的内容替换为不同版本（更简洁的版本/不同位置），对比输出变化；</li>
+<li><strong>注意力可视化</strong>（如果可行）：分析模型在生成问题输出时，对上下文各部分的注意力分布，识别异常关注的区域；</li>
+<li><strong>对比正常案例</strong>：将导致问题的上下文与一个正常工作的相似案例进行 diff 比较，找出差异点。这种"反向调试"是排查"为什么这次输出不对"这类具体问题的实用方法，与系统性的"消融实验"互补——消融实验是统计性的，反向工程是针对单个 case 的。</li>
 </ol>
 </details>
 <p><strong>33. 上下文工程是否存在"通用最佳实践"，还是高度依赖具体场景？请论述。</strong></p>
@@ -532,11 +533,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li>重要内容靠近 query 利用近因效应；</li>
 <li>信息密度优于信息量（精简优于堆砌）；</li>
 <li>按需加载优于全量预加载；</li>
-<li>持续监控 token 分布和质量的关系。**高度场景依赖的部分**：
-- 具体的预算分配比例（客服场景可能用户档案占比高，代码助手场景可能当前文件内容占比高）；</li>
+<li>持续监控 token 分布和质量的关系。<strong>高度场景依赖的部分</strong>：</li>
+<li>具体的预算分配比例（客服场景可能用户档案占比高，代码助手场景可能当前文件内容占比高）；</li>
 <li>压缩策略的选择（对话型应用适合摘要式压缩，结构化任务适合状态对象压缩）；</li>
 <li>触发压缩的阈值（实时性要求高的场景阈值应更保守）；</li>
-<li>是否需要复杂的分层架构（简单单轮问答可能完全不需要，而长任务Agent几乎必须有）。**结论**：上下文工程更像是一套"决策框架"和"原则集合"，而不是一套"标准配置模板"——理解原则后，需要结合具体应用的任务特征、用户行为模式、成本约束，做出针对性的工程决策，并通过持续的监控和迭代来优化。</li>
+<li>是否需要复杂的分层架构（简单单轮问答可能完全不需要，而长任务Agent几乎必须有）。<strong>结论</strong>：上下文工程更像是一套"决策框架"和"原则集合"，而不是一套"标准配置模板"——理解原则后，需要结合具体应用的任务特征、用户行为模式、成本约束，做出针对性的工程决策，并通过持续的监控和迭代来优化。</li>
 </ol>
 </details>
 <p><strong>34. Prompt 的版本管理应该如何设计？</strong></p>

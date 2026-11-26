@@ -20,6 +20,7 @@ body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-
 .background.fixed{position:fixed;top:-60%}
 .background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
 .background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+.background::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:220px;background:linear-gradient(0deg,#212121 0%,rgba(33,33,33,0) 100%);pointer-events:none;z-index:2}
 nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
 nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
 nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
@@ -131,7 +132,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
   <canvas id="startrack"></canvas>
   <div class="cover"></div>
 </div>
-<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../chapter6_1.html">第6章</a><a class="sep"></a><a href="#" class="active">6.3</a></nav>
+<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../pages/chapter6_1.html">第6章</a><a class="sep"></a><a href="#" class="active">6.3</a></nav>
 <div class="main">
 <div class="container">
 
@@ -152,11 +153,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>Function Calling 通过以下流程工作：</p>
 <ol>
-<li>**工具注册**：以 JSON Schema 格式向 LLM 描述可用工具（名称、功能描述、参数类型）；</li>
-<li>**意图识别**：LLM 接收用户输入后，判断是否需要调用工具，以及调用哪个工具；</li>
-<li>**结构化输出**：决定调用时，输出标准 JSON（工具名 + 参数），而非自然语言；</li>
-<li>**外部执行**：宿主代码解析 JSON，实际调用对应函数/API；</li>
-<li>**结果回注**：执行结果作为 `tool_result` 写回上下文，LLM 继续推理。LLM 的"学习"来自于训练数据中包含工具调用示例，并通过 RLHF/SFT 强化正确调用行为。</li>
+<li><strong>工具注册</strong>：以 JSON Schema 格式向 LLM 描述可用工具（名称、功能描述、参数类型）；</li>
+<li><strong>意图识别</strong>：LLM 接收用户输入后，判断是否需要调用工具，以及调用哪个工具；</li>
+<li><strong>结构化输出</strong>：决定调用时，输出标准 JSON（工具名 + 参数），而非自然语言；</li>
+<li><strong>外部执行</strong>：宿主代码解析 JSON，实际调用对应函数/API；</li>
+<li><strong>结果回注</strong>：执行结果作为 <code>tool_result</code> 写回上下文，LLM 继续推理。LLM 的"学习"来自于训练数据中包含工具调用示例，并通过 RLHF/SFT 强化正确调用行为。</li>
 </ol>
 </details>
 <p><strong>2. 工具的 description 字段应该如何编写才能让 LLM 准确调用？</strong></p>
@@ -164,13 +165,13 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>description 是 LLM 决定"是否调用、何时调用"的核心依据。编写要点：</p>
 <ol>
-<li>**清晰定义用途**：说明工具能做什么，以及典型使用场景；</li>
-<li>**说明不适用场景**：防止 LLM 在错误场景调用；</li>
-<li>**覆盖同义表达**：用户可能用不同词汇描述同一需求；</li>
-<li>**参数描述精确**：每个参数的类型、含义、取值范围、默认值都要说清楚；</li>
-<li>**输出格式说明**：告诉 LLM 工具返回什么格式，便于后续处理；</li>
-<li>**举例辅助理解**：对复杂工具提供调用示例（作为 description 的一部分）；</li>
-<li>**长度适度**：太长浪费 token，太短不够精确；建议 100--200 词。</li>
+<li><strong>清晰定义用途</strong>：说明工具能做什么，以及典型使用场景；</li>
+<li><strong>说明不适用场景</strong>：防止 LLM 在错误场景调用；</li>
+<li><strong>覆盖同义表达</strong>：用户可能用不同词汇描述同一需求；</li>
+<li><strong>参数描述精确</strong>：每个参数的类型、含义、取值范围、默认值都要说清楚；</li>
+<li><strong>输出格式说明</strong>：告诉 LLM 工具返回什么格式，便于后续处理；</li>
+<li><strong>举例辅助理解</strong>：对复杂工具提供调用示例（作为 description 的一部分）；</li>
+<li><strong>长度适度</strong>：太长浪费 token，太短不够精确；建议 100--200 词。</li>
 </ol>
 </details>
 <p><strong>3. 工具调用失败后，为什么 Agent 容易陷入死循环？</strong></p>
@@ -779,9 +780,9 @@ result = chain.invoke({&quot;input&quot;: &quot;...&quot;})
 <summary>💡 查看答案</summary>
 <p>MCP 采用 Client-Server 架构：</p>
 <ol>
-<li>**MCP Host**：AI 应用本身（如 Claude Desktop、IDE 插件），发起工具调用请求；</li>
-<li>**MCP Client**：内嵌在 Host 中，负责与 MCP Server 建立连接，管理会话；</li>
-<li>**MCP Server**：暴露工具能力的服务，可以是本地进程或远程 HTTP 服务，每个 Server 实现特定工具集（如文件系统操作、数据库查询、代码执行）；</li>
+<li><strong>MCP Host</strong>：AI 应用本身（如 Claude Desktop、IDE 插件），发起工具调用请求；</li>
+<li><strong>MCP Client</strong>：内嵌在 Host 中，负责与 MCP Server 建立连接，管理会话；</li>
+<li><strong>MCP Server</strong>：暴露工具能力的服务，可以是本地进程或远程 HTTP 服务，每个 Server 实现特定工具集（如文件系统操作、数据库查询、代码执行）；</li>
 <li>通信协议：默认使用 JSON-RPC 2.0，本地通信用 stdio，远程通信用 HTTP+SSE。</li>
 </ol>
 <p><img alt="MCP (Model Context Protocol) 模型上下文协议架构" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter6/fig_mcp_architecture.png" /></p>
@@ -813,13 +814,13 @@ result = chain.invoke({&quot;input&quot;: &quot;...&quot;})
 <summary>💡 查看答案</summary>
 <p>生产级 MCP Server 的关键设计点：</p>
 <ol>
-<li>**工具设计**：每个工具功能单一、描述精确，避免工具过多导致 LLM 选择困难；</li>
-<li>**错误处理**：所有工具返回结构化错误（错误类型 + 可操作的错误描述），不抛原始异常；</li>
-<li>**认证与授权**：支持 OAuth 2.0 或 API Key，工具调用时校验调用方权限；</li>
-<li>**速率限制**：对高成本工具（数据库写入、外部 API 调用）设置调用频率上限；</li>
-<li>**可观测性**：记录每次工具调用的完整上下文（时间、调用方、参数、结果、耗时）；</li>
-<li>**幂等性**：有副作用的工具支持幂等键（防止重试导致重复操作）；</li>
-<li>**版本管理**：工具接口变更时保持向后兼容，新接口新版本并行。</li>
+<li><strong>工具设计</strong>：每个工具功能单一、描述精确，避免工具过多导致 LLM 选择困难；</li>
+<li><strong>错误处理</strong>：所有工具返回结构化错误（错误类型 + 可操作的错误描述），不抛原始异常；</li>
+<li><strong>认证与授权</strong>：支持 OAuth 2.0 或 API Key，工具调用时校验调用方权限；</li>
+<li><strong>速率限制</strong>：对高成本工具（数据库写入、外部 API 调用）设置调用频率上限；</li>
+<li><strong>可观测性</strong>：记录每次工具调用的完整上下文（时间、调用方、参数、结果、耗时）；</li>
+<li><strong>幂等性</strong>：有副作用的工具支持幂等键（防止重试导致重复操作）；</li>
+<li><strong>版本管理</strong>：工具接口变更时保持向后兼容，新接口新版本并行。</li>
 </ol>
 </details>
 <p><strong>56. 接入的 MCP Server 数量增多后，为什么整体效果反而变差？</strong></p>

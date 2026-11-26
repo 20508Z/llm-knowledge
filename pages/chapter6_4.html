@@ -20,6 +20,7 @@ body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-
 .background.fixed{position:fixed;top:-60%}
 .background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
 .background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+.background::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:220px;background:linear-gradient(0deg,#212121 0%,rgba(33,33,33,0) 100%);pointer-events:none;z-index:2}
 nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
 nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
 nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
@@ -131,7 +132,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
   <canvas id="startrack"></canvas>
   <div class="cover"></div>
 </div>
-<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../chapter6_1.html">第6章</a><a class="sep"></a><a href="#" class="active">6.4</a></nav>
+<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../pages/chapter6_1.html">第6章</a><a class="sep"></a><a href="#" class="active">6.4</a></nav>
 <div class="main">
 <div class="container">
 
@@ -539,12 +540,12 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>状态管理是在 Agent 执行多步骤任务过程中，持续追踪、更新和恢复任务状态的机制。难点：</p>
 <ol>
-<li>**状态定义困难**：任务状态包含哪些字段、如何结构化，没有统一标准；</li>
-<li>**状态一致性**：LLM 的理解可能与实际状态不同步（状态幻觉）；</li>
-<li>**上下文压力**：完整状态随任务推进不断增长，超出 context window；</li>
-<li>**并发复杂度**：多 Agent 并发修改共享状态时，并发控制是难题；</li>
-<li>**持久化开销**：每步保存状态引入存储和序列化开销；</li>
-<li>**恢复完整性**：断点续跑时如何保证状态的完整性和一致性。</li>
+<li><strong>状态定义困难</strong>：任务状态包含哪些字段、如何结构化，没有统一标准；</li>
+<li><strong>状态一致性</strong>：LLM 的理解可能与实际状态不同步（状态幻觉）；</li>
+<li><strong>上下文压力</strong>：完整状态随任务推进不断增长，超出 context window；</li>
+<li><strong>并发复杂度</strong>：多 Agent 并发修改共享状态时，并发控制是难题；</li>
+<li><strong>持久化开销</strong>：每步保存状态引入存储和序列化开销；</li>
+<li><strong>恢复完整性</strong>：断点续跑时如何保证状态的完整性和一致性。</li>
 </ol>
 </details>
 <p><strong>34. 什么是"状态漂移"，为什么会发生？</strong></p>

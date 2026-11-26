@@ -20,6 +20,7 @@ body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-
 .background.fixed{position:fixed;top:-60%}
 .background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
 .background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+.background::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:220px;background:linear-gradient(0deg,#212121 0%,rgba(33,33,33,0) 100%);pointer-events:none;z-index:2}
 nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
 nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
 nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
@@ -131,7 +132,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
   <canvas id="startrack"></canvas>
   <div class="cover"></div>
 </div>
-<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../chapter6_1.html">第6章</a><a class="sep"></a><a href="#" class="active">6.8</a></nav>
+<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../pages/chapter6_1.html">第6章</a><a class="sep"></a><a href="#" class="active">6.8</a></nav>
 <div class="main">
 <div class="container">
 
@@ -168,16 +169,16 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>核心模块：</p>
 <ol>
-<li>**Agent 编排引擎**：支持 Agentic Loop、Multi-Agent 协作、并行执行的核心运行时；</li>
-<li>**工具注册与管理**：工具的注册、版本管理、权限控制、监控；</li>
-<li>**记忆系统**：短期上下文管理 + 长期向量存储 + 情节记忆，统一接口；</li>
-<li>**状态管理**：任务状态持久化、检查点、断点续跑；</li>
-<li>**安全层**：Prompt Injection 检测、权限校验、操作审计；</li>
-<li>**可观测性**：分布式追踪、指标采集、日志管理、实时 Dashboard；</li>
-<li>**测试框架**：Mock 工具、端到端测试套件、回归测试 CI/CD；</li>
-<li>**发布管理**：Agent 逻辑版本控制、灰度发布、快速回滚；</li>
-<li>**计费与配额**：按 token 消耗计费、用户配额管理；</li>
-<li>**开发者门户**：Agent 配置界面、工具市场、文档和示例。</li>
+<li><strong>Agent 编排引擎</strong>：支持 Agentic Loop、Multi-Agent 协作、并行执行的核心运行时；</li>
+<li><strong>工具注册与管理</strong>：工具的注册、版本管理、权限控制、监控；</li>
+<li><strong>记忆系统</strong>：短期上下文管理 + 长期向量存储 + 情节记忆，统一接口；</li>
+<li><strong>状态管理</strong>：任务状态持久化、检查点、断点续跑；</li>
+<li><strong>安全层</strong>：Prompt Injection 检测、权限校验、操作审计；</li>
+<li><strong>可观测性</strong>：分布式追踪、指标采集、日志管理、实时 Dashboard；</li>
+<li><strong>测试框架</strong>：Mock 工具、端到端测试套件、回归测试 CI/CD；</li>
+<li><strong>发布管理</strong>：Agent 逻辑版本控制、灰度发布、快速回滚；</li>
+<li><strong>计费与配额</strong>：按 token 消耗计费、用户配额管理；</li>
+<li><strong>开发者门户</strong>：Agent 配置界面、工具市场、文档和示例。</li>
 </ol>
 </details>
 <p><strong>3. 如何设计一个能可靠执行长达数小时任务的 Agent？</strong></p>
@@ -235,14 +236,14 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>核心功能模块：</p>
 <ol>
-<li>**Skill 编辑器**：在线编辑 SKILL.md、description、references 文件，支持语法高亮和格式校验；</li>
-<li>**触发测试工具**：输入测试消息，实时查看哪个 skill 被触发，便于调试 description；</li>
-<li>**版本管理**：Skill 的 Git 集成，版本历史查看，一键回滚；</li>
-<li>**测试集管理**：维护每个 skill 的正负例测试集，支持一键运行回归测试；</li>
-<li>**Token 分析 Dashboard**：可视化每个 skill 的 token 消耗，识别优化机会；</li>
-<li>**A/B 测试框架**：对比不同 skill 版本的效果；</li>
-<li>**发布流水线**：测试 → 灰度 → 全量的自动化发布流程；</li>
-<li>**监控告警**：触发率异常、质量下降时自动告警。</li>
+<li><strong>Skill 编辑器</strong>：在线编辑 SKILL.md、description、references 文件，支持语法高亮和格式校验；</li>
+<li><strong>触发测试工具</strong>：输入测试消息，实时查看哪个 skill 被触发，便于调试 description；</li>
+<li><strong>版本管理</strong>：Skill 的 Git 集成，版本历史查看，一键回滚；</li>
+<li><strong>测试集管理</strong>：维护每个 skill 的正负例测试集，支持一键运行回归测试；</li>
+<li><strong>Token 分析 Dashboard</strong>：可视化每个 skill 的 token 消耗，识别优化机会；</li>
+<li><strong>A/B 测试框架</strong>：对比不同 skill 版本的效果；</li>
+<li><strong>发布流水线</strong>：测试 → 灰度 → 全量的自动化发布流程；</li>
+<li><strong>监控告警</strong>：触发率异常、质量下降时自动告警。</li>
 </ol>
 <p>%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</p>
 </details>

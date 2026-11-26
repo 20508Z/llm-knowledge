@@ -20,6 +20,7 @@ body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-
 .background.fixed{position:fixed;top:-60%}
 .background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
 .background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+.background::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:220px;background:linear-gradient(0deg,#212121 0%,rgba(33,33,33,0) 100%);pointer-events:none;z-index:2}
 nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
 nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
 nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
@@ -131,7 +132,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
   <canvas id="startrack"></canvas>
   <div class="cover"></div>
 </div>
-<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../chapter2_1.html">第2章</a><a class="sep"></a><a href="#" class="active">2.6</a></nav>
+<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../pages/chapter2_1.html">第2章</a><a class="sep"></a><a href="#" class="active">2.6</a></nav>
 <div class="main">
 <div class="container">
 
@@ -259,10 +260,10 @@ print(&quot;停止原因:&quot;, response.stop_reason)  # 输出: stop_sequence 
 <summary>💡 查看答案</summary>
 <p>CoT 是在 prompt 中提供包含逐步推理过程的示例（或直接加"Let's think step by step"），引导模型在给出答案前显式输出中间推理步骤。提升推理能力的原因：</p>
 <ol>
-<li>**子问题分解**：将复杂问题拆解为更小的步骤，每步难度降低；</li>
-<li>**工作记忆扩展**：中间推理 token 充当"工作记忆"，让模型可以在多步骤中传递信息；</li>
-<li>**错误可见化**：错误的推理步骤在中间 token 中暴露，有助于后续步骤修正；</li>
-<li>**测试时计算增加**：生成更多 token = 更多计算，对推理类任务有直接帮助（Test-Time Compute Scaling）。</li>
+<li><strong>子问题分解</strong>：将复杂问题拆解为更小的步骤，每步难度降低；</li>
+<li><strong>工作记忆扩展</strong>：中间推理 token 充当"工作记忆"，让模型可以在多步骤中传递信息；</li>
+<li><strong>错误可见化</strong>：错误的推理步骤在中间 token 中暴露，有助于后续步骤修正；</li>
+<li><strong>测试时计算增加</strong>：生成更多 token = 更多计算，对推理类任务有直接帮助（Test-Time Compute Scaling）。</li>
 </ol>
 </details>
 <p><strong>5. Zero-shot CoT 和 Few-shot CoT 有什么区别？各自适合什么场景？</strong></p>
@@ -272,7 +273,7 @@ print(&quot;停止原因:&quot;, response.stop_reason)  # 输出: stop_sequence 
 <ol>
 <li>没有高质量标注推理步骤的示例；</li>
 <li>快速尝试，成本低；</li>
-<li>任务类型多样，难以为每种任务单独设计 CoT 示例。**Few-shot CoT**：提供 3–8 个包含完整推理链的示例（输入→推理步骤→答案）。适合：</li>
+<li>任务类型多样，难以为每种任务单独设计 CoT 示例。<strong>Few-shot CoT</strong>：提供 3–8 个包含完整推理链的示例（输入→推理步骤→答案）。适合：</li>
 <li>有人工标注的推理步骤；</li>
 <li>任务有特定的推理结构（如数学解题格式）；</li>
 <li>效果要求高，愿意付出示例设计成本。效果对比：Few-shot CoT &gt; Zero-shot CoT，但 Zero-shot CoT 使用更便捷，在大模型上效果也接近。</li>
@@ -287,8 +288,8 @@ print(&quot;停止原因:&quot;, response.stop_reason)  # 输出: stop_sequence 
 <li>逻辑推理（命题逻辑、因果推断）；</li>
 <li>常识推理（需要多步骤思考）；</li>
 <li>代码生成和调试；</li>
-<li>复杂规划（需要顺序步骤的任务）。**提升有限的任务**：
-- 简单的事实性问答（单步查找即可回答）；</li>
+<li>复杂规划（需要顺序步骤的任务）。<strong>提升有限的任务</strong>：</li>
+<li>简单的事实性问答（单步查找即可回答）；</li>
 <li>文本分类（模式匹配类，不需要推理链）；</li>
 <li>翻译（通常不需要中间步骤）；</li>
 <li>参数很小的模型（&lt;7B）：CoT 不改变底层能力，只是激活能力，模型没有推理能力时 CoT 无法帮助；</li>
@@ -326,8 +327,12 @@ print(&quot;停止原因:&quot;, response.stop_reason)  # 输出: stop_sequence 
 <li>5次：显著提升，覆盖主要的正确推理路径；</li>
 <li>20次：效果大幅提升，大多数任务在此收益明显；</li>
 <li>40次：接近效果上限，边际收益递减；</li>
-<li>&gt;40次：几乎不再提升，成本持续增加。**成本-效果权衡**：
-- 低成本场景（简单任务）：5次采样；</li>
+<li>
+<blockquote>
+<p>40次：几乎不再提升，成本持续增加。<strong>成本-效果权衡</strong>：</p>
+</blockquote>
+</li>
+<li>低成本场景（简单任务）：5次采样；</li>
 <li>一般场景：10–20次；</li>
 <li>高精度要求（数学竞赛题）：40次；</li>
 <li>实时性要求高：不适合大量采样，考虑 Beam Search 等替代方案。实践建议：从 10次开始，根据效果-成本曲线确定最优采样数。</li>
@@ -339,11 +344,11 @@ print(&quot;停止原因:&quot;, response.stop_reason)  # 输出: stop_sequence 
 <p><img alt="CoT、ToT 与 GoT 推理拓扑结构对比图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_cot_tot_got_comparison.png" /></p>
 <p>ToT（Yao et al. 2023）：将推理过程组织为树状结构，在每个决策点生成多个候选思维（thoughts），通过评估函数（LLM 自我评估）对候选思维打分，只保留有前途的路径继续扩展，支持回溯。与 CoT 的区别：</p>
 <ol>
-<li>**结构**：CoT 是单条线性推理链；ToT 是多路径树状搜索；</li>
-<li>**回溯**：CoT 一旦走错无法纠正；ToT 可以回溯到更好的分叉点；</li>
-<li>**评估机制**：ToT 引入了对中间状态的显式评估；CoT 没有；</li>
-<li>**适用任务**：ToT 适合需要探索多种可能性的规划和搜索问题（24点游戏、迷宫）；CoT 适合有明确推理步骤的任务；</li>
-<li>**成本**：ToT 需要多次 LLM 调用，成本远高于 CoT。</li>
+<li><strong>结构</strong>：CoT 是单条线性推理链；ToT 是多路径树状搜索；</li>
+<li><strong>回溯</strong>：CoT 一旦走错无法纠正；ToT 可以回溯到更好的分叉点；</li>
+<li><strong>评估机制</strong>：ToT 引入了对中间状态的显式评估；CoT 没有；</li>
+<li><strong>适用任务</strong>：ToT 适合需要探索多种可能性的规划和搜索问题（24点游戏、迷宫）；CoT 适合有明确推理步骤的任务；</li>
+<li><strong>成本</strong>：ToT 需要多次 LLM 调用，成本远高于 CoT。</li>
 </ol>
 </details>
 <p><strong>11. 什么是 Program-of-Thoughts（PoT）？它在什么场景下优于 CoT？</strong></p>
@@ -351,10 +356,10 @@ print(&quot;停止原因:&quot;, response.stop_reason)  # 输出: stop_sequence 
 <summary>💡 查看答案</summary>
 <p>PoT（Chen et al. 2022）：将推理步骤写成可执行代码（Python），而不是自然语言，通过实际执行代码获得答案。与 CoT 的区别：CoT 让 LLM 用自然语言"计算"，容易出现数值错误；PoT 让 LLM 生成代码，计算由 Python 精确执行。优于 CoT 的场景：</p>
 <ol>
-<li>**数值计算**：加减乘除、统计、数学公式，CoT 容易算错，代码执行不出错；</li>
-<li>**数据操作**：对列表、字典等数据结构的操作；</li>
-<li>**逐步算法**：排序、搜索等需要精确步骤的算法；</li>
-<li>**复杂数学**：微积分、矩阵运算等 LLM 难以精确推理的内容。局限：需要安全的代码执行环境；对自然语言推理（逻辑关系判断）没有优势。</li>
+<li><strong>数值计算</strong>：加减乘除、统计、数学公式，CoT 容易算错，代码执行不出错；</li>
+<li><strong>数据操作</strong>：对列表、字典等数据结构的操作；</li>
+<li><strong>逐步算法</strong>：排序、搜索等需要精确步骤的算法；</li>
+<li><strong>复杂数学</strong>：微积分、矩阵运算等 LLM 难以精确推理的内容。局限：需要安全的代码执行环境；对自然语言推理（逻辑关系判断）没有优势。</li>
 </ol>
 </details>
 <p><strong>12. 什么是 Least-to-Most Prompting？它如何拆解复杂推理问题？</strong></p>
@@ -362,8 +367,8 @@ print(&quot;停止原因:&quot;, response.stop_reason)  # 输出: stop_sequence 
 <summary>💡 查看答案</summary>
 <p>Least-to-Most Prompting（Zhou et al. 2022）：将复杂问题先分解为一系列更简单的子问题，按从简单到复杂的顺序依次解答，每个子问题的答案作为解答下一个子问题的上下文。两个阶段：</p>
 <ol>
-<li>**分解阶段**：提示 LLM "要解决这个问题，我需要先解决哪些子问题？"，生成子问题列表；</li>
-<li>**逐步解答**：从最简单的子问题开始，每步将已有答案拼入 prompt，逐步解决更复杂的子问题。优势：特别适合需要"先学基础再解难题"的推理任务；相比标准 CoT，在组合泛化（compositional generalization）任务上提升明显。适合场景：数学应用题、编程任务分解、多步骤问答。</li>
+<li><strong>分解阶段</strong>：提示 LLM "要解决这个问题，我需要先解决哪些子问题？"，生成子问题列表；</li>
+<li><strong>逐步解答</strong>：从最简单的子问题开始，每步将已有答案拼入 prompt，逐步解决更复杂的子问题。优势：特别适合需要"先学基础再解难题"的推理任务；相比标准 CoT，在组合泛化（compositional generalization）任务上提升明显。适合场景：数学应用题、编程任务分解、多步骤问答。</li>
 </ol>
 </details>
 <p><strong>13. 什么是 Analogical Reasoning Prompting？它的核心思路是什么？</strong></p>
@@ -381,11 +386,11 @@ print(&quot;停止原因:&quot;, response.stop_reason)  # 输出: stop_sequence 
 <summary>💡 查看答案</summary>
 <p>不是越长越好。研究发现：</p>
 <ol>
-<li>**适当长度有益**：推理步骤太短（&lt;3步）效果差，适当展开（5–10步）效果最好；</li>
-<li>**过长反而有害**：步骤过多时，模型容易在中间引入错误，错误会传播到最终答案；</li>
-<li>**"误导性CoT"现象**：如果推理步骤本身包含错误，这些错误会引导模型得出错误结论，比没有 CoT 更差；</li>
-<li>**任务依赖**：复杂数学题需要更多步骤；简单推理题过多步骤是噪声；</li>
-<li>**质量 &gt; 长度**：精确、简洁的推理步骤优于冗长但模糊的步骤；</li>
+<li><strong>适当长度有益</strong>：推理步骤太短（&lt;3步）效果差，适当展开（5–10步）效果最好；</li>
+<li><strong>过长反而有害</strong>：步骤过多时，模型容易在中间引入错误，错误会传播到最终答案；</li>
+<li><strong>"误导性CoT"现象</strong>：如果推理步骤本身包含错误，这些错误会引导模型得出错误结论，比没有 CoT 更差；</li>
+<li><strong>任务依赖</strong>：复杂数学题需要更多步骤；简单推理题过多步骤是噪声；</li>
+<li><strong>质量 &gt; 长度</strong>：精确、简洁的推理步骤优于冗长但模糊的步骤；</li>
 <li>实践建议：推理步骤覆盖所有必要的逻辑跳跃即可，不需要填充冗余步骤。</li>
 </ol>
 </details>
@@ -406,10 +411,10 @@ print(&quot;停止原因:&quot;, response.stop_reason)  # 输出: stop_sequence 
 <summary>💡 查看答案</summary>
 <p>CoT 作为涌现能力的原因：在模型规模超过约 100B 参数时，CoT 能力突然显现（小模型上 CoT 几乎没有帮助甚至有害），体现了能力的非线性涌现。小模型失效的原因：</p>
 <ol>
-<li>**容量不足**：小模型同时维护多步推理的能力有限，中间步骤会"混淆"而非"帮助"；</li>
-<li>**推理能力基础薄弱**：CoT 只是激活已有推理能力，小模型本身推理能力不足，CoT 无法创造没有的能力；</li>
-<li>**指令跟随能力弱**：小模型可能无法理解"逐步推理"的指令本身；</li>
-<li>**注意力不足**：维护长推理链需要模型对多个中间步骤保持精确注意力，小模型的注意力质量不足；</li>
+<li><strong>容量不足</strong>：小模型同时维护多步推理的能力有限，中间步骤会"混淆"而非"帮助"；</li>
+<li><strong>推理能力基础薄弱</strong>：CoT 只是激活已有推理能力，小模型本身推理能力不足，CoT 无法创造没有的能力；</li>
+<li><strong>指令跟随能力弱</strong>：小模型可能无法理解"逐步推理"的指令本身；</li>
+<li><strong>注意力不足</strong>：维护长推理链需要模型对多个中间步骤保持精确注意力，小模型的注意力质量不足；</li>
 <li>验证：同样的 CoT prompt 在 7B 模型上几乎没有提升，在 70B 上有明显提升，在 175B+ 上提升最显著。</li>
 </ol>
 </details>
@@ -418,9 +423,9 @@ print(&quot;停止原因:&quot;, response.stop_reason)  # 输出: stop_sequence 
 <summary>💡 查看答案</summary>
 <p>PRM（Lightman et al. 2023，OpenAI Let's Verify Step by Step）：对 CoT 推理链的每个中间步骤打分（而不是只对最终答案打分），用于评估和筛选高质量推理路径。改进 CoT 的方式：</p>
 <ol>
-<li>**Best-of-N 采样**：对同一问题生成 N 条 CoT 推理链，PRM 对每条链的步骤质量打分，选择总分最高的链作为最终答案；</li>
-<li>**Beam Search 引导**：在逐步生成推理步骤时，用 PRM 分数指导搜索方向，剪枝质量差的步骤；</li>
-<li>**数据过滤**：用 PRM 对训练数据的推理链打分，只保留高质量推理链用于 Fine-tuning；</li>
+<li><strong>Best-of-N 采样</strong>：对同一问题生成 N 条 CoT 推理链，PRM 对每条链的步骤质量打分，选择总分最高的链作为最终答案；</li>
+<li><strong>Beam Search 引导</strong>：在逐步生成推理步骤时，用 PRM 分数指导搜索方向，剪枝质量差的步骤；</li>
+<li><strong>数据过滤</strong>：用 PRM 对训练数据的推理链打分，只保留高质量推理链用于 Fine-tuning；</li>
 <li>相比 Outcome Reward Model（只看最终答案对错），PRM 提供更精细的监督信号，特别有助于减少"侥幸正确"（推理错误但答案碰对）的问题。</li>
 </ol>
 </details>
@@ -429,10 +434,10 @@ print(&quot;停止原因:&quot;, response.stop_reason)  # 输出: stop_sequence 
 <summary>💡 查看答案</summary>
 <p>Verification-guided CoT（或 Self-Verification CoT）：在生成 CoT 推理步骤后，让模型对自己的推理过程进行验证，发现错误后修正再输出最终答案。实现方式：</p>
 <ol>
-<li>**Backward Verification**：生成答案后，让模型从答案反向推导回问题条件，验证一致性；</li>
-<li>**Step-level Verification**：在每个推理步骤后插入"检查这一步是否正确"，发现错误时回退；</li>
-<li>**Dual Prompt**：一个 prompt 生成答案，另一个 prompt 扮演"批评者"检查推理，两者对话直到达成共识；</li>
-<li>**Self-Refine**：完成初稿后，让模型给自己的推理提供改进建议，再基于建议重写。效果：在数学和逻辑推理任务上，自我验证可减少约 10–20% 的错误，特别是简单计算错误。</li>
+<li><strong>Backward Verification</strong>：生成答案后，让模型从答案反向推导回问题条件，验证一致性；</li>
+<li><strong>Step-level Verification</strong>：在每个推理步骤后插入"检查这一步是否正确"，发现错误时回退；</li>
+<li><strong>Dual Prompt</strong>：一个 prompt 生成答案，另一个 prompt 扮演"批评者"检查推理，两者对话直到达成共识；</li>
+<li><strong>Self-Refine</strong>：完成初稿后，让模型给自己的推理提供改进建议，再基于建议重写。效果：在数学和逻辑推理任务上，自我验证可减少约 10–20% 的错误，特别是简单计算错误。</li>
 </ol>
 </details>
     </div>

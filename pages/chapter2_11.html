@@ -20,6 +20,7 @@ body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-
 .background.fixed{position:fixed;top:-60%}
 .background{position:absolute;top:0;left:0;width:100vw;height:100vh;overflow:hidden}
 .background .cover{position:absolute;bottom:-42%;left:0;height:100%;width:100%;background:linear-gradient(0deg,#202020 30%,rgba(32,32,32,0))}
+.background::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:220px;background:linear-gradient(0deg,#212121 0%,rgba(33,33,33,0) 100%);pointer-events:none;z-index:2}
 nav{position:fixed;left:20px;bottom:0;z-index:2333;transform:rotate(-90deg) translateZ(0);transform-origin:0 0;transition:all .3s ease-out;vertical-align:middle;font-family:Roboto,Tahoma,Consolas,'Microsoft YaHei'}
 nav a.sep{height:3px;width:3px;background:#fff;border-radius:100%;display:inline-block;margin:0 10px;vertical-align:middle}
 nav a{display:inline-block;font-size:13px;color:#fff;text-decoration:none;margin:0 10px;opacity:.4;transition:all .3s;vertical-align:middle}
@@ -131,7 +132,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
   <canvas id="startrack"></canvas>
   <div class="cover"></div>
 </div>
-<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../chapter2_1.html">第2章</a><a class="sep"></a><a href="#" class="active">2.11</a></nav>
+<nav><a href="../index.html">主页</a><a class="sep"></a><a href="../pages/chapter2_1.html">第2章</a><a class="sep"></a><a href="#" class="active">2.11</a></nav>
 <div class="main">
 <div class="container">
 
@@ -1127,12 +1128,12 @@ return False
 <summary>💡 查看答案</summary>
 <p>排查框架（层层深入）：</p>
 <ol>
-<li>**确认问题范围**：是所有输入都差，还是特定类型？特定类型→该类型的约束缺失；</li>
-<li>**格式 vs. 内容**：是格式错误还是内容错误？格式错误→格式约束问题；内容错误→知识或推理问题；</li>
-<li>**任务理解**：模型是否理解了任务？用 Zero-shot 测试，理解对了→格式/示例问题；理解错了→任务描述不清；</li>
-<li>**知识 vs. 指令跟随**：模型有这方面知识但没按指令输出→指令问题；模型没有知识→需要 RAG 或 Fine-tuning；</li>
-<li>**示例影响**：删除示例后效果变好→示例质量问题；效果不变→问题在任务描述；</li>
-<li>**模型能力上限**：换用更强的模型效果显著提升→当前模型能力不足，prompt 优化边际收益有限。</li>
+<li><strong>确认问题范围</strong>：是所有输入都差，还是特定类型？特定类型→该类型的约束缺失；</li>
+<li><strong>格式 vs. 内容</strong>：是格式错误还是内容错误？格式错误→格式约束问题；内容错误→知识或推理问题；</li>
+<li><strong>任务理解</strong>：模型是否理解了任务？用 Zero-shot 测试，理解对了→格式/示例问题；理解错了→任务描述不清；</li>
+<li><strong>知识 vs. 指令跟随</strong>：模型有这方面知识但没按指令输出→指令问题；模型没有知识→需要 RAG 或 Fine-tuning；</li>
+<li><strong>示例影响</strong>：删除示例后效果变好→示例质量问题；效果不变→问题在任务描述；</li>
+<li><strong>模型能力上限</strong>：换用更强的模型效果显著提升→当前模型能力不足，prompt 优化边际收益有限。</li>
 </ol>
 </details>
 <p><strong>29. 如何设计 Prompt 的回归测试，防止优化后的版本出现退步？</strong></p>
@@ -1153,10 +1154,10 @@ return False
 <summary>💡 查看答案</summary>
 <p>Prompt 脆弱性：prompt 对输入的微小变化（措辞、顺序、格式）高度敏感，产生显著不同甚至相反的输出。识别方法：</p>
 <ol>
-<li>**同义改写测试**：对相同含义的问题用不同措辞测试，输出差异 &gt;10% 视为脆弱；</li>
-<li>**噪声测试**：在输入中引入轻微噪声（多余空格、轻微拼写错误），观察输出变化；</li>
-<li>**示例顺序测试**：打乱 few-shot 示例顺序，输出变化 &gt;5% 视为脆弱；</li>
-<li>**方差分析**：相同输入多次运行的输出方差作为脆弱性指标。修复方法：</li>
+<li><strong>同义改写测试</strong>：对相同含义的问题用不同措辞测试，输出差异 &gt;10% 视为脆弱；</li>
+<li><strong>噪声测试</strong>：在输入中引入轻微噪声（多余空格、轻微拼写错误），观察输出变化；</li>
+<li><strong>示例顺序测试</strong>：打乱 few-shot 示例顺序，输出变化 &gt;5% 视为脆弱；</li>
+<li><strong>方差分析</strong>：相同输入多次运行的输出方差作为脆弱性指标。修复方法：</li>
 <li>增加更多多样化示例，覆盖更广的输入变体；</li>
 <li>简化和明确任务描述，减少歧义空间；</li>
 <li>Self-Consistency（多次采样投票）降低随机性的影响；</li>
@@ -1169,10 +1170,10 @@ return False
 <summary>💡 查看答案</summary>
 <p>APE（Zhou et al. 2022）：用 LLM 自动生成大量候选 prompt，通过在验证集上评估这些候选 prompt 的效果，选出性能最优的 prompt。核心思路：</p>
 <ol>
-<li>**生成阶段**：给 APE 系统提供任务描述和少量输入输出示例，让 LLM 生成多个候选 prompt（通常 50–100 个）；</li>
-<li>**评估阶段**：在验证集上运行所有候选 prompt，计算每个 prompt 的性能指标；</li>
-<li>**选择阶段**：选取得分最高的 prompt 作为最终 prompt；</li>
-<li>**可选迭代**：对最优 prompt 进行变异生成下一代候选，重复评估和选择。优势：减少人工试错，能发现人类不会自然想到的高效 prompt。局限：计算成本高（N 个候选 × M 个验证样本）；找到的最优 prompt 可能不可读；对分布外泛化性有限。</li>
+<li><strong>生成阶段</strong>：给 APE 系统提供任务描述和少量输入输出示例，让 LLM 生成多个候选 prompt（通常 50–100 个）；</li>
+<li><strong>评估阶段</strong>：在验证集上运行所有候选 prompt，计算每个 prompt 的性能指标；</li>
+<li><strong>选择阶段</strong>：选取得分最高的 prompt 作为最终 prompt；</li>
+<li><strong>可选迭代</strong>：对最优 prompt 进行变异生成下一代候选，重复评估和选择。优势：减少人工试错，能发现人类不会自然想到的高效 prompt。局限：计算成本高（N 个候选 × M 个验证样本）；找到的最优 prompt 可能不可读；对分布外泛化性有限。</li>
 </ol>
 </details>
 <p><strong>32. 什么是 DSPy？它如何将 Prompt 优化自动化？</strong></p>
@@ -1180,10 +1181,10 @@ return False
 <summary>💡 查看答案</summary>
 <p>DSPy（Khattab et al. 2023）：一个将 LLM Pipeline 的 prompt 优化自动化的 Python 框架，将"写 prompt"转变为"声明式编程 + 自动优化"。核心机制：</p>
 <ol>
-<li>**声明式模块**：用 `dspy.Signature` 声明输入输出的语义（`"question -&gt; answer"`），而不是手写 prompt；</li>
-<li>**Teleprompter（优化器）**：自动搜索最优的 few-shot 示例组合和指令措辞，以验证集性能为优化目标；</li>
-<li>**模块组合**：复杂 pipeline 由多个 DSPy 模块组合，优化器可以端到端优化整个 pipeline；</li>
-<li>**与 LLM 解耦**：更换底层 LLM 时，prompt 自动重新优化，无需手工重写；优势：特别适合有标注验证集的任务；减少 prompt 工程对 LLM 专家的依赖；支持自动 CoT 示例生成。</li>
+<li><strong>声明式模块</strong>：用 <code>dspy.Signature</code> 声明输入输出的语义（<code>"question -&gt; answer"</code>），而不是手写 prompt；</li>
+<li><strong>Teleprompter（优化器）</strong>：自动搜索最优的 few-shot 示例组合和指令措辞，以验证集性能为优化目标；</li>
+<li><strong>模块组合</strong>：复杂 pipeline 由多个 DSPy 模块组合，优化器可以端到端优化整个 pipeline；</li>
+<li><strong>与 LLM 解耦</strong>：更换底层 LLM 时，prompt 自动重新优化，无需手工重写；优势：特别适合有标注验证集的任务；减少 prompt 工程对 LLM 专家的依赖；支持自动 CoT 示例生成。</li>
 </ol>
 </details>
 <p><strong>33. 如何设计一个面向大规模多场景的 Prompt 模板管理系统？</strong></p>
@@ -1191,14 +1192,14 @@ return False
 <summary>💡 查看答案</summary>
 <p>核心设计：</p>
 <ol>
-<li>**分层模板架构**：全局基础层（品牌语气、安全规则） + 场景层（特定任务指令） + 动态层（用户输入、检索结果），三层组合；</li>
-<li>**模板引擎**：使用 Jinja2 或类似模板语言，支持变量替换（`{{user_query}}`）和条件渲染（`{% if has_context %}`）；</li>
-<li>**版本控制**：模板纳入 Git，每次变更有完整历史，支持回滚；</li>
-<li>**注册中心**：所有模板统一注册（name、version、description、使用场景），支持按 LLM 版本和场景检索；</li>
-<li>**自动评估集成**：模板更新触发对应场景的评估套件运行；</li>
-<li>**热更新**：支持不重启服务更新模板（配合灰度发布）；</li>
-<li>**多语言支持**：同一场景的不同语言版本统一管理；</li>
-<li>**审计日志**：记录每次模板变更，便于问题追溯。</li>
+<li><strong>分层模板架构</strong>：全局基础层（品牌语气、安全规则） + 场景层（特定任务指令） + 动态层（用户输入、检索结果），三层组合；</li>
+<li><strong>模板引擎</strong>：使用 Jinja2 或类似模板语言，支持变量替换（<code>{{user_query}}</code>）和条件渲染（<code>{% if has_context %}</code>）；</li>
+<li><strong>版本控制</strong>：模板纳入 Git，每次变更有完整历史，支持回滚；</li>
+<li><strong>注册中心</strong>：所有模板统一注册（name、version、description、使用场景），支持按 LLM 版本和场景检索；</li>
+<li><strong>自动评估集成</strong>：模板更新触发对应场景的评估套件运行；</li>
+<li><strong>热更新</strong>：支持不重启服务更新模板（配合灰度发布）；</li>
+<li><strong>多语言支持</strong>：同一场景的不同语言版本统一管理；</li>
+<li><strong>审计日志</strong>：记录每次模板变更，便于问题追溯。</li>
 </ol>
 </details>
 <p><strong>34. 如何量化评估 Prompt 变更对业务指标的影响？</strong></p>
@@ -1219,14 +1220,14 @@ return False
 <summary>💡 查看答案</summary>
 <p>飞轮设计：</p>
 <ol>
-<li>**数据收集**：生产流量采样 + 用户负反馈（踩/投诉）自动标记；</li>
-<li>**失败分类**：对收集到的低质量输出进行自动分类（格式错误/内容偏差/拒绝误判/幻觉）；</li>
-<li>**根因定位**：对每类失败，自动分析是 prompt 哪个部分可能导致（示例覆盖不足/约束不清/格式未指定）；</li>
-<li>**改进建议生成**：用 LLM 基于失败案例生成 prompt 改进建议；</li>
-<li>**自动测试**：新建议自动在测试集上验证，通过后进入人工审查队列；</li>
-<li>**灰度发布**：人工确认后，在小流量上灰度验证；</li>
-<li>**全量发布与监控**：全量后持续监控指标，发现退步立即回滚；</li>
-<li>**循环频率**：目标周期 1–2 周完成一次飞轮，数据积累越多越快。</li>
+<li><strong>数据收集</strong>：生产流量采样 + 用户负反馈（踩/投诉）自动标记；</li>
+<li><strong>失败分类</strong>：对收集到的低质量输出进行自动分类（格式错误/内容偏差/拒绝误判/幻觉）；</li>
+<li><strong>根因定位</strong>：对每类失败，自动分析是 prompt 哪个部分可能导致（示例覆盖不足/约束不清/格式未指定）；</li>
+<li><strong>改进建议生成</strong>：用 LLM 基于失败案例生成 prompt 改进建议；</li>
+<li><strong>自动测试</strong>：新建议自动在测试集上验证，通过后进入人工审查队列；</li>
+<li><strong>灰度发布</strong>：人工确认后，在小流量上灰度验证；</li>
+<li><strong>全量发布与监控</strong>：全量后持续监控指标，发现退步立即回滚；</li>
+<li><strong>循环频率</strong>：目标周期 1–2 周完成一次飞轮，数据积累越多越快。</li>
 </ol>
 </details>
 <p><strong>36. 如何提高 Prompt 的可维护性？</strong></p>
