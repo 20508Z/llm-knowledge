@@ -53,7 +53,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 .sec-list{list-style:none;padding-left:14px}
 .sec-list li{border-bottom:1px solid rgba(255,255,255,.05)}
 .sec-list li:last-child{border-bottom:none}
-.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none}
+.sec-list a{color:rgba(255,255,255,.65);font-size:.88em;display:flex;justify-content:space-between;padding:.35em .6em;border-radius:5px;transition:background .15s,color .15s;text-decoration:none;white-space:nowrap}
 .sec-list a:hover{background:rgba(255,255,255,.07);color:#fff}
 .sec-list .cnt{opacity:.3;font-size:.8em;flex-shrink:0;margin-left:1em}
 
@@ -65,8 +65,8 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 .badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.25em .9em;font-size:.78em;opacity:.65;letter-spacing:.04em}
 
 /* content page layout */
-.content-wrap{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;padding:60px 0 100px}
-.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto}
+.content-wrap{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;padding:60px 0 100px}
+.sidebar{position:sticky;top:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;max-height:85vh;overflow-y:auto;width:max-content;min-width:160px;max-width:300px}
 .sidebar-title{font-size:.68em;letter-spacing:.18em;opacity:.3;text-transform:uppercase;padding:.25em .4em 1em}
 .sidebar .sec-list a.active{background:rgba(255,255,255,.1);color:#fff;opacity:1}
 .content-hd{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px}
@@ -117,8 +117,10 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
   .container{width:auto;margin:0 5%}
   .ch-grid{display:grid;grid-template-columns:1fr 1fr}
   .ch-card{margin:0;width:auto}
+}
+@media(max-width:620px){
   .content-wrap{grid-template-columns:1fr}
-  .sidebar{position:static;max-height:none}
+  .sidebar{position:static;max-height:none;width:auto;max-width:none}
 }
 @media(max-width:600px){
   .hero h1{font-size:1.8rem;letter-spacing:.12em}
