@@ -1,0 +1,235 @@
+/* ═══════════════════════════════════════════════
+   mobile-ui.css  —  Sticky sidebar (desktop) +
+   Mobile floating-ball navigation
+   ═══════════════════════════════════════════════ */
+
+/* ── 1. Desktop: reinforce sticky sidebar ───────── */
+@media (min-width: 769px) {
+  .content-wrap {
+    align-items: start; /* ensure grid rows don't stretch items */
+  }
+  .sidebar {
+    position: sticky;
+    top: 28px;
+    align-self: start; /* prevent sidebar from stretching to row height */
+  }
+}
+
+/* ── 2. Mobile layout reset ─────────────────────── */
+@media (max-width: 768px) {
+  /* Single-column layout; sidebar is replaced by the FAB */
+  .content-wrap {
+    grid-template-columns: 1fr !important;
+    padding-bottom: 110px; /* clearance for FAB */
+  }
+  /* Hide the desktop nav (rotated breadcrumb at bottom-left) */
+  nav {
+    display: none !important;
+  }
+  /* Hide the sidebar — its content is in the FAB panel */
+  .sidebar {
+    display: none !important;
+  }
+}
+
+/* ── 3. Mobile overlay ───────────────────────────── */
+.m-overlay {
+  display: none; /* only shown on mobile via JS */
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 9000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s;
+}
+.m-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ── 4. Floating action button (FAB) ────────────── */
+.m-fab {
+  display: none; /* only shown on mobile via JS */
+  position: fixed;
+  bottom: 28px;
+  right: 20px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  z-index: 9002;
+  align-items: center;
+  justify-content: center;
+  /* Animated rainbow gradient — same colour palette as chapter accents */
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #0ea5e9,
+    #10b981,
+    #f59e0b,
+    #ef4444,
+    #8b5cf6,
+    #f97316,
+    #06b6d4
+  );
+  background-size: 400% 400%;
+  animation: mFabGrad 7s ease infinite;
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.55);
+  color: #fff;
+  transition: transform 0.25s cubic-bezier(0.19, 1, 0.22, 1),
+              box-shadow 0.25s;
+}
+.m-fab:active {
+  transform: scale(0.91);
+}
+/* Rotate button when panel is open */
+.m-fab.is-open {
+  transform: rotate(45deg);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.7);
+}
+@keyframes mFabGrad {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+
+/* ── 5. Floating panel ───────────────────────────── */
+.m-panel {
+  display: none; /* only shown on mobile via JS */
+  position: fixed;
+  bottom: 92px;
+  right: 16px;
+  width: min(304px, calc(100vw - 32px));
+  max-height: 72vh;
+  flex-direction: column;
+  background: rgba(26, 26, 36, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 18px;
+  z-index: 9001;
+  overflow: hidden;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.72);
+  /* Appear/disappear animation */
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.93) translateY(10px);
+  transform-origin: bottom right;
+  transition: opacity 0.22s cubic-bezier(0.19, 1, 0.22, 1),
+              transform 0.22s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.m-panel.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+}
+
+/* ── 5a. Panel — breadcrumb nav row ─────────────── */
+.m-panel-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: auto;
+  flex-shrink: 0;
+  scrollbar-width: none;
+}
+.m-panel-nav::-webkit-scrollbar { display: none; }
+
+/* Clone of original nav links */
+.m-panel-nav a {
+  display: inline-block;
+  font-size: 13px;
+  font-family: Roboto, Tahoma, Consolas, 'Microsoft YaHei', sans-serif;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 3px 7px;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+  opacity: 1; /* override desktop nav opacity */
+  margin: 0 1px;
+}
+.m-panel-nav a:hover,
+.m-panel-nav a.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+}
+/* Dot separator */
+.m-panel-nav a.sep {
+  width: 3px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  display: inline-block;
+  vertical-align: middle;
+  padding: 0;
+  margin: 0 6px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+/* ── 5b. Panel — section list header ────────────── */
+.m-panel-sec-title {
+  font-size: 0.65em;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.28);
+  padding: 12px 16px 4px;
+  flex-shrink: 0;
+}
+
+/* ── 5c. Panel — scrollable section list ─────────── */
+.m-panel-secs {
+  overflow-y: auto;
+  flex: 1;
+  padding: 0 0 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+.m-panel-secs::-webkit-scrollbar { width: 4px; }
+.m-panel-secs::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+.m-panel-secs ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.m-panel-secs li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.m-panel-secs li:last-child {
+  border-bottom: none;
+}
+.m-panel-secs a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.52em 16px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.88em;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.m-panel-secs a:hover,
+.m-panel-secs a.active {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+.m-panel-secs .cnt {
+  opacity: 0.3;
+  font-size: 0.8em;
+  flex-shrink: 0;
+  margin-left: 0.8em;
+}
