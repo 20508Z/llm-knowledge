@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "llm-knowledge",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": "./dist",
+    "base_path": "/llm-knowledge"
+  }
+}
