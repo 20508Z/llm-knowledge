@@ -1,20 +1,17 @@
 /* ═══════════════════════════════════════════════════════════
    mobile-ui.css
-   ─ Desktop: fix position:sticky on sidebar
-   ─ Mobile : floating-ball navigation + responsive layout
+   ─ Desktop : fix position:sticky + scroll wave via JS
+   ─ Mobile  : FAB (dark glass + smoke aurora) + responsive
    ═══════════════════════════════════════════════════════════ */
 
-/* ── 0. Critical fix: overflow-x:hidden on html/body creates a
-       scroll container and breaks position:sticky.
-       overflow-x:clip clips visually without making a scroll
-       container, so sticky works again.
-       This rule loads AFTER the inline <style>, so it wins
-       at equal specificity without needing !important.          */
+/* ── 0. Fix: overflow-x:hidden breaks position:sticky ─────
+       overflow-x:clip clips visually without creating a
+       new scroll container, so sticky works again.          */
 html, body {
   overflow-x: clip;
 }
 
-/* ── 1. Desktop: ensure sidebar is truly sticky ──────────── */
+/* ── 1. Desktop: ensure sidebar sticky is robust ──────────── */
 @media (min-width: 769px) {
   .content-wrap {
     align-items: start;
@@ -22,32 +19,30 @@ html, body {
   .sidebar {
     position: sticky;
     top: 28px;
-    align-self: start;   /* prevent grid row from stretching the
-                            sidebar and breaking sticky */
+    align-self: start;
+    will-change: transform;   /* GPU layer for smooth wave transform */
+    transition: box-shadow 0.3s ease;
+  }
+  /* Subtle shadow lift when wave animation is active */
+  .sidebar.is-floating {
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
   }
 }
 
 /* ── 2. Mobile base layout ───────────────────────────────── */
 @media (max-width: 768px) {
-  /* Bigger base font for readability on phone screens */
   body, html {
     font-size: 15px;
   }
-
-  /* Full-width container with breathing room */
   .container {
     width: auto;
     margin: 0 4%;
     padding: 10px 0;
   }
-
-  /* Single-column; bottom padding for FAB clearance */
   .content-wrap {
     grid-template-columns: 1fr !important;
     padding: 20px 0 100px;
   }
-
-  /* Page title */
   .content-hd h1 {
     font-size: 1.25rem;
     letter-spacing: 0.02em;
@@ -55,8 +50,6 @@ html, body {
   .content-hd .ch-tag {
     font-size: 0.7em;
   }
-
-  /* Body text */
   .content-body {
     font-size: 0.97rem;
   }
@@ -77,8 +70,6 @@ html, body {
     padding: 0.85em 1em;
     font-size: 0.95em;
   }
-
-  /* Prevent code blocks from blowing out the page width */
   .content-body pre {
     padding: 0.9em 1em;
     font-size: 0.82em;
@@ -86,12 +77,10 @@ html, body {
   .content-body table {
     font-size: 0.82em;
   }
-
   /* Hide the desktop rotated breadcrumb nav */
   nav {
     display: none !important;
   }
-
   /* Hide the sidebar — content is in the FAB panel */
   .sidebar {
     display: none !important;
@@ -109,18 +98,12 @@ html, body {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.22s;
-  /* hidden until JS shows it */
   display: none;
 }
-.m-overlay.is-visible {
-  display: block;
-}
-.m-overlay.is-open {
-  opacity: 1;
-  pointer-events: auto;
-}
+.m-overlay.is-visible { display: block; }
+.m-overlay.is-open    { opacity: 1; pointer-events: auto; }
 
-/* ── 4. FAB button ───────────────────────────────────────── */
+/* ── 4. FAB — dark glass base + smoke aurora ─────────────── */
 .m-fab {
   position: fixed;
   bottom: 28px;
@@ -128,42 +111,83 @@ html, body {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.10);
   outline: none;
   cursor: pointer;
   z-index: 9002;
-  display: none;          /* JS sets display:flex on mobile */
+  display: none;              /* JS sets display:flex on mobile */
   align-items: center;
   justify-content: center;
-  /* Animated rainbow gradient — same colour palette as chapter accents */
-  background: linear-gradient(
-    135deg,
-    #6366f1,
-    #0ea5e9,
-    #10b981,
-    #f59e0b,
-    #ef4444,
-    #8b5cf6,
-    #f97316,
-    #06b6d4
-  );
-  background-size: 400% 400%;
-  animation: mFabGrad 7s ease infinite;
-  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.55);
-  color: #fff;
+
+  /* Dark semi-transparent glass */
+  background: rgba(16, 16, 24, 0.90);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.90);
   transition: transform 0.25s cubic-bezier(0.19, 1, 0.22, 1),
               box-shadow 0.25s;
 }
+
+/* Rotating colorful smoke ring */
+.m-fab::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(99,  102, 241, 0.85),
+    rgba(14,  165, 233, 0.75),
+    rgba(16,  185, 129, 0.60),
+    rgba(245, 158,  11, 0.65),
+    rgba(239,  68,  68, 0.70),
+    rgba(139,  92, 246, 0.80),
+    rgba(249, 115,  22, 0.65),
+    rgba(6,   182, 212, 0.70),
+    rgba(99,  102, 241, 0.85)
+  );
+  filter: blur(9px);
+  opacity: 0.80;
+  animation: mSmokeRot 6s linear infinite;
+  z-index: -1;
+}
+
+/* Soft outer aurora glow */
+.m-fab::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(99,  102, 241, 0.25) 0%,
+    rgba(16,  185, 129, 0.18) 45%,
+    transparent 72%
+  );
+  filter: blur(16px);
+  animation: mGlowPulse 3.5s ease-in-out infinite;
+  z-index: -2;
+}
+
+@keyframes mSmokeRot {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes mGlowPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50%       { opacity: 0.9; transform: scale(1.15); }
+}
+
 .m-fab:active {
   transform: scale(0.9);
 }
 .m-fab.is-open {
-  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.7);
-}
-@keyframes mFabGrad {
-  0%   { background-position: 0%   50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0%   50%; }
+  box-shadow:
+    0 6px 28px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
 }
 
 /* ── 5. Panel ────────────────────────────────────────────── */
@@ -174,45 +198,37 @@ html, body {
   width: min(304px, calc(100vw - 32px));
   max-height: 72vh;
   flex-direction: column;
-  background: rgba(24, 24, 34, 0.97);
+  background: rgba(18, 18, 28, 0.97);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 18px;
   z-index: 9001;
   overflow: hidden;
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.75);
   opacity: 0;
   pointer-events: none;
   transform: scale(0.93) translateY(10px);
   transform-origin: bottom right;
   transition: opacity 0.22s cubic-bezier(0.19, 1, 0.22, 1),
               transform 0.22s cubic-bezier(0.19, 1, 0.22, 1);
-  /* hidden until JS shows it */
   display: none;
 }
-.m-panel.is-visible {
-  display: flex;
-}
-.m-panel.is-open {
-  opacity: 1;
-  pointer-events: auto;
-  transform: scale(1) translateY(0);
-}
+.m-panel.is-visible { display: flex; }
+.m-panel.is-open    { opacity: 1; pointer-events: auto; transform: scale(1) translateY(0); }
 
-/* ── 5a. Panel breadcrumb nav ────────────────────────────── */
+/* ── 5a. Breadcrumb nav ──────────────────────────────────── */
 .m-panel-nav {
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
   padding: 14px 16px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   overflow-x: auto;
   flex-shrink: 0;
   scrollbar-width: none;
 }
 .m-panel-nav::-webkit-scrollbar { display: none; }
-
 .m-panel-nav a {
   display: inline-block;
   font-size: 13px;
@@ -229,14 +245,13 @@ html, body {
 .m-panel-nav a:hover,
 .m-panel-nav a.active {
   color: #fff;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.10);
   text-decoration: none;
 }
-/* Dot separator (cloned from desktop nav a.sep) */
 .m-panel-nav a.sep {
   width: 4px;
   height: 4px;
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.25);
   border-radius: 50%;
   display: inline-block;
   vertical-align: middle;
@@ -246,7 +261,7 @@ html, body {
   flex-shrink: 0;
 }
 
-/* ── 5b. Panel section-list header ──────────────────────── */
+/* ── 5b. Section list header ─────────────────────────────── */
 .m-panel-sec-title {
   font-size: 0.65em;
   letter-spacing: 0.18em;
@@ -256,36 +271,28 @@ html, body {
   flex-shrink: 0;
 }
 
-/* ── 5c. Panel scrollable section list ──────────────────── */
+/* ── 5c. Scrollable section list ─────────────────────────── */
 .m-panel-secs {
   overflow-y: auto;
   flex: 1;
   padding-bottom: 10px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.10) transparent;
 }
 .m-panel-secs::-webkit-scrollbar { width: 4px; }
 .m-panel-secs::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.10);
   border-radius: 4px;
 }
-.m-panel-secs ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.m-panel-secs li {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-}
-.m-panel-secs li:last-child {
-  border-bottom: none;
-}
+.m-panel-secs ul { list-style: none; padding: 0; margin: 0; }
+.m-panel-secs li { border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+.m-panel-secs li:last-child { border-bottom: none; }
 .m-panel-secs a {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 0.52em 16px;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.60);
   font-size: 0.88em;
   text-decoration: none;
   transition: background 0.15s, color 0.15s;
@@ -297,7 +304,7 @@ html, body {
   color: #fff;
 }
 .m-panel-secs .cnt {
-  opacity: 0.3;
+  opacity: 0.28;
   font-size: 0.8em;
   flex-shrink: 0;
   margin-left: 0.8em;

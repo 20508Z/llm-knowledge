@@ -1,35 +1,76 @@
 /**
  * mobile-ui.js
- * Injects the floating-action-button (FAB) navigation on mobile.
- * Reacts to window resize so DevTools responsive-mode works
- * without a full page reload.
+ * 1. Desktop: sidebar "wave float" on scroll (spring physics)
+ * 2. Mobile : FAB navigation panel (dark glass + smoke aurora)
  */
 (function () {
   'use strict';
 
-  /* ── SVG icons ────────────────────────────────────────── */
-  var SVG_MENU = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>';
-  var SVG_CLOSE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>';
+  /* ═══════════════════════════════════════════════════════
+     PART A — Desktop sidebar scroll-wave effect
+     Applies a spring-based translateY to the sticky sidebar
+     that reacts to scroll velocity and decays to zero.
+  ═══════════════════════════════════════════════════════ */
+  function initSidebarWave() {
+    var sidebar = document.querySelector('.sidebar');
+    if (!sidebar) return;
 
-  /* ── State ────────────────────────────────────────────── */
-  var fab     = null;
-  var panel   = null;
-  var overlay = null;
-  var isOpen  = false;
+    var lastY      = window.scrollY;
+    var velocity   = 0;   // current spring displacement (px)
+    var targetVel  = 0;   // target fed by scroll events
+
+    var MAX_OFFSET  = 10;   // max px displacement
+    var SCROLL_GAIN = 0.07; // how much scroll delta becomes offset
+    var SPRING_K    = 0.11; // spring stiffness (lerp factor toward target)
+    var FRICTION    = 0.82; // friction per frame (target decay)
+
+    function onScroll() {
+      var dy = window.scrollY - lastY;
+      lastY  = window.scrollY;
+      targetVel = Math.max(-MAX_OFFSET,
+                  Math.min( MAX_OFFSET, targetVel + dy * SCROLL_GAIN));
+    }
+
+    function tick() {
+      velocity  += (targetVel - velocity) * SPRING_K;
+      targetVel *= FRICTION;
+
+      sidebar.style.transform = 'translateY(' + velocity.toFixed(2) + 'px)';
+
+      if (Math.abs(velocity) > 1.5) {
+        sidebar.classList.add('is-floating');
+      } else {
+        sidebar.classList.remove('is-floating');
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    requestAnimationFrame(tick);
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     PART B — Mobile FAB navigation
+  ═══════════════════════════════════════════════════════ */
+  var SVG_MENU  = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>';
+  var SVG_CLOSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>';
+
+  var fab      = null;
+  var panel    = null;
+  var overlay  = null;
+  var isOpen   = false;
   var isMobile = false;
 
-  /* ── Build DOM once ───────────────────────────────────── */
-  function build() {
+  function buildFAB() {
     var navEl     = document.querySelector('nav');
     var sidebarEl = document.querySelector('.sidebar');
     if (!navEl && !sidebarEl) return false;
 
-    /* Overlay */
     overlay = document.createElement('div');
     overlay.className = 'm-overlay';
     document.body.appendChild(overlay);
 
-    /* Panel */
     panel = document.createElement('div');
     panel.className = 'm-panel';
 
@@ -55,27 +96,25 @@
 
     document.body.appendChild(panel);
 
-    /* FAB */
     fab = document.createElement('button');
     fab.className = 'm-fab';
     fab.setAttribute('aria-label', '打开导航');
     fab.innerHTML = SVG_MENU;
     document.body.appendChild(fab);
 
-    /* Events */
     fab.addEventListener('click', function (e) {
       e.stopPropagation();
-      isOpen ? close() : open();
+      isOpen ? closePanel() : openPanel();
     });
-
-    overlay.addEventListener('click', close);
-
+    overlay.addEventListener('click', closePanel);
     panel.addEventListener('click', function (e) {
       var t = e.target;
       while (t && t !== panel) {
-        if (t.tagName === 'A' && !t.classList.contains('sep') &&
-            t.getAttribute('href') && t.getAttribute('href') !== '#') {
-          close();
+        if (t.tagName === 'A' &&
+            !t.classList.contains('sep') &&
+            t.getAttribute('href') &&
+            t.getAttribute('href') !== '#') {
+          closePanel();
           return;
         }
         t = t.parentElement;
@@ -85,25 +124,22 @@
     return true;
   }
 
-  /* ── Show / hide the FAB & panel ─────────────────────── */
-  function show() {
+  function showFAB() {
     if (!fab) return;
     fab.style.display = 'flex';
     overlay.classList.add('is-visible');
-    /* panel stays hidden (opacity:0) until opened */
     panel.classList.add('is-visible');
   }
 
-  function hide() {
+  function hideFAB() {
     if (!fab) return;
-    close();
+    closePanel();
     fab.style.display = 'none';
     overlay.classList.remove('is-visible', 'is-open');
     panel.classList.remove('is-visible', 'is-open');
   }
 
-  /* ── Open / close the panel ───────────────────────────── */
-  function open() {
+  function openPanel() {
     isOpen = true;
     fab.setAttribute('aria-label', '关闭导航');
     fab.innerHTML = SVG_CLOSE;
@@ -112,7 +148,7 @@
     overlay.classList.add('is-open');
   }
 
-  function close() {
+  function closePanel() {
     if (!isOpen) return;
     isOpen = false;
     fab.setAttribute('aria-label', '打开导航');
@@ -122,27 +158,26 @@
     overlay.classList.remove('is-open');
   }
 
-  /* ── Respond to viewport changes ─────────────────────── */
   function checkViewport() {
     var mobile = window.innerWidth <= 768;
     if (mobile === isMobile) return;
     isMobile = mobile;
-
     if (mobile) {
-      if (!fab) {
-        /* First time entering mobile — build the DOM */
-        if (!build()) return;
-      }
-      show();
+      if (!fab && !buildFAB()) return;
+      showFAB();
     } else {
-      hide();
+      hideFAB();
     }
   }
 
-  /* ── Init ─────────────────────────────────────────────── */
+  /* ═══════════════════════════════════════════════════════
+     Init
+  ═══════════════════════════════════════════════════════ */
   function init() {
+    if (window.innerWidth > 768) {
+      initSidebarWave();
+    }
     checkViewport();
-    /* Debounced resize listener so DevTools responsive mode works */
     var resizeTimer;
     window.addEventListener('resize', function () {
       clearTimeout(resizeTimer);
