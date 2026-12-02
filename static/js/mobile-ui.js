@@ -1,137 +1,155 @@
 /**
  * mobile-ui.js
- * Injects the floating-action-button (FAB) navigation for mobile screens.
- * On desktop (> 768 px) this script does nothing.
+ * Injects the floating-action-button (FAB) navigation on mobile.
+ * Reacts to window resize so DevTools responsive-mode works
+ * without a full page reload.
  */
 (function () {
   'use strict';
 
-  /* SVG icons --------------------------------------------------------- */
-  var ICON_MENU = [
-    '<svg width="22" height="22" viewBox="0 0 24 24"',
-    ' fill="none" stroke="currentColor" stroke-width="2.5"',
-    ' stroke-linecap="round" stroke-linejoin="round">',
-    '<line x1="3" y1="7"  x2="21" y2="7"/>',
-    '<line x1="3" y1="12" x2="21" y2="12"/>',
-    '<line x1="3" y1="17" x2="21" y2="17"/>',
-    '</svg>'
-  ].join('');
+  /* ── SVG icons ────────────────────────────────────────── */
+  var SVG_MENU = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>';
+  var SVG_CLOSE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>';
 
-  var ICON_CLOSE = [
-    '<svg width="22" height="22" viewBox="0 0 24 24"',
-    ' fill="none" stroke="currentColor" stroke-width="2.5"',
-    ' stroke-linecap="round" stroke-linejoin="round">',
-    '<line x1="5" y1="5"  x2="19" y2="19"/>',
-    '<line x1="19" y1="5" x2="5"  y2="19"/>',
-    '</svg>'
-  ].join('');
+  /* ── State ────────────────────────────────────────────── */
+  var fab     = null;
+  var panel   = null;
+  var overlay = null;
+  var isOpen  = false;
+  var isMobile = false;
 
-  /* ------------------------------------------------------------------- */
-  function init() {
-    /* Only run on mobile viewports */
-    if (!window.matchMedia('(max-width: 768px)').matches) return;
-
+  /* ── Build DOM once ───────────────────────────────────── */
+  function build() {
     var navEl     = document.querySelector('nav');
     var sidebarEl = document.querySelector('.sidebar');
+    if (!navEl && !sidebarEl) return false;
 
-    /* Nothing to show? Skip. */
-    if (!navEl && !sidebarEl) return;
-
-    /* ── Overlay ─────────────────────────────────────────────────── */
-    var overlay = document.createElement('div');
+    /* Overlay */
+    overlay = document.createElement('div');
     overlay.className = 'm-overlay';
-    overlay.style.display = 'block';          /* activate CSS rules   */
     document.body.appendChild(overlay);
 
-    /* ── Panel ───────────────────────────────────────────────────── */
-    var panel = document.createElement('div');
+    /* Panel */
+    panel = document.createElement('div');
     panel.className = 'm-panel';
-    panel.style.display = 'flex';             /* activate CSS rules   */
 
-    /* Breadcrumb nav row */
     if (navEl) {
-      var panelNav = document.createElement('div');
-      panelNav.className = 'm-panel-nav';
-      panelNav.innerHTML = navEl.innerHTML;
-      panel.appendChild(panelNav);
+      var pNav = document.createElement('div');
+      pNav.className = 'm-panel-nav';
+      pNav.innerHTML = navEl.innerHTML;
+      panel.appendChild(pNav);
     }
 
-    /* Section list */
     if (sidebarEl) {
-      var secTitle = document.createElement('div');
-      secTitle.className = 'm-panel-sec-title';
-      secTitle.textContent = '本章小节';
-      panel.appendChild(secTitle);
+      var pSecTitle = document.createElement('div');
+      pSecTitle.className = 'm-panel-sec-title';
+      pSecTitle.textContent = '本章小节';
+      panel.appendChild(pSecTitle);
 
-      var secContainer = document.createElement('div');
-      secContainer.className = 'm-panel-secs';
-
+      var pSecs = document.createElement('div');
+      pSecs.className = 'm-panel-secs';
       var ul = sidebarEl.querySelector('ul');
-      if (ul) {
-        secContainer.appendChild(ul.cloneNode(true));
-      }
-      panel.appendChild(secContainer);
+      if (ul) pSecs.appendChild(ul.cloneNode(true));
+      panel.appendChild(pSecs);
     }
 
     document.body.appendChild(panel);
 
-    /* ── FAB button ──────────────────────────────────────────────── */
-    var fab = document.createElement('button');
+    /* FAB */
+    fab = document.createElement('button');
     fab.className = 'm-fab';
     fab.setAttribute('aria-label', '打开导航');
-    fab.style.display = 'flex';               /* activate CSS rules   */
-    fab.innerHTML = ICON_MENU;
+    fab.innerHTML = SVG_MENU;
     document.body.appendChild(fab);
 
-    /* ── State ───────────────────────────────────────────────────── */
-    var isOpen = false;
-
-    function openPanel() {
-      isOpen = true;
-      fab.classList.add('is-open');
-      fab.setAttribute('aria-label', '关闭导航');
-      fab.innerHTML = ICON_CLOSE;
-      panel.classList.add('is-open');
-      overlay.classList.add('is-open');
-    }
-
-    function closePanel() {
-      isOpen = false;
-      fab.classList.remove('is-open');
-      fab.setAttribute('aria-label', '打开导航');
-      fab.innerHTML = ICON_MENU;
-      panel.classList.remove('is-open');
-      overlay.classList.remove('is-open');
-    }
-
-    /* ── Event listeners ─────────────────────────────────────────── */
+    /* Events */
     fab.addEventListener('click', function (e) {
       e.stopPropagation();
-      isOpen ? closePanel() : openPanel();
+      isOpen ? close() : open();
     });
 
-    overlay.addEventListener('click', closePanel);
+    overlay.addEventListener('click', close);
 
-    /* Close when a nav link inside the panel is tapped */
     panel.addEventListener('click', function (e) {
-      var target = e.target;
-      /* Walk up to find an <a> that is NOT the sep dot */
-      while (target && target !== panel) {
-        if (
-          target.tagName === 'A' &&
-          !target.classList.contains('sep') &&
-          target.getAttribute('href') &&
-          target.getAttribute('href') !== '#'
-        ) {
-          closePanel();
+      var t = e.target;
+      while (t && t !== panel) {
+        if (t.tagName === 'A' && !t.classList.contains('sep') &&
+            t.getAttribute('href') && t.getAttribute('href') !== '#') {
+          close();
           return;
         }
-        target = target.parentElement;
+        t = t.parentElement;
       }
+    });
+
+    return true;
+  }
+
+  /* ── Show / hide the FAB & panel ─────────────────────── */
+  function show() {
+    if (!fab) return;
+    fab.style.display = 'flex';
+    overlay.classList.add('is-visible');
+    /* panel stays hidden (opacity:0) until opened */
+    panel.classList.add('is-visible');
+  }
+
+  function hide() {
+    if (!fab) return;
+    close();
+    fab.style.display = 'none';
+    overlay.classList.remove('is-visible', 'is-open');
+    panel.classList.remove('is-visible', 'is-open');
+  }
+
+  /* ── Open / close the panel ───────────────────────────── */
+  function open() {
+    isOpen = true;
+    fab.setAttribute('aria-label', '关闭导航');
+    fab.innerHTML = SVG_CLOSE;
+    fab.classList.add('is-open');
+    panel.classList.add('is-open');
+    overlay.classList.add('is-open');
+  }
+
+  function close() {
+    if (!isOpen) return;
+    isOpen = false;
+    fab.setAttribute('aria-label', '打开导航');
+    fab.innerHTML = SVG_MENU;
+    fab.classList.remove('is-open');
+    panel.classList.remove('is-open');
+    overlay.classList.remove('is-open');
+  }
+
+  /* ── Respond to viewport changes ─────────────────────── */
+  function checkViewport() {
+    var mobile = window.innerWidth <= 768;
+    if (mobile === isMobile) return;
+    isMobile = mobile;
+
+    if (mobile) {
+      if (!fab) {
+        /* First time entering mobile — build the DOM */
+        if (!build()) return;
+      }
+      show();
+    } else {
+      hide();
+    }
+  }
+
+  /* ── Init ─────────────────────────────────────────────── */
+  function init() {
+    checkViewport();
+    /* Debounced resize listener so DevTools responsive mode works */
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(checkViewport, 80);
     });
   }
 
-  /* Run after DOM is ready */
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
