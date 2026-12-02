@@ -7,12 +7,12 @@
 <title>7.5 上下文压缩与重排 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -187,7 +187,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p><strong>3. 什么是混合检索（Hybrid Search）？向量检索和关键词检索如何融合？</strong></p>
 <details>
 <summary>💡 查看答案</summary>
-<p><img alt="混合检索与重排序架构" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_hybrid_search_rerank.png" /></p>
+<p><img alt="混合检索与重排序架构" src="../static/picture/chapter7/fig_hybrid_search_rerank.png" /></p>
 <p>混合检索：同时使用向量检索（捕捉语义相似）和关键词检索（BM25，捕捉精确词汇匹配），将两路结果融合，取长补短。融合方法：
 1. <strong>RRF（Reciprocal Rank Fusion）</strong>：将两路检索结果按排名倒数加权求和，重新排序，简单有效，无需调参；
 2. <strong>加权融合</strong>：向量得分×α + BM25 得分×(1-α)，α 为超参数；
@@ -372,7 +372,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p><strong>18. 请解释"Lost in the Middle"问题。它描述了 RAG 中的什么现象？有什么方法可以缓解这个问题？</strong></p>
 <details>
 <summary>💡 查看答案</summary>
-<p><img alt="上下文“迷失在中间 (Lost in the Middle)”现象" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_lost_in_the_middle.png" /></p>
+<p><img alt="上下文“迷失在中间 (Lost in the Middle)”现象" src="../static/picture/chapter7/fig_lost_in_the_middle.png" /></p>
 <p>"Lost in the Middle"是指 LLM 在处理一个长上下文时，倾向于更好地回忆和利用位于上下文开头和结尾的信息，而忽略或遗忘位于中间部分的信息的一种现象。</p>
 <p>在 RAG 中，我们通常会将检索到的 Top-K 个文档块与用户的原始问题拼接起来形成一个长 prompt。如果 LLM 存在"Lost in the Middle"的问题，那么文档 1 和文档 K 的内容会得到 LLM 的充分关注，而位于中间的文档，即使包含了关键信息，也有很大概率被忽略。</p>
 <p>缓解方法：

@@ -7,12 +7,12 @@
 <title>2.8 上下文加载与去重 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -174,7 +174,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>JIT 加载</strong>：先理解用户意图，再精准检索当前 query 所需的那几段内容，只注入这些内容</li>
 </ul>
 <p>JIT 的核心思想是：<strong>信息在被需要的那一刻才出现在上下文中</strong>。这样既节省了 token，又避免了无关信息对模型的干扰，是构建大规模、高效 LLM 应用的重要工程范式。</p>
-<p><img alt="MMR (最大边界相关性) 检索重排机制示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_mmr_concept.png" /></p>
+<p><img alt="MMR (最大边界相关性) 检索重排机制示意图" src="../static/picture/chapter2/fig_mmr_concept.png" /></p>
 </details>
 <p><strong>3. JIT 上下文加载和预加载（Eager Loading）各有什么优缺点？</strong></p>
 <details>

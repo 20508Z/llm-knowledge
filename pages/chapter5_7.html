@@ -7,12 +7,12 @@
 <title>5.7 宪法AI与RLAIF · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -164,7 +164,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 - <strong>需要同 prompt 多次采样</strong>：每个 prompt 需采样 G 条回复（通常 G=8-64），rollout 成本增加；
 - <strong>特别适合推理型任务</strong>：有客观可验证奖励（数学、代码）时，组内相对比较信号清晰有效。</p>
 <p>GRPO 的 KL 约束通过在损失函数中直接加入 token 级 KL 散度惩罚项来实现，而非像 PPO 那样在 reward 中减去 KL 惩罚，两种方式在实践中效果相近。</p>
-<p><img alt="GRPO 组内归一化与优势计算机制示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_grpo_mechanism.png" /></p>
+<p><img alt="GRPO 组内归一化与优势计算机制示意图" src="../static/picture/chapter5/fig_grpo_mechanism.png" /></p>
 </details>
 <p><strong>2. GRPO 算法的目标函数？</strong></p>
 <details>
@@ -376,7 +376,7 @@ KL_term = \pi_{ref}(y|x)/\pi_{\theta}(y|x) - log(\pi_{ref}(y|x)/\pi_{\theta}(y|x
 </ol>
 <p><strong>与PPO（4个模型：Actor、Critic、Reward Model、Reference Model）相比，GRPO去除了Critic，因此模型数量减少1个</strong>——这是 GRPO 相比 PPO 显存效率提升的主要来源之一（Critic 通常与 Actor 规模相近，去除它能节省接近"一个完整模型+其优化器状态"的显存）。</p>
 <p><strong>总结</strong>：GRPO 显存中通常包含 <strong>Actor（训练）+ Reference Model（冻结）+ Reward Model（冻结，若使用基于规则的奖励则可省去）</strong>，相比 PPO 少了 Critic 这一模型，是 GRPO "更轻量"的核心体现之一。</p>
-<p><img alt="PPO 与 GRPO 训练期显存常驻模型对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_ppo_vs_grpo_memory.png" /></p>
+<p><img alt="PPO 与 GRPO 训练期显存常驻模型对比" src="../static/picture/chapter5/fig_ppo_vs_grpo_memory.png" /></p>
 </details>
 <p><strong>11. 同上，PPO 呢？DPO 呢？</strong></p>
 <details>
@@ -667,7 +667,7 @@ s(\theta) = (\pi_{\theta}(y|x)/\pi_{\theta_{old}}(y|x))^{(1/|y|)} = \exp\left(\f
 <p><strong>GRPO 存在的问题</strong>：逐 token 的重要性采样比在长序列中方差累积，导致训练不稳定，在 MoE 模型上尤为明显。</p>
 <p><strong>GSPO 的改进</strong>：将 token 级 ratio 聚合为<strong>序列级几何平均 ratio</strong>：$s(\theta) = (\pi_\theta(y|x)/\pi_{\theta_old}(y|x))^{1/|y|}$，基于序列级 ratio 做 clip 和优势加权，大幅降低长序列中的方差累积问题。</p>
 <p><strong>三者对比</strong>：GRPO 是基础版本；DAPO 主要解决探索多样性和采样效率问题；GSPO 主要解决长序列训练稳定性问题。实践中可以组合使用各自的改进思路。</p>
-<p><img alt="DAPO 与 GSPO 对 GRPO 的优化机制对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_dapo_vs_gspo.png" /></p>
+<p><img alt="DAPO 与 GSPO 对 GRPO 的优化机制对比" src="../static/picture/chapter5/fig_dapo_vs_gspo.png" /></p>
 </details>
 <p><strong>24. 如何看待一大堆算法号称性能超越 PPO 这一现象？</strong></p>
 <details>

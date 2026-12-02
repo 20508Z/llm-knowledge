@@ -1,0 +1,1331 @@
+{
+  "description": "Original download URLs and SHA-256 hashes for locally hosted rendering resources; ordinary external hyperlinks are unchanged.",
+  "resources": [
+    {
+      "source": "https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/LICENSE",
+      "local": "static/vendor/highlightjs-11.10.0/LICENSE",
+      "bytes": 1514,
+      "sha256": "6c081431591d9df696c82dc598fe1423765b8a299b200ed00b281afd0f64c490"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/LICENSE",
+      "local": "static/vendor/katex-0.16.11/LICENSE",
+      "bytes": 1107,
+      "sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js",
+      "local": "static/vendor/katex-0.16.11/contrib/auto-render.min.js",
+      "bytes": 3481,
+      "sha256": "7b57d427ac6270677daf8d8380ded2cc73336f9149a167b8e1fe0d6ef66604ae"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_AMS-Regular.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_AMS-Regular.ttf",
+      "bytes": 63632,
+      "sha256": "68534840bcfdd2bffb6f0e8deb48684dd01e7f04ea2813267577afb906de1d13"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_AMS-Regular.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_AMS-Regular.woff",
+      "bytes": 33516,
+      "sha256": "30da91e84c893f875e252689faebdc590b2871145e8adc7f9a9d4dbd8ce0b251"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_AMS-Regular.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_AMS-Regular.woff2",
+      "bytes": 28076,
+      "sha256": "0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Caligraphic-Bold.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Caligraphic-Bold.ttf",
+      "bytes": 12368,
+      "sha256": "07d8e303ce4fc12b4bb54f1004170dd190a1f3db45d400fe68060df3e0897268"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Caligraphic-Bold.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Caligraphic-Bold.woff",
+      "bytes": 7716,
+      "sha256": "1ae6bd7475590e97e7f145a89e09ccde322f7a6bc0b91607b1c8b8ee28290fed"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Caligraphic-Bold.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Caligraphic-Bold.woff2",
+      "bytes": 6912,
+      "sha256": "de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Caligraphic-Regular.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Caligraphic-Regular.ttf",
+      "bytes": 12344,
+      "sha256": "ed0b74372feefcbb9c0666b2e210da37b7e49fa7fbbf3eeb11db5f693dacfbb7"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Caligraphic-Regular.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Caligraphic-Regular.woff",
+      "bytes": 7656,
+      "sha256": "3398dd02302557a793f2863f88e02d96ce10df2abffa07c8e9fa90775116e65c"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Caligraphic-Regular.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Caligraphic-Regular.woff2",
+      "bytes": 6908,
+      "sha256": "5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Fraktur-Bold.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Fraktur-Bold.ttf",
+      "bytes": 19584,
+      "sha256": "9163df9c7122432e6495b4229fa9071cf9ae86a758ae5efc4924ec2e1a6dbce1"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Fraktur-Bold.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Fraktur-Bold.woff",
+      "bytes": 13296,
+      "sha256": "9be7ceb88004ab8ad124082246fbfcca4091e36385d4ec6ed1df67375dad50fb"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Fraktur-Bold.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Fraktur-Bold.woff2",
+      "bytes": 11348,
+      "sha256": "74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Fraktur-Regular.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Fraktur-Regular.ttf",
+      "bytes": 19572,
+      "sha256": "1e6f9579e90e2cac37f8f60a597c436e075c114385652b7cbeb0dec0421291b3"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Fraktur-Regular.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Fraktur-Regular.woff",
+      "bytes": 13208,
+      "sha256": "5e28753be717dac97f559f49bc10be9cf3c124ddcabda6659d11cb68febc6463"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Fraktur-Regular.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Fraktur-Regular.woff2",
+      "bytes": 11316,
+      "sha256": "51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Bold.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Main-Bold.ttf",
+      "bytes": 51336,
+      "sha256": "138ac28d1663b3037e9c5f52371fa5c63d8324f4a38d22cd573e6ea3a3fd0cf8"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Bold.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Main-Bold.woff",
+      "bytes": 29912,
+      "sha256": "c76c5d696297d51b9cb1639c7da4334f0e7dec81b42b11213b5e25ef671bb822"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Bold.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Main-Bold.woff2",
+      "bytes": 25324,
+      "sha256": "0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-BoldItalic.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Main-BoldItalic.ttf",
+      "bytes": 32968,
+      "sha256": "70ee1f64a20f2048c21940ef46d0144fd215baa953ca69afd1e31e98544f708f"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-BoldItalic.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Main-BoldItalic.woff",
+      "bytes": 19412,
+      "sha256": "a6f7ec0d846ac7ad975adb8959c37ed49b94acbc4ae436db9ce9e20287e4a64c"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-BoldItalic.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Main-BoldItalic.woff2",
+      "bytes": 16780,
+      "sha256": "99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Italic.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Main-Italic.ttf",
+      "bytes": 33580,
+      "sha256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Italic.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Main-Italic.woff",
+      "bytes": 19676,
+      "sha256": "f1d6ef86f3b11a528bd5185199bd2443ecb2b0dead96d88674b5a2c12be24bdf"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Italic.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Main-Italic.woff2",
+      "bytes": 16988,
+      "sha256": "97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Regular.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Main-Regular.ttf",
+      "bytes": 53580,
+      "sha256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Regular.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Main-Regular.woff",
+      "bytes": 30772,
+      "sha256": "c6368d87e8a1a3a5d337623d83d8dc4b868f242a9ad476237d6f8d1e0f168cdc"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Regular.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Main-Regular.woff2",
+      "bytes": 26272,
+      "sha256": "c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-BoldItalic.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Math-BoldItalic.ttf",
+      "bytes": 31196,
+      "sha256": "f9377ab0271cda59af24bcffbd46a4d0c8a3572ffafdbb38de2ad5ea7b0d5ee5"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-BoldItalic.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Math-BoldItalic.woff",
+      "bytes": 18668,
+      "sha256": "850c0af5c2238497febaf5e461d880bf458c341f42f4f330f1b1ab5698b1998e"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-BoldItalic.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Math-BoldItalic.woff2",
+      "bytes": 16400,
+      "sha256": "dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-Italic.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Math-Italic.ttf",
+      "bytes": 31308,
+      "sha256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-Italic.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Math-Italic.woff",
+      "bytes": 18748,
+      "sha256": "8a8d244581371912b8f3f5a23e2437cb2a59cd9bcaebb0346e722c05737a2571"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-Italic.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Math-Italic.woff2",
+      "bytes": 16440,
+      "sha256": "7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Bold.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_SansSerif-Bold.ttf",
+      "bytes": 24504,
+      "sha256": "1ece03f79f95277d57dc7f6b435a74e1379b0d46104a8530286b60ff49369ea0"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Bold.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_SansSerif-Bold.woff",
+      "bytes": 14408,
+      "sha256": "ece03cfd83e22c212cdef66feb8442d25a083beb988db3f1883f3f9738d750ba"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Bold.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_SansSerif-Bold.woff2",
+      "bytes": 12216,
+      "sha256": "e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Italic.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_SansSerif-Italic.ttf",
+      "bytes": 22364,
+      "sha256": "3931dd81faed86ba021bb2bbdc36f5bed9a38d6b4f4077aca59b265aa1b02083"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Italic.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_SansSerif-Italic.woff",
+      "bytes": 14112,
+      "sha256": "91ee67500cc0129aa0ace3ac5c61ff1692102f0f31d02b69347fba35dcb75bf2"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Italic.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_SansSerif-Italic.woff2",
+      "bytes": 12028,
+      "sha256": "00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Regular.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_SansSerif-Regular.ttf",
+      "bytes": 19436,
+      "sha256": "f36ea897e19f4a2e571d1e900e4e3710e438deb05a842486045ba0a3e616a4ad"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Regular.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_SansSerif-Regular.woff",
+      "bytes": 12316,
+      "sha256": "11e4dc8a6471ff6d6ee561d53d10fde8f7489e798257ff449c5d37c197435605"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Regular.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_SansSerif-Regular.woff2",
+      "bytes": 10344,
+      "sha256": "68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Script-Regular.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Script-Regular.ttf",
+      "bytes": 16648,
+      "sha256": "1c67f068fea8bb09bf099c088b1cf64bd27516a6e07f4684344873564bb66a67"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Script-Regular.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Script-Regular.woff",
+      "bytes": 10588,
+      "sha256": "d96cdf2b3bdd4d64a8fd5f74a4c467f123a8a73931cd435889f08ffaf9bf947a"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Script-Regular.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Script-Regular.woff2",
+      "bytes": 9644,
+      "sha256": "036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size1-Regular.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Size1-Regular.ttf",
+      "bytes": 12228,
+      "sha256": "95b6d2f1a50173bfedb8c63e1d1c99b10427d0a4df4201cb44513b226951a22b"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size1-Regular.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Size1-Regular.woff",
+      "bytes": 6496,
+      "sha256": "c943cc986384f59e86bea5fd7dc50a9c4dfe567a7c05eb40d6790720dead97c9"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size1-Regular.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Size1-Regular.woff2",
+      "bytes": 5468,
+      "sha256": "6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size2-Regular.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Size2-Regular.ttf",
+      "bytes": 11508,
+      "sha256": "a6b2099fb555c60e3a0db3a08842ebf1d732c6eb4e4bf44913613bed4fc4e39b"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size2-Regular.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Size2-Regular.woff",
+      "bytes": 6188,
+      "sha256": "2014c523c3210bcc166648c4d4cc57f05b747df07a24277bf71c51e67dc79e3d"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size2-Regular.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Size2-Regular.woff2",
+      "bytes": 5208,
+      "sha256": "d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size3-Regular.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Size3-Regular.ttf",
+      "bytes": 7588,
+      "sha256": "500e04d54f0d51666332c9d2089aa803be22aa878eca539e59fa53c6e522b082"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size3-Regular.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Size3-Regular.woff",
+      "bytes": 4420,
+      "sha256": "6ab6b62e9b62dae2c00dd90f791bd10950be0ecc3490d7d6045f51c2e8fe0949"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size3-Regular.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Size3-Regular.woff2",
+      "bytes": 3624,
+      "sha256": "73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size4-Regular.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Size4-Regular.ttf",
+      "bytes": 10364,
+      "sha256": "c647367d1dd4e162468717d020e1fc0f1dc5c26ebfdffbe55261713bf88c5877"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size4-Regular.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Size4-Regular.woff",
+      "bytes": 5980,
+      "sha256": "99f9c6750b489c9462bf04900bd3f939df9b829339daaaaa99ef5495cdddea58"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size4-Regular.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Size4-Regular.woff2",
+      "bytes": 4928,
+      "sha256": "a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Typewriter-Regular.ttf",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Typewriter-Regular.ttf",
+      "bytes": 27556,
+      "sha256": "f01f3e87d9c6a61c0c081ceb577abd864eb00a612f7ac1620dd6915fad2ef5aa"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Typewriter-Regular.woff",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Typewriter-Regular.woff",
+      "bytes": 16028,
+      "sha256": "e14fed02b1aba7ce9f5afd5844b5d0321b22351febc720e0de8b8723527609f7"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Typewriter-Regular.woff2",
+      "local": "static/vendor/katex-0.16.11/fonts/KaTeX_Typewriter-Regular.woff2",
+      "bytes": 13568,
+      "sha256": "71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css",
+      "local": "static/vendor/katex-0.16.11/katex.min.css",
+      "bytes": 23335,
+      "sha256": "717bc9ae7853b61f0f76455dddf0ecd4f527a783f42de2ac24684899c1c46258"
+    },
+    {
+      "source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
+      "local": "static/vendor/katex-0.16.11/katex.min.js",
+      "bytes": 275414,
+      "sha256": "e6bfe5deebd4c7ccd272055bab63bd3ab2c73b907b6e6a22d352740a81381fd4"
+    },
+    {
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js",
+      "local": "static/vendor/highlightjs-11.10.0/highlight.min.js",
+      "bytes": 124980,
+      "sha256": "471ef9ae90c407af440fcdc48edfeeb562106b3267bd12d99071c162fb52ed32"
+    },
+    {
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css",
+      "local": "static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css",
+      "bytes": 856,
+      "sha256": "4237ffca7ce6aadb438c457e0a675b125c534bbdda5b87f41f3a1495603bcc9b"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter1/decoder_architectures.png",
+      "local": "static/picture/chapter1/decoder_architectures.png",
+      "bytes": 258155,
+      "sha256": "d93c2173abc33cf1e4c474b68dacd8de0dbd4cf26c59a73d8dbfb70b51e988f5"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter1/fig_decoding_strategies.png",
+      "local": "static/picture/chapter1/fig_decoding_strategies.png",
+      "bytes": 361003,
+      "sha256": "92c03bc9bb81bdfd007505da9e5aea5a1a4a38f5c3b6e42636647af69387b54a"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter1/fig_llm_training_challenges.png",
+      "local": "static/picture/chapter1/fig_llm_training_challenges.png",
+      "bytes": 251051,
+      "sha256": "11567cf8d937df081fbe70a361d84d9ed3ce12702ff178683856672184397b53"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter1/llama_comparison.png",
+      "local": "static/picture/chapter1/llama_comparison.png",
+      "bytes": 137706,
+      "sha256": "08942d8ffaf3570f790c39156b7980d5113165c4880dc1313f10826f6826d883"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter1/transformer_encoder.png",
+      "local": "static/picture/chapter1/transformer_encoder.png",
+      "bytes": 215705,
+      "sha256": "828f5342ea22a2c52b13945ac133ff78eecc8d5b982cf0414844ebfdf9beff78"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter10/fig_moat_model.png",
+      "local": "static/picture/chapter10/fig_moat_model.png",
+      "bytes": 200256,
+      "sha256": "770a0cc45cee90734329672e692114a0fffc0fb84d24288e104e413cb9a5e93d"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter10/fig_pmf_flow.png",
+      "local": "static/picture/chapter10/fig_pmf_flow.png",
+      "bytes": 265522,
+      "sha256": "882e9a1fb33bac5f8da33aab93380ca6bdb64b58e9b0cc8055b8589ae61d21c6"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter10/fig_tech_decision.png",
+      "local": "static/picture/chapter10/fig_tech_decision.png",
+      "bytes": 345712,
+      "sha256": "259d241e1af5dabd47c24ab4dfd23a9023fec5ae1d21d5458075693c67054ef0"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter10/fig_tob_toc_comparison.png",
+      "local": "static/picture/chapter10/fig_tob_toc_comparison.png",
+      "bytes": 297998,
+      "sha256": "f56e3fdd8c18355c7b1bd2669b3e12ca5698dff411e7d7f7de1929153fb7746f"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_audio_tokenization.png",
+      "local": "static/picture/chapter12/fig_audio_tokenization.png",
+      "bytes": 233874,
+      "sha256": "5180122e956a6d6fb7c334420018020be274cbb58ac664f5cfc884fb917b35b9"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_clip_framework.png",
+      "local": "static/picture/chapter12/fig_clip_framework.png",
+      "bytes": 220885,
+      "sha256": "f9dca8b7bdcb3684ed8db886a8fc036ca334be2ab4467a8224bad1c649422cd6"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_cogvlm_vision_expert.png",
+      "local": "static/picture/chapter12/fig_cogvlm_vision_expert.png",
+      "bytes": 355938,
+      "sha256": "aef9d99990ae93f54efa7bff0e343b769598306bdaaf801d267709370646173e"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_controlnet_block.png",
+      "local": "static/picture/chapter12/fig_controlnet_block.png",
+      "bytes": 290290,
+      "sha256": "1897c3f9e1a50ac0171f34aad167e54b95e203d1b9e39c78e30a0777336e976a"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_data_composition.png",
+      "local": "static/picture/chapter12/fig_data_composition.png",
+      "bytes": 329874,
+      "sha256": "6cc77428782204b31ca0721d3fb6bc422a440fc4bd8b4f496ef22a0722d701c5"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_flamingo_gated_attention.png",
+      "local": "static/picture/chapter12/fig_flamingo_gated_attention.png",
+      "bytes": 391528,
+      "sha256": "021a57f3f7be5e3451bd93f1c8a38daa813d8971986c039eebe0a263e9751829"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_fusion_paradigms.png",
+      "local": "static/picture/chapter12/fig_fusion_paradigms.png",
+      "bytes": 232297,
+      "sha256": "c9eae4887b09164e20e78e66a3b23719b286b31a0121849d1acf94a73a6f5a0c"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_hallucination_sources.png",
+      "local": "static/picture/chapter12/fig_hallucination_sources.png",
+      "bytes": 331456,
+      "sha256": "ecd2ecfe8d26a1726e1ae066aa99bd0d19f80ccb44428c0a81ea1cee84e10b67"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_internvl_dynamic_res.png",
+      "local": "static/picture/chapter12/fig_internvl_dynamic_res.png",
+      "bytes": 335005,
+      "sha256": "2405ef795e863fa6a468e7090b91491c42700edebe90204de3a91a7d24d1817c"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_latent_diffusion.png",
+      "local": "static/picture/chapter12/fig_latent_diffusion.png",
+      "bytes": 200540,
+      "sha256": "0dce6716d2c2696354729bc1c9dce764947a268100f803fce461078f4492239b"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_multimodal_rag.png",
+      "local": "static/picture/chapter12/fig_multimodal_rag.png",
+      "bytes": 275239,
+      "sha256": "b7af37b65cc3f23a3a74773d791351cd40495bcb1c474a5f16d1ddb9b21ed991"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_ocr_free_compare.png",
+      "local": "static/picture/chapter12/fig_ocr_free_compare.png",
+      "bytes": 311542,
+      "sha256": "0af90139b50b2cc2fd19461f91b3acdfaaa7dda497977b994f2c7dee1931346b"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_pope_evaluation.png",
+      "local": "static/picture/chapter12/fig_pope_evaluation.png",
+      "bytes": 332177,
+      "sha256": "04ecb32d5006fa2dd0e3bfaeb7450f619c0168377af5ffad56a93663fee6c0d3"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_preference_data_construction.png",
+      "local": "static/picture/chapter12/fig_preference_data_construction.png",
+      "bytes": 316486,
+      "sha256": "e02df39a1d1252a83ba0cb05957e5dbb6baeac4669b884fc24c0273f70066ba9"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_q_former_structure.png",
+      "local": "static/picture/chapter12/fig_q_former_structure.png",
+      "bytes": 351324,
+      "sha256": "f4b4da165cb764a67835384d9f6a8a01225e64ae11308be36f0137ffd83a7f51"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_set_of_mark.png",
+      "local": "static/picture/chapter12/fig_set_of_mark.png",
+      "bytes": 337325,
+      "sha256": "7fa1ba55fca8bc69728826030314a91c98d1d0e1cb4501985f988776960eca2d"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_text_to_image_routes.png",
+      "local": "static/picture/chapter12/fig_text_to_image_routes.png",
+      "bytes": 239324,
+      "sha256": "0a20963b82ff943fb7ac8ea980e03973ab764f181f8f6d540adca293e33e353a"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_tokenization_compare.png",
+      "local": "static/picture/chapter12/fig_tokenization_compare.png",
+      "bytes": 218606,
+      "sha256": "16b513086f119ab8325aef7efd64b460f1fb72ee2a44b1e72554489c14bab504"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_training_stages.png",
+      "local": "static/picture/chapter12/fig_training_stages.png",
+      "bytes": 329426,
+      "sha256": "65e1ffae303249134edc23b9157e7d1347a69c6af494d0d396e724511560580f"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_video_token_reduction.png",
+      "local": "static/picture/chapter12/fig_video_token_reduction.png",
+      "bytes": 303852,
+      "sha256": "8115e3505c3d8fad48f704704ff5060c32a838e9dfb16b11ab9e619f435242c3"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_vla_hierarchical.png",
+      "local": "static/picture/chapter12/fig_vla_hierarchical.png",
+      "bytes": 337514,
+      "sha256": "ea5c7cf539e2a25a0d52da14ff4a8c31fe5b0dc6a5c5f736b910b0c397764e4c"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_vlm_architecture.png",
+      "local": "static/picture/chapter12/fig_vlm_architecture.png",
+      "bytes": 166902,
+      "sha256": "cfb6686d6884b56f918fc51f5b2c24eed666b9621db69051640d0ce046fe4595"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_alignment_uniformity.png",
+      "local": "static/picture/chapter13/fig_alignment_uniformity.png",
+      "bytes": 224053,
+      "sha256": "720a73014825d637d209cba996f4a4d8123ee22ded2afa68234c300cfe7a40de"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_bi_vs_cross_encoder.png",
+      "local": "static/picture/chapter13/fig_bi_vs_cross_encoder.png",
+      "bytes": 289344,
+      "sha256": "5dc995b5c76c176f2aecd6ee0449df138aa51f38c5b3a61b8d287dca4a4774e0"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_chunk_aggregate.png",
+      "local": "static/picture/chapter13/fig_chunk_aggregate.png",
+      "bytes": 197739,
+      "sha256": "e2391b97fd2cf902f6d4d997aca76b5df85af74967075d842e951550869d4521"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_contrastive_collapse.png",
+      "local": "static/picture/chapter13/fig_contrastive_collapse.png",
+      "bytes": 228445,
+      "sha256": "43c3432198fba7099e4fc557d6504884d2c4c3822c0b6b716c39183d49f46b20"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_cross_replica_allgather.png",
+      "local": "static/picture/chapter13/fig_cross_replica_allgather.png",
+      "bytes": 178915,
+      "sha256": "18e564d555bb44c372525ccc7f1519eac06d8deb0365182c101aeccd4364097c"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_ewc_vs_replay.png",
+      "local": "static/picture/chapter13/fig_ewc_vs_replay.png",
+      "bytes": 245115,
+      "sha256": "e7cae29b2d776b78e8b5e1a30f0ddb11dbe47874cceb17324cf3186551ef5f16"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_feedback_active_learning.png",
+      "local": "static/picture/chapter13/fig_feedback_active_learning.png",
+      "bytes": 237292,
+      "sha256": "ea78cfd0ebbfcef42fb083aa62fd8445b2508ced7b30f8df48ffd1b38f322008"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_hard_negatives_mining.png",
+      "local": "static/picture/chapter13/fig_hard_negatives_mining.png",
+      "bytes": 180935,
+      "sha256": "ab5fe35c4b5ad8ac5bb31796a4932c510b55691c536ec48281548238e0bb6fca"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_hybrid_search_rerank.png",
+      "local": "static/picture/chapter13/fig_hybrid_search_rerank.png",
+      "bytes": 237067,
+      "sha256": "b093fb712003af151c5a36c61df115bd96149414f51129983c35453fbf9e0390"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_knowledge_distillation.png",
+      "local": "static/picture/chapter13/fig_knowledge_distillation.png",
+      "bytes": 277728,
+      "sha256": "06f4c28ff119998367441ac7ed4bd3f9fe63fa7b28d8a23ea63a32888b3cf122"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_late_interaction.png",
+      "local": "static/picture/chapter13/fig_late_interaction.png",
+      "bytes": 228475,
+      "sha256": "131b202c686219e2f23f6c4a19d516210e337ae0d755942a9c0c65ba76620909"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_llm_embedding.png",
+      "local": "static/picture/chapter13/fig_llm_embedding.png",
+      "bytes": 246457,
+      "sha256": "9187e7e54a0b947050edd60ee12a1c4066a5eaf14b96ac2c9b121c0239ad2898"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_mnr_loss.png",
+      "local": "static/picture/chapter13/fig_mnr_loss.png",
+      "bytes": 218099,
+      "sha256": "e6e105a76f511da518ba4006e0a3d7a4284e7bc0000d99c9cd141284cc5f4549"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_mteb_categories.png",
+      "local": "static/picture/chapter13/fig_mteb_categories.png",
+      "bytes": 259580,
+      "sha256": "0b3d755ad7e66fa66b0d21dc4f1c9b7f236b365ca295550a7928d045ea26f851"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_multimodal_modality_gap.png",
+      "local": "static/picture/chapter13/fig_multimodal_modality_gap.png",
+      "bytes": 233070,
+      "sha256": "e9e4f2b3dd3d60942f46d39716ee0380dc079490992f295a46e8cc69c9786e6f"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_tsdae_framework.png",
+      "local": "static/picture/chapter13/fig_tsdae_framework.png",
+      "bytes": 246811,
+      "sha256": "3bd5297e482f2b2c8cae772a043b231f1a8a2320596c0b3f3367528ba014794e"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_vector_filtered_search.png",
+      "local": "static/picture/chapter13/fig_vector_filtered_search.png",
+      "bytes": 297788,
+      "sha256": "c949bdf3f75492ae61c3e4382be365bdb9970174462be95ecbe2a8369dcd3ccf"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_context_layout.png",
+      "local": "static/picture/chapter2/fig_context_layout.png",
+      "bytes": 170562,
+      "sha256": "1d679b3aac825e48e76a96952291452c2610a6950585d51111d960a02a210fd0"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_cot_tot_got_comparison.png",
+      "local": "static/picture/chapter2/fig_cot_tot_got_comparison.png",
+      "bytes": 248822,
+      "sha256": "670cec691199e817fa4bc52a31f3df0e82b0669ce5f7465e4fdbccd6e9515ed6"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_dialogue_memory_flow.png",
+      "local": "static/picture/chapter2/fig_dialogue_memory_flow.png",
+      "bytes": 198945,
+      "sha256": "f06afb95b7a35c885aab4b674fa71bcef31a732de2ae64efc01c2be27f68159a"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_dspy_workflow.png",
+      "local": "static/picture/chapter2/fig_dspy_workflow.png",
+      "bytes": 217992,
+      "sha256": "8eb25e7d948524361c732d659f531a9b16ce79dcd829bc28512aab5345a01cf2"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_icl_vs_finetuning.png",
+      "local": "static/picture/chapter2/fig_icl_vs_finetuning.png",
+      "bytes": 208008,
+      "sha256": "6c3c1bc17b7abb899cc40a4aabe51b96026d24252a84e38628841de07fe721db"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_llm_as_judge.png",
+      "local": "static/picture/chapter2/fig_llm_as_judge.png",
+      "bytes": 200232,
+      "sha256": "753469f962be8d6f2ffa92d22854fba568176c9c9ecd399b0e6d12ee8249ae2f"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_lost_in_middle.png",
+      "local": "static/picture/chapter2/fig_lost_in_middle.png",
+      "bytes": 237561,
+      "sha256": "6fc471ae113caef43d1e6417d3f5723c233b2118af7cfb1369c9cb8a17c345ba"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_mmr_concept.png",
+      "local": "static/picture/chapter2/fig_mmr_concept.png",
+      "bytes": 180313,
+      "sha256": "203804340692316b06e49b85e94fd0c68105369a958e8a7afe635307fcbb2400"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_prompt_caching.png",
+      "local": "static/picture/chapter2/fig_prompt_caching.png",
+      "bytes": 224472,
+      "sha256": "aac338e9a57a55a38a74016d8de4e7da3cbbd0df475c55e99569bfa41b7471cd"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_prompt_injection_defense.png",
+      "local": "static/picture/chapter2/fig_prompt_injection_defense.png",
+      "bytes": 231697,
+      "sha256": "6bf4c6b4a17f14b0d3a050ac4b2a013247e1a5f7bace59646d660309bb8fd1fd"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_prompt_iteration.png",
+      "local": "static/picture/chapter2/fig_prompt_iteration.png",
+      "bytes": 179335,
+      "sha256": "5f4648196c2f671f524de42a4ac52919a964efebaaf752779bd9e5f8ed5c8c9c"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_selective_icl.png",
+      "local": "static/picture/chapter2/fig_selective_icl.png",
+      "bytes": 173445,
+      "sha256": "1696149330b5ed01a9e68c48bf3649c663354d7dc3460b3ad0b3ea18ed274588"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_data_cleaning_pipeline.png",
+      "local": "static/picture/chapter3/fig_data_cleaning_pipeline.png",
+      "bytes": 244554,
+      "sha256": "c85e2b2570373fd670bbfe9a1d4024619a5c2b187cdc2773ea9a23decdd7c86d"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_entropy_relation.png",
+      "local": "static/picture/chapter3/fig_entropy_relation.png",
+      "bytes": 161063,
+      "sha256": "8a7d89b8151689cd63214411fb83564f982cf2c214ac6757c51a549e08f04a43"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_flash_attention.png",
+      "local": "static/picture/chapter3/fig_flash_attention.png",
+      "bytes": 344224,
+      "sha256": "c83bab86cfeb0776c71bdfca02f78199c2d49c2811d7ca13ad284864938e01eb"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_kv_cache.png",
+      "local": "static/picture/chapter3/fig_kv_cache.png",
+      "bytes": 269540,
+      "sha256": "899b92c563071fc6889f14708a216bbb859c11d256aacf7204f70d3d10ba421b"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_loss_comparison.png",
+      "local": "static/picture/chapter3/fig_loss_comparison.png",
+      "bytes": 366508,
+      "sha256": "0de119da215cf10ac5fe3d0ea48f077661ccb6bb8483a27939aec1cbf28a7f1f"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_loss_scaling_flow.png",
+      "local": "static/picture/chapter3/fig_loss_scaling_flow.png",
+      "bytes": 273066,
+      "sha256": "854f50ebe94fb81a7a1ee63d56929c747ab6272dd765782ca75a97f98f0d6f0d"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_minhash_lsh.png",
+      "local": "static/picture/chapter3/fig_minhash_lsh.png",
+      "bytes": 234007,
+      "sha256": "962fef0e0116f47f968c1c33330a70c57d68beb9dde6297272de1c304d97aff5"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_nsp_vs_sop.png",
+      "local": "static/picture/chapter3/fig_nsp_vs_sop.png",
+      "bytes": 282892,
+      "sha256": "5c3435991e1ee0cfffe406b80e30f71eeaa3ae4d80bf3d29ab054a92269547b8"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_paged_attention.png",
+      "local": "static/picture/chapter3/fig_paged_attention.png",
+      "bytes": 284788,
+      "sha256": "88eab7eda656e728de55cd69cb211e2bb359b125b8da92e9227a6e6aa75a2772"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_parallelism_comparison.png",
+      "local": "static/picture/chapter3/fig_parallelism_comparison.png",
+      "bytes": 352447,
+      "sha256": "b8319654bdfd1f098589c64bcad071158e77f5bfca24ce15085ad4a10642f65a"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_prefill_vs_decode.png",
+      "local": "static/picture/chapter3/fig_prefill_vs_decode.png",
+      "bytes": 275450,
+      "sha256": "f575c819ca523aeb37e78bb40d99cd4d21575bdd9cf8aa85852cc719f5db3c3b"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_pretrain_pipeline.png",
+      "local": "static/picture/chapter3/fig_pretrain_pipeline.png",
+      "bytes": 336199,
+      "sha256": "e54261ee7277b4ba6f57252408bad3667ec853b4500bceac8ee53ea17714584e"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_ptq_vs_qat.png",
+      "local": "static/picture/chapter3/fig_ptq_vs_qat.png",
+      "bytes": 293976,
+      "sha256": "1569b588342ebf7347e667f6879a6b411cde2a1e74a8f9589890058d3b2e7c9e"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_temperature_sampling.png",
+      "local": "static/picture/chapter3/fig_temperature_sampling.png",
+      "bytes": 181326,
+      "sha256": "2ebc7bea4133d7db5df9fc03fbc7532300d2b87c9545f36df7b0d27acfe5f745"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_zero_stages.png",
+      "local": "static/picture/chapter3/fig_zero_stages.png",
+      "bytes": 230348,
+      "sha256": "bc100ea4c79269dbf7af1ed46ac3640ec05ebf2416f9e7a5996e3254ea959734"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/adapter_structure.jpg",
+      "local": "static/picture/chapter4/adapter_structure.jpg",
+      "bytes": 56382,
+      "sha256": "4d1de8a0cdccde8c41e5dc92be4508969c2891b2907a8849d80557b6b5a7d5d7"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_asymmetric_classification.png",
+      "local": "static/picture/chapter4/fig_asymmetric_classification.png",
+      "bytes": 293633,
+      "sha256": "6b97272c692336f2e77deae27063dddbf65d87921ce9e5e002edeb6013a2c842"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_bert_scenarios_comparison.png",
+      "local": "static/picture/chapter4/fig_bert_scenarios_comparison.png",
+      "bytes": 212176,
+      "sha256": "b5e751478510b1eb5bae7df04f0caee9d09ced5b4afb9c59e049c2e9a76c14b3"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_customization_modes.png",
+      "local": "static/picture/chapter4/fig_customization_modes.png",
+      "bytes": 241425,
+      "sha256": "5a0578444f5d8f043c9bf4438a1f1fdd0aaa1cd1682537cf087290ea9a06da04"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_forgetting_mitigation.png",
+      "local": "static/picture/chapter4/fig_forgetting_mitigation.png",
+      "bytes": 236459,
+      "sha256": "f01cf58af82bad1bfb9cf077a4cc68756e9f1be0911ccc48d26ea265ff29e680"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_layer_freezing_strategy.png",
+      "local": "static/picture/chapter4/fig_layer_freezing_strategy.png",
+      "bytes": 227677,
+      "sha256": "f277d1947a6421f4bd54515e4839f8e691dfb48dfbd2092c4f6792985b767ffe"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_memory_breakdown.png",
+      "local": "static/picture/chapter4/fig_memory_breakdown.png",
+      "bytes": 208084,
+      "sha256": "af62bfa02b241230d8366c333439bc4e9ef42055e100f5f133de88b70b4f6fd7"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_overfitting_loss_curves.png",
+      "local": "static/picture/chapter4/fig_overfitting_loss_curves.png",
+      "bytes": 237936,
+      "sha256": "91c798468de19901e941a42e9e8a5c17212fc2762eab32eeffd93c46c3f3f1f0"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_padding_vs_packing.png",
+      "local": "static/picture/chapter4/fig_padding_vs_packing.png",
+      "bytes": 208095,
+      "sha256": "c5a1e079c53f6d1ff4b66af9767888149bd95a4eb6c154cd5922ff8786108307"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_pcgrad_concept.png",
+      "local": "static/picture/chapter4/fig_pcgrad_concept.png",
+      "bytes": 151291,
+      "sha256": "3c660578ffc42e92745cf0f2f7674059df137bf7c1a8b961f8431665754bb8dc"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_prompt_prefix_ptuning_comparison.png",
+      "local": "static/picture/chapter4/fig_prompt_prefix_ptuning_comparison.png",
+      "bytes": 156885,
+      "sha256": "ec84bef92269aff11f5d7b80045ab856d0dc1c930fabcbbec17f67622c0c8082"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_qlora_vs_lora.png",
+      "local": "static/picture/chapter4/fig_qlora_vs_lora.png",
+      "bytes": 193502,
+      "sha256": "72f1d4fbb189219773cafe70d99697e490bb96d4830f8694ea7159ca8464f67b"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_setfit_workflow.png",
+      "local": "static/picture/chapter4/fig_setfit_workflow.png",
+      "bytes": 270554,
+      "sha256": "a0b828154011dc1836b05285f2be20afa1c7a9772ac58437f35c0c29de9686c0"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_sft_vs_rag.png",
+      "local": "static/picture/chapter4/fig_sft_vs_rag.png",
+      "bytes": 226540,
+      "sha256": "84bb399c9b08f92934f02d203c371fd60cbc5e5a5e13b2f0173d99e520c23420"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_training_pathway.png",
+      "local": "static/picture/chapter4/fig_training_pathway.png",
+      "bytes": 198374,
+      "sha256": "486a20b90b83d57da708e8b85285e8015706f4ed460e95d50e55a9a7b4e41748"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/lora_structure.jpg",
+      "local": "static/picture/chapter4/lora_structure.jpg",
+      "bytes": 32840,
+      "sha256": "4372f2cdba08ff9f1a3021117a1ecc0ae824932920c848ff664ddd78af6481f7"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_dapo_vs_gspo.png",
+      "local": "static/picture/chapter5/fig_dapo_vs_gspo.png",
+      "bytes": 171746,
+      "sha256": "fafa5fbda1b6d535c88b8bddbaf355ad2a77635cfe9f9357bbdd0bcc13952ee0"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_deepseek_moe_mla.png",
+      "local": "static/picture/chapter5/fig_deepseek_moe_mla.png",
+      "bytes": 213519,
+      "sha256": "ec466ddb043410d5e551ae91d5da180f9cf347e35fc29e72cd48f24438410391"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_dpo_beta_effect.png",
+      "local": "static/picture/chapter5/fig_dpo_beta_effect.png",
+      "bytes": 214231,
+      "sha256": "869a6ebf7dc2704977b176cac4a6aa4063703fb295eeaf88df698f27ff400b46"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_dpo_loss_mechanism.png",
+      "local": "static/picture/chapter5/fig_dpo_loss_mechanism.png",
+      "bytes": 139103,
+      "sha256": "db8db2546083b19edb9d7646c68e7d823acd5475409c274176ad5f36425b7faa"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_general_vs_llm_rl.png",
+      "local": "static/picture/chapter5/fig_general_vs_llm_rl.png",
+      "bytes": 289913,
+      "sha256": "1a860304e955a041d29f72b2c21c49acbf9c0cafe25def8765699e7684c63192"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_grpo_mechanism.png",
+      "local": "static/picture/chapter5/fig_grpo_mechanism.png",
+      "bytes": 157376,
+      "sha256": "c1cdf1f86831005ef3dcb0170e622fac09b3cea9cacdde7d6599ad21abab4da0"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_importance_sampling.png",
+      "local": "static/picture/chapter5/fig_importance_sampling.png",
+      "bytes": 223219,
+      "sha256": "c5e6eb07e98910b638d430ada27dc0123f9bb6b70a209b2a8f2072db13984bf8"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_kl_constraint_effect.png",
+      "local": "static/picture/chapter5/fig_kl_constraint_effect.png",
+      "bytes": 183417,
+      "sha256": "a763a1a2e92d2b6313ecdfe760693d6be9360803d1dc6fb2400a4d41de327016"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_llm_judge_bias.png",
+      "local": "static/picture/chapter5/fig_llm_judge_bias.png",
+      "bytes": 244942,
+      "sha256": "74a8cba19610f02cfe007e2b0cd43929854c13d62f7c4ef854682af783aece14"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_on_off_policy.png",
+      "local": "static/picture/chapter5/fig_on_off_policy.png",
+      "bytes": 195932,
+      "sha256": "5ddecb7b84d137897506ad4c52680bb571cad53bd4c722e849e55f2e129081f4"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_orm_vs_prm.png",
+      "local": "static/picture/chapter5/fig_orm_vs_prm.png",
+      "bytes": 130985,
+      "sha256": "afe9a298bc6be5ec45576f7b985a232fe31ccbeb8cc6954ff4aac3c2e0d2284d"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_ppo_clip_objective.png",
+      "local": "static/picture/chapter5/fig_ppo_clip_objective.png",
+      "bytes": 191107,
+      "sha256": "a6adc0d8ca226aac57336c58698f50ad7b52901c4c47a531608ac24576bed469"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_ppo_critic_rm_role.png",
+      "local": "static/picture/chapter5/fig_ppo_critic_rm_role.png",
+      "bytes": 248432,
+      "sha256": "51ae2496e603fc134c93c5ba7b5c466bf38f4ed9b7d302b285cea826a06ae2b7"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_ppo_four_models.png",
+      "local": "static/picture/chapter5/fig_ppo_four_models.png",
+      "bytes": 204591,
+      "sha256": "5f7a67c9aaddc83e81f91d0f1fda17acfb99dec814785c0cde1f270368be9766"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_ppo_vs_dpo_framework.png",
+      "local": "static/picture/chapter5/fig_ppo_vs_dpo_framework.png",
+      "bytes": 262641,
+      "sha256": "bcd71e9220333596189eae513a93f35b9c077f80275b1b7fd636de213d623173"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_ppo_vs_grpo_memory.png",
+      "local": "static/picture/chapter5/fig_ppo_vs_grpo_memory.png",
+      "bytes": 136338,
+      "sha256": "f3e600c7f410306fa7aab3ba41c9f197b81dcc4bd856f83dc5d0369817cbb012"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_r1_zero_vs_r1_flow.png",
+      "local": "static/picture/chapter5/fig_r1_zero_vs_r1_flow.png",
+      "bytes": 254392,
+      "sha256": "f601df1a2c941bb0b3051b2ccf179cb58044b11eacde054684c9c28a303d024f"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_reward_hacking.png",
+      "local": "static/picture/chapter5/fig_reward_hacking.png",
+      "bytes": 311660,
+      "sha256": "a2f033a4bc3b322ffcff3c105dc7def511d2cd84636d66f20fbaa4d77bb2ec6b"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_rl_agent_env.png",
+      "local": "static/picture/chapter5/fig_rl_agent_env.png",
+      "bytes": 122501,
+      "sha256": "12e3b0dc1c234044203eaa9761ba4d2fd075c8ae5f1cb676121388a4097669f9"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_rlhf_three_stages.png",
+      "local": "static/picture/chapter5/fig_rlhf_three_stages.png",
+      "bytes": 255074,
+      "sha256": "06a50bb97fb959ad0c58c336b7d57f25098a60ce783edc6687c00b3cbf8a66f6"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_rlhf_vs_rlaif.png",
+      "local": "static/picture/chapter5/fig_rlhf_vs_rlaif.png",
+      "bytes": 145696,
+      "sha256": "76629e4245aa14d1ef72e7ef8cfe65df7f81a68f6380cb2e6e31ee8fcf0d958d"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_rm_preference_loss.png",
+      "local": "static/picture/chapter5/fig_rm_preference_loss.png",
+      "bytes": 143268,
+      "sha256": "172fd86c7fd161e1e9dcc332bfb92fde5546711e9953ebae364d4d0b5b3f04a4"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_sft_vs_rl_exploration.png",
+      "local": "static/picture/chapter5/fig_sft_vs_rl_exploration.png",
+      "bytes": 215829,
+      "sha256": "88f4042170e481e93b8d1021b500653915210862376568f3c43338aef457d240"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_test_time_compute_scaling.png",
+      "local": "static/picture/chapter5/fig_test_time_compute_scaling.png",
+      "bytes": 235677,
+      "sha256": "f64861eff970b35412fde0e7876ba14fd36ee3b00802675d8fc3b08a836842b7"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_user_behavior_to_dpo.png",
+      "local": "static/picture/chapter5/fig_user_behavior_to_dpo.png",
+      "bytes": 195055,
+      "sha256": "4551f4f451a02ecd9e29adcd8e6da4ca3786a548d77275bf0f57f7175d53690c"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_value_estimation_bias_variance.png",
+      "local": "static/picture/chapter5/fig_value_estimation_bias_variance.png",
+      "bytes": 212428,
+      "sha256": "42177c0d6ac87708f3d0572249200d8fa5627c4234196e91bee63f3615eb85ff"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_verl_architecture.png",
+      "local": "static/picture/chapter5/fig_verl_architecture.png",
+      "bytes": 274850,
+      "sha256": "b2c0932977edc028d1d12cfd4770eb678b8c30240cb3d61a2785d84c8a59cd7f"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter6/fig_agent_components.png",
+      "local": "static/picture/chapter6/fig_agent_components.png",
+      "bytes": 454451,
+      "sha256": "f84b471ad0cadc7ed136df90161f843abbad61efc320fc04758a949ef0a7a07c"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter6/fig_agentic_loop.png",
+      "local": "static/picture/chapter6/fig_agentic_loop.png",
+      "bytes": 416367,
+      "sha256": "4b49c7be7bb0da8bae84e5b335ee8260341ed0ffec4600dcab3523910ed6db57"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter6/fig_mcp_architecture.png",
+      "local": "static/picture/chapter6/fig_mcp_architecture.png",
+      "bytes": 324852,
+      "sha256": "9f896497d4590d8a670f167ca5d4dbb3511f36ad46c5594d7b7bab55c9b16f12"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter6/fig_memory_types.png",
+      "local": "static/picture/chapter6/fig_memory_types.png",
+      "bytes": 420505,
+      "sha256": "4ce73b1945418a21b11699ed9d584d987dba5cb42c1061c2d5f12290678e5ee5"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter6/fig_multi_agent_patterns.png",
+      "local": "static/picture/chapter6/fig_multi_agent_patterns.png",
+      "bytes": 465385,
+      "sha256": "b1298ebbab7ec7c09f6a865e5997fbed86626879d45a843bdbc2b90b15d7d500"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter6/fig_react_loop.png",
+      "local": "static/picture/chapter6/fig_react_loop.png",
+      "bytes": 243025,
+      "sha256": "11dd3372ab39923b9e33d6ea5dadc372b4838e896d8840ec2face6990047b2b4"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter6/fig_skill_loading_layers.png",
+      "local": "static/picture/chapter6/fig_skill_loading_layers.png",
+      "bytes": 391518,
+      "sha256": "bfc421698912e26909aa723a18ff806a024a48882f3b5b1a23c2a52f0b241cc7"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter6/fig_test_time_scaling.png",
+      "local": "static/picture/chapter6/fig_test_time_scaling.png",
+      "bytes": 573560,
+      "sha256": "2cea65d03433cd11f77093218860c3ef97903b41ae2b38e2f02d4edd35130167"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_adaptive_rag.png",
+      "local": "static/picture/chapter7/fig_adaptive_rag.png",
+      "bytes": 254271,
+      "sha256": "6fbf9b1b95a5ec4fcedac0b8eeea26f622004389dcff24eea94b5745fc35567e"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_chunking_comparison.png",
+      "local": "static/picture/chapter7/fig_chunking_comparison.png",
+      "bytes": 207366,
+      "sha256": "6562f3affc11eebd9fcf7d59ec34b57efd7d52c55cfe278aef91e480a670ae74"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_hallucination_mitigation.png",
+      "local": "static/picture/chapter7/fig_hallucination_mitigation.png",
+      "bytes": 292068,
+      "sha256": "55bbdde812cb96efdf536446d345315b25d5230579f00dc92d04ca3c975495b6"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_hybrid_search_rerank.png",
+      "local": "static/picture/chapter7/fig_hybrid_search_rerank.png",
+      "bytes": 202218,
+      "sha256": "a871f960caadff602ea4b2fc3214d62280b1c55d668ff2b155ad96a87fee7879"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_incremental_update.png",
+      "local": "static/picture/chapter7/fig_incremental_update.png",
+      "bytes": 177718,
+      "sha256": "836498d6c618c80e4569d0bc0d90dfc2363127ed4822d0b0a167782da294d12b"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_late_interaction.png",
+      "local": "static/picture/chapter7/fig_late_interaction.png",
+      "bytes": 171698,
+      "sha256": "9f16b83129c5ead48028be8e23ad06a94a58e8317dc307f1d5c7340daaca02c1"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_latency_optimization.png",
+      "local": "static/picture/chapter7/fig_latency_optimization.png",
+      "bytes": 215852,
+      "sha256": "bb2fb8c113ae88bc92601f1b6d012e5b1f55e0e97cab7c12c553fc1720402871"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_lost_in_the_middle.png",
+      "local": "static/picture/chapter7/fig_lost_in_the_middle.png",
+      "bytes": 221894,
+      "sha256": "83bf222b369133f5c302af9e772709400316536f55a104f635c82de6b143c2a4"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_multimodal_ingestion.png",
+      "local": "static/picture/chapter7/fig_multimodal_ingestion.png",
+      "bytes": 211379,
+      "sha256": "a02d930c25d621237c8932b1d7b6aa2e768823cb73ded9a0f04247ae271de6e5"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_parent_child_chunking.png",
+      "local": "static/picture/chapter7/fig_parent_child_chunking.png",
+      "bytes": 167098,
+      "sha256": "e5db4654207227fa8321065f5fbc495e1dbffd6cb11d13963a1280c5a68774dc"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_production_architecture.png",
+      "local": "static/picture/chapter7/fig_production_architecture.png",
+      "bytes": 278985,
+      "sha256": "4bed70fbccfd1003e1f91d91720ff8e808c5b9dc847cd6aed1bc33a12f271cea"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_query_optimization.png",
+      "local": "static/picture/chapter7/fig_query_optimization.png",
+      "bytes": 238142,
+      "sha256": "1d8193739eaf3b7c77d011bf657c3f15ced38ccf8700b53d21bdde669af77169"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_rag_debug_decision_tree.png",
+      "local": "static/picture/chapter7/fig_rag_debug_decision_tree.png",
+      "bytes": 216964,
+      "sha256": "f3705b0b3f7d7b65e3a558e0fefaa2bad774df070f194628865de9f289f4a09b"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_rag_paradigms.png",
+      "local": "static/picture/chapter7/fig_rag_paradigms.png",
+      "bytes": 284703,
+      "sha256": "ffcf82f309e787a87807d57eade122027b931abbb21aecbddc5b48039279a353"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_rag_pipeline.png",
+      "local": "static/picture/chapter7/fig_rag_pipeline.png",
+      "bytes": 141835,
+      "sha256": "435b7c276364a4221bc1c087f053a2fdf1bcce80bee4120acb3dbe3a0573e73c"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_rag_vs_ft.png",
+      "local": "static/picture/chapter7/fig_rag_vs_ft.png",
+      "bytes": 146314,
+      "sha256": "69329e1442aa75ae0102c7df3f2b3f04bd5bd0d552baab0c99528b26f68ce1fe"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_ragas_metrics.png",
+      "local": "static/picture/chapter7/fig_ragas_metrics.png",
+      "bytes": 214245,
+      "sha256": "f2ec598273f162c530dbd649ba826b1647438db02c6f77568aac510d9651cdc4"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_vector_filtering.png",
+      "local": "static/picture/chapter7/fig_vector_filtering.png",
+      "bytes": 188044,
+      "sha256": "4e955c71070db58e65f93d2dbe9c6dbdd7f7848a8bc10356643e0a186c89cb97"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_vector_indices.png",
+      "local": "static/picture/chapter7/fig_vector_indices.png",
+      "bytes": 259212,
+      "sha256": "7bf874f4190c707879c2f112cc89611937ef522007a17345b87957cbc8d8f9cb"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_agentic_eval_loop.png",
+      "local": "static/picture/chapter8/fig_agentic_eval_loop.png",
+      "bytes": 340873,
+      "sha256": "fd78a2cc0b5c92c9165eaf80e20ef6d115d4ceae4163e33fa8fac852aa18cc7d"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_benchmark_classification.png",
+      "local": "static/picture/chapter8/fig_benchmark_classification.png",
+      "bytes": 476846,
+      "sha256": "eff0a4fc2441858d28edae33e106a658a4fb5a52ec2a4f3f716f3a034b684927"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_data_contamination.png",
+      "local": "static/picture/chapter8/fig_data_contamination.png",
+      "bytes": 479344,
+      "sha256": "b751ecdec9ff306cc8c8ccd630f36f8f941b77103e1bd225ffe924b2d6452d51"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_jailbreak_methods.png",
+      "local": "static/picture/chapter8/fig_jailbreak_methods.png",
+      "bytes": 472489,
+      "sha256": "59a0398f224b8151e668d5693945f783b52b7fd42c02bc2c5bee662cacfa6727"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_model_calibration.png",
+      "local": "static/picture/chapter8/fig_model_calibration.png",
+      "bytes": 346693,
+      "sha256": "3f40f81db80714d21228d69928222a1fe527d4ea2c3f0d22af7ccf594f4324dc"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_needle_in_haystack.png",
+      "local": "static/picture/chapter8/fig_needle_in_haystack.png",
+      "bytes": 313965,
+      "sha256": "dab1f38d020244bc57e5c7fc6a55f2c7a1184838cf481009fccb5bee9fc1e3e5"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_online_monitoring_loop.png",
+      "local": "static/picture/chapter8/fig_online_monitoring_loop.png",
+      "bytes": 400836,
+      "sha256": "b00cd3a2a893c4c81f43e51c4b48fd6c5e0f8a2b643637a17064024aee69da43"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_safety_usefulness_tradeoff.png",
+      "local": "static/picture/chapter8/fig_safety_usefulness_tradeoff.png",
+      "bytes": 331849,
+      "sha256": "69ce71179d4f89d4174f10cf0dd838e8815282242732ca9be6249157821b53ee"
+    },
+    {
+      "source": "https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_zero_few_shot.png",
+      "local": "static/picture/chapter8/fig_zero_few_shot.png",
+      "bytes": 375005,
+      "sha256": "6138c1a63cc2f671d30e48637451300bcbcad5ab1cc9f58e40e4a1d3cf209cc9"
+    }
+  ]
+}

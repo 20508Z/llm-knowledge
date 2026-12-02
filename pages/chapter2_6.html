@@ -7,12 +7,12 @@
 <title>2.6 链式思考CoT与推理增强 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -343,7 +343,7 @@ print(&quot;停止原因:&quot;, response.stop_reason)  # 输出: stop_sequence 
 <p><strong>10. 什么是 Tree-of-Thoughts（ToT）？它与 CoT 有什么区别？</strong></p>
 <details>
 <summary>💡 查看答案</summary>
-<p><img alt="CoT、ToT 与 GoT 推理拓扑结构对比图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_cot_tot_got_comparison.png" /></p>
+<p><img alt="CoT、ToT 与 GoT 推理拓扑结构对比图" src="../static/picture/chapter2/fig_cot_tot_got_comparison.png" /></p>
 <p>ToT（Yao et al. 2023）：将推理过程组织为树状结构，在每个决策点生成多个候选思维（thoughts），通过评估函数（LLM 自我评估）对候选思维打分，只保留有前途的路径继续扩展，支持回溯。与 CoT 的区别：</p>
 <ol>
 <li><strong>结构</strong>：CoT 是单条线性推理链；ToT 是多路径树状搜索；</li>

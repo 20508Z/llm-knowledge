@@ -7,12 +7,12 @@
 <title>3.1 数学基础 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -228,7 +228,7 @@ $$</p>
 <p><strong>在机器学习中的应用差异：</strong>
 - <strong>交叉熵</strong>：更常用于分类任务的损失函数，计算简洁，当真实分布 $P$ 固定时，$H(P)$ 为常数，最小化交叉熵即最小化 KL 散度。
 - <strong>KL 散度</strong>：常用于变分自编码器（VAE）的正则项、知识蒸馏（Knowledge Distillation）、强化学习中策略更新约束（如 PPO、TRPO）等场景，需要显式衡量两个可变分布之间的差异。</p>
-<p><img alt="信息熵、交叉熵与 KL 散度的数学关系示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_entropy_relation.png" /></p>
+<p><img alt="信息熵、交叉熵与 KL 散度的数学关系示意图" src="../static/picture/chapter3/fig_entropy_relation.png" /></p>
 </details>
 <p><strong>3. 交叉熵损失函数是什么？它的物理意义是什么？</strong></p>
 <details>
@@ -324,7 +324,7 @@ $$</p>
 </table>
 <pre><code>*交叉熵与 MSE 的对比*
 </code></pre>
-<p><img alt="交叉熵与 MSE 在二分类任务中的损失函数与梯度对比图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_loss_comparison.png" /></p>
+<p><img alt="交叉熵与 MSE 在二分类任务中的损失函数与梯度对比图" src="../static/picture/chapter3/fig_loss_comparison.png" /></p>
 </details>
 <p><strong>5. 多分类问题中的分类损失函数（Softmax）是什么样的？</strong></p>
 <details>

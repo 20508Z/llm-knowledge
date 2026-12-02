@@ -7,12 +7,12 @@
 <title>7.11 综合设计 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -432,7 +432,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p><strong>16. 如何优化 RAG 系统的端到端延迟？有哪些关键环节可以加速？</strong></p>
 <details>
 <summary>💡 查看答案</summary>
-<p><img alt="RAG 推理延迟瓶颈分解与工程优化方案" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_latency_optimization.png" /></p>
+<p><img alt="RAG 推理延迟瓶颈分解与工程优化方案" src="../static/picture/chapter7/fig_latency_optimization.png" /></p>
 <p>延迟分解与优化：
 1. <strong>Query Embedding 计算（通常 10–50ms）</strong>：使用高效 Embedding 模型（MiniLM 比 Large 快 3×）；批量处理多个 query；
 2. <strong>向量检索（5–50ms）</strong>：选择高性能向量数据库（Qdrant/Weaviate）；优化 HNSW 参数；使用内存索引而非磁盘；
@@ -495,7 +495,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p><strong>21. 请设计一个面向企业内部文档问答的 RAG 系统，描述整体架构和关键设计决策。</strong></p>
 <details>
 <summary>💡 查看答案</summary>
-<p><img alt="企业级生产 RAG 平台三层标准架构" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_production_architecture.png" /></p>
+<p><img alt="企业级生产 RAG 平台三层标准架构" src="../static/picture/chapter7/fig_production_architecture.png" /></p>
 <p><strong>整体架构</strong>：
 - <strong>知识库层</strong>：企业文档（PDF/Word/Confluence/Slack）→ 文档预处理（清洗、格式标准化）→ 语义分块（按段落，512 token）→ BGE-Large Embedding → Qdrant 向量库（含元数据：来源、部门、时间、权限）
 - <strong>检索层</strong>：混合检索（向量检索 + BM25）→ 权限过滤（用户角色）→ BGE-Reranker 精排 → Contextual Compression

@@ -7,12 +7,12 @@
 <title>7.8 RAG与微调的权衡 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -164,7 +164,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p><strong>2. RAG 知识库的增量更新策略有哪些？</strong></p>
 <details>
 <summary>💡 查看答案</summary>
-<p><img alt="知识库文档增量更新与生命周期管理流程" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_incremental_update.png" /></p>
+<p><img alt="知识库文档增量更新与生命周期管理流程" src="../static/picture/chapter7/fig_incremental_update.png" /></p>
 <ol>
 <li><strong>全量重建</strong>：定期清空向量库重新索引所有文档，实现简单、无碎片，但耗时长，适合数据量小或更新频率低的场景；</li>
 <li><strong>增量 Upsert</strong>：检测到文档新增/修改时，只处理变更文档——删除旧 chunk，重新 embedding 并插入新 chunk；使用文档 ID + hash 检测变更；</li>
@@ -316,7 +316,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p><strong>14. 如何构建一个支持多模态（文本+图片+表格）的知识库？</strong></p>
 <details>
 <summary>💡 查看答案</summary>
-<p><img alt="多模态知识库构建与解析提取流程" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_multimodal_ingestion.png" /></p>
+<p><img alt="多模态知识库构建与解析提取流程" src="../static/picture/chapter7/fig_multimodal_ingestion.png" /></p>
 <ol>
 <li><strong>文本内容</strong>：标准 Embedding 流程，分块后向量化存入向量库；</li>
 <li><strong>图片处理</strong>：方案 A：用多模态模型（GPT-4V、LLaVA）生成图片的详细描述，对描述做文本 Embedding；方案 B：用多模态 Embedding 模型（CLIP、ImageBind）直接对图片生成向量；方案 C：混合，同时存图片描述和图片向量；</li>

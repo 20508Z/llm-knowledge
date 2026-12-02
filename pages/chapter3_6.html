@@ -7,12 +7,12 @@
 <title>3.6 模型压缩 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -170,7 +170,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>QAT（Quantization-Aware Training，量化感知训练）</strong>：在训练过程中引入"伪量化"（fake quantization）节点，模拟量化带来的精度损失，使模型在反向传播时主动适应量化误差，从而在量化后保持更高的精度。QAT 的缺点是需要重新训练，成本较高，但在极低比特（INT4 甚至 INT2）场景下精度优势显著。</li>
 </ul>
 <p>两者的核心区别可以概括为：PTQ 是"量化后补救"，QAT 是"训练时预防"。对于 LLM，由于训练成本极高，PTQ（结合 AWQ、GPTQ 等先进算法）是目前主流选择。</p>
-<p><img alt="模型后量化 (PTQ) 与量化感知训练 (QAT) 的核心流程与精度对比图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_ptq_vs_qat.png" /></p>
+<p><img alt="模型后量化 (PTQ) 与量化感知训练 (QAT) 的核心流程与精度对比图" src="../static/picture/chapter3/fig_ptq_vs_qat.png" /></p>
 </details>
 <p><strong>3. LLMs 中，量化权重和量化激活的区别是什么？</strong></p>
 <details>

@@ -7,12 +7,12 @@
 <title>6.3 记忆系统设计 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -787,7 +787,7 @@ result = chain.invoke({&quot;input&quot;: &quot;...&quot;})
 <li><strong>MCP Server</strong>：暴露工具能力的服务，可以是本地进程或远程 HTTP 服务，每个 Server 实现特定工具集（如文件系统操作、数据库查询、代码执行）；</li>
 <li>通信协议：默认使用 JSON-RPC 2.0，本地通信用 stdio，远程通信用 HTTP+SSE。</li>
 </ol>
-<p><img alt="MCP (Model Context Protocol) 模型上下文协议架构" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter6/fig_mcp_architecture.png" /></p>
+<p><img alt="MCP (Model Context Protocol) 模型上下文协议架构" src="../static/picture/chapter6/fig_mcp_architecture.png" /></p>
 </details>
 <p><strong>53. MCP 相比直接的 Function Calling 有什么优势？</strong></p>
 <details>

@@ -7,12 +7,12 @@
 <title>12.9 评估 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -180,7 +180,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>缺乏拒绝能力</strong>：模型未被训练在不确定时表达不确定性，倾向于给出确定性回答。</li>
 </ol>
 <p><strong>缓解方法：</strong> RLHF/DPO 对齐、对比解码（ICD）、视觉信息增强（更高分辨率、更多 patch）、专项幻觉评测+数据增强。</p>
-<p><img alt="视觉语言大模型产生“物体幻觉”的四大核心来源分析" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_hallucination_sources.png" /></p>
+<p><img alt="视觉语言大模型产生“物体幻觉”的四大核心来源分析" src="../static/picture/chapter12/fig_hallucination_sources.png" /></p>
 </details>
 <p><strong>4. VLM 的"幻觉"问题与纯文本 LLM 的不同表现形式有哪些？</strong></p>
 <details>
@@ -292,7 +292,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 实验表明，三种策略下模型的表现难度依次递增（Adversarial &gt; Popular &gt; Random），也验证了"训练数据中频繁共现的物体更容易引发幻觉"这一现象。</p>
 <p><strong>评测指标</strong>：将问题视为标准的二分类任务，使用 Accuracy（准确率）、Precision（精确率）、Recall（召回率）、F1 Score 四项指标衡量整体表现，同时会记录模型回答"Yes"的比例，用于诊断模型是否存在"无论是否真的看到都倾向于回答存在"这种系统性偏差。</p>
 <p><strong>意义与局限</strong>：相比早期基于文本匹配的 CHAIR 等指标，POPE 通过是非判断题的形式，评测结果更加稳定（对不同问题模板的鲁棒性较好），且构造和评估成本低；但其局限在于只覆盖"物体是否存在"这一种较为基础的幻觉类型，无法评估更细粒度的属性幻觉（颜色、数量）或关系幻觉（空间/交互关系），后续的 MMHal-Bench 等基准针对性地扩展了这些细粒度维度。</p>
-<p><img alt="POPE 物体幻觉评测框架" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_pope_evaluation.png" /></p>
+<p><img alt="POPE 物体幻觉评测框架" src="../static/picture/chapter12/fig_pope_evaluation.png" /></p>
 </details>
     </div>
   </div>

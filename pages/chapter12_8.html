@@ -7,12 +7,12 @@
 <title>12.8 具身多模态 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -182,7 +182,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>跨帧的时序压缩模块</strong>：设计专门的模块（如对相邻帧的相似 Token 做池化合并，或引入时序维度的 Attention 机制对多帧特征做聚合），进一步利用相邻帧之间画面高度相似、信息冗余度大的特点，将多帧的信息聚合压缩为更紧凑的整体表示，而不是简单地把每一帧的（哪怕已压缩的）Token 线性堆叠起来。
 这几种策略通常会组合使用，共同将原本可能达到数万级别的视频 Token 总量，控制在语言模型能够高效处理的合理范围内（如数千级别）。</li>
 </ul>
-<p><img alt="缓解视频/多帧图像 Token 爆炸的三种主流压缩方法" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_video_token_reduction.png" /></p>
+<p><img alt="缓解视频/多帧图像 Token 爆炸的三种主流压缩方法" src="../static/picture/chapter12/fig_video_token_reduction.png" /></p>
 </details>
 <p><strong>4. 多模态模型如何支持长上下文？</strong></p>
 <details>
@@ -209,7 +209,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>离散表示方式</strong>：使用神经网络编解码器（如 Encodec、SoundStream）将语音压缩为离散的 codec token，形成类似文本 token 的离散序列。</li>
 <li><strong>混合方式</strong>：先提取连续特征再通过量化模块转换为离散 token，兼顾信息丰富度和与文本 token 的统一处理。</li>
 </ol>
-<p><img alt="语音与音频 Token 化 (Audio Tokenization) 及其融入自回归 LLM 流程" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_audio_tokenization.png" /></p>
+<p><img alt="语音与音频 Token 化 (Audio Tokenization) 及其融入自回归 LLM 流程" src="../static/picture/chapter12/fig_audio_tokenization.png" /></p>
 </details>
 <p><strong>7. Any-to-Any 多模态模型（如同时支持图像、音频、文本输入输出）的架构设计思路是什么？</strong></p>
 <details>

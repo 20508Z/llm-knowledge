@@ -7,12 +7,12 @@
 <title>5.6 对齐税与安全性 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -164,7 +164,7 @@ $\pi^*(y|x) \propto \pi_ref(y|x) \cdot \exp(r(x,y)/\beta)$</p>
 <p><strong>直观理解</strong>：DPO 通过最大化 chosen 回复（$y_w$）相对于参考模型的概率提升量，同时最小化 rejected 回复（$y_l$）的概率提升量，实现对偏好数据的直接学习。</p>
 <p><strong>核心优势</strong>：无需单独训练奖励模型；无需在线 rollout，直接在静态偏好数据上训练；只需 2 个模型（策略模型 + 参考模型），显存友好；训练稳定性接近 SFT，远优于 PPO。</p>
 <p><strong>核心局限</strong>：off-policy 方法，依赖数据质量，无法通过在线探索发现新的更优策略。</p>
-<p><img alt="DPO (直接偏好优化) 的工作机制" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_dpo_loss_mechanism.png" /></p>
+<p><img alt="DPO (直接偏好优化) 的工作机制" src="../static/picture/chapter5/fig_dpo_loss_mechanism.png" /></p>
 </details>
 <p><strong>2. 什么是 DPO（Direct Preference Optimization）？它相比 RLHF 有什么优势？</strong></p>
 <details>
@@ -328,7 +328,7 @@ L_{DPO} = -\log \sigma(\beta \cdot [\log(\pi_\theta(y_w|x)/\pi_{ref}(y_w|x)) - \
 <li>担心偏好数据存在噪声、或希望训练更稳定、模型行为变化更"温和"：适当增大 beta。</li>
 </ul>
 <p><strong>总结</strong>：beta 本质上是 DPO 中<strong>控制"模型拟合偏好数据的程度"与"保持接近参考模型（避免过度偏离）"之间权衡的系数</strong>，类似于 PPO 中 KL 惩罚的系数——beta 越大，模型行为越保守、越接近参考模型；beta 越小，模型对偏好数据的拟合越激进，但偏离参考模型的风险也越大。</p>
-<p><img alt="DPO 中 $\beta$ 调节参数对模型优化与约束平衡的影响" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_dpo_beta_effect.png" /></p>
+<p><img alt="DPO 中 $\beta$ 调节参数对模型优化与约束平衡的影响" src="../static/picture/chapter5/fig_dpo_beta_effect.png" /></p>
 </details>
 <p><strong>12. DPO 的 reward 是什么，会不会出现 reward hacking？有哪些解决方法？</strong></p>
 <details>
@@ -515,7 +515,7 @@ r(x,y) = \beta·log(\pi_{\theta}(y|x)/\pi_{ref}(y|x)) + 常数项
 <li>对于知乎这类<strong>问答型</strong>网站，"prompt"的对齐更自然——同一个问题下的多个不同回答可以直接构成"对同一 prompt 的不同候选回应"，比小红书中需要按主题/话题模糊聚类更直接、对齐质量更高。</li>
 </ul>
 <p><strong>总结</strong>：核心方法是"<strong>按 prompt/话题分组，组内根据停留时长差异构造 chosen/rejected 对，并控制样本量和差异显著性</strong>"；小红书内容短、形式相对统一，停留时长可以更直接作为偏好信号（关注"秒退"与"完整浏览"的区分）；知乎内容长且长度差异大，停留时长<strong>必须按内容长度归一化</strong>，且更适合利用"同一问题下的多个回答"这种天然对齐的 prompt 结构来构造高质量偏好对，同时应结合点赞/收藏等其他信号综合判断，避免单一停留时长指标的偏差。</p>
-<p><img alt="用户行为数据转换为 DPO 偏好对数据流" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_user_behavior_to_dpo.png" /></p>
+<p><img alt="用户行为数据转换为 DPO 偏好对数据流" src="../static/picture/chapter5/fig_user_behavior_to_dpo.png" /></p>
 </details>
 <p><strong>20. 对一个 ChatGPT 类型的网站，如何把用户行为转化为 DPO 数据？</strong></p>
 <details>

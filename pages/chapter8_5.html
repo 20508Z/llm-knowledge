@@ -7,12 +7,12 @@
 <title>8.5 特定能力评估 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -154,7 +154,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <details>
 <summary>💡 查看答案</summary>
 <p>检查训练数据与评测集的n-gram重叠率、使用Min-K%、困惑度异常检测等方法判断模型是否"记住"了测试样本;也可对比模型在公开版本与改写/扰动版本评测集上的表现差异,若改写后性能大幅下降则说明存在过拟合或污染。</p>
-<p><img alt="评估数据污染与捷径学习检测方案流程图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_data_contamination.png" /></p>
+<p><img alt="评估数据污染与捷径学习检测方案流程图" src="../static/picture/chapter8/fig_data_contamination.png" /></p>
 </details>
 <p><strong>2. 什么是评估数据污染（Data Contamination）？如何检测？</strong></p>
 <details>

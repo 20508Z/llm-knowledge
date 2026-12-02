@@ -7,12 +7,12 @@
 <title>2.2 上下文窗口管理与预算分配 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -200,7 +200,7 @@ Prompt 越长，包含相互矛盾或语义重叠约束的概率越高。例如�
 <p><strong>4. 长上下文场景下为什么会出现"Lost in the Middle"现象？</strong></p>
 <details>
 <summary>💡 查看答案</summary>
-<p><img alt="Lost in the Middle 现象与注意力权重的 U 型分布示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_lost_in_middle.png" /></p>
+<p><img alt="Lost in the Middle 现象与注意力权重的 U 型分布示意图" src="../static/picture/chapter2/fig_lost_in_middle.png" /></p>
 <p>"Lost in the Middle"现象由 Liu et al.（2023）在系统性实验中首次量化验证，其核心发现是：当关键信息被置于长上下文的中间位置时，模型检索和利用该信息的能力显著低于信息位于首部或尾部的情况。这一现象在多种任务类型（问答、摘要、代码补全）和多种模型上均有复现，具有较强的普遍性。</p>
 <p><strong>位置编码的数学根源：</strong>
 主流位置编码方案对这一现象有直接贡献。以 RoPE（旋转位置编码）为例，其注意力得分会随 token 间距离的增大而衰减，使得距离较远的 token 对之间的注意力权重天然偏低。对于中间位置的 token，它与首部和尾部 token 的距离均较大，在注意力竞争中处于双重劣势。ALiBi 位置编码同样引入了线性距离惩罚项，中间位置受到来自两个方向的惩罚叠加。相比之下，首部 token 距离尾部的生成位置较近（在自回归模型中，生成时尾部权重更高），尾部 token 距离生成位置最近，因此均获得相对更高的注意力权重。</p>

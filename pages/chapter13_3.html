@@ -7,12 +7,12 @@
 <title>13.3 对比学习 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -161,7 +161,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>核心假设</strong>：如果编码得到的向量能够帮助解码器成功地从残缺输入中恢复出完整原句，说明这个向量确实压缩并保留了原句的核心语义信息，因此这个向量可以被认为是一个高质量的句子表征，这一过程完全不需要任何人工标注（不需要相似句子对，不需要正负例），只需要大量的原始无标注文本即可训练。</li>
 </ul>
 <p>总结来说，TSDAE 通过"故意破坏句子、再要求模型仅凭一个压缩后的向量重构出原句"这一自监督任务，迫使编码器学习将句子的核心语义压缩进固定长度的向量表征中，是一种完全依赖无标注数据、通过重构损失（而非对比损失）驱动学习的句子嵌入预训练方法。</p>
-<p><img alt="TSDAE（基于去噪自编码器）的无监督句子预训练机制框架图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_tsdae_framework.png" /></p>
+<p><img alt="TSDAE（基于去噪自编码器）的无监督句子预训练机制框架图" src="../static/picture/chapter13/fig_tsdae_framework.png" /></p>
 </details>
 <p><strong>2. 为什么 TSDAE 选择使用特殊词元而非平均池化作为句子表征？</strong></p>
 <details>

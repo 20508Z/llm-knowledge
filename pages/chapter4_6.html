@@ -7,12 +7,12 @@
 <title>4.6 多任务与持续学习微调 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -177,7 +177,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p><strong>5. 较小的学习率和较少的训练步数</strong>：减少参数更新幅度，降低对已有能力的破坏程度。</p>
 <p><strong>6. 多任务联合训练</strong>：将新任务数据与旧任务数据一起进行多任务训练，从根本上避免"先后顺序"导致的遗忘问题。</p>
 <p><strong>7. 评估与监控</strong>：增量微调过程中定期在旧任务的评测集上评估，一旦发现明显下降及时调整策略。</p>
-<p><img alt="缓解大模型灾难性遗忘的主流策略" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_forgetting_mitigation.png" /></p>
+<p><img alt="缓解大模型灾难性遗忘的主流策略" src="../static/picture/chapter4/fig_forgetting_mitigation.png" /></p>
 </details>
 <p><strong>4. 多任务微调如何平衡不同任务的梯度？</strong></p>
 <details>
@@ -189,7 +189,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p><strong>4. 分阶段/课程式训练</strong>：按某种顺序逐步引入任务，或采用"先单任务预热，再多任务联合"的两阶段策略。</p>
 <p><strong>5. 共享与任务特定参数的设计</strong>：在模型结构上区分"共享参数"和"任务特定参数"，减少任务间的直接梯度冲突。</p>
 <p><strong>6. 监控各任务的独立指标</strong>：分别监控各任务在其验证集上的 loss/指标变化，发现任务干扰现象时及时调整策略。</p>
-<p><img alt="PCGrad (冲突梯度投影) 算法原理解析" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_pcgrad_concept.png" /></p>
+<p><img alt="PCGrad (冲突梯度投影) 算法原理解析" src="../static/picture/chapter4/fig_pcgrad_concept.png" /></p>
 </details>
 <p><strong>5. 混合指令数据与对话数据微调要注意什么？</strong></p>
 <details>

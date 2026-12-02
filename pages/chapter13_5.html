@@ -7,12 +7,12 @@
 <title>13.5 训练技巧 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -181,7 +181,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>冷启动与探索</strong>：对于新内容或长尾 query，缺乏足够的用户反馈数据，可以结合一定比例的探索性展示（exploration）来收集更全面的反馈。</li>
 </ul>
 <p>总体而言，这是一个"收集反馈→构造偏好对→过滤噪声→增量训练重排序模型→离线/在线评估→上线监控"的闭环迭代过程，核心挑战在于反馈数据的噪声处理、偏差校正以及持续训练中的稳定性控制。</p>
-<p><img alt="基于用户反馈与人在回路（HITL）的主动学习持续微调闭环流程图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_feedback_active_learning.png" /></p>
+<p><img alt="基于用户反馈与人在回路（HITL）的主动学习持续微调闭环流程图" src="../static/picture/chapter13/fig_feedback_active_learning.png" /></p>
 </details>
 <p><strong>2. 隐式反馈（如点击、停留时长）和显式反馈（如点赞、评分）在优化检索/重排序模型时分别有什么特点？应该如何利用？</strong></p>
 <details>

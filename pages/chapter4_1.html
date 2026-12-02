@@ -7,12 +7,12 @@
 <title>4.1 微调基础概念与方法选择 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -160,7 +160,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li>如果准确性至关重要且你拥有大量数据集，微调是一个强大的选择。</li>
 <li>如果你的应用场景高度专业化，且拥有大量特定领域的数据和显著的计算资源，预训练是最理想的选择。</li>
 </ul>
-<p><img alt="大模型四种定制化模式对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_customization_modes.png" /></p>
+<p><img alt="大模型四种定制化模式对比" src="../static/picture/chapter4/fig_customization_modes.png" /></p>
 </details>
 <p><strong>2. 何时应该使用微调而不是 RAG？</strong></p>
 <details>
@@ -169,7 +169,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 - 你的任务是否属于医学或法律等小众领域？微调可以让你将模型定制到该特定领域的词汇和复杂性。
 - 是否只有少量特定任务的数据？微调利用预训练 LLM 的知识作为起点，提高效率并防止过拟合。
 - 你的任务是否需要精确的输出，例如情感分析或分类？微调擅长识别特定领域的特定模式。</p>
-<p><img alt="微调与检索增强生成（RAG）决策矩阵" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_sft_vs_rag.png" /></p>
+<p><img alt="微调与检索增强生成（RAG）决策矩阵" src="../static/picture/chapter4/fig_sft_vs_rag.png" /></p>
 </details>
 <p><strong>3. LLM 中特定任务的微调与零样本学习有何不同？</strong></p>
 <details>
@@ -198,7 +198,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>选 RAG（检索增强生成）</strong>：适合知识更新频繁、私有数据不宜训练进模型的情况，成本最低
 通常推荐路径：通用基座 → Continue PreTrain（可选）→ SFT → RLHF/DPO</li>
 </ul>
-<p><img alt="大语言模型训练与定制化推荐路径" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_training_pathway.png" /></p>
+<p><img alt="大语言模型训练与定制化推荐路径" src="../static/picture/chapter4/fig_training_pathway.png" /></p>
 </details>
 <p><strong>6. 如何估算微调 LLM 的基础设施需求？</strong></p>
 <details>
@@ -217,7 +217,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 - 合计约：参数量 × 16 字节
 <strong>示例</strong>：7B 模型全参微调 ≈ 7×10⁹ × 16 ≈ 112 GB，需要多张 A100（80G）。
 实际还需加上激活值显存，通常用梯度检查点（Gradient Checkpointing）换时间为空间。</p>
-<p><img alt="混合精度全参数微调显存开销组成分析" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_memory_breakdown.png" /></p>
+<p><img alt="混合精度全参数微调显存开销组成分析" src="../static/picture/chapter4/fig_memory_breakdown.png" /></p>
 </details>
 <p><strong>8. 在微调任务中，应该冻结哪些层的权重？微调编码器前几层、编码器后几层、前馈神经网络层有什么区别？</strong></p>
 <details>
@@ -233,7 +233,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 - 数据量中等：解冻顶部若干层（如后 1/3），底层继续冻结；
 - 数据量充足、领域差异较大：全参数微调，但通常对底层使用更小的学习率（分层学习率，layer-wise learning rate decay），顶层用更大学习率，体现"底层变化要小、顶层变化可以大"的直觉。</p>
 <p>总体原则是：<strong>冻结的层越靠近输入，对通用能力的保留越好；解冻的层越靠近输出/FFN，对任务适配能力越强</strong>，需要根据数据量、领域差异和过拟合风险综合权衡。</p>
-<p><img alt="Transformer 分层冻结微调策略示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_layer_freezing_strategy.png" /></p>
+<p><img alt="Transformer 分层冻结微调策略示意图" src="../static/picture/chapter4/fig_layer_freezing_strategy.png" /></p>
 <p>% ============================================================</p>
 </details>
     </div>

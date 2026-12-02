@@ -7,12 +7,12 @@
 <title>1.2 大模型架构与原理 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -197,7 +197,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>编码器</strong>：这一部分处理输入文本，将其分解为一系列编码表示，捕捉词之间的关系。</li>
 <li><strong>解码器</strong>：在这里，模型利用编码器提供的编码信息逐词生成输出文本。</li>
 </ul>
-<p><img alt="Transformer Encoder 结构" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter1/transformer_encoder.png" /></p>
+<p><img alt="Transformer Encoder 结构" src="../static/picture/chapter1/transformer_encoder.png" /></p>
 <p><strong>自注意力机制</strong>：Transformer 中的这一巧妙机制使模型能够专注于输入序列中与给定词或短语最相关的部分。它根据对当前预测的重要性，不同程度地关注输入文本的不同部分。这种能力对于 LLM 理解语言和上下文的细微差别至关重要。</p>
 <p><strong>输入嵌入和输出解码</strong>：
 - <strong>输入嵌入</strong>：在将文本数据输入 LLM 之前，词嵌入将其转换为数值表示。这一过程将词转换为向量，捕捉它们的语义相似性和关系。

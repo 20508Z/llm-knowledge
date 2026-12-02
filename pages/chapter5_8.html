@@ -7,12 +7,12 @@
 <title>5.8 数据与反馈收集 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -363,7 +363,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li>实际应用中，常常是<strong>两者结合</strong>——以结果奖励为主导（保证最终目标的优化方向正确、且难以被hack），过程奖励作为辅助（提供更密集的中间引导信号，缓解稀疏性），并通过较小的权重避免过程奖励"主导"优化方向、引入不必要的探索限制。</li>
 </ul>
 <p><strong>总结</strong>：结果奖励<strong>客观、难以被hack，但稀疏且归因不准</strong>；过程奖励<strong>密集、归因精确，但获取成本高、可能限制探索且本身可能被hack</strong>；两者各有优劣，实践中倾向于<strong>以结果奖励为核心驱动力（尤其在结果可自动验证的任务中），过程奖励作为辅助性的密集引导信号</strong>，具体的权重和组合方式需要结合任务特点（结果是否易于验证、任务链条长度）进行权衡。</p>
-<p><img alt="ORM 与 PRM 推理评估路径对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_orm_vs_prm.png" /></p>
+<p><img alt="ORM 与 PRM 推理评估路径对比" src="../static/picture/chapter5/fig_orm_vs_prm.png" /></p>
 </details>
 <p><strong>10. PRM 和 ORM 分别适合什么场景</strong></p>
 <details>
@@ -530,7 +530,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 </li>
 </ol>
 <p><strong>总结</strong>：LLM-as-Judge作为reward来源时存在<strong>位置偏差、长度偏差、风格偏好、自我偏好、事实判别能力有限、一致性差、易被对抗性话术利用</strong>等一系列问题，本质上是"用一个不完美的模型来评估另一个模型"所固有的局限；解决方案围绕"<strong>消除可识别的系统性偏差（随机化顺序、长度归一化、结构化评分标准）、提升裁判的可靠性（不同来源的裁判、集成、领域专用微调）、结合客观验证手段（规则/工具辅助）以及持续的人工校验</strong>"等多个方向展开，没有完美的解决方案，需要持续的监控和迭代改进。</p>
-<p><img alt="LLM-as-Judge 裁判模型的偏见与应对方案脑图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_llm_judge_bias.png" /></p>
+<p><img alt="LLM-as-Judge 裁判模型的偏见与应对方案脑图" src="../static/picture/chapter5/fig_llm_judge_bias.png" /></p>
 </details>
 <p><strong>15. Reward Hacking 是什么意思？</strong></p>
 <details>
@@ -821,7 +821,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p><strong>RL 与推理扩展的关系</strong>：</p>
 <p>GRPO 等 RL 方法通过在线探索，训练模型学会"如何有效地使用更多思考 token"——模型不仅生成更长的推理，而且学会了自我验证、反思错误、换用不同方法等有效策略，使推理扩展真正有效而不只是"更多废话"。</p>
 <p><strong>权衡</strong>：推理扩展提升了性能，但也增加了延迟和成本，是"更强单次推理"还是"更多并行采样"需要根据具体场景选择。</p>
-<p><img alt="推理扩展定律（Test-time Compute Scaling Law）示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_test_time_compute_scaling.png" /></p>
+<p><img alt="推理扩展定律（Test-time Compute Scaling Law）示意图" src="../static/picture/chapter5/fig_test_time_compute_scaling.png" /></p>
 </details>
 <p><strong>28. 说一下 Long-COT 和 Short-COT 以及 Long2Short？</strong></p>
 <details>
@@ -923,7 +923,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 </ol>
 <p><strong>"同步"体现在</strong>：每一轮迭代中，<strong>rollout、打分、训练这几个阶段是按顺序、互相等待完成的</strong>——必须等当前这一批rollout全部生成完毕，才能开始打分；必须打分完成才能开始训练；训练完成、权重同步完成后，才能开始下一轮rollout。这种同步模式实现简单、逻辑清晰，但存在第451题将讨论的"长尾"问题（一批rollout中，少数生成特别长的样本会拖慢整批的完成时间，导致其他已经完成的样本和对应的计算资源处于等待状态）。</p>
 <p><strong>总结</strong>：VeRL（经典/默认配置）采用<strong>同步</strong>的训练流程，按"<strong>Rollout（生成）→ 打分（Reward/规则验证）→ 价值估计/优势计算 → 参数更新 → 权重同步给推理引擎</strong>"的顺序循环进行，各阶段之间存在严格的依赖和等待关系；这种设计实现清晰、易于调试，但在rollout生成长度差异较大时容易出现资源利用率不高的"长尾"问题（参考第451题），因此学术界和工业界也在探索异步化的改进方案（参考第453题）。</p>
-<p><img alt="大模型分布式强化学习框架架构（以 VeRL 为例）" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_verl_architecture.png" /></p>
+<p><img alt="大模型分布式强化学习框架架构（以 VeRL 为例）" src="../static/picture/chapter5/fig_verl_architecture.png" /></p>
 </details>
 <p><strong>34. VeRL 框架在训练时要设置哪些参数？</strong></p>
 <details>

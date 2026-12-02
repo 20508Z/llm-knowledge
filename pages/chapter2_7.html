@@ -7,12 +7,12 @@
 <title>2.7 滚动摘要与结构化状态 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -850,7 +850,7 @@ d. 幻觉率     = |entities(S) - entities(D)| / |entities(S)|
 - 结构化状态记录：<code>\{"destination": "大阪", "budget": 8000, "days": 5, "confirmed": true\}</code>
 - 滚动摘要记录：「用户最初考虑东京，后因价格原因改为大阪。用户偏好文艺氛围，明确表示不想去太多购物中心。对美食体验优先级高于住宿档次。」</p>
 <p>两者结合后，模型既能获取精确的约束参数，又能理解用户的深层偏好，从而给出更贴切的建议。</p>
-<p><img alt="滚动摘要与结构化状态在多轮对话系统中的协同流程图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_dialogue_memory_flow.png" /></p>
+<p><img alt="滚动摘要与结构化状态在多轮对话系统中的协同流程图" src="../static/picture/chapter2/fig_dialogue_memory_flow.png" /></p>
 <h4>上下文注入模板</h4>
 <pre><code>[System]: 你是旅行规划助手。
 

@@ -7,12 +7,12 @@
 <title>13.1 嵌入基础 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -169,7 +169,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 </li>
 </ol>
 <p>总结来说，仅学习相似样本提供的是"吸引力"信号，容易导致退化解；加入不相似样本提供了"排斥力"信号，两者共同作用才能在向量空间中形成既紧凑（相似样本聚集）又有区分度（不同语义分开）的良好结构。</p>
-<p><img alt="表征坍缩与对比学习优化示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_contrastive_collapse.png" /></p>
+<p><img alt="表征坍缩与对比学习优化示意图" src="../static/picture/chapter13/fig_contrastive_collapse.png" /></p>
 </details>
 <p><strong>2. InfoNCE 损失函数的原理是什么？它是如何推导出来的？</strong></p>
 <details>
@@ -205,7 +205,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>实际应用</strong>：可以将这两个指标作为训练过程中的诊断工具，分别监控模型在验证集上的 alignment 和 uniformity 数值变化，判断模型是偏向了"过度聚拢"还是"过度分散"，从而针对性调整损失函数权重、温度系数或负例采样策略。</li>
 </ul>
 <p>总结来说，Alignment 和 Uniformity 提供了一个比单纯看下游任务指标更细粒度的诊断视角，将对比学习"学到了什么样的表征空间"分解成两个可以独立度量、又相互制约的维度，帮助理解和调试训练过程中出现的坍缩或表征质量不佳等问题。</p>
-<p><img alt="对比学习表征质量评估：对齐性（Alignment）与均匀性（Uniformity）示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_alignment_uniformity.png" /></p>
+<p><img alt="对比学习表征质量评估：对齐性（Alignment）与均匀性（Uniformity）示意图" src="../static/picture/chapter13/fig_alignment_uniformity.png" /></p>
 </details>
 <p><strong>5. 为什么在计算嵌入向量的余弦相似度之前，通常需要先对向量做 L2 归一化？</strong></p>
 <details>
@@ -275,7 +275,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 </li>
 </ol>
 <p>总体而言，高质量难负例的构建是一个"挖掘候选→过滤假负例→按难度分层采样→动态更新"的迭代过程，是提升嵌入模型判别能力的核心工程环节之一。</p>
-<p><img alt="动态难负例挖掘流程示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_hard_negatives_mining.png" /></p>
+<p><img alt="动态难负例挖掘流程示意图" src="../static/picture/chapter13/fig_hard_negatives_mining.png" /></p>
 </details>
 <p><strong>8. 使用 In-batch Negative（批内负例）训练时，为什么可能出现"假负例（False Negative）"问题？应该如何缓解？</strong></p>
 <details>
@@ -450,7 +450,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>与难负例挖掘的互补关系</strong>：单纯依靠增大 batch size 获得的负例大多是随机负例（简单负例居多），而针对性的难负例挖掘（如前所述的 ANCE 等方法）能在负例数量有限的情况下提供更有针对性的训练信号，因此实践中通常将"尽量增大 batch size"与"结合难负例挖掘"两种手段结合使用，而不是单纯依赖堆大 batch size。</li>
 </ul>
 <p>总结来说，增大 batch size 本质上是在增加对比学习中可用的负例数量，从而提供更丰富的训练信号、提升表征区分度，但这一效果存在边际收益递减规律，且受限于显存等工程资源，实践中常结合梯度累积、动量队列等工程手段变相扩大有效负例规模，并配合难负例挖掘弥补纯随机大批量负例在"难度"上的不足。</p>
-<p><img alt="分布式训练中 In-batch Negatives 跨卡全收集（All-Gather）梯度同步原理图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_cross_replica_allgather.png" /></p>
+<p><img alt="分布式训练中 In-batch Negatives 跨卡全收集（All-Gather）梯度同步原理图" src="../static/picture/chapter13/fig_cross_replica_allgather.png" /></p>
 </details>
 <p><strong>22. 在训练检索场景的嵌入模型时，为什么有时需要同时计算"query 到 document"和"document 到 query"两个方向的对比损失（对称/双向损失）？</strong></p>
 <details>
@@ -512,7 +512,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>维度蒸馏/结构压缩</strong>：除了蒸馏相似度关系本身，也可以结合模型剪枝、层数削减、参数共享等模型压缩手段，配合蒸馏损失一起训练，进一步压缩学生模型的参数量。</li>
 </ul>
 <p>总结来说，通过让小模型学习模仿大模型对样本相似度/排序关系的判断（而不仅仅是标准的对比学习硬标签），知识蒸馏可以在保留大部分效果的前提下显著压缩嵌入模型的参数量和推理成本，是在效果和部署成本之间取得平衡的重要技术手段，尤其常见于"用强大的交叉编码器蒸馏轻量双编码器"这一实践模式。</p>
-<p><img alt="交叉编码器（Teacher）向双塔模型（Student）的知识蒸馏方案示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_knowledge_distillation.png" /></p>
+<p><img alt="交叉编码器（Teacher）向双塔模型（Student）的知识蒸馏方案示意图" src="../static/picture/chapter13/fig_knowledge_distillation.png" /></p>
 </details>
 <p><strong>27. 嵌入模型的效果是否会随着训练数据规模的增大而持续提升？这种"规模化规律（Scaling Law）"是否有极限？</strong></p>
 <details>

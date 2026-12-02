@@ -7,12 +7,12 @@
 <title>7.7 RAG评估 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -153,7 +153,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p><strong>1. Advanced RAG 相比 Naive RAG 做了哪些关键改进？</strong></p>
 <details>
 <summary>💡 查看答案</summary>
-<p><img alt="三种 RAG 范式对比 (经典 vs 高级 vs 模块化)" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_rag_paradigms.png" /></p>
+<p><img alt="三种 RAG 范式对比 (经典 vs 高级 vs 模块化)" src="../static/picture/chapter7/fig_rag_paradigms.png" /></p>
 <p><strong>Pre-retrieval 改进</strong>：Query Rewriting（改写 query 提升检索质量）、Query Decomposition（分解复杂 query）、HyDE（生成假设文档）。</p>
 <p><strong>Retrieval 改进</strong>：混合检索（向量+关键词）、多路召回（多来源、多模型）、元数据过滤。</p>
 <p><strong>Post-retrieval 改进</strong>：Reranking（精排，提升 top-k 质量）、Contextual Compression（压缩减少噪声）、MMR（多样性优化）。</p>
@@ -209,7 +209,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p><strong>7. 什么是 Corrective RAG（CRAG）？它如何处理低质量的检索结果？</strong></p>
 <details>
 <summary>💡 查看答案</summary>
-<p><img alt="CRAG与Self-RAG自适应检索流程对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_adaptive_rag.png" /></p>
+<p><img alt="CRAG与Self-RAG自适应检索流程对比" src="../static/picture/chapter7/fig_adaptive_rag.png" /></p>
 <p>CRAG（Yan et al. 2024）：在标准 RAG 之上增加一个检索质量评估和纠正机制。工作流程：
 1. 标准检索后，用评估器（轻量 LLM）对检索结果的相关性打分；
 2. 如果相关性分数高 → 正常使用检索结果生成；

@@ -7,12 +7,12 @@
 <title>13.7 多语言嵌入 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -248,7 +248,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>实践中的局限</strong>：EWC 需要额外计算和存储 Fisher 信息矩阵（对于大规模模型这本身就有一定的计算和存储开销），且当需要连续学习多个任务/多轮增量更新时，如何合理地累积和更新这一重要性估计也是需要仔细处理的工程细节，此外 EWC 假设参数重要性可以用相对简单的二阶近似（Fisher 信息）刻画，这一假设在某些复杂场景下可能不够精确。</li>
 </ul>
 <p>总结来说，EWC 通过基于 Fisher 信息矩阵估计参数对旧任务的重要性，并对重要参数施加有针对性的偏移约束，实现了比普通正则化更精细的"选择性保护"机制，是缓解灾难性遗忘的一类重要技术手段，但也带来了额外的计算开销和实现复杂度。</p>
-<p><img alt="持续学习中正则化方法 EWC 克服灾难性遗忘的几何原理解析图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_ewc_vs_replay.png" /></p>
+<p><img alt="持续学习中正则化方法 EWC 克服灾难性遗忘的几何原理解析图" src="../static/picture/chapter13/fig_ewc_vs_replay.png" /></p>
 </details>
 <p><strong>4. 数据回放（Replay）策略在持续学习中具体应该如何实现？回放数据应该如何选取和组织？</strong></p>
 <details>

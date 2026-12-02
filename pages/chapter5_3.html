@@ -7,12 +7,12 @@
 <title>5.3 PPO算法细节 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -266,7 +266,7 @@ loss(\theta) = -E[log \sigma(r_\theta(x, y_w) - r_\theta(x, y_l))]
 <p>在训练时，我们的目标是最大化我们观察到的人类偏好数据的对数似然。对于一个偏好数据 $(y_w, y_l)$ ，我们希望最大化 $P(y_w > y_l)$ 的对数。因此，损失函数就是其负对数似然：</p>
 <p>\[Loss = -\log(P(y_w > y_l | x)) = -\log(\sigma(r(y_w | x) - r(y_l | x)))\]</p>
 <p>这个损失函数会惩罚那些RM给分错误（即 $r(y_l) > r(y_w)$ ）的情况，并驱动RM学习到一个能够准确反映人类偏好排序的打分函数。</p>
-<p><img alt="奖励模型（RM）成对偏好训练数据流" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_rm_preference_loss.png" /></p>
+<p><img alt="奖励模型（RM）成对偏好训练数据流" src="../static/picture/chapter5/fig_rm_preference_loss.png" /></p>
 </details>
 <p><strong>8. 训练 RM 时，无论是 InstructGPT 还是 DPO，为什么 loss 里有 log 和 sigmoid 函数？直接用 reward 相减不行吗？</strong></p>
 <details>
@@ -373,7 +373,7 @@ P(A 优于 B) = \sigma(r(A) - r(B)) = 1 / (1 + exp(-(r(A) - r(B))))
 - <strong>信用分配</strong>：Reward Model 只给出序列末尾的总奖励，无法区分序列中哪些 token 的生成是"关键的好步骤"；Critic 通过逐步估计价值，帮助将最终奖励合理地分配回每个中间时刻；
 - <strong>训练目标不同</strong>：Reward Model 用偏好对数据训练，拟合"回复整体好坏"；Critic 用 TD 学习训练，拟合"当前状态的期望未来回报"，两者的输入、输出和训练信号完全不同。</p>
 <p>GRPO 通过引入组内归一化来获得优势估计，完全规避了对 Critic 的需求，是 PPO 的一大工程简化。</p>
-<p><img alt="PPO 中 Critic 模型与 Reward Model 的职责分工" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_ppo_critic_rm_role.png" /></p>
+<p><img alt="PPO 中 Critic 模型与 Reward Model 的职责分工" src="../static/picture/chapter5/fig_ppo_critic_rm_role.png" /></p>
 </details>
 <p><strong>15. Critic Model 和 Reward Model 的区别是什么？</strong></p>
 <details>

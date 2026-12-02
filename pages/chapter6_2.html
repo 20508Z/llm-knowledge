@@ -7,12 +7,12 @@
 <title>6.2 工具使用与函数调用 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -160,7 +160,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>Observation</strong>：工具返回结果被写入上下文（<code>\{"name": "张三", "email": "..."\}</code>）；</li>
 <li>模型读取 Observation 后继续思考，决定下一步。优点：推理过程可见，便于调试；中间步骤可验证，减少错误传播。</li>
 </ol>
-<p><img alt="ReAct (Reasoning + Acting) 框架执行与交互逻辑" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter6/fig_react_loop.png" /></p>
+<p><img alt="ReAct (Reasoning + Acting) 框架执行与交互逻辑" src="../static/picture/chapter6/fig_react_loop.png" /></p>
 </details>
 <p><strong>2. 请详细解释 ReAct 框架。它是如何将思维链和行动结合起来，以完成复杂任务的？</strong></p>
 <details>
@@ -254,7 +254,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>Extended Thinking（扩展思考）</strong>：直接增加模型在生成最终答案前可以使用的"思考 Token"预算，让模型有更多空间进行链式推理、自我检查和修正，无需额外的外部搜索或采样机制，是目前工业界应用最广泛的方式（成本和实现复杂度最低）。</li>
 <li><strong>核心权衡</strong>：Test-Time Scaling 本质是用"推理时计算成本"换取"答案质量"，需要根据任务难度动态决定投入多少推理预算——简单问题过度投入是浪费，复杂问题投入不足则质量不达标，自适应分配计算预算是当前的研究热点。</li>
 </ol>
-<p><img alt="Test-Time Scaling (推理时扩展) 四种主流策略对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter6/fig_test_time_scaling.png" /></p>
+<p><img alt="Test-Time Scaling (推理时扩展) 四种主流策略对比" src="../static/picture/chapter6/fig_test_time_scaling.png" /></p>
 </details>
 <p><strong>11. 反思机制（Reflection/Self-Correction）如何在工程上实现？</strong></p>
 <details>

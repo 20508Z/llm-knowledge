@@ -7,12 +7,12 @@
 <title>5.1 RLHF基础 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -230,7 +230,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 </li>
 </ul>
 <p><strong>总结</strong>：状态是"当前已生成的上下文"，动作空间是"词表"，动作是"当前步选择输出的 token"，整个生成过程构成一条轨迹，奖励通常在轨迹末尾才给出，是一个典型的"序列决策、稀疏奖励"问题。</p>
-<p><img alt="强化学习与环境交互架构（大模型场景）" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_rl_agent_env.png" /></p>
+<p><img alt="强化学习与环境交互架构（大模型场景）" src="../static/picture/chapter5/fig_rl_agent_env.png" /></p>
 </details>
 <p><strong>7. 经典 RL 算法的分类说一下？</strong></p>
 <details>
@@ -275,7 +275,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>通用 RL</strong>：策略网络通常较小（数百万参数）；</li>
 <li><strong>大模型 RL</strong>：策略模型本身就是 LLM（数十亿到数千亿参数），单次前向计算就消耗大量算力，训练效率要求极高。</li>
 </ul>
-<p><img alt="通用强化学习与大模型强化学习关键特征对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_general_vs_llm_rl.png" /></p>
+<p><img alt="通用强化学习与大模型强化学习关键特征对比" src="../static/picture/chapter5/fig_general_vs_llm_rl.png" /></p>
 </details>
 <p><strong>9. 强化学习中的 on-policy 和 off-policy 有什么区别？</strong></p>
 <details>
@@ -293,7 +293,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 - <strong>DPO</strong>：使用预先收集的人类偏好对（生成自 SFT 模型或其他策略），是典型的 off-policy 方法；
 - <strong>Iterative DPO</strong>：每轮用最新策略重新采样数据再做 DPO，是 on-policy 和 off-policy 的折中。</p>
 <p><strong>核心权衡</strong>：On-policy 梯度估计无偏但样本效率低；Off-policy 样本效率高但面临分布偏移风险。PPO 通过 clip 机制实现两者的平衡，这也是 PPO 被广泛采用的根本原因。</p>
-<p><img alt="On-policy 与 Off-policy 数据流对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_on_off_policy.png" /></p>
+<p><img alt="On-policy 与 Off-policy 数据流对比" src="../static/picture/chapter5/fig_on_off_policy.png" /></p>
 </details>
 <p><strong>10. 为什么要区分 on-policy 和 off-policy？</strong></p>
 <details>
@@ -405,7 +405,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>TD 方法</strong>：低方差，利用每一步的即时奖励进行更新；高偏差，依赖当前估计值进行更新，容易引入偏差。</li>
 <li><strong>GAE 方法</strong>：折中性，通过调整参数 $\lambda$，可以在偏差和方差之间灵活权衡。当 $\lambda$ 接近 0 时，更接近 TD 方法；当 $\lambda$ 接近 1 时，更接近 MC 方法。</li>
 </ol>
-<p><img alt="值函数估计方法在偏差与方差上的权衡对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_value_estimation_bias_variance.png" /></p>
+<p><img alt="值函数估计方法在偏差与方差上的权衡对比" src="../static/picture/chapter5/fig_value_estimation_bias_variance.png" /></p>
 </details>
 <p><strong>19. 蒙特卡洛方法的优缺点是什么？</strong></p>
 <details>

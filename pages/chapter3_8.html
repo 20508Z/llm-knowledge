@@ -7,12 +7,12 @@
 <title>3.8 推理优化与加速 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -353,7 +353,7 @@ $$</p>
 <li><strong>显存</strong>：注意力层显存从 $O(n^2)$ 降至 $O(n)$，支持更长序列训练；</li>
 <li><strong>精度</strong>：数学上与标准注意力完全等价，无近似误差。</li>
 </ul>
-<p><img alt="标准 Attention 与 Flash Attention 显存频繁读写瓶颈及 SRAM 分块缓存机制对比图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_flash_attention.png" /></p>
+<p><img alt="标准 Attention 与 Flash Attention 显存频繁读写瓶颈及 SRAM 分块缓存机制对比图" src="../static/picture/chapter3/fig_flash_attention.png" /></p>
 </details>
 <p><strong>6. 为什么 Flash Attention 可以实现 one-pass 呢？</strong></p>
 <details>
@@ -539,7 +539,7 @@ $$</p>
 	KV Cache = 2 \times n \times L \times h \times d_k \times 2  bytes
 $$</p>
 <p>其中 $n$ 为序列长度，$L$ 为层数，$h$ 为头数，$d_k$ 为每头维度。这正是 MQA/GQA、量化 KV Cache、PagedAttention 等技术的设计动机。</p>
-<p><img alt="自回归解码中 KV Cache 动态拼接缓存机制与 QKV 计算原理图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_kv_cache.png" /></p>
+<p><img alt="自回归解码中 KV Cache 动态拼接缓存机制与 QKV 计算原理图" src="../static/picture/chapter3/fig_kv_cache.png" /></p>
 </details>
 <p><strong>10. 1B 的模型和 1T 的数据大概要训练多久？</strong></p>
 <details>

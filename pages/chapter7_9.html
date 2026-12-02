@@ -7,12 +7,12 @@
 <title>7.9 生产部署 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -205,7 +205,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p><strong>4. 什么是 RAGAS 框架？它包含哪些评估指标？</strong></p>
 <details>
 <summary>💡 查看答案</summary>
-<p><img alt="RAGAS 评估指标体系图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_ragas_metrics.png" /></p>
+<p><img alt="RAGAS 评估指标体系图" src="../static/picture/chapter7/fig_ragas_metrics.png" /></p>
 <p>RAGAS（Retrieval Augmented Generation Assessment）是专门评估 RAG 系统质量的自动化评估框架，使用 LLM-as-judge 对各维度打分。核心指标：
 1. <strong>Faithfulness（忠实度）</strong>：生成答案的每个陈述是否都有检索上下文支持（无幻觉）；
 2. <strong>Answer Relevancy（答案相关性）</strong>：答案是否真正回答了用户提问；
@@ -318,7 +318,7 @@ RAGAS 无需人工标注，可大规模自动运行，是当前最流行的 RAG 
 <p><strong>13. RAG 系统出现问题时应该如何 Debug？</strong></p>
 <details>
 <summary>💡 查看答案</summary>
-<p><img alt="RAG 系统错误归因与调试决策树" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_rag_debug_decision_tree.png" /></p>
+<p><img alt="RAG 系统错误归因与调试决策树" src="../static/picture/chapter7/fig_rag_debug_decision_tree.png" /></p>
 <p>分步排查：先检查原始文档解析和切片是否正确 → 检查检索结果是否包含正确答案所在片段 → 检查送入模型的最终 Prompt → 检查模型基于该 Prompt 的生成结果，逐层定位问题环节。完整的 Debug 流程：</p>
 <ol>
 <li><strong>Step 1：文档处理层检查</strong><ul>

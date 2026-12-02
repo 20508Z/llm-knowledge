@@ -7,12 +7,12 @@
 <title>12.11 综合 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -195,7 +195,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>避免了 OCR 识别错误的传播</strong>：传统流程中，如果 OCR 模块本身识别出现错误（例如把模糊字体识别错、漏识别了某些文字），这个错误会直接传递给下游的 NLP 模型，且下游模型通常无法察觉或纠正这类上游引入的错误，最终导致理解结果出错；而 OCR-Free 模型没有这样一个独立的、可能引入误差的中间转换步骤，理论上可以避免这种<strong>误差累积传播</strong>的问题；</li>
 <li><strong>更好地保留和利用文档的视觉布局信息</strong>：文档中除了文字本身的内容外，还包含大量隐含在<strong>版面布局</strong>中的语义信息——例如表格的行列结构关系、标题使用的更大字号或加粗样式所暗示的重要性层级、文字与其周边图片/图表的空间对应关系等。传统 OCR 流程通常只提取出线性的文字序列，会丢失掉这些重要的视觉布局线索；而 OCR-Free 模型直接处理完整的图像输入，理论上能够更充分地利用这些视觉布局信息辅助理解，尤其对于表格、发票、简历等版面结构本身就承载重要语义的文档类型而言，这一优势尤为明显。</li>
 </ul>
-<p><img alt="传统 OCR+NLP 两阶段工作流与 OCR-Free 端到端文档理解对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_ocr_free_compare.png" /></p>
+<p><img alt="传统 OCR+NLP 两阶段工作流与 OCR-Free 端到端文档理解对比" src="../static/picture/chapter12/fig_ocr_free_compare.png" /></p>
 </details>
 <p><strong>5. 多模态模型如何支持"图像中的文字"（Scene Text）理解？</strong></p>
 <details>
@@ -335,7 +335,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 这种分层设计的好处是让"语义理解与任务分解"和"精细运动控制"两种能力可以分别用最适合的模型规模和更新频率来实现，避免用同一个庞大而缓慢的模型同时承担需要高频响应的底层控制任务。</li>
 </ul>
 <p><strong>FiLM（Feature-wise Linear Modulation）</strong>：是一种轻量级的视觉-语言融合方法，在部分 VLA 控制策略（如 RT-1）中被采用。其核心思路是：不通过复杂的 Cross-Attention 机制融合两种模态，而是让语言编码器的输出经过一个小型网络，生成一组缩放系数（scale）和偏置系数（shift），直接对视觉特征图的每个通道做逐元素的线性变换（即 $output = \gamma \cdot visual_feature + \beta$，其中 $\gamma, \beta$ 由语言指令生成）。这种方式相当于用语言指令来"调制"视觉特征的响应强度，计算开销远低于 Cross-Attention，适合对推理延迟要求较高的实时机器人控制场景。</p>
-<p><img alt="具身智能中的 VLA (Vision-Language-Action) 分层控制架构与模态融合" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_vla_hierarchical.png" /></p>
+<p><img alt="具身智能中的 VLA (Vision-Language-Action) 分层控制架构与模态融合" src="../static/picture/chapter12/fig_vla_hierarchical.png" /></p>
 </details>
 <p><strong>18. 什么是"世界模型"（World Model）？它与当前的多模态大语言模型（MLLM）有什么本质区别？</strong></p>
 <details>

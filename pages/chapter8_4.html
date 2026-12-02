@@ -7,12 +7,12 @@
 <title>8.4 LLM-as-Judge · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -467,7 +467,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <details>
 <summary>💡 查看答案</summary>
 <p>Agentic Benchmark（如 SWE-bench、WebArena、AgentBench 等）评估的是模型在多步骤、需要与环境（如代码仓库、网页、操作系统）交互、调用工具完成复杂任务的能力，关注的是端到端的"任务完成度"而非单次问答的正确性；与传统单轮问答 Benchmark 相比，其评测过程更复杂（需要搭建可交互的环境、定义任务成功的判定标准），评测成本和耗时也显著更高，但更接近真实世界中 Agent 应用的实际场景。</p>
-<p><img alt="智能体类基准 (Agentic Benchmark) 交互评测与沙箱验证流程" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_agentic_eval_loop.png" /></p>
+<p><img alt="智能体类基准 (Agentic Benchmark) 交互评测与沙箱验证流程" src="../static/picture/chapter8/fig_agentic_eval_loop.png" /></p>
 </details>
 <p><strong>40. 为什么评估 Agentic Benchmark（如 SWE-bench）时，"环境的可复现性"是一个特别突出的挑战？</strong></p>
 <details>

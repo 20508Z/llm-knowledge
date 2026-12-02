@@ -7,12 +7,12 @@
 <title>5.2 奖励模型 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -209,7 +209,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 - PPO 算法优化目标：最大化奖励同时通过 KL 散度约束偏离 SFT 模型的幅度：$Objective = \mathbb{E}[r_\phi(y)] - \beta \cdot KL(\pi_\theta || \pi_{SFT})$；
 - 训练中共有四个模型：Actor（训练中）、Critic（训练中）、Reward Model（冻结）、Reference Model（冻结）。</p>
 <p><strong>整体设计逻辑</strong>：SFT 解决"冷启动"，RM 解决"偏好量化"，PPO 解决"策略优化"。三阶段缺一不可，共同实现模型从"知道怎么说"到"说人类想听的"的转变。</p>
-<p><img alt="RLHF 三阶段完整流程图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_rlhf_three_stages.png" /></p>
+<p><img alt="RLHF 三阶段完整流程图" src="../static/picture/chapter5/fig_rlhf_three_stages.png" /></p>
 </details>
 <p><strong>6. 什么是 RLHF？请简述其训练流程。</strong></p>
 <details>
@@ -498,7 +498,7 @@ SFT 的数据量通常在几千到数万条，强调质量而非数量。</p>
 <li><strong>RL阶段（尤其是基于可验证结果奖励的大规模RL）</strong>被认为是<strong>显著提升模型推理能力，特别是在新颖、复杂问题上的泛化推理能力的关键阶段</strong>——通过"探索-验证-强化"的循环，模型逐步发现并巩固那些真正有效的推理策略。</li>
 </ul>
 <p><strong>总结</strong>：基础的推理"格式/能力雏形"可能源自预训练，SFT阶段更多起到"格式对齐/能力激活"的作用（被认为更偏向"记忆模仿"已有的解题路径），而<strong>RL阶段（基于结果导向的奖励，允许模型自主探索多样化的推理路径并强化有效策略）被认为是大模型推理能力（尤其是泛化到新问题的能力）显著提升的关键阶段</strong>——"SFT memorize, RL generalize"这一说法正是对这种差异的概括：SFT倾向于让模型"记住"标注数据中的特定模式，RL倾向于让模型"发现并泛化"出真正有效的、可迁移的推理策略。</p>
-<p><img alt="SFT 记忆模仿 vs RL 广泛探索对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_sft_vs_rl_exploration.png" /></p>
+<p><img alt="SFT 记忆模仿 vs RL 广泛探索对比" src="../static/picture/chapter5/fig_sft_vs_rl_exploration.png" /></p>
 </details>
     </div>
   </div>

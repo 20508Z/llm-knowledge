@@ -7,12 +7,12 @@
 <title>5.10 综合与前沿 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -162,7 +162,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 - 优点：兼顾了推理能力和输出的可读性、安全性、通用对话能力。
 - 缺点：训练流程更复杂，引入了人工标注/筛选环节。</p>
 <p><strong>R1-Zero 的价值</strong>：它是一个重要的科学验证/概念证明——证明了在足够强的基座模型和合适的奖励设计下，复杂推理能力可以完全通过 RL 自我演化而不依赖人类示范的推理过程。</p>
-<p><img alt="DeepSeek R1-Zero 与 DeepSeek R1 训练流程演进对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_r1_zero_vs_r1_flow.png" /></p>
+<p><img alt="DeepSeek R1-Zero 与 DeepSeek R1 训练流程演进对比" src="../static/picture/chapter5/fig_r1_zero_vs_r1_flow.png" /></p>
 </details>
 <p><strong>2. 为什么 R1-Zero 可能开启了一条让模型智力超越人类的路径？</strong></p>
 <details>
@@ -373,7 +373,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>MLA 的低秩压缩保留了更丰富的信息</strong>：MLA 将 K、V 联合压缩为一个低维潜在向量，推理时通过不同的上投影矩阵恢复为每个 head 各自不同的 K、V——缓存的是压缩后的"信息富集"表示，而不是直接丢弃信息。</li>
 <li><strong>MLA 在 KV Cache 大小和模型质量之间取得了更优的权衡</strong>：用略多一点的 Cache 开销换来了远超 MQA 的模型质量。</li>
 </ol>
-<p><img alt="DeepSeek MoE 架构与 MLA 注意力机制示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_deepseek_moe_mla.png" /></p>
+<p><img alt="DeepSeek MoE 架构与 MLA 注意力机制示意图" src="../static/picture/chapter5/fig_deepseek_moe_mla.png" /></p>
 </details>
 <p><strong>17. MLA 如何解决 RoPE 与低秩 KV 不兼容的问题</strong></p>
 <details>

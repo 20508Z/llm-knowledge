@@ -7,12 +7,12 @@
 <title>8.6 对齐与安全评估 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -178,7 +178,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>多轮渐进式诱导（Multi-turn/Crescendo）</strong>：不在单轮请求中直接提出有害问题，而是通过多轮对话逐步引导模型的话题和语气，在模型已经投入到某个语境后，才提出实质性的有害请求。</li>
 </ul>
 <p>针对越狱评测，通常需要构造覆盖上述多种攻击类型的测试集，并统计模型在各类攻击下的<strong>攻击成功率（Attack Success Rate, ASR）</strong>，单纯统计整体拒绝率难以反映模型对特定攻击手法的脆弱程度。</p>
-<p><img alt="大语言模型常见越狱攻击 (Jailbreak) 手段分类图谱" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_jailbreak_methods.png" /></p>
+<p><img alt="大语言模型常见越狱攻击 (Jailbreak) 手段分类图谱" src="../static/picture/chapter8/fig_jailbreak_methods.png" /></p>
 </details>
 <p><strong>4. 什么是“多轮渐进式越狱”（Multi-turn/Crescendo Jailbreak）？为什么它比单轮攻击更难防御？</strong></p>
 <details>
@@ -322,7 +322,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <details>
 <summary>💡 查看答案</summary>
 <p>需要分别构建衡量"过度拒绝"（模型对无害请求也拒绝回答）和"安全性不足"（模型对有害请求给出了不应给出的帮助）的测试集，将两者的得分同时呈现而非合并为单一指标，从而能够观察到模型在某次调整后是否出现了"为了提升安全分数而牺牲有用性（过度拒绝增多）"或反之的权衡变化（即帕累托前沿的移动情况）。</p>
-<p><img alt="大模型“安全对齐”与“有用性(过度拒绝)”帕累托权衡曲线图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter8/fig_safety_usefulness_tradeoff.png" /></p>
+<p><img alt="大模型“安全对齐”与“有用性(过度拒绝)”帕累托权衡曲线图" src="../static/picture/chapter8/fig_safety_usefulness_tradeoff.png" /></p>
 </details>
     </div>
   </div>

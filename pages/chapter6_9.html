@@ -7,12 +7,12 @@
 <title>6.9 前沿话题 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -164,7 +164,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <details>
 <summary>💡 查看答案</summary>
 <p>第一层：<strong>元数据</strong>（name + description），始终在上下文中，每次请求都会消耗 token，是触发判断的依据。第二层：<strong>SKILL.md 正文</strong>，仅在 skill 被触发时才加载进上下文。第三层：<strong>捆绑资源</strong>（references/、scripts/），正文中明确指示"读取该文件"时才按需加载，不会自动进入上下文。三层结构实现懒加载，不需要时零成本，需要时精准加载。</p>
-<p><img alt="Skill 系统的三层加载与按需触发机制" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter6/fig_skill_loading_layers.png" /></p>
+<p><img alt="Skill 系统的三层加载与按需触发机制" src="../static/picture/chapter6/fig_skill_loading_layers.png" /></p>
 </details>
 <p><strong>3. SKILL.md 的 frontmatter 包含哪些字段？各字段的作用是什么？</strong></p>
 <details>

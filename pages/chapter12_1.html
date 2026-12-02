@@ -7,12 +7,12 @@
 <title>12.1 基础概念 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -178,7 +178,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>语言模型（LLM）</strong>：接收连接模块输出的视觉 Token 与用户输入的文本 Token 拼接后的完整序列，利用其强大的语言理解和生成能力，结合视觉信息进行推理并生成最终的文本回答。
 这三个组件中，视觉编码器和语言模型通常是分别在各自的单模态数据上充分预训练好的成熟模型，而连接模块往往是需要针对多模态任务专门训练（甚至从随机初始化开始学习）的新增部分，这也是本章后续会重点讨论的"模态对齐与融合机制"的核心所在。</li>
 </ol>
-<p><img alt="视觉语言模型 (VLM) 基本架构" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_vlm_architecture.png" /></p>
+<p><img alt="视觉语言模型 (VLM) 基本架构" src="../static/picture/chapter12/fig_vlm_architecture.png" /></p>
 </details>
 <p><strong>4. 什么是 ViT（Vision Transformer）？</strong></p>
 <details>
@@ -206,7 +206,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>离散表示方式</strong>（常见于图像生成模型）：借助 VQ-VAE（Vector Quantized Variational Autoencoder）等向量量化方法，先学习一个有限大小的"视觉码本"（Codebook，类似文本词表），再将图像的每个局部区域映射到码本中最接近的一个离散编号，这样图像就被转换为了一个真正离散的、类似文本 Token 序列的表示，这种方式在自回归图像生成模型（如 DALL-E、VAR）中被广泛使用，因为离散 Token 便于复用类似语言模型的自回归生成范式。
 两种方式各有优劣：连续表示信息保留更完整、精度更高，更适合需要精细理解图像内容的理解类任务；离散表示则更便于与语言模型的自回归生成机制统一，但量化过程本身会引入一定的信息损失。</li>
 </ul>
-<p><img alt="图像 Token 化连续与离散路线对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_tokenization_compare.png" /></p>
+<p><img alt="图像 Token 化连续与离散路线对比" src="../static/picture/chapter12/fig_tokenization_compare.png" /></p>
 </details>
 <p><strong>7. ViT 为何不能像文本词元一样为每个图像块分配唯一离散 ID？</strong></p>
 <details>

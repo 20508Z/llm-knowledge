@@ -7,12 +7,12 @@
 <title>4.2 LoRA QLoRA与PEFT方法全景 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -155,11 +155,11 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>参数微调的方法主要有以下几种：</p>
 <p><strong>Adapter</strong>：在预训练模型每一层（或某些层）中添加 Adapter 模块，微调时冻结预训练模型主体，由 Adapter 模块学习特定下游任务的知识。每个 Adapter 模块由两个前馈子层组成。</p>
-<p><img alt="Adapter 微调方法结构图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/adapter_structure.jpg" /></p>
+<p><img alt="Adapter 微调方法结构图" src="../static/picture/chapter4/adapter_structure.jpg" /></p>
 <p><strong>Prefix-tuning</strong>：前缀微调将一个连续的特定于任务的向量序列添加到输入，称之为前缀。与提示（prompt）不同的是，前缀完全由自由参数组成，与真正的 token 不对应。相比于传统的微调，前缀微调只优化了前缀，因此只需要存储一个大型 Transformer 和已知任务特定前缀的副本。</p>
 <p><strong>P-tuning/P-tuning V2</strong>：P-tuning V1 直接对 embedding 层进行优化存在两个挑战：embedding 层已经经过预训练，如果直接对输入的 prompt embedding 进行随机初始化训练，容易陷入局部最优；没法捕捉到 prompt embedding 之间的相关性。P-Tuning V2 是升级版本，在每一层上都加了一个残差连接，每一层都加上 prompts，使特征更充分。</p>
 <p><strong>LoRA</strong>：采用低秩矩阵近似的思想，冻结一个预训练模型的矩阵参数，并选择用 $A$ 和 $B$ 矩阵来替代，在下游任务时只更新 $A$ 和 $B$。</p>
-<p><img alt="LoRA 结构示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/lora_structure.jpg" /></p>
+<p><img alt="LoRA 结构示意图" src="../static/picture/chapter4/lora_structure.jpg" /></p>
 </details>
 <p><strong>2. 有哪几种 SFT 方法？</strong></p>
 <details>
@@ -595,7 +595,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 </tr>
 </tbody>
 </table>
-<p><img alt="普通 LoRA 与 QLoRA 技术对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_qlora_vs_lora.png" /></p>
+<p><img alt="普通 LoRA 与 QLoRA 技术对比" src="../static/picture/chapter4/fig_qlora_vs_lora.png" /></p>
 </details>
 <p><strong>22. QLoRA 相比 LoRA 有什么改进？</strong></p>
 <details>
@@ -856,7 +856,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>实现复杂度与生态支持</strong>：LoRA 由于其结构简单且可合并，在主流框架中支持最为完善，是当前事实上的"默认选择"。</li>
 </ol>
 <p><strong>总结</strong>：<strong>LoRA（及其量化版本 QLoRA）由于综合了"效果接近全参数微调"和"推理零额外开销"两大优势，并有完善的工具链支持，是目前最主流和实用的 PEFT 方法</strong>。</p>
-<p><img alt="Prompt Tuning, Prefix Tuning 与 P-Tuning v2 架构对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_prompt_prefix_ptuning_comparison.png" /></p>
+<p><img alt="Prompt Tuning, Prefix Tuning 与 P-Tuning v2 架构对比" src="../static/picture/chapter4/fig_prompt_prefix_ptuning_comparison.png" /></p>
 </details>
 <p><strong>33. 轻量级微调（例如 LoRA）的经验有哪些？</strong></p>
 <details>

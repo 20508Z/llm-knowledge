@@ -7,12 +7,12 @@
 <title>12.3 图像生成 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -175,7 +175,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p><strong>训练数据：</strong> 4 亿个从互联网爬取的图文对（WIT 数据集）。</p>
 <p><strong>推理方式：</strong> 零样本分类时，将类别名包装成文本模板（如 "a photo of a {class}"），与图像向量计算余弦相似度，取最高分类别作为预测结果。</p>
 <p><strong>优势：</strong> 强大的零样本泛化能力，可直接迁移到未见过的分类任务；表示质量高，广泛用作下游多模态模型的图像编码器骨干。</p>
-<p><img alt="CLIP 对比学习框架" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_clip_framework.png" /></p>
+<p><img alt="CLIP 对比学习框架" src="../static/picture/chapter12/fig_clip_framework.png" /></p>
 </details>
 <p><strong>3. 多模态模型中编码器一般如何设计？</strong></p>
 <details>
@@ -220,7 +220,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p>Q-Former（Querying Transformer）使用一组固定数量的可学习 Query 向量，通过 Cross-Attention 从视觉编码器输出的大量图像特征中提取出固定且较少数量的压缩表示，再输入给语言模型。</p>
 <p><strong>动机</strong>：ViT 和 LLM 的预训练成本极高，全量训练不现实；视觉和语言的表示空间差异需要一个桥接模块；同时视觉特征序列过长会带来计算和上下文压力。</p>
 <p><strong>优势</strong>：冻结视觉编码器和 LLM 两端保留各自强大能力，只训练轻量级 Q-Former 大幅降低训练成本；Q-Former 将视觉特征压缩为少量 token，缓解 LLM 的上下文长度压力。</p>
-<p><img alt="BLIP-2 中的 Q-Former 内部结构及交互方式" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_q_former_structure.png" /></p>
+<p><img alt="BLIP-2 中的 Q-Former 内部结构及交互方式" src="../static/picture/chapter12/fig_q_former_structure.png" /></p>
 </details>
 <p><strong>7. 交叉注意力、Q-Former、线性映射的信息保留能力对比</strong></p>
 <details>

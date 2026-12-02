@@ -7,12 +7,12 @@
 <title>13.6 评估方法 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -198,7 +198,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>推理应用</strong>：训练完成后，图像编码器和文本编码器可以独立使用——既可以用文本 query 检索图片（如"类似 Google 图片搜索"场景），也可以用图片检索相关文本，甚至可以直接将文本编码后的向量作为零样本图像分类的"类别原型"，通过比较图片向量与各类别文本描述向量的相似度完成分类。</li>
 </ul>
 <p>总结来说，CLIP 通过双塔架构分别编码图片和文本、用大规模弱监督图文对做标准的 InfoNCE 对比学习训练，将文本嵌入领域已经成熟的技术框架直接迁移应用到跨模态场景，训练出的共享向量空间使得图片和文本可以在同一个语义空间中直接比较相似度，是理解绝大多数后续多模态嵌入模型架构设计的基础参考。</p>
-<p><img alt="图文多模态对比学习空间对齐与模态间隙（Modality Gap）缓解示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_multimodal_modality_gap.png" /></p>
+<p><img alt="图文多模态对比学习空间对齐与模态间隙（Modality Gap）缓解示意图" src="../static/picture/chapter13/fig_multimodal_modality_gap.png" /></p>
 </details>
 <p><strong>3. 在图文对比学习训练中，难负例挖掘相比纯文本场景有哪些特殊性？</strong></p>
 <details>

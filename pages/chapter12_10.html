@@ -7,12 +7,12 @@
 <title>12.10 工程部署 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -254,7 +254,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>推理阶段</strong>：将这张标记后的图像连同用户的问题一起输入 VLM，此时模型在回答时不再需要用模糊的自然语言去描述"图像左上角那个红色的东西"，而是可以直接引用清晰的数字编号（"物体 3 是一个红色的杯子"），将复杂、容易出错的<strong>像素级空间定位</strong>问题，转化为对 VLM 而言相对简单、可靠的<strong>符号匹配和引用</strong>问题。
 这种方法本质上是让擅长空间感知的专用视觉工具（分割模型）和擅长语言推理的 VLM 各自发挥所长，通过"数字编号"这一简单而有效的中间媒介连接起来，实践证明能显著提升 VLM 在精细定位、计数、区域级别推理等任务上的准确率，且不需要对 VLM 本身做任何额外的微调训练。</li>
 </ol>
-<p><img alt="Set-of-Mark (SoM) Prompting 视觉定位与符号推理流程" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_set_of_mark.png" /></p>
+<p><img alt="Set-of-Mark (SoM) Prompting 视觉定位与符号推理流程" src="../static/picture/chapter12/fig_set_of_mark.png" /></p>
 </details>
 <p><strong>11. 多模态 Agent 在网页/GUI 自动化任务中面临哪些独特挑战？</strong></p>
 <details>
@@ -286,7 +286,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>知识融合生成</strong>：将检索到的最相关的文本知识内容，与原始的图像和用户问题一起，重新组织成一个更完整的提示输入给模型，模型此时不再仅依赖自身参数中的知识，而是可以直接参考检索到的外部信息来生成更准确、更有依据的回答。
 这一技术路线尤其适用于需要依赖<strong>特定、可能相对小众或时效性强的外部知识</strong>（如特定人物身份、地标名称、专业领域实体的最新信息）才能正确回答的视觉问答任务，能够有效弥补模型参数中固化知识的局限性和滞后性。</li>
 </ol>
-<p><img alt="多模态检索增强生成 (Multimodal RAG) 架构设计" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_multimodal_rag.png" /></p>
+<p><img alt="多模态检索增强生成 (Multimodal RAG) 架构设计" src="../static/picture/chapter12/fig_multimodal_rag.png" /></p>
 </details>
 <p><strong>14. 什么是 Chain-of-Spot 等视觉搜索类方法，用于提升复杂图像中的细粒度定位准确率？</strong></p>
 <details>

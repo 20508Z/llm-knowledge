@@ -7,12 +7,12 @@
 <title>5.4 DPO与偏好优化 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -160,7 +160,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p><strong>直观理解</strong>：若 $q$ 在某区域的概率比 $p$ 更高，则从 $q$ 采样时该区域被过度采样，需要用小权重 $w < 1$ 向下校正；若 $q$ 在某区域概率比 $p$ 更低，则被欠采样，需要用大权重 $w > 1$ 向上校正。</p>
 <p><strong>应用前提</strong>：$q(x) > 0$ 的地方 $p(x)$ 也必须 $> 0$（支撑集包含条件），否则某些 $p$ 下高概率的区域在 $q$ 下从未被采样到，期望估计将出现严重误差。</p>
 <p><strong>在 PPO 中的应用</strong>：允许用旧策略 $\pi_{\theta_old}$ 采集的数据来更新新策略 $\pi_\theta$，重要性权重为 $\pi_\theta(a|s)/\pi_{\theta_old}(a|s)$。PPO 的 clip 机制正是为了约束此权重不偏离 1 太远，从而控制方差。</p>
-<p><img alt="重要性采样修正概率分布偏差原理" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_importance_sampling.png" /></p>
+<p><img alt="重要性采样修正概率分布偏差原理" src="../static/picture/chapter5/fig_importance_sampling.png" /></p>
 </details>
 <p><strong>2. 重要性采样的作用是什么？</strong></p>
 <details>
@@ -285,7 +285,7 @@ KL(P||Q) = \Sigma_{x} P(x)·log(P(x)/Q(x)) = \Sigma_{x} P(x)·log P(x) - \Sigma_
 - <strong>KL 散度即为"用 Q 编码而非用 P 编码所产生的'额外'编码长度"</strong>，衡量了 Q 与真实分布 P 之间的"差距"。</p>
 <p><strong>在机器学习训练中的体现</strong>：在分类/语言建模任务中，常见的交叉熵损失 -$\sum$ $y_true$·log $y_pred$，如果将 $y_true$ 视为真实分布 P（通常是one-hot分布，熵H(P)=0），$y_pred$ 视为模型预测分布 Q，那么此时<strong>最小化交叉熵等价于最小化 KL(P||Q)</strong>（因为 H(P)=0 是常数，不影响优化），这就是为什么交叉熵损失和KL散度在分类问题的优化中是"等价"的——但在一般情况下（P不是退化的one-hot分布时），两者相差一个常数项 H(P)。</p>
 <p><strong>总结</strong>：KL散度计算公式为 KL(P||Q)=$E_{x~P}$[log P(x)-log Q(x)]，在 LLM-RL 中常用 k3 估计器进行低方差估计；KL散度与交叉熵的关系是 <strong>KL(P||Q) = H(P,Q) - H(P)</strong>，即KL散度是交叉熵减去真实分布的熵，当真实分布是确定性分布（熵为0，如标准分类任务的one-hot标签）时，最小化交叉熵等价于最小化KL散度。</p>
-<p><img alt="KL 散度在策略约束中防止模型崩溃的作用" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_kl_constraint_effect.png" /></p>
+<p><img alt="KL 散度在策略约束中防止模型崩溃的作用" src="../static/picture/chapter5/fig_kl_constraint_effect.png" /></p>
 </details>
 <p><strong>9. RL 中的 KL 散度系数怎么设置？</strong></p>
 <details>

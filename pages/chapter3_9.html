@@ -7,12 +7,12 @@
 <title>3.9 推理框架与部署vLLM TensorRT · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -165,7 +165,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 2. 大幅提升吞吐量（vLLM等系统实测可提升数倍）
 3. 降低平均延迟，新请求不需等待整批结束</p>
 <p>实现上依赖PagedAttention等技术管理动态变化的KV Cache（不同请求的KV Cache长度和数量随时间变化）。</p>
-<p><img alt="vLLM PagedAttention 虚拟内存块映射及非连续物理内存管理原理图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_paged_attention.png" /></p>
+<p><img alt="vLLM PagedAttention 虚拟内存块映射及非连续物理内存管理原理图" src="../static/picture/chapter3/fig_paged_attention.png" /></p>
 </details>
 <p><strong>2. GPTQ vs AWQ vs GGUF</strong></p>
 <details>

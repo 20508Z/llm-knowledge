@@ -7,12 +7,12 @@
 <title>12.6 多模态对齐 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -163,7 +163,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 - 学术数据集转换：将 VQA、Captioning、NLI、OCR 等有监督数据集改写为指令格式。</p>
 <p><strong>数据来源与配比：</strong> 预训练数据通常混合互联网图文对（规模大但噪声多）、高质量人工标注数据（规模小但质量高）、合成数据（模型生成的描述/对话）、纯文本数据（保持语言能力）以及特定任务数据（OCR、图表理解、视频字幕）。数据配比直接影响模型在语言能力 vs 视觉理解能力 vs 特定任务能力上的表现，配比失衡可能导致某些能力的灾难性遗忘或欠拟合。</p>
 <p><strong>数据质量控制：</strong> 多样性（覆盖不同任务类型、图像类型、语言风格）；过滤（去除截断、错误对应、低分辨率图像）；平衡（防止单一任务数据过多导致遗忘其他能力）。</p>
-<p><img alt="多模态模型预训练与指令微调的数据配方及质控流程" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_data_composition.png" /></p>
+<p><img alt="多模态模型预训练与指令微调的数据配方及质控流程" src="../static/picture/chapter12/fig_data_composition.png" /></p>
 </details>
 <p><strong>2. 什么是图文对齐数据中的"噪声"问题？如何应对？</strong></p>
 <details>
@@ -219,7 +219,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>构建多模态偏好数据的典型流程是：首先针对同一个多模态输入（图像+问题/指令），使用当前待优化的模型（或参数配置略有不同的多个模型版本）生成多个不同的候选回答；随后由人工标注者，或者能力更强的模型（如 GPT-4V）充当"评判者"，对这些候选回答进行两两比较，判断哪一个回答<strong>更准确</strong>（内容与图像实际情况更相符）、<strong>更少幻觉</strong>（没有编造图像中不存在的内容）、<strong>更符合指令要求</strong>（更好地完成了用户的具体指令），并将比较结果标注为一对"更优（chosen）— 更劣（rejected）"的偏好对。</p>
 <p>标注过程中有几个关键要点：标注者必须<strong>仔细核对图像本身的实际内容</strong>，而不能仅凭回答文本的流畅程度或语言表达质量来判断优劣，因为一个语言表达华丽但内容失实的回答，应当被明确判定为劣于一个朴实但准确的回答；此外，除了依赖人工/模型评判两两比较之外，还有一种更巧妙、成本更低的自动化负样本构造方式——分别用"提供正确图像"和"提供无关图像（或完全不提供图像）"两种设置让模型生成回答，前者对应的回答通常可以作为"更优"样本，后者由于缺乏正确视觉依据，往往会依赖语言先验生成质量较差或存在幻觉的回答，可以直接作为"更劣"样本，从而在不需要额外人工标注的情况下自动构造出大量偏好对比数据。</p>
-<p><img alt="多模态人类偏好数据构建与清洗流程" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_preference_data_construction.png" /></p>
+<p><img alt="多模态人类偏好数据构建与清洗流程" src="../static/picture/chapter12/fig_preference_data_construction.png" /></p>
 </details>
 <p><strong>8. 合成数据（Synthetic Data）在多模态训练中扮演什么角色？有哪些生成方式？</strong></p>
 <details>

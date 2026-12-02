@@ -7,12 +7,12 @@
 <title>13.4 数据构建 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -197,7 +197,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 </li>
 </ol>
 <p><strong>总结</strong>：MTEB 相比 STSB 的核心改进是从"单一的句子相似度打分任务"扩展为"覆盖检索、重排序、聚类、分类、句子对分类、STS、摘要等多类任务的综合评测体系"，能够更全面、更贴近真实应用地评估嵌入模型的能力，避免了仅凭 STSB 分数选择模型可能导致的"评测与实际效果脱节"问题。</p>
-<p><img alt="MTEB（大规模文本嵌入基准）评测任务分类层次图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_mteb_categories.png" /></p>
+<p><img alt="MTEB（大规模文本嵌入基准）评测任务分类层次图" src="../static/picture/chapter13/fig_mteb_categories.png" /></p>
 </details>
 <p><strong>3. MTEB（Massive Text Embedding Benchmark）具体包含哪些类别的任务？每类任务分别评估模型的什么能力？</strong></p>
 <details>

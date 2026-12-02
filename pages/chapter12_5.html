@@ -7,12 +7,12 @@
 <title>12.5 音频与语音 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -313,7 +313,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 1. <strong>第一阶段——模态对齐预训练</strong>：冻结视觉编码器和语言模型，只训练随机初始化的连接器（线性投影层），使用规模较大但质量相对粗糙的图文对数据（如网络爬取的 Caption 数据），让连接器学习一个基础的、粗略的视觉到语言表示空间的映射；
 2. <strong>第二阶段——视觉指令微调</strong>：解冻语言模型（通常搭配 LoRA），使用规模较小但质量更高的指令格式数据（图像+指令+回答），训练模型理解并遵循包含视觉信息的复杂指令。</p>
 <p><strong>三阶段范式</strong>（InternVL、Qwen-VL 等更新的模型普遍采用）在此基础上，于两个阶段之间插入一个中间的"深度预训练/继续预训练"阶段，具体三个阶段变为：（1）大规模粗糙数据对齐（与两阶段范式的第一阶段类似，追求数据规模）；（2）<strong>中等规模高质量数据的继续预训练</strong>——解冻更多参数（如视觉编码器本身），使用经过清洗、质量更高的图文数据进一步加强对齐效果和视觉细节表达能力；（3）小规模、高度精标的指令微调数据做最终的能力对齐。这种"数据质量逐阶段提升、模型解冻范围逐阶段扩大"的设计，本质上是一种课程学习思路，相比两阶段范式能获得更扎实的视觉表示基础，也是当前追求更强性能的先进 VLM 的主流训练范式。</p>
-<p><img alt="多模态训练 “两阶段” 与 “三阶段” 课程学习范式对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_training_stages.png" /></p>
+<p><img alt="多模态训练 “两阶段” 与 “三阶段” 课程学习范式对比" src="../static/picture/chapter12/fig_training_stages.png" /></p>
 </details>
 <p><strong>15. Warm-up 和学习率调度在多模态训练中有哪些特殊考量？</strong></p>
 <details>

@@ -7,12 +7,12 @@
 <title>12.2 视觉语言模型VLM · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -177,7 +177,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>位置编码设计</strong>：图像 tokens 使用二维位置编码，文本 tokens 使用一维位置编码，拼接后统一处理。</li>
 </ul>
 <p>当前主流 VLM（视觉编码器 + 连接器 + LLM）在 LLM 的输入层将视觉 Token 与文本 Token 拼接后统一处理，更接近一种"中间融合"，是效率和融合深度之间的折中方案。</p>
-<p><img alt="多模态 Transformer 融合的三种典型范式" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_fusion_paradigms.png" /></p>
+<p><img alt="多模态 Transformer 融合的三种典型范式" src="../static/picture/chapter12/fig_fusion_paradigms.png" /></p>
 </details>
 <p><strong>3. VLM 架构范式对比：基于连接器 vs 基于跨模态注意力</strong></p>
 <details>
@@ -249,7 +249,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <summary>💡 查看答案</summary>
 <p>CogVLM 的研究者认为，主流 VLM（如 LLaVA）采用的"视觉编码器输出 $\to$ 简单线性投影 $\to$ 直接拼接进语言模型输入"这种做法存在一个内在的表达能力瓶颈：线性投影本质上是一个相对简单的映射操作，会让原本维度更高、信息更丰富的视觉特征在"降维"适配语言模型的表示空间时损失掉不少细节信息，且这种映射<strong>只发生在输入层一次</strong>，视觉信息一旦进入语言模型内部，就完全按照语言模型原有的参数进行处理，无法针对视觉信息的特殊性做进一步的专门加工。</p>
 <p>为了解决这一问题，CogVLM 提出了"视觉专家"模块：在语言模型的<strong>每一层</strong>，都额外插入一份独立的、参数完全不与原语言模型共享的前馈网络（FFN）和 QKV 投影矩阵，专门用于处理视觉 Token——视觉 Token 流经每一层时，走的是这份独立的"视觉专家"参数；而文本 Token 依然走原有语言模型的参数；两种 Token 只在 Self-Attention 的计算过程中相互交互（即注意力计算本身是共享和交互的），但各自的前馈网络更新是完全独立解耦的。这种"深度融合（每一层都交互）但参数解耦（各自有独立的前馈参数）"的设计，使得视觉特征可以在整个语言模型的所有层次中都保持较高的、针对视觉信息定制化的表达能力，而不是像标准做法那样仅仅在输入层做一次性的、可能有损的投影转换，实践证明这种设计能够显著提升模型对视觉细节的理解能力，代价是模型的总参数量会因为额外复制了一套接近语言模型规模的视觉专家参数而显著增加。</p>
-<p><img alt="CogVLM “视觉专家 (Vision Expert)” 架构" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_cogvlm_vision_expert.png" /></p>
+<p><img alt="CogVLM “视觉专家 (Vision Expert)” 架构" src="../static/picture/chapter12/fig_cogvlm_vision_expert.png" /></p>
 </details>
 <p><strong>8. 多模态大模型的参数量通常如何在视觉编码器、连接器、语言模型三部分之间分配？</strong></p>
 <details>
@@ -278,7 +278,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>冻结原语言模型参数</strong>：Flamingo 训练时通常只更新新插入的 Gated Cross-Attention 层和 Perceiver Resampler，原始语言模型的参数保持冻结，从而最大程度保留其预训练阶段学到的语言能力。
 这种设计使得 Flamingo 可以将任意强大的纯文本语言模型无缝"改造"为多模态模型，且不需要对语言模型本身做任何微调。</li>
 </ul>
-<p><img alt="Flamingo 门控交叉注意力 (Gated Cross-Attention) 机制" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_flamingo_gated_attention.png" /></p>
+<p><img alt="Flamingo 门控交叉注意力 (Gated Cross-Attention) 机制" src="../static/picture/chapter12/fig_flamingo_gated_attention.png" /></p>
 </details>
 <p><strong>11. 什么是 decoder-only 统一多模态架构？相比传统 encoder-decoder 架构有何优势？</strong></p>
 <details>
@@ -354,7 +354,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>Pixel Shuffle 压缩 Token</strong>：由于切分成多个图块后视觉 Token 总量会显著增加，InternVL 引入 Pixel Shuffle（一种借鉴自图像超分辨率领域的操作，这里反过来用于下采样）操作，通过重排通道和空间维度，将相邻的多个 Patch 特征"压缩"进更少数量的 Token 中，在几乎不损失信息的前提下降低最终序列长度。</li>
 </ol>
 <p>训练时通常采用渐进式策略：预训练阶段视觉编码器（InternViT）和连接层（MLP）参与训练、语言模型冻结；指令微调阶段则解冻全部参数一起训练，逐步从较低分辨率过渡到高分辨率，兼顾训练效率和最终效果。</p>
-<p><img alt="InternVL 动态高分辨率 (Dynamic High Resolution) 策略" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter12/fig_internvl_dynamic_res.png" /></p>
+<p><img alt="InternVL 动态高分辨率 (Dynamic High Resolution) 策略" src="../static/picture/chapter12/fig_internvl_dynamic_res.png" /></p>
 </details>
     </div>
   </div>

@@ -7,12 +7,12 @@
 <title>3.2 预训练基础 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -227,7 +227,7 @@ $$</p>
 <pre><code>*温度系数在不同阶段的使用情况*
 </code></pre>
 <p>综上，<strong>训练阶段无需设置温度系数</strong>（默认 $T=1$），温度系数是推理阶段的解码超参数，用于在生成质量与多样性之间进行权衡调节。</p>
-<p><img alt="不同温度系数对 Softmax 概率分布的平滑效果对比图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_temperature_sampling.png" /></p>
+<p><img alt="不同温度系数对 Softmax 概率分布的平滑效果对比图" src="../static/picture/chapter3/fig_temperature_sampling.png" /></p>
 </details>
 <p><strong>2. LLM 预训练阶段有哪几个关键步骤？</strong></p>
 <details>
@@ -263,7 +263,7 @@ $$</p>
 </li>
 </ol>
 <p><strong>总结</strong>：预训练流程整体是"<strong>数据准备（收集、清洗、配比）→ Tokenizer与架构设计 → 分布式基础设施和超参数配置 → 大规模训练（含持续监控与稳定性处理）→ Checkpoint评估与必要的迭代调整</strong>"的端到端工程流程，数据相关的工作往往占据了整个流程中工作量和重要性的核心地位。</p>
-<p><img alt="大语言模型预训练的完整生命周期与关键步骤流程图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_pretrain_pipeline.png" /></p>
+<p><img alt="大语言模型预训练的完整生命周期与关键步骤流程图" src="../static/picture/chapter3/fig_pretrain_pipeline.png" /></p>
 </details>
 <p><strong>3. 大模型预训练的核心目标是什么？</strong></p>
 <details>
@@ -338,7 +338,7 @@ $$</p>
 <li>一些后续工作（如ALBERT）提出了<strong>SOP（Sentence Order Prediction，句子顺序预测）</strong>任务作为NSP的改进——SOP的负例是"将两个连续句子的顺序交换"（而不是"随机抽取不相关的句子"），这样负例与正例之间的<strong>主题是一致的，差异仅在于顺序/连贯性</strong>，从而<strong>更聚焦于"连贯性"这一更有价值的信号</strong>，避免了NSP中"主题差异"这一"容易的捷径"。这也从另一个角度印证了NSP任务设计本身的缺陷——其负例构造方式使得任务"过于容易"，未能有效驱动模型学习更深层次的句间关系。</li>
 </ol>
 <p><strong>总结</strong>：NSP被弃用的核心原因是<strong>其负例构造方式（随机抽取不相关句子）使得任务可以通过"浅层的主题一致性判断"轻松解决，未能有效驱动模型学习句子间更深层的连贯性/逻辑关系，对预训练效果的实际贡献有限</strong>；RoBERTa等工作的实验证明去除NSP、仅用MLM（配合更长的连续文本输入）效果相当或更好，因此后续模型普遍弃用了NSP，部分工作（如ALBERT的SOP）尝试改进任务设计以保留"句间关系建模"这一目标但避免NSP的缺陷。</p>
-<p><img alt="NSP 与 SOP 预训练任务中正负样本构造难度对比图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_nsp_vs_sop.png" /></p>
+<p><img alt="NSP 与 SOP 预训练任务中正负样本构造难度对比图" src="../static/picture/chapter3/fig_nsp_vs_sop.png" /></p>
 </details>
 <p><strong>6. 因果语言建模（CLM）的训练目标是什么？</strong></p>
 <details>

@@ -7,12 +7,12 @@
 <title>13.2 双编码器架构 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -179,7 +179,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>第二阶段（精排，Reranking）</strong>：用交叉编码器对这 k 个候选与 query 逐一计算更精确的相关性得分，重新排序，输出最终结果。</li>
 </ol>
 <p>这种组合既利用了双编码器的高效可扩展性，又利用了交叉编码器的高精度，是大规模语义搜索引擎的标准设计模式。</p>
-<p><img alt="双编码器（Bi-Encoder）与交叉编码器（Cross-Encoder）架构对比图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_bi_vs_cross_encoder.png" /></p>
+<p><img alt="双编码器（Bi-Encoder）与交叉编码器（Cross-Encoder）架构对比图" src="../static/picture/chapter13/fig_bi_vs_cross_encoder.png" /></p>
 </details>
 <p><strong>2. 除了双编码器和交叉编码器，还有哪些检索架构？多向量（Multi-vector）表征（如 ColBERT）是如何工作的，相比单向量双编码器有什么优劣？</strong></p>
 <details>
@@ -202,7 +202,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li>检索时的计算和工程复杂度更高：需要专门设计的近似最近邻检索和后处理流程（如先用轻量方法召回候选，再对候选做精确的 MaxSim 重排序），不能直接复用标准的单向量 ANN（近似最近邻）检索库。</li>
 </ul>
 <p>总结来说，双编码器、多向量（ColBERT 式后期交互）、交叉编码器三者构成了一个\"效率-精度\"的连续谱：双编码器最快但信息损失最大，交叉编码器最准但无法离线预计算、成本最高，多向量方案通过保留 token 级别向量在两者之间取得折中，通常用于对检索精度要求较高、且能承受更高存储成本的场景，实践中也常作为双编码器初筛之后的第二阶段重排序方案之一。</p>
-<p><img alt="Late Interaction（如 ColBERT）架构下的 MaxSim 词级交互示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_late_interaction.png" /></p>
+<p><img alt="Late Interaction（如 ColBERT）架构下的 MaxSim 词级交互示意图" src="../static/picture/chapter13/fig_late_interaction.png" /></p>
 </details>
 <p><strong>3. 稀疏检索（如 BM25/SPLADE）与稠密检索（Dense Retrieval，即嵌入模型检索）各有什么优劣？</strong></p>
 <details>
@@ -238,7 +238,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>融合方式三：使用重排序模型</strong>：将两路检索结果合并去重后的候选集合，交给一个独立的重排序模型（如交叉编码器）统一打分排序，不依赖任何显式的分数融合规则，效果通常更好但计算成本更高，一般用于候选数量已经通过前两路检索大幅缩减之后的最终精排阶段。</li>
 </ul>
 <p>总结来说，混合检索通过并行运行稀疏和稠密两种检索方式并融合结果，能够同时获得关键词精确匹配和语义泛化两方面的优势，RRF 因其简单、无需处理分数量纲问题而成为最常用的融合方法之一，在对检索质量要求更高的场景下，也可以在融合后再叠加一层重排序模型进一步提升精度。</p>
-<p><img alt="工业级双塔向量检索 + BM25 稀疏检索 + 交叉编码器重排的混合检索架构图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_hybrid_search_rerank.png" /></p>
+<p><img alt="工业级双塔向量检索 + BM25 稀疏检索 + 交叉编码器重排的混合检索架构图" src="../static/picture/chapter13/fig_hybrid_search_rerank.png" /></p>
 </details>
 <p><strong>6. 在完整的检索系统中，为什么通常采用\"召回-粗排-精排\"的多阶段（Multi-stage）架构，而不是直接用一个模型完成所有工作？</strong></p>
 <details>
@@ -439,7 +439,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li>在数据形式上，MNR 适合"正样本对"形式的数据（最容易获取、最常用），余弦相似度损失适合带连续相似度标注的数据，softmax 损失适合带离散类别标注（如 NLI）的数据；</li>
 <li>在效果上，对于面向检索/语义搜索的嵌入模型训练，<strong>MNR（及其变体 InfoNCE）通常是当前最主流且效果最好的选择</strong>，常作为预训练阶段的主损失；余弦相似度损失和 softmax 损失（尤其基于 NLI 数据）常用于早期阶段或作为辅助/微调损失，帮助模型学习更细粒度的语义关系。</li>
 </ul>
-<p><img alt="MultipleNegativesRankingLoss 批内负例矩阵与优化目标示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_mnr_loss.png" /></p>
+<p><img alt="MultipleNegativesRankingLoss 批内负例矩阵与优化目标示意图" src="../static/picture/chapter13/fig_mnr_loss.png" /></p>
 </details>
 <p><strong>19. Pairwise 排序损失和 Listwise 排序损失在嵌入模型训练中分别是如何应用的？相比标准的 InfoNCE 损失有什么联系与区别？</strong></p>
 <details>
@@ -488,7 +488,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>推理成本的权衡</strong>：基于大语言模型的嵌入模型通常参数量远大于传统 BERT 类模型，推理成本（延迟、显存占用）显著更高，在对延迟极度敏感或需要大规模部署的场景，传统轻量级 Encoder-only 嵌入模型仍然具有明显的成本优势；实践中需要结合业务对效果和成本的具体要求权衡选择底座架构。</li>
 </ul>
 <p>总结来说，Encoder-only 架构凭借原生的双向注意力机制，在文本嵌入任务上有天然的架构优势且推理成本较低，长期是主流选择；Decoder-only（LLM 转嵌入）架构凭借更大规模预训练带来的更强语言理解能力，近年来在效果上逐渐取得领先，但推理成本显著更高，两条路线的选择本质上是在效果上限和部署成本之间做权衡。</p>
-<p><img alt="基于 Decoder-only 架构大模型做 Embedding 的注意力掩码修改与提取示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_llm_embedding.png" /></p>
+<p><img alt="基于 Decoder-only 架构大模型做 Embedding 的注意力掩码修改与提取示意图" src="../static/picture/chapter13/fig_llm_embedding.png" /></p>
 </details>
 <p><strong>23. 用大语言模型（LLM）作为嵌入模型的底座训练，近年来出现了哪些代表性思路（如 GritLM）？</strong></p>
 <details>
@@ -525,7 +525,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>近期长上下文嵌入模型的进展</strong>：一些近期发布的嵌入模型（尤其是基于长上下文 LLM 转换而来的嵌入模型）已经原生支持数千甚至数万 token 的输入长度，减少了对分段编码等折中方案的依赖，这也是嵌入模型架构演进的一个值得关注的方向。</li>
 </ul>
 <p>总结来说，扩展嵌入模型处理长文档的能力，既可以通过位置编码层面的技术改进（RoPE 外推等）和针对性的长文本继续训练来提升模型原生支持的最大长度，也可以通过分段编码再聚合等工程手段在应用层面绕开模型的硬性长度限制，近期基于长上下文 LLM 的嵌入模型也在原生层面上不断突破传统的长度限制，是选择嵌入模型底座时值得关注的一个能力维度。</p>
-<p><img alt="长文档&quot;分块-编码-聚合&quot;双塔检索方案流程图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter13/fig_chunk_aggregate.png" /></p>
+<p><img alt="长文档&quot;分块-编码-聚合&quot;双塔检索方案流程图" src="../static/picture/chapter13/fig_chunk_aggregate.png" /></p>
 </details>
 <p><strong>26. 嵌入向量之间的相似度度量是否满足严格的距离公理（如三角不等式）？这对检索系统设计有什么实际影响？</strong></p>
 <details>

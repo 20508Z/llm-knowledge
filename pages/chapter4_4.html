@@ -7,12 +7,12 @@
 <title>4.4 预训练vs微调vs继续预训练 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -192,7 +192,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <p>优点：模型的所有参数都是基于医疗语料从零学习的，理论上可以最大程度针对医疗领域优化。</p>
 <p>缺点：训练成本极高；失去通用语言能力；性价比通常很低。</p>
 <p><strong>综合建议</strong>：大多数实际场景的最佳平衡点是 (b)，只有在拥有海量领域专属语料且有充足算力预算的情况下，才考虑 (c)。</p>
-<p><img alt="BERT 垂直领域分类任务三种定制方案分析" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_bert_scenarios_comparison.png" /></p>
+<p><img alt="BERT 垂直领域分类任务三种定制方案分析" src="../static/picture/chapter4/fig_bert_scenarios_comparison.png" /></p>
 </details>
 <p><strong>5. 在基于掩码语言建模的继续预训练中，应该如何设计掩码出现的位置 and 概率？</strong></p>
 <details>

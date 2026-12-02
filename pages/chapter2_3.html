@@ -7,12 +7,12 @@
 <title>2.3 少样本提示与ICL基础 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -202,7 +202,7 @@ Fine-tuning 后的模型被"锁定"在特定任务上，切换到不同任务需
 ICL 的行为来源于上下文中明确可见的示例，相对透明——工程师可以直观地分析"模型为什么这样做"。Fine-tuning 将知识分散在数十亿参数中，模型行为的来源难以追溯，调试和解释更加困难。</p>
 <p><strong>适用场景的互补性：</strong>
 两者并非对立，而是互补的。Fine-tuning 适合：任务固定、数据充足、对性能要求极高、需要深度领域专业化的场景。ICL 适合：任务多变、数据稀缺、需要快速迭代、对灵活性要求高的场景。在实践中，最优方案往往是将两者结合：用 Fine-tuning 建立强大的基础能力，再用 ICL 在推理时进行任务特化。</p>
-<p><img alt="上下文学习 (ICL) 与模型微调 (Fine-tuning) 的本质对比示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_icl_vs_finetuning.png" /></p>
+<p><img alt="上下文学习 (ICL) 与模型微调 (Fine-tuning) 的本质对比示意图" src="../static/picture/chapter2/fig_icl_vs_finetuning.png" /></p>
 </details>
 <p><strong>5. 什么是 Zero-shot、One-shot、Few-shot？三者有什么区别？</strong></p>
 <details>

@@ -7,12 +7,12 @@
 <title>2.9 Prompt Caching与上下文工程 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -184,7 +184,7 @@ $$</p>
 <li><strong>Prompt Caching</strong>：将 KV Cache 的生命周期<strong>延伸到多次 API 调用之间</strong>，服务端将特定前缀的 KV 状态持久化（通常 5 分钟 TTL），不同请求若共享相同前缀，均可复用同一份 KV Cache。</li>
 </ul>
 <p>可以理解为：Prompt Caching = 跨请求持久化的 KV Cache，是 KV Cache 在服务端的工程化延伸。</p>
-<p><img alt="Prompt Caching 提示词缓存与首字延迟优化对比图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter2/fig_prompt_caching.png" /></p>
+<p><img alt="Prompt Caching 提示词缓存与首字延迟优化对比图" src="../static/picture/chapter2/fig_prompt_caching.png" /></p>
 <h4>触发机制</h4>
 <p>Prompt Caching 通常由用户在 API 请求中显式标记缓存断点（如 Anthropic 的 <code>cache_control</code> 字段），服务端在首次处理时将断点之前的 KV 状态写入缓存存储，后续请求检测到前缀一致时直接加载，跳过 Prefill 计算。</p>
 </details>

@@ -7,12 +7,12 @@
 <title>3.5 分布式训练并行策略与显存优化 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -758,7 +758,7 @@ Attention(Q, K, V) = softmax\left(\frac{QK^T}{\sqrt{d}}\right) V
 <li>梯度计算完成后通过 <strong>Reduce-Scatter</strong> 直接得到本设备负责分片的梯度，而不是先 AllReduce 出完整梯度再切分。</li>
 </ul>
 <p>这样，理论上随着设备数 N 增加，每个设备的显存占用接近 (总显存需求)/N，使得在固定数量的 GPU 上可以训练远大于单卡显存容量的模型，同时仍然保持数据并行简单的编程模型（不需要像模型并行那样手动切分模型结构）。代价是增加了额外的 AllGather/Reduce-Scatter 通信，通信量随 ZeRO 阶段（1/2/3）逐步增加。</p>
-<p><img alt="DeepSpeed ZeRO-1/2/3 在不同阶段切分模型状态时的单卡显存占用对比图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_zero_stages.png" /></p>
+<p><img alt="DeepSpeed ZeRO-1/2/3 在不同阶段切分模型状态时的单卡显存占用对比图" src="../static/picture/chapter3/fig_zero_stages.png" /></p>
 </details>
 <p><strong>25. 分布式训练的主要通信瓶颈是什么？</strong></p>
 <details>

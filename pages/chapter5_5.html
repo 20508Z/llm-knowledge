@@ -7,12 +7,12 @@
 <title>5.5 GRPO与其他RL算法 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -266,7 +266,7 @@ L = \mathbb{E}[\min(ratio \cdot A, clip(ratio, 1-\varepsilon, 1+\varepsilon) \cd
 2. <strong>奖励模型（Reward Model）</strong>：输出奖励分数，评估生成内容的质量。在 PPO 训练中不更新梯度。
 3. <strong>评论模型（Critic Model）</strong>：预测生成内容的价值，帮助选择最优行为。在 PPO 训练中更新梯度。
 4. <strong>参考模型（Reference Model）</strong>：提供一个备份模型，防止策略更新过于激进。在 PPO 训练中不更新梯度。</p>
-<p><img alt="PPO 训练四模型架构与数据交互流" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_ppo_four_models.png" /></p>
+<p><img alt="PPO 训练四模型架构与数据交互流" src="../static/picture/chapter5/fig_ppo_four_models.png" /></p>
 </details>
 <p><strong>7. 了解 RLHF-PPO 吗，里面需要训练几个模型，加载几个模型</strong></p>
 <details>
@@ -601,7 +601,7 @@ L^VF_clip(\theta) = E_t[max((V_\theta(s_t) - V_t^target)^2, (V_clip(s_t) - V_t^t
 <li><strong>学习率调度</strong>：通常采用较小的学习率并配合 warmup/decay。</li>
 </ul>
 <p><strong>总结</strong>：这些技巧的共同目标是<strong>提升 PPO 训练过程的稳定性，减少各种数值波动（优势函数尺度、价值函数估计、奖励尺度等）对训练造成的不良影响，并通过熵正则化在"优化奖励"和"保持探索/多样性"之间取得平衡</strong>——优势归一化和值函数裁剪主要服务于"稳定性"，熵正则化主要服务于"探索性/防止模式崩塌"，三者结合是 PPO 能够在 RLHF 等复杂场景下稳定训练的重要工程基础。</p>
-<p><img alt="PPO 目标函数剪裁 (Clip) 机制原理" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_ppo_clip_objective.png" /></p>
+<p><img alt="PPO 目标函数剪裁 (Clip) 机制原理" src="../static/picture/chapter5/fig_ppo_clip_objective.png" /></p>
 </details>
 <p><strong>22. PPO 是如何解决 RL 中经典的稀疏奖励和奖励黑客（reward hacking）问题的？</strong></p>
 <details>
@@ -637,7 +637,7 @@ L^VF_clip(\theta) = E_t[max((V_\theta(s_t) - V_t^target)^2, (V_clip(s_t) - V_t^t
 </li>
 </ol>
 <p><strong>总结</strong>：PPO 主要通过<strong>引入价值函数+GAE，将序列末尾的稀疏奖励信号"传播"到序列中的每个位置</strong>，缓解稀疏奖励问题，为每一步更新提供有效梯度；对于奖励黑客问题，PPO 算法本身并不能从根本上"解决"（这取决于奖励模型的质量），但 RLHF 训练框架中常用的<strong>KL 惩罚、熵正则化、奖励归一化、持续监控与早停</strong>等机制可以在一定程度上抑制和延缓奖励黑客的发生，根本的解决仍需要提升奖励模型本身的准确性和鲁棒性。</p>
-<p><img alt="Reward Hacking 的产生与 KL 散度约束的解决效果" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_reward_hacking.png" /></p>
+<p><img alt="Reward Hacking 的产生与 KL 散度约束的解决效果" src="../static/picture/chapter5/fig_reward_hacking.png" /></p>
 </details>
 <p><strong>23. PPO 是 MC 还是 TD，GRPO 呢</strong></p>
 <details>
@@ -836,7 +836,7 @@ $$</p>
 </tbody>
 </table>
 <p>总体而言，<strong>DPO 在计算效率、实现复杂度和训练稳定性上都明显优于 PPO</strong>，这也是 DPO 自提出以来被广泛采用的重要原因；但 PPO 作为在线强化学习方法，理论上具有"持续探索、利用奖励模型对任意生成内容打分"的能力，在某些场景下（尤其奖励模型质量较高、且希望模型探索训练数据分布之外的更优策略时）仍有其独特优势，两者的选择需要结合具体场景权衡（参考第397题）。</p>
-<p><img alt="PPO 与 DPO 的计算框架对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter5/fig_ppo_vs_dpo_framework.png" /></p>
+<p><img alt="PPO 与 DPO 的计算框架对比" src="../static/picture/chapter5/fig_ppo_vs_dpo_framework.png" /></p>
 </details>
     </div>
   </div>

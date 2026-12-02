@@ -7,12 +7,12 @@
 <title>3.3 数据工程 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -211,7 +211,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li>将清洗后的文本转换为训练所需的格式（如tokenized后的二进制格式），并按照模型的最大序列长度进行<strong>文档切分/拼接</strong>（参考第469题）。</li>
 </ul>
 <p><strong>总结</strong>：数据清洗的关键步骤大致是"<strong>格式提取标准化 → 语言识别过滤 → 质量过滤（规则+分类器+困惑度）→ 去重（精确+近似）→ 有害内容/隐私过滤 → 测试集污染检测 → 格式转换与切分</strong>"，是一个多层次、多种技术手段（规则、分类器、统计方法）结合的复杂数据处理流水线，整体目标是从海量、嘈杂的原始数据中筛选出高质量、安全、无污染的训练语料。</p>
-<p><img alt="大模型预训练数据清洗、去重与质量过滤流水线示意图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_data_cleaning_pipeline.png" /></p>
+<p><img alt="大模型预训练数据清洗、去重与质量过滤流水线示意图" src="../static/picture/chapter3/fig_data_cleaning_pipeline.png" /></p>
 </details>
 <p><strong>3. 你会如何去除语料中的低质量、重复、垃圾数据？</strong></p>
 <details>
@@ -971,7 +971,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 <li><strong>去重决策</strong>：对检测出的重复对，保留其中一个（通常保留质量更高或来源更权威的版本），删除其余。</li>
 </ol>
 <p>整个流程可以用 Apache Spark 等分布式框架并行化，将亿级文档的去重时间从不可行的 $O(N^2)$ 降低到接近线性，是大规模语料去重（CCNet、RefinedWeb、RedPajama 等）的核心技术之一。</p>
-<p><img alt="基于 MinHash 与 LSH (局部敏感哈希) 的大规模文本去重原理图" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter3/fig_minhash_lsh.png" /></p>
+<p><img alt="基于 MinHash 与 LSH (局部敏感哈希) 的大规模文本去重原理图" src="../static/picture/chapter3/fig_minhash_lsh.png" /></p>
 </details>
 <p><strong>33. 什么是数据清洗中的"质量过滤器"（Quality Filter）？常见的过滤规则有哪些？</strong></p>
 <details>

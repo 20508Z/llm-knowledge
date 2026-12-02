@@ -7,12 +7,12 @@
 <title>7.3 嵌入与向量数据库 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -222,7 +222,7 @@ Embedding 模型的质量直接决定检索质量的上限。</p>
 <p><strong>7. 什么是 Late Interaction 模型（如 ColBERT）？它与标准双塔模型有何不同？</strong></p>
 <details>
 <summary>💡 查看答案</summary>
-<p><img alt="双塔模型与延迟交互模型 (Late Interaction) 匹配机制对比" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter7/fig_late_interaction.png" /></p>
+<p><img alt="双塔模型与延迟交互模型 (Late Interaction) 匹配机制对比" src="../static/picture/chapter7/fig_late_interaction.png" /></p>
 <p>ColBERT（Contextualized Late Interaction over BERT）：query 和文档分别用 BERT 编码为 token 级向量序列，在检索时做 token 级的最大相似度计算（MaxSim），而不是文档级的单一向量。与标准双塔模型的区别：
 1. <strong>粒度</strong>：ColBERT 保留 token 级向量（query 每个 token 与文档每个 token 的交互），双塔只有文档级单一向量；
 2. <strong>精度</strong>：ColBERT 精度介于双塔和 Cross-Encoder 之间，高于双塔；

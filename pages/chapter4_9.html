@@ -7,12 +7,12 @@
 <title>4.9 微调评估与调试 · LLM面试题库</title>
 <link rel="stylesheet" href="../static/css/h.9c69ed6c.css">
 <link rel="stylesheet" href="../static/css/nekotora.99cf6f8c.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../static/vendor/katex-0.16.11/katex.min.css">
+<script defer src="../static/vendor/katex-0.16.11/katex.min.js"></script>
+<script defer src="../static/vendor/katex-0.16.11/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<link rel="stylesheet" href="../static/vendor/highlightjs-11.10.0/styles/atom-one-dark.min.css">
+<script src="../static/vendor/highlightjs-11.10.0/highlight.min.js"></script>
 <style>
 *{padding:0;margin:0;transition-timing-function:cubic-bezier(.19,1,.22,1);box-sizing:border-box}
 body,html{font-family:'Microsoft YaHei',Tahoma,'PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;line-height:1.6;background-color:#212121;font-size:14px;overflow-x:hidden}
@@ -222,7 +222,7 @@ nav a.active,nav a:hover{text-decoration:underline;opacity:1}
 - <strong>第一步：对比学习微调嵌入模型</strong>：利用极少量标注样本，构造大量的句子对（同类别正例对、不同类别负例对），用对比学习损失微调一个 Sentence Transformer，使其嵌入空间更好地适配当前分类任务的语义边界。
 - <strong>第二步：训练轻量分类头</strong>：用微调后的嵌入模型对所有标注样本提取嵌入向量，作为特征训练一个简单的分类器（如逻辑回归）。
 SetFit 的核心价值在于："组合"标注样本生成大量句子对，把"少样本分类"问题转化为"对比学习微调+简单分类器"的两步流程。</p>
-<p><img alt="SetFit 极少样本分类微调二阶段工作流" src="https://img.pricenode.uk/llm_interview_questions/zhongw/chapter4/fig_setfit_workflow.png" /></p>
+<p><img alt="SetFit 极少样本分类微调二阶段工作流" src="../static/picture/chapter4/fig_setfit_workflow.png" /></p>
 <p><strong>3. 半监督/弱监督方法</strong>：用少量标注数据训练初始模型，对大量未标注数据打"伪标签"，筛选高置信度的伪标签样本加入训练集（自训练，Self-training）。</p>
 </details>
 <p><strong>8. 有人声称一篇文章是用 DeepSeek-R1 生成的，并给了你生成所用的完整提示词，你应该如何证实或证伪这个说法？如何量化计算这个提示词生成这篇文章的概率？</strong></p>
