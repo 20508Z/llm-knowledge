@@ -132,15 +132,16 @@ html, body {
 }
 
 /* ── Smoke wisps (JS-injected spans) ─────────────────────
-   Per-wisp @keyframes are injected by mobile-ui.js with
-   randomised scaleY / skewX / translateY at each step.
-   Only base geometry and gradient live here.              */
+   Per-wisp @keyframes are injected by mobile-ui.js.
+   NO scaleY — height is constant; only translateX/Y + skewX
+   to simulate a ribbon floating in wind.                  */
 .m-fab .wisp {
   position: absolute;
   left: 0;
   opacity: 0;
   pointer-events: none;
-  /* Long silk strand: fades at both ends, long tail */
+  border-radius: 999px;
+  /* Long silk strand: fades at both ends */
   background: linear-gradient(
     90deg,
     transparent 0%,
@@ -149,7 +150,7 @@ html, body {
     transparent 100%
   );
   filter: blur(4px);
-  border-radius: 999px;
+  will-change: transform, opacity;
 }
 
 /* White outer glow */

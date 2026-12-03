@@ -121,7 +121,6 @@
     var WISP_COUNT  = 5;
     var HOLDER_SIZE = 52;   /* px — matches FAB width/height */
 
-    /* Random float in [min, max] */
     function rnd(min, max) { return min + Math.random() * (max - min); }
 
     var wispHolder = document.createElement('span');
@@ -133,36 +132,46 @@
 
     for (var w = 0; w < WISP_COUNT; w++) {
       /* Geometry — longer than holder so circle clips the ends */
-      var W = Math.round(rnd(60, 80));   /* 60-80 px: wider than 52px FAB */
-      var H = Math.round(rnd(5, 14));    /* 5-14 px height */
+      var W = Math.round(rnd(62, 78));
+      var H = Math.round(rnd(6, 12));
 
       /* Direction */
-      var ltr   = Math.random() > 0.5;
-      var startX = ltr ?  -W            : HOLDER_SIZE;
-      var endX   = ltr ?  HOLDER_SIZE   : -W;
+      var ltr    = Math.random() > 0.5;
+      var startX = ltr ? -W : HOLDER_SIZE;
+      var endX   = ltr ? HOLDER_SIZE : -W;
 
-      /* 8-step timing spread for this wisp.
-         Randomly place intermediate milestones for irregular cadence. */
-      var pts = [0, rnd(0.05,0.14), rnd(0.18,0.30), rnd(0.34,0.46),
-                 rnd(0.50,0.62), rnd(0.66,0.78), rnd(0.82,0.92), 1.0]
-                .sort(function(a,b){return a-b;});
+      /* ── Per-wisp keyframes: ribbon flow, no scaling ──
+         translateX progresses linearly (fixed speed per wisp),
+         translateY sways like a slow sine, skewX leans gently
+         into the travel direction. NO scaleY — height stays
+         constant, so the ribbon never squishes or stretches. */
 
+      var STEPS = 7;
+      var swayAmp  = rnd(2, 4.5);      /* px vertical sway amplitude */
+      var swayFreq = rnd(1.2, 2.6);    /* sine cycles across the run */
+      var leanMax  = rnd(6, 16);       /* deg skew amplitude */
       var kfName = 'mWisp' + w + '_' + Date.now();
       var kf = '@keyframes ' + kfName + ' {\n';
 
-      for (var s = 0; s < pts.length; s++) {
-        var t  = pts[s];
-        var x  = (startX + (endX - startX) * t).toFixed(1);
-        var sy = (s === 0 || s === pts.length-1) ? 0.4 : rnd(0.5, 2.1);
-        var sk = (s === 0 || s === pts.length-1) ? 0   : rnd(-28, 28);
-        var ty = (s === 0 || s === pts.length-1) ? 0   : rnd(-5, 5);
-        var op = (s === 0 || s === pts.length-1) ? 0   : rnd(0.60, 0.92);
-        kf += '  ' + (t*100).toFixed(1) + '% {' +
-              'opacity:' + op.toFixed(2) + ';' +
-              'transform:translateX(' + x + 'px)' +
-                        ' translateY(' + ty.toFixed(1) + 'px)' +
-                        ' scaleY(' + sy.toFixed(2) + ')' +
-                        ' skewX(' + sk.toFixed(1) + 'deg);}\n';
+      for (var s = 0; s <= STEPS; s++) {
+        var t  = s / STEPS;
+        var x  = startX + (endX - startX) * t;
+        /* Sine sway — smooth, continuous, no bounce */
+        var y  = Math.sin(t * Math.PI * 2 * swayFreq) * swayAmp;
+        /* Lean: more lean mid-flight, zero at the ends */
+        var lean = Math.sin(t * Math.PI) * leanMax * (ltr ? 1 : -1);
+        var op;
+        if (s === 0 || s === STEPS) {
+          op = 0;
+        } else if (s === 1 || s === STEPS - 1) {
+          op = 0.75;
+        } else {
+          op = 0.85;
+        }
+        kf += '  ' + (t * 100).toFixed(1) + '% {' +
+              'opacity:' + op + ';' +
+              'transform:translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)' +
+                        ' skewX(' + lean.toFixed(1) + 'deg);}\n';
       }
       kf += '}\n';
       kfCSS += kf;
@@ -173,11 +182,11 @@
       wsp.style.color  = PALETTE[w % PALETTE.length];
       wsp.style.width  = W + 'px';
       wsp.style.height = H + 'px';
-      /* Random vertical position, avoid very top/bottom */
-      wsp.style.top    = rnd(10, 65).toFixed(1) + '%';
-      /* Random duration and delay for independent cadence */
-      var dur   = rnd(7, 14).toFixed(2);
-      var delay = rnd(0, 8).toFixed(2);
+      wsp.style.top    = rnd(12, 62).toFixed(1) + '%';
+      /* Speed: varied durations give each ribbon its own pace.
+         Wider spread (5-17s) means clearly different speeds. */
+      var dur   = rnd(5, 17).toFixed(2);
+      var delay = rnd(0, 10).toFixed(2);
       wsp.style.animation = kfName + ' ' + dur + 's ease-in-out ' + delay + 's infinite';
       wispHolder.appendChild(wsp);
     }
