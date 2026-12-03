@@ -103,7 +103,7 @@ html, body {
 .m-overlay.is-visible { display: block; }
 .m-overlay.is-open    { opacity: 1; pointer-events: auto; }
 
-/* ── 4. FAB — dark glass base + smoke aurora ─────────────── */
+/* ── 4. FAB — canvas-driven glass sphere ─────────────────── */
 .m-fab {
   position: fixed;
   bottom: 28px;
@@ -111,45 +111,21 @@ html, body {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.13);
   outline: none;
   cursor: pointer;
   z-index: 9002;
   display: none;              /* JS sets display:flex on mobile */
   align-items: center;
   justify-content: center;
-
-  /* Dark semi-transparent glass */
-  background: rgba(16, 16, 24, 0.90);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: transparent;
+  overflow: hidden;           /* clip canvas to circle */
   box-shadow:
     0 4px 20px rgba(0, 0, 0, 0.75),
     inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  color: rgba(255, 255, 255, 0.90);
+  color: rgba(255, 255, 255, 0.95);
   transition: transform 0.25s cubic-bezier(0.19, 1, 0.22, 1),
               box-shadow 0.25s;
-}
-
-/* ── Smoke wisps (rAF-driven, JS controls transform/opacity) ─
-   CSS only sets geometry defaults; JS writes style directly.  */
-.m-fab .wisp {
-  position: absolute;
-  left: 0;
-  top: 0;
-  opacity: 0;
-  pointer-events: none;
-  border-radius: 999px;
-  /* Gradient: colour fades at both ends for soft tail effect */
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    currentColor 10%,
-    currentColor 75%,
-    transparent 100%
-  );
-  filter: blur(3.5px);
-  will-change: transform, opacity;
 }
 
 /* White outer glow */
@@ -160,13 +136,14 @@ html, body {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0.06) 48%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.05) 48%,
     transparent 70%
   );
   filter: blur(12px);
   animation: mWhiteGlow 3s ease-in-out infinite;
-  z-index: -2;
+  z-index: -1;
+  pointer-events: none;
 }
 
 @keyframes mWhiteGlow {

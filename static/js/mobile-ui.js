@@ -102,153 +102,185 @@
     fab.className = 'm-fab';
     fab.setAttribute('aria-label', '打开导航');
 
-    /* Icon span — updated independently so wisp spans are never nuked */
+    /* ── Canvas ribbon engine ────────────────────────────────
+       A canvas fills the entire FAB circle. Each frame:
+       1. Clear with a semi-transparent dark fill (creates trails)
+       2. Draw each ribbon as a bezier stroke with per-ribbon colour
+       3. Composite a glass-sphere gradient on top (depth + specular)
+       4. The SVG icon floats above on a separate z-index span
+    ────────────────────────────────────────────────────────── */
+    var SZ = 52;              /* canvas & FAB size in CSS px */
+    var DPR = Math.min(window.devicePixelRatio || 1, 2);
+    var CSZ = SZ * DPR;       /* canvas physical resolution */
+
+    var canvas = document.createElement('canvas');
+    canvas.width  = CSZ;
+    canvas.height = CSZ;
+    canvas.style.cssText =
+      'position:absolute;inset:0;width:' + SZ + 'px;height:' + SZ + 'px;' +
+      'border-radius:50%;pointer-events:none;z-index:0;';
+    fab.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+
+    /* Icon floats above canvas */
     var iconSpan = document.createElement('span');
     iconSpan.className = 'm-fab-icon';
-    iconSpan.style.cssText = 'position:relative;z-index:1;display:flex;align-items:center;justify-content:center;';
+    iconSpan.style.cssText =
+      'position:relative;z-index:2;display:flex;align-items:center;' +
+      'justify-content:center;filter:drop-shadow(0 0 4px rgba(255,255,255,.55));';
     iconSpan.innerHTML = SVG_MENU;
     fab._iconSpan = iconSpan;
     fab.appendChild(iconSpan);
 
-    /* ══════════════════════════════════════════════════════
-       Smoke wisps — rAF-driven ribbons
-       Each wisp is an absolutely-positioned span whose x/y is
-       computed every frame. When a ribbon fully exits the
-       circle it RESPAWNS with entirely new random parameters
-       (colour, speed, direction, height, vertical position,
-       sway frequency) — so no two passes ever look the same.
-       ══════════════════════════════════════════════════════ */
-    var PALETTE = [
-      '#6366f1', '#0ea5e9', '#10b981', '#f59e0b',
-      '#ef4444', '#8b5cf6', '#f97316', '#06b6d4'
-    ];
-    var HOLDER_SIZE = 52;    /* px, matches FAB */
+    document.body.appendChild(fab);
 
-    function rnd(min, max) { return min + Math.random() * (max - min); }
-    function pick(arr)      { return arr[Math.floor(Math.random() * arr.length)]; }
+    /* ── Ribbon system ────────────────────────────────── */
+    function rnd(a, b) { return a + Math.random() * (b - a); }
 
-    var wispHolder = document.createElement('span');
-    wispHolder.style.cssText =
-      'position:absolute;inset:0;overflow:hidden;' +
-      'border-radius:50%;pointer-events:none;';
-    fab.appendChild(wispHolder);
+    /* HSL palette: vivid hues, avoid near-grey */
+    var HUE_STOPS = [260, 200, 160, 45, 10, 290, 25, 185];
+    var RIBBON_COUNT = 7;
+    var R = CSZ / 2;          /* circle radius in canvas px */
+    var CX = R, CY = R;
 
-    /* Wisp object: { el, x, y, vx, W, H, baseTop, swayAmp, swayFreq,
-                     phase, lean, opacity, fading } */
-    var wisps = [];
-
-    function spawnWisp(initial) {
-      var el = document.createElement('span');
-      el.className = 'wisp';
-
-      var W = Math.round(rnd(130, 190));      /* long ribbon */
-      var H = Math.round(rnd(5, 13));
+    function makeRibbon() {
+      var hue = HUE_STOPS[Math.floor(Math.random() * HUE_STOPS.length)];
+      var sat = Math.round(rnd(70, 100));
+      var lit = Math.round(rnd(55, 80));
       var ltr = Math.random() > 0.5;
-
-      var wisp = {
-        el: el,
-        W: W, H: H,
+      var speed = rnd(28, 110) * DPR;        /* px/s in canvas space */
+      var y0 = rnd(0.1, 0.9) * CSZ;         /* vertical lane, full height */
+      var thick = rnd(1.5, 5.5) * DPR;
+      return {
+        hue: hue, sat: sat, lit: lit,
         ltr: ltr,
-        /* speed: px per second — wide spread for visible difference */
-        vx: (ltr ? 1 : -1) * rnd(18, 70),
-        /* start off-screen (just outside the circle edge) */
-        x: ltr ? -W : HOLDER_SIZE,
-        /* vertical anchor: cover the WHOLE circle, 2%-85% */
-        topPct: rnd(2, 85),
-        /* sine sway params — new each respawn */
-        swayAmp:  rnd(2, 5),
-        swayFreq: rnd(0.6, 2.2),
+        speed: ltr ? speed : -speed,
+        x: ltr ? -R * 0.6 : CSZ + R * 0.6,  /* start just outside circle */
+        y0: y0,                              /* vertical centre of lane */
+        swayAmp:  rnd(3, 11) * DPR,
+        swayFreq: rnd(0.4, 1.4),
         phase:    rnd(0, Math.PI * 2),
-        leanMax:  rnd(5, 18),
-        /* opacity fade tracking */
-        bornAt: 0,
-        age: 0,
-        life: 0,           /* set when exiting */
-        dying: false,
-        opacity: 0
+        thick: thick,
+        /* trail: ring-buffer of recent {x,y} points */
+        trail: [],
+        TRAIL_LEN: Math.round(rnd(14, 32)),
       };
-
-      el.style.color  = pick(PALETTE);
-      el.style.width  = W + 'px';
-      el.style.height = H + 'px';
-      el.style.top    = wisp.topPct + '%';
-      el.style.opacity = '0';
-      wispHolder.appendChild(el);
-      wisps.push(wisp);
-
-      if (initial) {
-        /* First spawn: pretend already partway through so ribbons
-           are visible immediately instead of all starting off-screen */
-        wisp.x = ltr ? rnd(-W, HOLDER_SIZE * 0.7)
-                     : rnd(0, HOLDER_SIZE + W * 0.3);
-      }
-      return wisp;
     }
 
-    /* Track how much horizontal room a ribbon has to travel.
-       Exit threshold: fully past the opposite edge. */
-    function wispOutOfBounds(w) {
-      if (w.ltr) return w.x > HOLDER_SIZE;
-      return w.x + w.W < 0;
+    var ribbons = [];
+    for (var ri = 0; ri < RIBBON_COUNT; ri++) {
+      var rb = makeRibbon();
+      /* stagger initial positions so ball is not empty on load */
+      rb.x = rnd(-R * 0.5, CSZ + R * 0.5);
+      ribbons.push(rb);
     }
 
-    var lastTime = null;
-    function wispFrame(ts) {
-      if (lastTime === null) lastTime = ts;
-      var dt = Math.min((ts - lastTime) / 1000, 0.05); /* clamp 50ms */
-      lastTime = ts;
+    /* Clip path: circle */
+    function clipCircle() {
+      ctx.beginPath();
+      ctx.arc(CX, CY, R - DPR * 0.5, 0, Math.PI * 2);
+      ctx.clip();
+    }
 
-      for (var i = 0; i < wisps.length; i++) {
-        var w = wisps[i];
-        w.age += dt;
-        w.x  += w.vx * dt;
+    /* Glass sphere overlay — painted on top every frame */
+    function drawGlass() {
+      /* Soft radial vignette darkening edges */
+      var vign = ctx.createRadialGradient(CX, CY, R * 0.3, CX, CY, R);
+      vign.addColorStop(0, 'rgba(0,0,0,0)');
+      vign.addColorStop(1, 'rgba(0,0,0,0.52)');
+      ctx.fillStyle = vign;
+      ctx.beginPath();
+      ctx.arc(CX, CY, R, 0, Math.PI * 2);
+      ctx.fill();
 
-        /* progress across the visible window, 0..1 */
-        var span = HOLDER_SIZE + w.W;
-        var prog = w.ltr
-          ? (w.x + w.W) / span
-          : (HOLDER_SIZE - w.x) / span;
-        prog = Math.max(0, Math.min(1, prog));
+      /* Specular highlight — top-left */
+      var hx = CX - R * 0.28, hy = CY - R * 0.30;
+      var spec = ctx.createRadialGradient(hx, hy, 0, hx, hy, R * 0.52);
+      spec.addColorStop(0, 'rgba(255,255,255,0.28)');
+      spec.addColorStop(0.4, 'rgba(255,255,255,0.08)');
+      spec.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = spec;
+      ctx.beginPath();
+      ctx.arc(CX, CY, R, 0, Math.PI * 2);
+      ctx.fill();
 
-        /* sine sway + lean, phase advances with time */
-        w.phase += w.swayFreq * Math.PI * 2 * dt;
-        var y    = Math.sin(w.phase) * w.swayAmp;
-        var lean = Math.sin(prog * Math.PI) * w.leanMax * (w.ltr ? 1 : -1);
+      /* Thin bright rim */
+      ctx.beginPath();
+      ctx.arc(CX, CY, R - DPR * 0.5, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+      ctx.lineWidth = DPR;
+      ctx.stroke();
+    }
 
-        /* opacity: fade in 0-0.1, hold, fade out 0.9-1 */
-        var op;
-        if (prog < 0.1)      op = prog / 0.1;
-        else if (prog > 0.9) op = (1 - prog) / 0.1;
-        else                 op = 1;
-        w.opacity = op * 0.85;
+    var lastTs = null;
+    function ribbonFrame(ts) {
+      if (lastTs === null) lastTs = ts;
+      var dt = Math.min((ts - lastTs) / 1000, 0.05);
+      lastTs = ts;
 
-        w.el.style.opacity   = w.opacity.toFixed(3);
-        w.el.style.transform =
-          'translate(' + w.x.toFixed(1) + 'px,' +
-                         (y + 0).toFixed(1) + 'px)' +
-          ' skewX(' + lean.toFixed(1) + 'deg)';
+      /* Save, clip to circle */
+      ctx.save();
+      ctx.clearRect(0, 0, CSZ, CSZ);
+      clipCircle();
+
+      /* Dark glass base — slight transparency so trails linger */
+      ctx.fillStyle = 'rgba(14,14,20,0.82)';
+      ctx.fillRect(0, 0, CSZ, CSZ);
+
+      /* Update & draw each ribbon */
+      for (var i = 0; i < ribbons.length; i++) {
+        var rb = ribbons[i];
+        rb.phase += rb.swayFreq * Math.PI * 2 * dt;
+        rb.x += rb.speed * dt;
+        var y = rb.y0 + Math.sin(rb.phase) * rb.swayAmp;
+
+        /* Store trail point */
+        rb.trail.push({ x: rb.x, y: y });
+        if (rb.trail.length > rb.TRAIL_LEN) rb.trail.shift();
+
+        /* Draw trail as a series of line segments with fading alpha */
+        if (rb.trail.length > 2) {
+          for (var s = 1; s < rb.trail.length; s++) {
+            var prog = s / rb.trail.length;         /* 0=oldest, 1=newest */
+            var alpha = prog * prog;                 /* quadratic: sharp tail */
+            /* fade out at circle entry/exit */
+            var xc = rb.trail[s].x;
+            var distEdge = Math.min(
+              Math.abs(xc),
+              Math.abs(xc - CSZ)
+            ) / (R * 0.4);
+            alpha *= Math.min(1, distEdge);
+
+            ctx.beginPath();
+            ctx.moveTo(rb.trail[s-1].x, rb.trail[s-1].y);
+            ctx.lineTo(rb.trail[s].x,   rb.trail[s].y);
+            ctx.strokeStyle =
+              'hsla(' + rb.hue + ',' + rb.sat + '%,' + rb.lit + '%,' +
+              alpha.toFixed(3) + ')';
+            ctx.lineWidth = rb.thick * prog;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          }
+        }
 
         /* Respawn when fully out of bounds */
-        if (wispOutOfBounds(w)) {
-          w.el.remove();
-          wisps.splice(i, 1);
-          i--;
-          spawnWisp(false);
-          /* slight random respawn delay: don't spawn immediately */
-          var spawned = wisps[wisps.length - 1];
-          if (spawned && Math.random() < 0.5) {
-            /* 50% chance: hold it just off-screen for a pause */
-            spawned.vx *= 1; /* keep speed, it starts off-screen anyway */
-          }
+        var out = rb.ltr ? (rb.x > CSZ + R * 0.6)
+                         : (rb.x < -R * 0.6);
+        if (out) {
+          var nb = makeRibbon();
+          ribbons[i] = nb;
         }
       }
 
-      requestAnimationFrame(wispFrame);
-    }
+      /* Glass sphere composited on top */
+      ctx.restore();
+      ctx.save();
+      drawGlass();
+      ctx.restore();
 
-    /* Create initial population, then run */
-    for (var wi = 0; wi < 5; wi++) spawnWisp(true);
-    requestAnimationFrame(wispFrame);
+      requestAnimationFrame(ribbonFrame);
+    }
+    requestAnimationFrame(ribbonFrame);
 
     document.body.appendChild(fab);
 
