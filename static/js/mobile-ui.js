@@ -110,36 +110,79 @@
     fab._iconSpan = iconSpan;
     fab.appendChild(iconSpan);
 
-    /* ── Smoke wisps (inside circular clip) ───────────────
-       Each wisp: random colour from palette, random vertical
-       position, random animation delay/duration, random LTR/RTL
-       so colours appear in slow succession, never all at once.  */
+    /* ── Inject wisp keyframe styles ─────────────────────── */
+    var wispStyleEl = document.createElement('style');
+    document.head.appendChild(wispStyleEl);
+
     var PALETTE = [
       '#6366f1', '#0ea5e9', '#10b981', '#f59e0b',
       '#ef4444', '#8b5cf6', '#f97316', '#06b6d4'
     ];
-    var WISP_COUNT = 5;
+    var WISP_COUNT  = 5;
+    var HOLDER_SIZE = 52;   /* px — matches FAB width/height */
+
+    /* Random float in [min, max] */
+    function rnd(min, max) { return min + Math.random() * (max - min); }
+
     var wispHolder = document.createElement('span');
     wispHolder.style.cssText =
       'position:absolute;inset:0;overflow:hidden;' +
       'border-radius:50%;pointer-events:none;';
+
+    var kfCSS = '';
+
     for (var w = 0; w < WISP_COUNT; w++) {
+      /* Geometry — longer than holder so circle clips the ends */
+      var W = Math.round(rnd(60, 80));   /* 60-80 px: wider than 52px FAB */
+      var H = Math.round(rnd(5, 14));    /* 5-14 px height */
+
+      /* Direction */
+      var ltr   = Math.random() > 0.5;
+      var startX = ltr ?  -W            : HOLDER_SIZE;
+      var endX   = ltr ?  HOLDER_SIZE   : -W;
+
+      /* 8-step timing spread for this wisp.
+         Randomly place intermediate milestones for irregular cadence. */
+      var pts = [0, rnd(0.05,0.14), rnd(0.18,0.30), rnd(0.34,0.46),
+                 rnd(0.50,0.62), rnd(0.66,0.78), rnd(0.82,0.92), 1.0]
+                .sort(function(a,b){return a-b;});
+
+      var kfName = 'mWisp' + w + '_' + Date.now();
+      var kf = '@keyframes ' + kfName + ' {\n';
+
+      for (var s = 0; s < pts.length; s++) {
+        var t  = pts[s];
+        var x  = (startX + (endX - startX) * t).toFixed(1);
+        var sy = (s === 0 || s === pts.length-1) ? 0.4 : rnd(0.5, 2.1);
+        var sk = (s === 0 || s === pts.length-1) ? 0   : rnd(-28, 28);
+        var ty = (s === 0 || s === pts.length-1) ? 0   : rnd(-5, 5);
+        var op = (s === 0 || s === pts.length-1) ? 0   : rnd(0.60, 0.92);
+        kf += '  ' + (t*100).toFixed(1) + '% {' +
+              'opacity:' + op.toFixed(2) + ';' +
+              'transform:translateX(' + x + 'px)' +
+                        ' translateY(' + ty.toFixed(1) + 'px)' +
+                        ' scaleY(' + sy.toFixed(2) + ')' +
+                        ' skewX(' + sk.toFixed(1) + 'deg);}\n';
+      }
+      kf += '}\n';
+      kfCSS += kf;
+
+      /* Build span */
       var wsp = document.createElement('span');
       wsp.className = 'wisp';
-      wsp.style.color = PALETTE[w % PALETTE.length];
-      /* Varied width and height for organic variety */
-      wsp.style.width  = (24 + Math.random() * 18).toFixed(0) + 'px';
-      wsp.style.height = (5  + Math.random() *  8).toFixed(0) + 'px';
-      /* Random vertical position within the ball (avoid edges) */
-      wsp.style.top = (12 + Math.random() * 60) + '%';
-      /* Randomly go LTR or RTL */
-      var dir = Math.random() > 0.5 ? 'mWispLTR' : 'mWispRTL';
-      /* Stagger delays so wisps appear at different times */
-      var delay    = (Math.random() * 7).toFixed(2);
-      var duration = (6 + Math.random() * 4).toFixed(2);
-      wsp.style.animation = dir + ' ' + duration + 's ease-in-out ' + delay + 's infinite';
+      wsp.style.color  = PALETTE[w % PALETTE.length];
+      wsp.style.width  = W + 'px';
+      wsp.style.height = H + 'px';
+      /* Random vertical position, avoid very top/bottom */
+      wsp.style.top    = rnd(10, 65).toFixed(1) + '%';
+      /* Random duration and delay for independent cadence */
+      var dur   = rnd(7, 14).toFixed(2);
+      var delay = rnd(0, 8).toFixed(2);
+      wsp.style.animation = kfName + ' ' + dur + 's ease-in-out ' + delay + 's infinite';
       wispHolder.appendChild(wsp);
     }
+
+    wispStyleEl.textContent = kfCSS;
     fab.appendChild(wispHolder);
 
     document.body.appendChild(fab);

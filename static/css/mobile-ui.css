@@ -132,50 +132,25 @@ html, body {
 }
 
 /* ── Smoke wisps (JS-injected spans) ─────────────────────
-   Each wisp is a colour strand clipped to the circle.
-   Shape morphs (skew + scaleY + border-radius) to simulate
-   fabric "hem" fluttering in wind. Direction per-wisp random. */
+   Per-wisp @keyframes are injected by mobile-ui.js with
+   randomised scaleY / skewX / translateY at each step.
+   Only base geometry and gradient live here.              */
 .m-fab .wisp {
   position: absolute;
   left: 0;
-  /* width/height set per-wisp in JS for variety */
   opacity: 0;
   pointer-events: none;
-  /* Smooth strand: fades at both ends — longer tail */
+  /* Long silk strand: fades at both ends, long tail */
   background: linear-gradient(
     90deg,
     transparent 0%,
-    currentColor 20%,
-    currentColor 65%,
+    currentColor 10%,
+    currentColor 72%,
     transparent 100%
   );
-  filter: blur(3.5px);
+  filter: blur(4px);
+  border-radius: 999px;
 }
-
-@keyframes mWispLTR {
-  0%   { opacity:0;    transform:translateX(-100%) translateY(0px)  scaleY(0.4) skewX(30deg);  border-radius:999px; }
-  8%   { opacity:0.90; transform:translateX(-55%)  translateY(-3px) scaleY(1.6) skewX(-18deg); border-radius:30% 70% 60% 40%; }
-  22%  { opacity:0.75; transform:translateX(-10%)  translateY(2px)  scaleY(0.7) skewX(22deg);  border-radius:60% 30% 70% 20%; }
-  38%  { opacity:0.85; transform:translateX(40%)   translateY(-4px) scaleY(1.8) skewX(-25deg); border-radius:20% 80% 30% 70%; }
-  55%  { opacity:0.70; transform:translateX(90%)   translateY(3px)  scaleY(0.6) skewX(15deg);  border-radius:70% 20% 50% 60%; }
-  72%  { opacity:0.80; transform:translateX(140%)  translateY(-2px) scaleY(1.4) skewX(-20deg); border-radius:40% 50% 20% 80%; }
-  88%  { opacity:0.55; transform:translateX(185%)  translateY(1px)  scaleY(0.8) skewX(10deg);  border-radius:50% 40% 60% 30%; }
-  100% { opacity:0;    transform:translateX(220%)  translateY(0px)  scaleY(0.4) skewX(30deg);  border-radius:999px; }
-}
-
-@keyframes mWispRTL {
-  0%   { opacity:0;    transform:translateX(220%)  translateY(0px)  scaleY(0.4) skewX(-30deg); border-radius:999px; }
-  8%   { opacity:0.90; transform:translateX(175%)  translateY(3px)  scaleY(1.6) skewX(18deg);  border-radius:70% 30% 40% 60%; }
-  22%  { opacity:0.75; transform:translateX(130%)  translateY(-2px) scaleY(0.7) skewX(-22deg); border-radius:30% 60% 20% 70%; }
-  38%  { opacity:0.85; transform:translateX(80%)   translateY(4px)  scaleY(1.8) skewX(25deg);  border-radius:80% 20% 70% 30%; }
-  55%  { opacity:0.70; transform:translateX(30%)   translateY(-3px) scaleY(0.6) skewX(-15deg); border-radius:20% 70% 60% 50%; }
-  72%  { opacity:0.80; transform:translateX(-20%)  translateY(2px)  scaleY(1.4) skewX(20deg);  border-radius:50% 40% 80% 20%; }
-  88%  { opacity:0.55; transform:translateX(-65%)  translateY(-1px) scaleY(0.8) skewX(-10deg); border-radius:40% 60% 30% 50%; }
-  100% { opacity:0;    transform:translateX(-100%) translateY(0px)  scaleY(0.4) skewX(-30deg); border-radius:999px; }
-}
-
-/* Wisp colour driven by currentColor set in JS */
-.m-fab .wisp { background: linear-gradient(90deg, transparent 0%, currentColor 20%, currentColor 65%, transparent 100%); }
 
 /* White outer glow */
 .m-fab::after {
