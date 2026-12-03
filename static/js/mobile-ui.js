@@ -163,7 +163,7 @@
         thick: thick,
         /* trail: ring-buffer of recent {x,y} points */
         trail: [],
-        TRAIL_LEN: Math.round(rnd(14, 32)),
+        TRAIL_LEN: Math.round(rnd(55, 100)),
       };
     }
 
@@ -182,49 +182,18 @@
       ctx.clip();
     }
 
-    /* Glass sphere overlay — painted on top every frame */
-    function drawGlass() {
-      /* Soft radial vignette darkening edges */
-      var vign = ctx.createRadialGradient(CX, CY, R * 0.3, CX, CY, R);
-      vign.addColorStop(0, 'rgba(0,0,0,0)');
-      vign.addColorStop(1, 'rgba(0,0,0,0.52)');
-      ctx.fillStyle = vign;
-      ctx.beginPath();
-      ctx.arc(CX, CY, R, 0, Math.PI * 2);
-      ctx.fill();
-
-      /* Specular highlight — top-left */
-      var hx = CX - R * 0.28, hy = CY - R * 0.30;
-      var spec = ctx.createRadialGradient(hx, hy, 0, hx, hy, R * 0.52);
-      spec.addColorStop(0, 'rgba(255,255,255,0.28)');
-      spec.addColorStop(0.4, 'rgba(255,255,255,0.08)');
-      spec.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = spec;
-      ctx.beginPath();
-      ctx.arc(CX, CY, R, 0, Math.PI * 2);
-      ctx.fill();
-
-      /* Thin bright rim */
-      ctx.beginPath();
-      ctx.arc(CX, CY, R - DPR * 0.5, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-      ctx.lineWidth = DPR;
-      ctx.stroke();
-    }
-
     var lastTs = null;
     function ribbonFrame(ts) {
       if (lastTs === null) lastTs = ts;
       var dt = Math.min((ts - lastTs) / 1000, 0.05);
       lastTs = ts;
 
-      /* Save, clip to circle */
       ctx.save();
       ctx.clearRect(0, 0, CSZ, CSZ);
       clipCircle();
 
-      /* Dark glass base — slight transparency so trails linger */
-      ctx.fillStyle = 'rgba(14,14,20,0.82)';
+      /* Dark base */
+      ctx.fillStyle = 'rgba(14,14,20,0.88)';
       ctx.fillRect(0, 0, CSZ, CSZ);
 
       /* Update & draw each ribbon */
@@ -272,10 +241,6 @@
         }
       }
 
-      /* Glass sphere composited on top */
-      ctx.restore();
-      ctx.save();
-      drawGlass();
       ctx.restore();
 
       requestAnimationFrame(ribbonFrame);
