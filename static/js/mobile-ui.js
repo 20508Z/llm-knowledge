@@ -20,15 +20,17 @@
     var targetVel  = 0;   // target fed by scroll events
 
     var MAX_OFFSET  = 10;   // max px displacement
-    var SCROLL_GAIN = 0.07; // how much scroll delta becomes offset
-    var SPRING_K    = 0.11; // spring stiffness (lerp factor toward target)
-    var FRICTION    = 0.82; // friction per frame (target decay)
+    var SCROLL_GAIN = 0.12; // instantaneous: 10px ÷ ~83px/frame fast scroll
+    var SPRING_K    = 0.16; // spring stiffness — faster tracking
+    var FRICTION    = 0.72; // friction per frame — faster spring-back
 
     function onScroll() {
       var dy = window.scrollY - lastY;
       lastY  = window.scrollY;
-      targetVel = Math.max(-MAX_OFFSET,
-                  Math.min( MAX_OFFSET, targetVel + dy * SCROLL_GAIN));
+      // Instantaneous proportional mapping — slow scroll = small offset
+      var instant = Math.max(-MAX_OFFSET, Math.min(MAX_OFFSET, dy * SCROLL_GAIN));
+      // Blend smoothly to avoid jarring jumps
+      targetVel = targetVel * 0.45 + instant * 0.55;
     }
 
     function tick() {
