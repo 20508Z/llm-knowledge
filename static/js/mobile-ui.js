@@ -110,88 +110,145 @@
     fab._iconSpan = iconSpan;
     fab.appendChild(iconSpan);
 
-    /* ── Inject wisp keyframe styles ─────────────────────── */
-    var wispStyleEl = document.createElement('style');
-    document.head.appendChild(wispStyleEl);
-
+    /* ══════════════════════════════════════════════════════
+       Smoke wisps — rAF-driven ribbons
+       Each wisp is an absolutely-positioned span whose x/y is
+       computed every frame. When a ribbon fully exits the
+       circle it RESPAWNS with entirely new random parameters
+       (colour, speed, direction, height, vertical position,
+       sway frequency) — so no two passes ever look the same.
+       ══════════════════════════════════════════════════════ */
     var PALETTE = [
       '#6366f1', '#0ea5e9', '#10b981', '#f59e0b',
       '#ef4444', '#8b5cf6', '#f97316', '#06b6d4'
     ];
-    var WISP_COUNT  = 5;
-    var HOLDER_SIZE = 52;   /* px — matches FAB width/height */
+    var HOLDER_SIZE = 52;    /* px, matches FAB */
 
     function rnd(min, max) { return min + Math.random() * (max - min); }
+    function pick(arr)      { return arr[Math.floor(Math.random() * arr.length)]; }
 
     var wispHolder = document.createElement('span');
     wispHolder.style.cssText =
       'position:absolute;inset:0;overflow:hidden;' +
       'border-radius:50%;pointer-events:none;';
+    fab.appendChild(wispHolder);
 
-    var kfCSS = '';
+    /* Wisp object: { el, x, y, vx, W, H, baseTop, swayAmp, swayFreq,
+                     phase, lean, opacity, fading } */
+    var wisps = [];
 
-    for (var w = 0; w < WISP_COUNT; w++) {
-      /* Geometry — longer than holder so circle clips the ends */
-      var W = Math.round(rnd(62, 78));
-      var H = Math.round(rnd(6, 12));
+    function spawnWisp(initial) {
+      var el = document.createElement('span');
+      el.className = 'wisp';
 
-      /* Direction */
-      var ltr    = Math.random() > 0.5;
-      var startX = ltr ? -W : HOLDER_SIZE;
-      var endX   = ltr ? HOLDER_SIZE : -W;
+      var W = Math.round(rnd(130, 190));      /* long ribbon */
+      var H = Math.round(rnd(5, 13));
+      var ltr = Math.random() > 0.5;
 
-      /* ── Per-wisp keyframes: ribbon flow, no scaling ──
-         translateX progresses linearly (fixed speed per wisp),
-         translateY sways like a slow sine, skewX leans gently
-         into the travel direction. NO scaleY — height stays
-         constant, so the ribbon never squishes or stretches. */
+      var wisp = {
+        el: el,
+        W: W, H: H,
+        ltr: ltr,
+        /* speed: px per second — wide spread for visible difference */
+        vx: (ltr ? 1 : -1) * rnd(18, 70),
+        /* start off-screen (just outside the circle edge) */
+        x: ltr ? -W : HOLDER_SIZE,
+        /* vertical anchor: cover the WHOLE circle, 2%-85% */
+        topPct: rnd(2, 85),
+        /* sine sway params — new each respawn */
+        swayAmp:  rnd(2, 5),
+        swayFreq: rnd(0.6, 2.2),
+        phase:    rnd(0, Math.PI * 2),
+        leanMax:  rnd(5, 18),
+        /* opacity fade tracking */
+        bornAt: 0,
+        age: 0,
+        life: 0,           /* set when exiting */
+        dying: false,
+        opacity: 0
+      };
 
-      var STEPS = 16;    /* more steps = smoother sine curve */
-      var swayAmp  = rnd(2, 4.5);
-      var swayFreq = rnd(1.2, 2.6);
-      var leanMax  = rnd(6, 16);
-      var kfName = 'mWisp' + w + '_' + Date.now();
-      var kf = '@keyframes ' + kfName + ' {\n';
+      el.style.color  = pick(PALETTE);
+      el.style.width  = W + 'px';
+      el.style.height = H + 'px';
+      el.style.top    = wisp.topPct + '%';
+      el.style.opacity = '0';
+      wispHolder.appendChild(el);
+      wisps.push(wisp);
 
-      for (var s = 0; s <= STEPS; s++) {
-        var t  = s / STEPS;
-        var x  = startX + (endX - startX) * t;
-        var y  = Math.sin(t * Math.PI * 2 * swayFreq) * swayAmp;
-        var lean = Math.sin(t * Math.PI) * leanMax * (ltr ? 1 : -1);
-        /* Smooth fade: ramp in first 12.5%, ramp out last 12.5% */
-        var op;
-        if (t < 0.125) {
-          op = (t / 0.125) * 0.85;
-        } else if (t > 0.875) {
-          op = ((1 - t) / 0.125) * 0.85;
-        } else {
-          op = 0.85;
-        }
-        kf += '  ' + (t * 100).toFixed(1) + '% {' +
-              'opacity:' + op.toFixed(2) + ';' +
-              'transform:translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)' +
-                        ' skewX(' + lean.toFixed(1) + 'deg);}\n';
+      if (initial) {
+        /* First spawn: pretend already partway through so ribbons
+           are visible immediately instead of all starting off-screen */
+        wisp.x = ltr ? rnd(-W, HOLDER_SIZE * 0.7)
+                     : rnd(0, HOLDER_SIZE + W * 0.3);
       }
-      kf += '}\n';
-      kfCSS += kf;
-
-      var wsp = document.createElement('span');
-      wsp.className = 'wisp';
-      wsp.style.color  = PALETTE[w % PALETTE.length];
-      wsp.style.width  = W + 'px';
-      wsp.style.height = H + 'px';
-      wsp.style.top    = rnd(12, 62).toFixed(1) + '%';
-      /* Duration 2.5-8s: fast enough to see, wide ratio for clear speed diff */
-      var dur   = rnd(2.5, 8).toFixed(2);
-      var delay = rnd(0, 10).toFixed(2);
-      /* linear timing: translateX is baked as linear in keyframes;
-         ease-in-out would cause all ribbons to slow together at ends */
-      wsp.style.animation = kfName + ' ' + dur + 's linear ' + delay + 's infinite';
-      wispHolder.appendChild(wsp);
+      return wisp;
     }
 
-    wispStyleEl.textContent = kfCSS;
-    fab.appendChild(wispHolder);
+    /* Track how much horizontal room a ribbon has to travel.
+       Exit threshold: fully past the opposite edge. */
+    function wispOutOfBounds(w) {
+      if (w.ltr) return w.x > HOLDER_SIZE;
+      return w.x + w.W < 0;
+    }
+
+    var lastTime = null;
+    function wispFrame(ts) {
+      if (lastTime === null) lastTime = ts;
+      var dt = Math.min((ts - lastTime) / 1000, 0.05); /* clamp 50ms */
+      lastTime = ts;
+
+      for (var i = 0; i < wisps.length; i++) {
+        var w = wisps[i];
+        w.age += dt;
+        w.x  += w.vx * dt;
+
+        /* progress across the visible window, 0..1 */
+        var span = HOLDER_SIZE + w.W;
+        var prog = w.ltr
+          ? (w.x + w.W) / span
+          : (HOLDER_SIZE - w.x) / span;
+        prog = Math.max(0, Math.min(1, prog));
+
+        /* sine sway + lean, phase advances with time */
+        w.phase += w.swayFreq * Math.PI * 2 * dt;
+        var y    = Math.sin(w.phase) * w.swayAmp;
+        var lean = Math.sin(prog * Math.PI) * w.leanMax * (w.ltr ? 1 : -1);
+
+        /* opacity: fade in 0-0.1, hold, fade out 0.9-1 */
+        var op;
+        if (prog < 0.1)      op = prog / 0.1;
+        else if (prog > 0.9) op = (1 - prog) / 0.1;
+        else                 op = 1;
+        w.opacity = op * 0.85;
+
+        w.el.style.opacity   = w.opacity.toFixed(3);
+        w.el.style.transform =
+          'translate(' + w.x.toFixed(1) + 'px,' +
+                         (y + 0).toFixed(1) + 'px)' +
+          ' skewX(' + lean.toFixed(1) + 'deg)';
+
+        /* Respawn when fully out of bounds */
+        if (wispOutOfBounds(w)) {
+          w.el.remove();
+          wisps.splice(i, 1);
+          i--;
+          spawnWisp(false);
+          /* slight random respawn delay: don't spawn immediately */
+          var spawned = wisps[wisps.length - 1];
+          if (spawned && Math.random() < 0.5) {
+            /* 50% chance: hold it just off-screen for a pause */
+            spawned.vx *= 1; /* keep speed, it starts off-screen anyway */
+          }
+        }
+      }
+
+      requestAnimationFrame(wispFrame);
+    }
+
+    /* Create initial population, then run */
+    for (var wi = 0; wi < 5; wi++) spawnWisp(true);
+    requestAnimationFrame(wispFrame);
 
     document.body.appendChild(fab);
 

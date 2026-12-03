@@ -131,25 +131,24 @@ html, body {
               box-shadow 0.25s;
 }
 
-/* ── Smoke wisps (JS-injected spans) ─────────────────────
-   Per-wisp @keyframes are injected by mobile-ui.js.
-   NO scaleY — height is constant; only translateX/Y + skewX
-   to simulate a ribbon floating in wind.                  */
+/* ── Smoke wisps (rAF-driven, JS controls transform/opacity) ─
+   CSS only sets geometry defaults; JS writes style directly.  */
 .m-fab .wisp {
   position: absolute;
   left: 0;
+  top: 0;
   opacity: 0;
   pointer-events: none;
   border-radius: 999px;
-  /* Long silk strand: fades at both ends */
+  /* Gradient: colour fades at both ends for soft tail effect */
   background: linear-gradient(
     90deg,
     transparent 0%,
     currentColor 10%,
-    currentColor 72%,
+    currentColor 75%,
     transparent 100%
   );
-  filter: blur(4px);
+  filter: blur(3.5px);
   will-change: transform, opacity;
 }
 
