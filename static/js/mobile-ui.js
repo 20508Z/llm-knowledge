@@ -146,48 +146,47 @@
          into the travel direction. NO scaleY — height stays
          constant, so the ribbon never squishes or stretches. */
 
-      var STEPS = 7;
-      var swayAmp  = rnd(2, 4.5);      /* px vertical sway amplitude */
-      var swayFreq = rnd(1.2, 2.6);    /* sine cycles across the run */
-      var leanMax  = rnd(6, 16);       /* deg skew amplitude */
+      var STEPS = 16;    /* more steps = smoother sine curve */
+      var swayAmp  = rnd(2, 4.5);
+      var swayFreq = rnd(1.2, 2.6);
+      var leanMax  = rnd(6, 16);
       var kfName = 'mWisp' + w + '_' + Date.now();
       var kf = '@keyframes ' + kfName + ' {\n';
 
       for (var s = 0; s <= STEPS; s++) {
         var t  = s / STEPS;
         var x  = startX + (endX - startX) * t;
-        /* Sine sway — smooth, continuous, no bounce */
         var y  = Math.sin(t * Math.PI * 2 * swayFreq) * swayAmp;
-        /* Lean: more lean mid-flight, zero at the ends */
         var lean = Math.sin(t * Math.PI) * leanMax * (ltr ? 1 : -1);
+        /* Smooth fade: ramp in first 12.5%, ramp out last 12.5% */
         var op;
-        if (s === 0 || s === STEPS) {
-          op = 0;
-        } else if (s === 1 || s === STEPS - 1) {
-          op = 0.75;
+        if (t < 0.125) {
+          op = (t / 0.125) * 0.85;
+        } else if (t > 0.875) {
+          op = ((1 - t) / 0.125) * 0.85;
         } else {
           op = 0.85;
         }
         kf += '  ' + (t * 100).toFixed(1) + '% {' +
-              'opacity:' + op + ';' +
+              'opacity:' + op.toFixed(2) + ';' +
               'transform:translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)' +
                         ' skewX(' + lean.toFixed(1) + 'deg);}\n';
       }
       kf += '}\n';
       kfCSS += kf;
 
-      /* Build span */
       var wsp = document.createElement('span');
       wsp.className = 'wisp';
       wsp.style.color  = PALETTE[w % PALETTE.length];
       wsp.style.width  = W + 'px';
       wsp.style.height = H + 'px';
       wsp.style.top    = rnd(12, 62).toFixed(1) + '%';
-      /* Speed: varied durations give each ribbon its own pace.
-         Wider spread (5-17s) means clearly different speeds. */
-      var dur   = rnd(5, 17).toFixed(2);
+      /* Duration 2.5-8s: fast enough to see, wide ratio for clear speed diff */
+      var dur   = rnd(2.5, 8).toFixed(2);
       var delay = rnd(0, 10).toFixed(2);
-      wsp.style.animation = kfName + ' ' + dur + 's ease-in-out ' + delay + 's infinite';
+      /* linear timing: translateX is baked as linear in keyframes;
+         ease-in-out would cause all ribbons to slow together at ends */
+      wsp.style.animation = kfName + ' ' + dur + 's linear ' + delay + 's infinite';
       wispHolder.appendChild(wsp);
     }
 
