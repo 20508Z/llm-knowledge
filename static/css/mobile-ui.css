@@ -137,25 +137,29 @@ html, body {
    and duration, so colours never all show at once.        */
 .m-fab .wisp {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 26px;              /* shorter than the 52px ball */
+  left: 0;                  /* drift is driven purely by translateX */
+  width: 26px;
   height: 7px;
   border-radius: 999px;
-  opacity: 0;               /* only visible mid-animation */
+  opacity: 0;
   filter: blur(5px);
   pointer-events: none;
-  transform-origin: center;
-  /* Appear → drift horizontally → fade, slowly */
-  animation: mWispFlow 7s ease-in-out infinite;
+  /* LTR and RTL variants assigned per-wisp in JS */
 }
 
-@keyframes mWispFlow {
-  0%   { opacity: 0;  transform: translate(-60%, 0) scaleX(0.6); }
-  18%  { opacity: 0.9; transform: translate(-45%, 0) scaleX(1.0); }
-  50%  { opacity: 0.7; transform: translate( 55%, 0) scaleX(1.05); }
-  82%  { opacity: 0.9; transform: translate( 30%, 0) scaleX(0.85); }
-  100% { opacity: 0;  transform: translate(-60%, 0) scaleX(0.6); }
+@keyframes mWispLTR {
+  0%   { opacity: 0;    transform: translateX(-100%); }
+  15%  { opacity: 0.85; }
+  50%  { opacity: 0.70; transform: translateX(200%); }
+  85%  { opacity: 0.85; }
+  100% { opacity: 0;    transform: translateX(-100%); }
+}
+@keyframes mWispRTL {
+  0%   { opacity: 0;    transform: translateX(200%); }
+  15%  { opacity: 0.85; }
+  50%  { opacity: 0.70; transform: translateX(-100%); }
+  85%  { opacity: 0.85; }
+  100% { opacity: 0;    transform: translateX(200%); }
 }
 
 /* Wisp default colour (JS assigns one of the palette per wisp) */

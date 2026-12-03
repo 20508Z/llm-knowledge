@@ -101,12 +101,19 @@
     fab = document.createElement('button');
     fab.className = 'm-fab';
     fab.setAttribute('aria-label', '打开导航');
-    fab.innerHTML = SVG_MENU;
+
+    /* Icon span — updated independently so wisp spans are never nuked */
+    var iconSpan = document.createElement('span');
+    iconSpan.className = 'm-fab-icon';
+    iconSpan.style.cssText = 'position:relative;z-index:1;display:flex;align-items:center;justify-content:center;';
+    iconSpan.innerHTML = SVG_MENU;
+    fab._iconSpan = iconSpan;
+    fab.appendChild(iconSpan);
 
     /* ── Smoke wisps (inside circular clip) ───────────────
        Each wisp: random colour from palette, random vertical
-       position, random animation delay/duration, so colours
-       appear in slow succession, never all at once.         */
+       position, random animation delay/duration, random LTR/RTL
+       so colours appear in slow succession, never all at once.  */
     var PALETTE = [
       '#6366f1', '#0ea5e9', '#10b981', '#f59e0b',
       '#ef4444', '#8b5cf6', '#f97316', '#06b6d4'
@@ -120,12 +127,14 @@
       var wsp = document.createElement('span');
       wsp.className = 'wisp';
       wsp.style.color = PALETTE[w % PALETTE.length];
-      /* Random vertical position within the ball */
-      wsp.style.top = (18 + Math.random() * 64) + '%';
+      /* Random vertical position within the ball (avoid edges) */
+      wsp.style.top = (12 + Math.random() * 60) + '%';
+      /* Randomly go LTR or RTL */
+      var dir = Math.random() > 0.5 ? 'mWispLTR' : 'mWispRTL';
       /* Stagger delays so wisps appear at different times */
-      wsp.style.animationDelay = (Math.random() * 7).toFixed(2) + 's';
-      /* Slightly varied durations for organic motion */
-      wsp.style.animationDuration = (6 + Math.random() * 4).toFixed(2) + 's';
+      var delay    = (Math.random() * 7).toFixed(2);
+      var duration = (6 + Math.random() * 4).toFixed(2);
+      wsp.style.animation = dir + ' ' + duration + 's ease-in-out ' + delay + 's infinite';
       wispHolder.appendChild(wsp);
     }
     fab.appendChild(wispHolder);
@@ -172,7 +181,7 @@
   function openPanel() {
     isOpen = true;
     fab.setAttribute('aria-label', '关闭导航');
-    fab.innerHTML = SVG_CLOSE;
+    fab._iconSpan.innerHTML = SVG_CLOSE;
     fab.classList.add('is-open');
     panel.classList.add('is-open');
     overlay.classList.add('is-open');
@@ -182,7 +191,7 @@
     if (!isOpen) return;
     isOpen = false;
     fab.setAttribute('aria-label', '打开导航');
-    fab.innerHTML = SVG_MENU;
+    fab._iconSpan.innerHTML = SVG_MENU;
     fab.classList.remove('is-open');
     panel.classList.remove('is-open');
     overlay.classList.remove('is-open');
