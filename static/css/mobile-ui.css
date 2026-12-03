@@ -131,29 +131,35 @@ html, body {
               box-shadow 0.25s;
 }
 
-/* Horizontal smoke fringe — colour bands drift side to side */
-.m-fab::before {
-  content: '';
+/* ── Smoke wisps (JS-injected spans) ──────────────────────
+   Each wisp is a thin horizontal ribbon clipped to the
+   circle. Random appearance via per-wisp animation-delay
+   and duration, so colours never all show at once.        */
+.m-fab .wisp {
   position: absolute;
-  inset: -7px;
-  border-radius: 50%;
-  /* Horizontal colour bands (top-to-bottom) */
-  background: linear-gradient(
-    180deg,
-    rgba(99,  102, 241, 0.85) 0%,
-    rgba(14,  165, 233, 0.75) 16%,
-    rgba(16,  185, 129, 0.60) 33%,
-    rgba(245, 158,  11, 0.65) 50%,
-    rgba(239,  68,  68, 0.70) 66%,
-    rgba(139,  92, 246, 0.80) 83%,
-    rgba(6,   182, 212, 0.70) 100%
-  );
-  filter: blur(10px);
-  opacity: 0.80;
-  /* Lateral drift, no rotation */
-  animation: mSmokeDrift 4.5s ease-in-out infinite alternate;
-  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 26px;              /* shorter than the 52px ball */
+  height: 7px;
+  border-radius: 999px;
+  opacity: 0;               /* only visible mid-animation */
+  filter: blur(5px);
+  pointer-events: none;
+  transform-origin: center;
+  /* Appear → drift horizontally → fade, slowly */
+  animation: mWispFlow 7s ease-in-out infinite;
 }
+
+@keyframes mWispFlow {
+  0%   { opacity: 0;  transform: translate(-60%, 0) scaleX(0.6); }
+  18%  { opacity: 0.9; transform: translate(-45%, 0) scaleX(1.0); }
+  50%  { opacity: 0.7; transform: translate( 55%, 0) scaleX(1.05); }
+  82%  { opacity: 0.9; transform: translate( 30%, 0) scaleX(0.85); }
+  100% { opacity: 0;  transform: translate(-60%, 0) scaleX(0.6); }
+}
+
+/* Wisp default colour (JS assigns one of the palette per wisp) */
+.m-fab .wisp { background: currentColor; }
 
 /* White outer glow */
 .m-fab::after {
@@ -172,11 +178,6 @@ html, body {
   z-index: -2;
 }
 
-@keyframes mSmokeDrift {
-  0%   { transform: translateX(-7px) scaleX(1.12); opacity: 0.70; }
-  50%  { transform: translateX(0)    scaleX(0.94); opacity: 0.90; }
-  100% { transform: translateX(7px)  scaleX(1.12); opacity: 0.70; }
-}
 @keyframes mWhiteGlow {
   0%, 100% { opacity: 0.45; transform: scale(0.94); }
   50%       { opacity: 0.95; transform: scale(1.10); }

@@ -102,6 +102,34 @@
     fab.className = 'm-fab';
     fab.setAttribute('aria-label', '打开导航');
     fab.innerHTML = SVG_MENU;
+
+    /* ── Smoke wisps (inside circular clip) ───────────────
+       Each wisp: random colour from palette, random vertical
+       position, random animation delay/duration, so colours
+       appear in slow succession, never all at once.         */
+    var PALETTE = [
+      '#6366f1', '#0ea5e9', '#10b981', '#f59e0b',
+      '#ef4444', '#8b5cf6', '#f97316', '#06b6d4'
+    ];
+    var WISP_COUNT = 5;
+    var wispHolder = document.createElement('span');
+    wispHolder.style.cssText =
+      'position:absolute;inset:0;overflow:hidden;' +
+      'border-radius:50%;pointer-events:none;';
+    for (var w = 0; w < WISP_COUNT; w++) {
+      var wsp = document.createElement('span');
+      wsp.className = 'wisp';
+      wsp.style.color = PALETTE[w % PALETTE.length];
+      /* Random vertical position within the ball */
+      wsp.style.top = (18 + Math.random() * 64) + '%';
+      /* Stagger delays so wisps appear at different times */
+      wsp.style.animationDelay = (Math.random() * 7).toFixed(2) + 's';
+      /* Slightly varied durations for organic motion */
+      wsp.style.animationDuration = (6 + Math.random() * 4).toFixed(2) + 's';
+      wispHolder.appendChild(wsp);
+    }
+    fab.appendChild(wispHolder);
+
     document.body.appendChild(fab);
 
     fab.addEventListener('click', function (e) {
