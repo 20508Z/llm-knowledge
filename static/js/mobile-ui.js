@@ -127,6 +127,9 @@
       var wsp = document.createElement('span');
       wsp.className = 'wisp';
       wsp.style.color = PALETTE[w % PALETTE.length];
+      /* Varied width and height for organic variety */
+      wsp.style.width  = (24 + Math.random() * 18).toFixed(0) + 'px';
+      wsp.style.height = (5  + Math.random() *  8).toFixed(0) + 'px';
       /* Random vertical position within the ball (avoid edges) */
       wsp.style.top = (12 + Math.random() * 60) + '%';
       /* Randomly go LTR or RTL */
